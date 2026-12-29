@@ -19,6 +19,9 @@ import { Route as EssAttendanceRouteImport } from './routes/ess/attendance'
 import { Route as EssSchedulesRouteImport } from './routes/ess/schedules'
 import { Route as HrIndexRouteImport } from './routes/hr/index'
 import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
+import { Route as EssRequestsLeaveRouteImport } from './routes/ess/requests/leave'
+import { Route as EssRequestsOvertimeRouteImport } from './routes/ess/requests/overtime'
+import { Route as EssRequestsShiftSwapRouteImport } from './routes/ess/requests/shift-swap'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +73,21 @@ const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
   path: '/auth/callback/keycloak',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssRequestsLeaveRoute = EssRequestsLeaveRouteImport.update({
+  id: '/ess/requests/leave',
+  path: '/ess/requests/leave',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EssRequestsOvertimeRoute = EssRequestsOvertimeRouteImport.update({
+  id: '/ess/requests/overtime',
+  path: '/ess/requests/overtime',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EssRequestsShiftSwapRoute = EssRequestsShiftSwapRouteImport.update({
+  id: '/ess/requests/shift-swap',
+  path: '/ess/requests/shift-swap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +100,9 @@ export interface FileRoutesByFullPath {
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
+  '/ess/requests/leave': typeof EssRequestsLeaveRoute
+  '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
+  '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +115,9 @@ export interface FileRoutesByTo {
   '/ess': typeof EssIndexRoute
   '/hr': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
+  '/ess/requests/leave': typeof EssRequestsLeaveRoute
+  '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
+  '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +131,9 @@ export interface FileRoutesById {
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
+  '/ess/requests/leave': typeof EssRequestsLeaveRoute
+  '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
+  '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +148,9 @@ export interface FileRouteTypes {
     | '/ess/'
     | '/hr/'
     | '/auth/callback/keycloak'
+    | '/ess/requests/leave'
+    | '/ess/requests/overtime'
+    | '/ess/requests/shift-swap'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +163,9 @@ export interface FileRouteTypes {
     | '/ess'
     | '/hr'
     | '/auth/callback/keycloak'
+    | '/ess/requests/leave'
+    | '/ess/requests/overtime'
+    | '/ess/requests/shift-swap'
   id:
     | '__root__'
     | '/'
@@ -145,6 +178,9 @@ export interface FileRouteTypes {
     | '/ess/'
     | '/hr/'
     | '/auth/callback/keycloak'
+    | '/ess/requests/leave'
+    | '/ess/requests/overtime'
+    | '/ess/requests/shift-swap'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +194,9 @@ export interface RootRouteChildren {
   EssIndexRoute: typeof EssIndexRoute
   HrIndexRoute: typeof HrIndexRoute
   AuthCallbackKeycloakRoute: typeof AuthCallbackKeycloakRoute
+  EssRequestsLeaveRoute: typeof EssRequestsLeaveRoute
+  EssRequestsOvertimeRoute: typeof EssRequestsOvertimeRoute
+  EssRequestsShiftSwapRoute: typeof EssRequestsShiftSwapRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +271,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackKeycloakRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ess/requests/leave': {
+      id: '/ess/requests/leave'
+      path: '/ess/requests/leave'
+      fullPath: '/ess/requests/leave'
+      preLoaderRoute: typeof EssRequestsLeaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess/requests/overtime': {
+      id: '/ess/requests/overtime'
+      path: '/ess/requests/overtime'
+      fullPath: '/ess/requests/overtime'
+      preLoaderRoute: typeof EssRequestsOvertimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess/requests/shift-swap': {
+      id: '/ess/requests/shift-swap'
+      path: '/ess/requests/shift-swap'
+      fullPath: '/ess/requests/shift-swap'
+      preLoaderRoute: typeof EssRequestsShiftSwapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +306,9 @@ const rootRouteChildren: RootRouteChildren = {
   EssIndexRoute: EssIndexRoute,
   HrIndexRoute: HrIndexRoute,
   AuthCallbackKeycloakRoute: AuthCallbackKeycloakRoute,
+  EssRequestsLeaveRoute: EssRequestsLeaveRoute,
+  EssRequestsOvertimeRoute: EssRequestsOvertimeRoute,
+  EssRequestsShiftSwapRoute: EssRequestsShiftSwapRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
