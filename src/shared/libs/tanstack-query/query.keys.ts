@@ -6,6 +6,7 @@ export const queryKeys = {
   auth: {
     all: ["auth"] as const,
     me: () => [...queryKeys.auth.all, "me"] as const,
+    signinConfig: () => [...queryKeys.auth.all, "signin-config"] as const,
   },
   mitra: {
     home: {

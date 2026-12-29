@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
+import { Route as EssIndexRouteImport } from './routes/ess/index'
+import { Route as HrIndexRouteImport } from './routes/hr/index'
 import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,9 +33,24 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignSystemUiRoute = DesignSystemUiRouteImport.update({
   id: '/design-system/ui',
   path: '/design-system/ui',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EssIndexRoute = EssIndexRouteImport.update({
+  id: '/ess/',
+  path: '/ess/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrIndexRoute = HrIndexRouteImport.update({
+  id: '/hr/',
+  path: '/hr/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
@@ -45,14 +63,20 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
   '/login': typeof LoginRoute
+  '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
+  '/ess/': typeof EssIndexRoute
+  '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
   '/login': typeof LoginRoute
+  '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
+  '/ess': typeof EssIndexRoute
+  '/hr': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
 }
 export interface FileRoutesById {
@@ -60,21 +84,42 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
   '/login': typeof LoginRoute
+  '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
+  '/ess/': typeof EssIndexRoute
+  '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/demo' | '/login' | '/design-system/ui' | '/auth/callback/keycloak'
+    | '/'
+    | '/demo'
+    | '/login'
+    | '/welcome'
+    | '/design-system/ui'
+    | '/ess/'
+    | '/hr/'
+    | '/auth/callback/keycloak'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demo' | '/login' | '/design-system/ui' | '/auth/callback/keycloak'
+  to:
+    | '/'
+    | '/demo'
+    | '/login'
+    | '/welcome'
+    | '/design-system/ui'
+    | '/ess'
+    | '/hr'
+    | '/auth/callback/keycloak'
   id:
     | '__root__'
     | '/'
     | '/demo'
     | '/login'
+    | '/welcome'
     | '/design-system/ui'
+    | '/ess/'
+    | '/hr/'
     | '/auth/callback/keycloak'
   fileRoutesById: FileRoutesById
 }
@@ -82,7 +127,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoRoute: typeof DemoRoute
   LoginRoute: typeof LoginRoute
+  WelcomeRoute: typeof WelcomeRoute
   DesignSystemUiRoute: typeof DesignSystemUiRoute
+  EssIndexRoute: typeof EssIndexRoute
+  HrIndexRoute: typeof HrIndexRoute
   AuthCallbackKeycloakRoute: typeof AuthCallbackKeycloakRoute
 }
 
@@ -109,11 +157,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-system/ui': {
       id: '/design-system/ui'
       path: '/design-system/ui'
       fullPath: '/design-system/ui'
       preLoaderRoute: typeof DesignSystemUiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess/': {
+      id: '/ess/'
+      path: '/ess'
+      fullPath: '/ess/'
+      preLoaderRoute: typeof EssIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/': {
+      id: '/hr/'
+      path: '/hr'
+      fullPath: '/hr/'
+      preLoaderRoute: typeof HrIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback/keycloak': {
@@ -130,7 +199,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoRoute: DemoRoute,
   LoginRoute: LoginRoute,
+  WelcomeRoute: WelcomeRoute,
   DesignSystemUiRoute: DesignSystemUiRoute,
+  EssIndexRoute: EssIndexRoute,
+  HrIndexRoute: HrIndexRoute,
   AuthCallbackKeycloakRoute: AuthCallbackKeycloakRoute,
 }
 export const routeTree = rootRouteImport

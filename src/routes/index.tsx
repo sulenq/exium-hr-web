@@ -1,43 +1,146 @@
 // src/routes/index.tsx
 
+import {
+  AnimatedBlobBackground,
+  AnimatedGlassPillarsBackground,
+} from "@/design-system/components/background/animated-background";
+import { BrandWatermark } from "@/design-system/components/branding/brand-watermark/brand-watermark";
 import { Logo } from "@/design-system/components/branding/logo/logo";
-import { Button } from "@/design-system/components/button/button/button";
 import { ColorModeToggleButton } from "@/design-system/components/button/color-mode/color-mode";
-import { Center } from "@/design-system/components/layout/center/center";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { NavLink } from "@/design-system/components/navigation/link/link";
-import { Heading } from "@/design-system/components/typography/heading/heading";
-import { P } from "@/design-system/components/typography/p/p";
+import { Box } from "@/design-system/components/layout/box/box";
+import {
+  HStack,
+  VStack,
+} from "@/design-system/components/layout/flex-box/flex-box";
+import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { Image } from "@/design-system/components/media/image/image";
+import { useIsSmallViewport } from "@/design-system/hooks/use-is-small-viewport";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { SigninForm } from "@/features/auth/components/ui/signin.form";
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+
+const SIGNIN_COVER_IMAGE_URL = "https://picsum.photos/960/1280";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  // Stores
+  const radii = useThemeRadii();
+
+  // Hooks
+  const isSmallViewport = useIsSmallViewport();
+
+  // Refs
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  // States
+  const [cursorX, setCursorX] = useState<number>(0.5);
+
+  // Handlers
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = pageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    setCursorX(Math.max(0, Math.min(1, x)));
+  };
+
   return (
-    <Center minH={"100dvh"} p={6}>
-      <ColorModeToggleButton
+    <VStack
+      ref={pageRef}
+      pos={"relative"}
+      w={"full"}
+      h={"100dvh"}
+      p={{ base: 3, md: 6 }}
+      overflowY={"auto"}
+      overflowX={"hidden"}
+      bg={"bg.canvas"}
+      onMouseMove={handleMouseMove}
+    >
+      {/* Animated background behind the sign-in card */}
+      <AnimatedBlobBackground
         pos={"fixed"}
-        top={4}
-        right={4}
-        variant={"glass"}
-        rounded={"full"}
+        inset={0}
+        zIndex={0}
+        pointerEvents={"none"}
       />
 
-      <VStack gap={4} align={"center"} textAlign={"center"}>
-        <Logo boxSize={24} />
-        <Heading size={"2xl"}>{"Exium Design System"}</Heading>
-        <P color={"fg.muted"} maxW={"420px"}>
-          {"Dokumentasi komponen UI, design tokens, dan pola antarmuka Exium."}
-        </P>
+      <AnimatedGlassPillarsBackground
+        cursorX={cursorX}
+        pos={"fixed"}
+        inset={0}
+        zIndex={1}
+        pointerEvents={"none"}
+      />
 
-        <NavLink to={"/design-system/ui"} asChild={true}>
-          <Button primary={true} size={"lg"} bouncy={true}>
-            {"Design System UI"}
-          </Button>
-        </NavLink>
+      {/* Sign-in card */}
+      <VStack
+        pos={"relative"}
+        zIndex={2}
+        flex={1}
+        w={"full"}
+        maxW={"1200px"}
+        maxH={{ base: "none", md: "720px" }}
+        bg={"bg.body"}
+        shadow={"lg"}
+        m={"auto"}
+        rounded={radii.container}
+        overflow={"hidden"}
+      >
+        <SimpleGrid
+          columns={[1, null, 2]}
+          flex={1}
+          w={"full"}
+          h={"full"}
+          p={2}
+          gap={4}
+          overflowY={"auto"}
+        >
+          <VStack
+            p={{ base: 4, md: 6 }}
+            gap={8}
+            justify={"space-between"}
+            rounded={radii.container}
+            overflowY={"auto"}
+          >
+            <HStack justify={"center"} w={"full"}>
+              <Logo />
+            </HStack>
+
+            <VStack w={"full"} maxW={"380px"} mx={"auto"}>
+              <SigninForm />
+            </VStack>
+
+            <HStack align={"center"} justify={"center"} gap={3} w={"full"}>
+              <BrandWatermark color={"fg.muted"} textAlign={"center"} />
+
+              <ColorModeToggleButton size={"xs"} variant={"ghost"} />
+            </HStack>
+          </VStack>
+
+          {!isSmallViewport && (
+            <Box
+              w={"full"}
+              h={"full"}
+              minH={"480px"}
+              rounded={radii.component}
+              overflow={"clip"}
+              bg={"bg.subtle"}
+            >
+              <Image
+                src={SIGNIN_COVER_IMAGE_URL}
+                alt={"Workspace cover"}
+                w={"full"}
+                h={"full"}
+                objectFit={"cover"}
+              />
+            </Box>
+          )}
+        </SimpleGrid>
       </VStack>
-    </Center>
+    </VStack>
   );
 }

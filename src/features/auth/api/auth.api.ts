@@ -26,9 +26,18 @@ import type {
   ResetPasswordVerifyTotpPayload,
   ResetPasswordVerifyTotpResponse,
 } from "@/features/auth/types/reset-password.type";
+import type { SigninConfigResponse } from "@/features/auth/types/signin-config.type";
 import { apiClient } from "@/shared/libs/api-client/api-client";
 
 import type { ApiResponse, User } from "@/shared/types/common-response.type";
+
+export const getSigninConfigApi = async (
+  signal?: AbortSignal,
+): Promise<SigninConfigResponse> => {
+  return apiClient.get<SigninConfigResponse>("/api/auth/signin-config", {
+    signal,
+  });
+};
 
 export const postLoginApi = async (
   payload: SigninPayload,

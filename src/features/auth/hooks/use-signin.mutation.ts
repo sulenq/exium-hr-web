@@ -35,7 +35,7 @@ export const useSigninMutation = () => {
         predicate: (query) => query.queryKey[0] !== "auth",
       });
       useMapLayerStore.getState().resetLayers();
-      navigate({ to: "/design-system/ui" });
+      navigate({ to: "/welcome" });
     },
 
     onError: (error) => {

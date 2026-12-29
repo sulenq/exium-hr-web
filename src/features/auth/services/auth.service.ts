@@ -3,6 +3,7 @@
 import { useMapLayerStore } from "@/design-system/components/map/stores/map.layer.store";
 import {
   getAuthMeApi,
+  getSigninConfigApi,
   getSsoInternalUrlApi,
   getTotpSetupApi,
   postLoginApi,
@@ -34,6 +35,7 @@ import type {
   ResetPasswordVerifyTotpPayload,
 } from "@/features/auth/types/reset-password.type";
 
+import type { SigninConfig } from "@/features/auth/types/signin-config.type";
 import { ApiError } from "@/shared/libs/api-client/api-error";
 
 import type {
@@ -46,9 +48,20 @@ import {
   setStorage,
 } from "@/shared/utils/client/client.storage";
 import { getUserSession } from "@/shared/utils/user/user-session.utils";
-import { isDummyDataEnabled } from "@/shared/utils/env/env.utils";
+import {
+  isDevModeEnabled,
+  isDummyDataEnabled,
+} from "@/shared/utils/env/env.utils";
 
 export const authService = {
+  getSigninConfig: async (signal?: AbortSignal): Promise<SigninConfig> => {
+    const response = await getSigninConfigApi(signal);
+    if (typeof response?.data?.sso !== "boolean") {
+      throw new ApiError("Respon konfigurasi sign-in tidak valid", 500);
+    }
+    return response.data;
+  },
+
   login: async (
     payload: SigninPayload,
     signal?: AbortSignal,
@@ -69,14 +82,10 @@ export const authService = {
 
       throw new ApiError("Respon login tidak valid", 400);
     } catch (error) {
-      if (error instanceof ApiError) {
+      // Demo bypass explicitly requested while dev mode or dummy fallback is enabled
+      if (!isDummyDataEnabled() && !isDevModeEnabled()) {
         throw error;
       }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-      // Mock fallback for development environment when backend is offline and dummy data is enabled
       const mockToken = `mock-token-${Date.now()}`;
       localStorage.setItem("auth_token", mockToken);
 

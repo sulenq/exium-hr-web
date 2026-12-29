@@ -42,7 +42,7 @@ export const HrAppShell = (props: HrAppShellProps) => {
                   openDelay: 0,
                 }}
                 onClick={() => {
-                  void navigate({ to: "/ess" as "/", resetScroll: false });
+                  void navigate({ to: "/ess", resetScroll: false });
                 }}
               >
                 <AppIcon icon={ArrowsLeftRightIcon} />

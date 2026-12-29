@@ -42,7 +42,7 @@ export const EssAppShell = (props: EssAppShellProps) => {
                   openDelay: 0,
                 }}
                 onClick={() => {
-                  void navigate({ to: "/hr" as "/", resetScroll: false });
+                  void navigate({ to: "/hr", resetScroll: false });
                 }}
               >
                 <AppIcon icon={ArrowsLeftRightIcon} />
