@@ -29,6 +29,14 @@ export const HrAppShell = (props: HrAppShellProps) => {
       homePath={"/hr"}
       searchModalKey={"hrNavsSearch"}
       searchQueryKey={"hr_navs_search"}
+      switchApp={
+        showSwitchToEss ? { label: "Portal Karyawan", to: "/ess" } : undefined
+      }
+      switchApp={
+        showSwitchToEss
+          ? { label: "Portal Karyawan", to: "/ess" }
+          : undefined
+      }
       sidebarFooterExtra={
         showSwitchToEss
           ? (isExpanded) => (

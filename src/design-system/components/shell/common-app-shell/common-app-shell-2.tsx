@@ -37,6 +37,7 @@ import {
 import type { SearchIndex } from "@/design-system/types/search.type";
 import { UserProfilePopoverTrigger } from "@/features/auth/components/ui/user-profile-popover";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
+import type { UserProfilePopoverSwitchAppConfig } from "@/features/auth/types/user-profile-popover.type";
 import { SettingsTrigger } from "@/features/settings/components/settings";
 import { APP_NAV_GROUPS_LIST } from "@/shared/constants/app.nav-groups";
 import { APP_NAVS_SSOT } from "@/shared/constants/app.navs";
@@ -70,6 +71,7 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
     searchModalKey = "appNavsSearch",
     searchQueryKey = "app_navs_search",
     sidebarFooterExtra,
+    switchApp,
     ...restProps
   } = props;
 
@@ -93,6 +95,7 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
     searchModalKey,
     searchQueryKey,
     sidebarFooterExtra,
+    switchApp,
   };
 
   // Effects — record recent nav
@@ -138,7 +141,11 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
         />
 
         {isSmallViewport && (
-          <MobileBottomNav navs={navs} navGroups={navGroups} />
+          <MobileBottomNav
+            navs={navs}
+            navGroups={navGroups}
+            switchApp={switchApp}
+          />
         )}
 
         <ThemeAmbienceOverlay />
@@ -180,6 +187,7 @@ const CommonAppSidebar = (props: CommonAppShellSidebarConfig) => {
     searchModalKey,
     searchQueryKey,
     sidebarFooterExtra,
+    switchApp,
   } = props;
 
   return (
@@ -206,6 +214,7 @@ const CommonAppSidebar = (props: CommonAppShellSidebarConfig) => {
       <AppSidebarFooter
         sidebarKey={sidebarKey}
         sidebarFooterExtra={sidebarFooterExtra}
+        switchApp={switchApp}
       />
     </Sidebar.Root>
   );
@@ -366,9 +375,10 @@ const AppSidebarBody = (props: {
 const AppSidebarFooter = (props: {
   sidebarKey: string;
   sidebarFooterExtra?: (isExpanded: boolean) => React.ReactNode;
+  switchApp?: UserProfilePopoverSwitchAppConfig;
 }) => {
   // Props
-  const { sidebarKey, sidebarFooterExtra } = props;
+  const { sidebarKey, sidebarFooterExtra, switchApp } = props;
 
   // Stores
   const radii = useThemeRadii();
@@ -405,7 +415,7 @@ const AppSidebarFooter = (props: {
           </NavButton>
         </SettingsTrigger>
 
-        <UserProfilePopoverTrigger>
+        <UserProfilePopoverTrigger switchApp={switchApp}>
           <NavButton
             aria-label={displayName || t["app.navs.profile"]()}
             w={isExpanded ? "full" : undefined}
@@ -442,9 +452,10 @@ const AppSidebarFooter = (props: {
 const MobileBottomNav = (props: {
   navs: Record<string, NavItem>;
   navGroups: NavGroup<string>[];
+  switchApp?: UserProfilePopoverSwitchAppConfig;
 }) => {
   // Props
-  const { navs, navGroups } = props;
+  const { navs, navGroups, switchApp } = props;
 
   // Hooks
   const pathname = useLocation().pathname;
@@ -477,7 +488,7 @@ const MobileBottomNav = (props: {
         />
       </Box>
 
-      <UserProfilePopoverTrigger>
+      <UserProfilePopoverTrigger switchApp={switchApp}>
         <NavButton
           aria-label={t["app.navs.profile"]()}
           variant={"ghost"}

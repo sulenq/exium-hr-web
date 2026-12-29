@@ -1,6 +1,7 @@
 // src/design-system/components/shell/common-app-shell/common-app-shell.type.ts
 
 import type { StackProps } from "@/design-system/components/layout/flex-box/flex-box.type";
+import type { UserProfilePopoverSwitchAppConfig } from "@/features/auth/types/user-profile-popover.type";
 import type { NavGroup, NavItem } from "@/shared/types/nav.type";
 import type { ReactNode } from "react";
 
@@ -21,6 +22,8 @@ export type CommonAppShellProps = StackProps & {
   searchQueryKey?: string;
   /** Optional extra slot rendered inside the sidebar footer above Settings (e.g. Switch App). */
   sidebarFooterExtra?: (isExpanded: boolean) => ReactNode;
+  /** Optional app-switch action passed into `UserProfilePopoverTrigger` (visible on desktop & mobile). */
+  switchApp?: UserProfilePopoverSwitchAppConfig;
 };
 
 export type CommonAppShellSidebarConfig = {
@@ -31,4 +34,5 @@ export type CommonAppShellSidebarConfig = {
   searchModalKey: string;
   searchQueryKey: string;
   sidebarFooterExtra?: (isExpanded: boolean) => ReactNode;
+  switchApp?: UserProfilePopoverSwitchAppConfig;
 };

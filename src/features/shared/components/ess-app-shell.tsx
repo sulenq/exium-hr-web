@@ -29,6 +29,10 @@ export const EssAppShell = (props: EssAppShellProps) => {
       homePath={"/ess"}
       searchModalKey={"essNavsSearch"}
       searchQueryKey={"ess_navs_search"}
+      switchApp={canAccessHr ? { label: "HR Admin", to: "/hr" } : undefined}
+      switchApp={
+        canAccessHr ? { label: "HR Admin", to: "/hr" } : undefined
+      }
       sidebarFooterExtra={
         canAccessHr
           ? (isExpanded) => (

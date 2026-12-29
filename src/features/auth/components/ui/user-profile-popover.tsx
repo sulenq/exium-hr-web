@@ -19,20 +19,24 @@ import { SignoutTrigger } from "@/features/auth/components/ui/signout-modal";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { useSignoutMutation } from "@/features/auth/hooks/use-signout.mutation";
 import type { UserProfilePopoverTriggerProps } from "@/features/auth/types/user-profile-popover.type";
+import { SettingsTrigger } from "@/features/settings/components/settings";
 import { t } from "@/shared/libs/i18n";
 import {
+  ArrowsLeftRightIcon,
+  GearFineIcon,
   LockIcon,
   MoonIcon,
   SignOutIcon,
   SunIcon,
 } from "@phosphor-icons/react";
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
 export const UserProfilePopoverTrigger = (
   props: UserProfilePopoverTriggerProps,
 ) => {
   // Props
-  const { children } = props;
+  const { children, switchApp } = props;
 
   // Stores
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
@@ -42,6 +46,7 @@ export const UserProfilePopoverTrigger = (
   const [open, setOpen] = useState(false);
 
   // Hooks
+  const navigate = useNavigate();
   const { user } = useAuthSession();
   const signoutMutation = useSignoutMutation();
 
@@ -98,6 +103,38 @@ export const UserProfilePopoverTrigger = (
             <Separator mx={3} />
 
             <VStack gap={1} p={2}>
+              {switchApp && (
+                <Button
+                  size={"sm"}
+                  w={"full"}
+                  px={2}
+                  clicky={false}
+                  justifyContent={"start"}
+                  onClick={() => {
+                    handleClose();
+                    void navigate({ to: switchApp.to, resetScroll: false });
+                  }}
+                >
+                  <AppIcon icon={ArrowsLeftRightIcon} color={"fg.muted"} />
+
+                  {switchApp.label}
+                </Button>
+              )}
+
+              <SettingsTrigger modalKey={"settings"}>
+                <Button
+                  size={"sm"}
+                  w={"full"}
+                  px={2}
+                  clicky={false}
+                  justifyContent={"start"}
+                >
+                  <AppIcon icon={GearFineIcon} color={"fg.muted"} />
+
+                  {t["common.settings"]()}
+                </Button>
+              </SettingsTrigger>
+
               {/* Dark Mode Toggle */}
               <ColorModeToggleTrigger>
                 <Button
