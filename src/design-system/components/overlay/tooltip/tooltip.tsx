@@ -1,18 +1,53 @@
 // src/design-system/components/overlay/tooltip/tooltip.tsx
 
 import type { TooltipProps } from "@/design-system/components/overlay/tooltip/tooltip.type";
-import { Tooltip as ChakraTooltip, Portal } from "@chakra-ui/react";
+import { Tooltip as ChakraTooltip, Portal, useTooltip } from "@chakra-ui/react";
 import {
   forwardRef,
   useEffect,
+  useId,
   useRef,
-  useState,
   type MouseEvent,
   type PointerEvent,
 } from "react";
 
 const LONG_PRESS_MS = 500;
 const TOUCH_VISIBLE_MS = 1500;
+
+const TOOLTIP_MACHINE_PROP_KEYS = new Set([
+  "aria-label",
+  "closeDelay",
+  "closeOnClick",
+  "closeOnEscape",
+  "closeOnPointerDown",
+  "closeOnScroll",
+  "defaultOpen",
+  "defaultTriggerValue",
+  "dir",
+  "disabled",
+  "getRootNode",
+  "id",
+  "ids",
+  "interactive",
+  "onOpenChange",
+  "onTriggerValueChange",
+  "open",
+  "openDelay",
+  "positioning",
+  "triggerValue",
+]);
+
+const TOOLTIP_RENDER_PROP_KEYS = new Set([
+  "lazyMount",
+  "unmountOnExit",
+  "present",
+  "immediate",
+]);
+
+const UNPOSITIONED_COORDS_CSS = {
+  "--x": "-9999px",
+  "--y": "-9999px",
+} as const;
 
 /**
  * Opens on hover and focus. On touch devices it opens on long-press (500 ms) and
@@ -36,18 +71,58 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
       minW,
       minWidth,
       openDelay = 300,
+      closeOnScroll = true,
+      lazyMount = true,
+      unmountOnExit = true,
       open: openProp,
       onOpenChange,
+      positioning: positioningProp,
+      id: idProp,
       ...restProps
     } = props;
 
-    // States
-    const [internalOpen, setInternalOpen] = useState(false);
+    // Hooks
+    const generatedId = useId();
 
     // Refs
     const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const suppressClick = useRef(false);
+
+    // Derived Values
+    const machineProps: Record<string, unknown> = {
+      id: idProp ?? generatedId,
+      disabled,
+      openDelay,
+      closeOnScroll,
+      onOpenChange,
+      positioning: {
+        strategy: "fixed",
+        hideWhenDetached: true,
+        ...positioningProp,
+      },
+    };
+    if (openProp !== undefined) {
+      machineProps.open = openProp;
+    }
+
+    const renderProps: Record<string, unknown> = {
+      lazyMount,
+      unmountOnExit,
+    };
+    const triggerProps: Record<string, unknown> = {};
+
+    for (const [key, value] of Object.entries(restProps)) {
+      if (TOOLTIP_MACHINE_PROP_KEYS.has(key)) {
+        machineProps[key] = value;
+      } else if (TOOLTIP_RENDER_PROP_KEYS.has(key)) {
+        renderProps[key] = value;
+      } else {
+        triggerProps[key] = value;
+      }
+    }
+
+    const tooltip = useTooltip(machineProps);
 
     // Utils
     function clearTimers() {
@@ -58,19 +133,14 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
     }
 
     // Handlers
-    function handleOpenChange(details: { open: boolean }) {
-      setInternalOpen(details.open);
-      onOpenChange?.(details);
-    }
-
     function handlePointerDown(event: PointerEvent) {
       if (event.pointerType !== "touch") return;
       clearTimers();
       longPressTimer.current = setTimeout(() => {
         suppressClick.current = true;
-        handleOpenChange({ open: true });
+        tooltip.setOpen(true);
         hideTimer.current = setTimeout(
-          () => handleOpenChange({ open: false }),
+          () => tooltip.setOpen(false),
           TOUCH_VISIBLE_MS,
         );
       }, LONG_PRESS_MS);
@@ -101,46 +171,10 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 
     if (disabled) return children;
 
-    // Constants
-    const rootPropKeys = new Set([
-      "open",
-      "defaultOpen",
-      "onOpenChange",
-      "openDelay",
-      "closeDelay",
-      "closeOnPointerDown",
-      "closeOnScroll",
-      "closeOnClick",
-      "closeOnEscape",
-      "interactive",
-      "positioning",
-      "id",
-      "ids",
-      "lazyMount",
-      "unmountOnExit",
-      "present",
-      "navigate",
-    ]);
-
-    const rootProps: Record<string, unknown> = {
-      openDelay,
-      open: openProp ?? internalOpen,
-      onOpenChange: handleOpenChange,
-    };
-    const triggerProps: Record<string, unknown> = {};
-
-    for (const [key, value] of Object.entries(restProps)) {
-      if (rootPropKeys.has(key)) {
-        rootProps[key] = value;
-      } else {
-        triggerProps[key] = value;
-      }
-    }
-
     return (
-      <ChakraTooltip.Root {...rootProps}>
+      <ChakraTooltip.RootProvider value={tooltip} {...renderProps}>
         <ChakraTooltip.Trigger
-          asChild
+          asChild={true}
           w={w ?? width}
           minW={minW ?? minWidth}
           onPointerDown={handlePointerDown}
@@ -155,7 +189,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
         </ChakraTooltip.Trigger>
 
         <Portal disabled={!portalled} container={portalRef}>
-          <ChakraTooltip.Positioner zIndex={9999}>
+          <ChakraTooltip.Positioner zIndex={9999} css={UNPOSITIONED_COORDS_CSS}>
             <ChakraTooltip.Content
               ref={ref}
               bg={"bg.contrast"}
@@ -172,7 +206,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
             </ChakraTooltip.Content>
           </ChakraTooltip.Positioner>
         </Portal>
-      </ChakraTooltip.Root>
+      </ChakraTooltip.RootProvider>
     );
   },
 );
