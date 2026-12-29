@@ -45,6 +45,10 @@ import { Route as HrPayrollHistoryRouteImport } from './routes/hr/payroll/histor
 import { Route as HrPayrollRunsRouteImport } from './routes/hr/payroll/runs'
 import { Route as HrPayrollStructuresRouteImport } from './routes/hr/payroll/structures'
 import { Route as HrPayrollThrBonusRouteImport } from './routes/hr/payroll/thr-bonus'
+import { Route as HrReportsIndexRouteImport } from './routes/hr/reports/index'
+import { Route as HrReportsAttendanceRouteImport } from './routes/hr/reports/attendance'
+import { Route as HrReportsLeaveOvertimeRouteImport } from './routes/hr/reports/leave-overtime'
+import { Route as HrReportsPayrollTaxRouteImport } from './routes/hr/reports/payroll-tax'
 import { Route as HrSchedulesIndexRouteImport } from './routes/hr/schedules/index'
 import { Route as HrSchedulesRosterRouteImport } from './routes/hr/schedules/roster'
 import { Route as HrSchedulesSwapsRouteImport } from './routes/hr/schedules/swaps'
@@ -230,6 +234,26 @@ const HrPayrollThrBonusRoute = HrPayrollThrBonusRouteImport.update({
   path: '/hr/payroll/thr-bonus',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrReportsIndexRoute = HrReportsIndexRouteImport.update({
+  id: '/hr/reports/',
+  path: '/hr/reports/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrReportsAttendanceRoute = HrReportsAttendanceRouteImport.update({
+  id: '/hr/reports/attendance',
+  path: '/hr/reports/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrReportsLeaveOvertimeRoute = HrReportsLeaveOvertimeRouteImport.update({
+  id: '/hr/reports/leave-overtime',
+  path: '/hr/reports/leave-overtime',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrReportsPayrollTaxRoute = HrReportsPayrollTaxRouteImport.update({
+  id: '/hr/reports/payroll-tax',
+  path: '/hr/reports/payroll-tax',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrSchedulesIndexRoute = HrSchedulesIndexRouteImport.update({
   id: '/hr/schedules/',
   path: '/hr/schedules/',
@@ -278,6 +302,9 @@ export interface FileRoutesByFullPath {
   '/hr/payroll/runs': typeof HrPayrollRunsRoute
   '/hr/payroll/structures': typeof HrPayrollStructuresRoute
   '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
+  '/hr/reports/attendance': typeof HrReportsAttendanceRoute
+  '/hr/reports/leave-overtime': typeof HrReportsLeaveOvertimeRoute
+  '/hr/reports/payroll-tax': typeof HrReportsPayrollTaxRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
@@ -285,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/hr/leave/': typeof HrLeaveIndexRoute
   '/hr/overtime/': typeof HrOvertimeIndexRoute
   '/hr/payroll/': typeof HrPayrollIndexRoute
+  '/hr/reports/': typeof HrReportsIndexRoute
   '/hr/schedules/': typeof HrSchedulesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -319,6 +347,9 @@ export interface FileRoutesByTo {
   '/hr/payroll/runs': typeof HrPayrollRunsRoute
   '/hr/payroll/structures': typeof HrPayrollStructuresRoute
   '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
+  '/hr/reports/attendance': typeof HrReportsAttendanceRoute
+  '/hr/reports/leave-overtime': typeof HrReportsLeaveOvertimeRoute
+  '/hr/reports/payroll-tax': typeof HrReportsPayrollTaxRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/attendance': typeof HrAttendanceIndexRoute
@@ -326,6 +357,7 @@ export interface FileRoutesByTo {
   '/hr/leave': typeof HrLeaveIndexRoute
   '/hr/overtime': typeof HrOvertimeIndexRoute
   '/hr/payroll': typeof HrPayrollIndexRoute
+  '/hr/reports': typeof HrReportsIndexRoute
   '/hr/schedules': typeof HrSchedulesIndexRoute
 }
 export interface FileRoutesById {
@@ -361,6 +393,9 @@ export interface FileRoutesById {
   '/hr/payroll/runs': typeof HrPayrollRunsRoute
   '/hr/payroll/structures': typeof HrPayrollStructuresRoute
   '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
+  '/hr/reports/attendance': typeof HrReportsAttendanceRoute
+  '/hr/reports/leave-overtime': typeof HrReportsLeaveOvertimeRoute
+  '/hr/reports/payroll-tax': typeof HrReportsPayrollTaxRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
@@ -368,6 +403,7 @@ export interface FileRoutesById {
   '/hr/leave/': typeof HrLeaveIndexRoute
   '/hr/overtime/': typeof HrOvertimeIndexRoute
   '/hr/payroll/': typeof HrPayrollIndexRoute
+  '/hr/reports/': typeof HrReportsIndexRoute
   '/hr/schedules/': typeof HrSchedulesIndexRoute
 }
 export interface FileRouteTypes {
@@ -404,6 +440,9 @@ export interface FileRouteTypes {
     | '/hr/payroll/runs'
     | '/hr/payroll/structures'
     | '/hr/payroll/thr-bonus'
+    | '/hr/reports/attendance'
+    | '/hr/reports/leave-overtime'
+    | '/hr/reports/payroll-tax'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/attendance/'
@@ -411,6 +450,7 @@ export interface FileRouteTypes {
     | '/hr/leave/'
     | '/hr/overtime/'
     | '/hr/payroll/'
+    | '/hr/reports/'
     | '/hr/schedules/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -445,6 +485,9 @@ export interface FileRouteTypes {
     | '/hr/payroll/runs'
     | '/hr/payroll/structures'
     | '/hr/payroll/thr-bonus'
+    | '/hr/reports/attendance'
+    | '/hr/reports/leave-overtime'
+    | '/hr/reports/payroll-tax'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/attendance'
@@ -452,6 +495,7 @@ export interface FileRouteTypes {
     | '/hr/leave'
     | '/hr/overtime'
     | '/hr/payroll'
+    | '/hr/reports'
     | '/hr/schedules'
   id:
     | '__root__'
@@ -486,6 +530,9 @@ export interface FileRouteTypes {
     | '/hr/payroll/runs'
     | '/hr/payroll/structures'
     | '/hr/payroll/thr-bonus'
+    | '/hr/reports/attendance'
+    | '/hr/reports/leave-overtime'
+    | '/hr/reports/payroll-tax'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/attendance/'
@@ -493,6 +540,7 @@ export interface FileRouteTypes {
     | '/hr/leave/'
     | '/hr/overtime/'
     | '/hr/payroll/'
+    | '/hr/reports/'
     | '/hr/schedules/'
   fileRoutesById: FileRoutesById
 }
@@ -528,6 +576,9 @@ export interface RootRouteChildren {
   HrPayrollRunsRoute: typeof HrPayrollRunsRoute
   HrPayrollStructuresRoute: typeof HrPayrollStructuresRoute
   HrPayrollThrBonusRoute: typeof HrPayrollThrBonusRoute
+  HrReportsAttendanceRoute: typeof HrReportsAttendanceRoute
+  HrReportsLeaveOvertimeRoute: typeof HrReportsLeaveOvertimeRoute
+  HrReportsPayrollTaxRoute: typeof HrReportsPayrollTaxRoute
   HrSchedulesRosterRoute: typeof HrSchedulesRosterRoute
   HrSchedulesSwapsRoute: typeof HrSchedulesSwapsRoute
   HrAttendanceIndexRoute: typeof HrAttendanceIndexRoute
@@ -535,6 +586,7 @@ export interface RootRouteChildren {
   HrLeaveIndexRoute: typeof HrLeaveIndexRoute
   HrOvertimeIndexRoute: typeof HrOvertimeIndexRoute
   HrPayrollIndexRoute: typeof HrPayrollIndexRoute
+  HrReportsIndexRoute: typeof HrReportsIndexRoute
   HrSchedulesIndexRoute: typeof HrSchedulesIndexRoute
 }
 
@@ -792,6 +844,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrPayrollThrBonusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/reports/': {
+      id: '/hr/reports/'
+      path: '/hr/reports'
+      fullPath: '/hr/reports/'
+      preLoaderRoute: typeof HrReportsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/reports/attendance': {
+      id: '/hr/reports/attendance'
+      path: '/hr/reports/attendance'
+      fullPath: '/hr/reports/attendance'
+      preLoaderRoute: typeof HrReportsAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/reports/leave-overtime': {
+      id: '/hr/reports/leave-overtime'
+      path: '/hr/reports/leave-overtime'
+      fullPath: '/hr/reports/leave-overtime'
+      preLoaderRoute: typeof HrReportsLeaveOvertimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/reports/payroll-tax': {
+      id: '/hr/reports/payroll-tax'
+      path: '/hr/reports/payroll-tax'
+      fullPath: '/hr/reports/payroll-tax'
+      preLoaderRoute: typeof HrReportsPayrollTaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/schedules/': {
       id: '/hr/schedules/'
       path: '/hr/schedules'
@@ -848,6 +928,9 @@ const rootRouteChildren: RootRouteChildren = {
   HrPayrollRunsRoute: HrPayrollRunsRoute,
   HrPayrollStructuresRoute: HrPayrollStructuresRoute,
   HrPayrollThrBonusRoute: HrPayrollThrBonusRoute,
+  HrReportsAttendanceRoute: HrReportsAttendanceRoute,
+  HrReportsLeaveOvertimeRoute: HrReportsLeaveOvertimeRoute,
+  HrReportsPayrollTaxRoute: HrReportsPayrollTaxRoute,
   HrSchedulesRosterRoute: HrSchedulesRosterRoute,
   HrSchedulesSwapsRoute: HrSchedulesSwapsRoute,
   HrAttendanceIndexRoute: HrAttendanceIndexRoute,
@@ -855,6 +938,7 @@ const rootRouteChildren: RootRouteChildren = {
   HrLeaveIndexRoute: HrLeaveIndexRoute,
   HrOvertimeIndexRoute: HrOvertimeIndexRoute,
   HrPayrollIndexRoute: HrPayrollIndexRoute,
+  HrReportsIndexRoute: HrReportsIndexRoute,
   HrSchedulesIndexRoute: HrSchedulesIndexRoute,
 }
 export const routeTree = rootRouteImport
