@@ -89,7 +89,12 @@ function RouteComponent() {
 
         <HStack gap={3} flexWrap={"wrap"} justify={"center"}>
           <NavLink to={"/ess"} asChild={true}>
-            <Button variant={"outline"}>
+            <Button
+              variant={"outline"}
+              _hover={{
+                bg: "bg.subtle",
+              }}
+            >
               <AppIcon icon={UserIcon} />
 
               {"Portal Karyawan"}
@@ -97,7 +102,12 @@ function RouteComponent() {
           </NavLink>
 
           <NavLink to={"/hr"} asChild={true}>
-            <Button variant={"outline"}>
+            <Button
+              variant={"outline"}
+              _hover={{
+                bg: "bg.subtle",
+              }}
+            >
               <AppIcon icon={BuildingsIcon} />
 
               {"HR Admin"}
@@ -124,6 +134,9 @@ function RouteComponent() {
                   justifyContent={"space-between"}
                   onClick={() => {
                     void navigate({ to: nav.pathname });
+                  }}
+                  _hover={{
+                    bg: "bg.subtle",
                   }}
                 >
                   <HStack gap={3} align={"center"} minW={0}>

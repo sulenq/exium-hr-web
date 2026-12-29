@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoRouteImport } from './routes/demo'
-import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
 import { Route as EssIndexRouteImport } from './routes/ess/index'
@@ -28,9 +28,9 @@ const DemoRoute = DemoRouteImport.update({
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WelcomeRoute = WelcomeRouteImport.update({
@@ -62,7 +62,7 @@ const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
-  '/login': typeof LoginRoute
+  '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/': typeof EssIndexRoute
@@ -72,7 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
-  '/login': typeof LoginRoute
+  '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess': typeof EssIndexRoute
@@ -83,7 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
-  '/login': typeof LoginRoute
+  '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/': typeof EssIndexRoute
@@ -95,7 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/demo'
-    | '/login'
+    | '/sign-in'
     | '/welcome'
     | '/design-system/ui'
     | '/ess/'
@@ -105,7 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/demo'
-    | '/login'
+    | '/sign-in'
     | '/welcome'
     | '/design-system/ui'
     | '/ess'
@@ -115,7 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/demo'
-    | '/login'
+    | '/sign-in'
     | '/welcome'
     | '/design-system/ui'
     | '/ess/'
@@ -126,7 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoRoute: typeof DemoRoute
-  LoginRoute: typeof LoginRoute
+  SignInRoute: typeof SignInRoute
   WelcomeRoute: typeof WelcomeRoute
   DesignSystemUiRoute: typeof DesignSystemUiRoute
   EssIndexRoute: typeof EssIndexRoute
@@ -150,11 +150,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/welcome': {
@@ -198,7 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoRoute: DemoRoute,
-  LoginRoute: LoginRoute,
+  SignInRoute: SignInRoute,
   WelcomeRoute: WelcomeRoute,
   DesignSystemUiRoute: DesignSystemUiRoute,
   EssIndexRoute: EssIndexRoute,
