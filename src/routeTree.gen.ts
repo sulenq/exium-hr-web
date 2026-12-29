@@ -38,6 +38,13 @@ import { Route as HrLeaveIndexRouteImport } from './routes/hr/leave/index'
 import { Route as HrLeaveQuotasRouteImport } from './routes/hr/leave/quotas'
 import { Route as HrLeaveRequestsRouteImport } from './routes/hr/leave/requests'
 import { Route as HrOvertimeIndexRouteImport } from './routes/hr/overtime/index'
+import { Route as HrPayrollIndexRouteImport } from './routes/hr/payroll/index'
+import { Route as HrPayrollComponentsRouteImport } from './routes/hr/payroll/components'
+import { Route as HrPayrollDeductionsRouteImport } from './routes/hr/payroll/deductions'
+import { Route as HrPayrollHistoryRouteImport } from './routes/hr/payroll/history'
+import { Route as HrPayrollRunsRouteImport } from './routes/hr/payroll/runs'
+import { Route as HrPayrollStructuresRouteImport } from './routes/hr/payroll/structures'
+import { Route as HrPayrollThrBonusRouteImport } from './routes/hr/payroll/thr-bonus'
 import { Route as HrSchedulesIndexRouteImport } from './routes/hr/schedules/index'
 import { Route as HrSchedulesRosterRouteImport } from './routes/hr/schedules/roster'
 import { Route as HrSchedulesSwapsRouteImport } from './routes/hr/schedules/swaps'
@@ -188,6 +195,41 @@ const HrOvertimeIndexRoute = HrOvertimeIndexRouteImport.update({
   path: '/hr/overtime/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrPayrollIndexRoute = HrPayrollIndexRouteImport.update({
+  id: '/hr/payroll/',
+  path: '/hr/payroll/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPayrollComponentsRoute = HrPayrollComponentsRouteImport.update({
+  id: '/hr/payroll/components',
+  path: '/hr/payroll/components',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPayrollDeductionsRoute = HrPayrollDeductionsRouteImport.update({
+  id: '/hr/payroll/deductions',
+  path: '/hr/payroll/deductions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPayrollHistoryRoute = HrPayrollHistoryRouteImport.update({
+  id: '/hr/payroll/history',
+  path: '/hr/payroll/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPayrollRunsRoute = HrPayrollRunsRouteImport.update({
+  id: '/hr/payroll/runs',
+  path: '/hr/payroll/runs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPayrollStructuresRoute = HrPayrollStructuresRouteImport.update({
+  id: '/hr/payroll/structures',
+  path: '/hr/payroll/structures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrPayrollThrBonusRoute = HrPayrollThrBonusRouteImport.update({
+  id: '/hr/payroll/thr-bonus',
+  path: '/hr/payroll/thr-bonus',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrSchedulesIndexRoute = HrSchedulesIndexRouteImport.update({
   id: '/hr/schedules/',
   path: '/hr/schedules/',
@@ -230,12 +272,19 @@ export interface FileRoutesByFullPath {
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/payroll/components': typeof HrPayrollComponentsRoute
+  '/hr/payroll/deductions': typeof HrPayrollDeductionsRoute
+  '/hr/payroll/history': typeof HrPayrollHistoryRoute
+  '/hr/payroll/runs': typeof HrPayrollRunsRoute
+  '/hr/payroll/structures': typeof HrPayrollStructuresRoute
+  '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
   '/hr/leave/': typeof HrLeaveIndexRoute
   '/hr/overtime/': typeof HrOvertimeIndexRoute
+  '/hr/payroll/': typeof HrPayrollIndexRoute
   '/hr/schedules/': typeof HrSchedulesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -264,12 +313,19 @@ export interface FileRoutesByTo {
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/payroll/components': typeof HrPayrollComponentsRoute
+  '/hr/payroll/deductions': typeof HrPayrollDeductionsRoute
+  '/hr/payroll/history': typeof HrPayrollHistoryRoute
+  '/hr/payroll/runs': typeof HrPayrollRunsRoute
+  '/hr/payroll/structures': typeof HrPayrollStructuresRoute
+  '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/attendance': typeof HrAttendanceIndexRoute
   '/hr/employees': typeof HrEmployeesIndexRoute
   '/hr/leave': typeof HrLeaveIndexRoute
   '/hr/overtime': typeof HrOvertimeIndexRoute
+  '/hr/payroll': typeof HrPayrollIndexRoute
   '/hr/schedules': typeof HrSchedulesIndexRoute
 }
 export interface FileRoutesById {
@@ -299,12 +355,19 @@ export interface FileRoutesById {
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/payroll/components': typeof HrPayrollComponentsRoute
+  '/hr/payroll/deductions': typeof HrPayrollDeductionsRoute
+  '/hr/payroll/history': typeof HrPayrollHistoryRoute
+  '/hr/payroll/runs': typeof HrPayrollRunsRoute
+  '/hr/payroll/structures': typeof HrPayrollStructuresRoute
+  '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
   '/hr/leave/': typeof HrLeaveIndexRoute
   '/hr/overtime/': typeof HrOvertimeIndexRoute
+  '/hr/payroll/': typeof HrPayrollIndexRoute
   '/hr/schedules/': typeof HrSchedulesIndexRoute
 }
 export interface FileRouteTypes {
@@ -335,12 +398,19 @@ export interface FileRouteTypes {
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
+    | '/hr/payroll/components'
+    | '/hr/payroll/deductions'
+    | '/hr/payroll/history'
+    | '/hr/payroll/runs'
+    | '/hr/payroll/structures'
+    | '/hr/payroll/thr-bonus'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/attendance/'
     | '/hr/employees/'
     | '/hr/leave/'
     | '/hr/overtime/'
+    | '/hr/payroll/'
     | '/hr/schedules/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -369,12 +439,19 @@ export interface FileRouteTypes {
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
+    | '/hr/payroll/components'
+    | '/hr/payroll/deductions'
+    | '/hr/payroll/history'
+    | '/hr/payroll/runs'
+    | '/hr/payroll/structures'
+    | '/hr/payroll/thr-bonus'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/attendance'
     | '/hr/employees'
     | '/hr/leave'
     | '/hr/overtime'
+    | '/hr/payroll'
     | '/hr/schedules'
   id:
     | '__root__'
@@ -403,12 +480,19 @@ export interface FileRouteTypes {
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
+    | '/hr/payroll/components'
+    | '/hr/payroll/deductions'
+    | '/hr/payroll/history'
+    | '/hr/payroll/runs'
+    | '/hr/payroll/structures'
+    | '/hr/payroll/thr-bonus'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/attendance/'
     | '/hr/employees/'
     | '/hr/leave/'
     | '/hr/overtime/'
+    | '/hr/payroll/'
     | '/hr/schedules/'
   fileRoutesById: FileRoutesById
 }
@@ -438,12 +522,19 @@ export interface RootRouteChildren {
   HrEmployeesTransfersRoute: typeof HrEmployeesTransfersRoute
   HrLeaveQuotasRoute: typeof HrLeaveQuotasRoute
   HrLeaveRequestsRoute: typeof HrLeaveRequestsRoute
+  HrPayrollComponentsRoute: typeof HrPayrollComponentsRoute
+  HrPayrollDeductionsRoute: typeof HrPayrollDeductionsRoute
+  HrPayrollHistoryRoute: typeof HrPayrollHistoryRoute
+  HrPayrollRunsRoute: typeof HrPayrollRunsRoute
+  HrPayrollStructuresRoute: typeof HrPayrollStructuresRoute
+  HrPayrollThrBonusRoute: typeof HrPayrollThrBonusRoute
   HrSchedulesRosterRoute: typeof HrSchedulesRosterRoute
   HrSchedulesSwapsRoute: typeof HrSchedulesSwapsRoute
   HrAttendanceIndexRoute: typeof HrAttendanceIndexRoute
   HrEmployeesIndexRoute: typeof HrEmployeesIndexRoute
   HrLeaveIndexRoute: typeof HrLeaveIndexRoute
   HrOvertimeIndexRoute: typeof HrOvertimeIndexRoute
+  HrPayrollIndexRoute: typeof HrPayrollIndexRoute
   HrSchedulesIndexRoute: typeof HrSchedulesIndexRoute
 }
 
@@ -652,6 +743,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrOvertimeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/payroll/': {
+      id: '/hr/payroll/'
+      path: '/hr/payroll'
+      fullPath: '/hr/payroll/'
+      preLoaderRoute: typeof HrPayrollIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/payroll/components': {
+      id: '/hr/payroll/components'
+      path: '/hr/payroll/components'
+      fullPath: '/hr/payroll/components'
+      preLoaderRoute: typeof HrPayrollComponentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/payroll/deductions': {
+      id: '/hr/payroll/deductions'
+      path: '/hr/payroll/deductions'
+      fullPath: '/hr/payroll/deductions'
+      preLoaderRoute: typeof HrPayrollDeductionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/payroll/history': {
+      id: '/hr/payroll/history'
+      path: '/hr/payroll/history'
+      fullPath: '/hr/payroll/history'
+      preLoaderRoute: typeof HrPayrollHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/payroll/runs': {
+      id: '/hr/payroll/runs'
+      path: '/hr/payroll/runs'
+      fullPath: '/hr/payroll/runs'
+      preLoaderRoute: typeof HrPayrollRunsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/payroll/structures': {
+      id: '/hr/payroll/structures'
+      path: '/hr/payroll/structures'
+      fullPath: '/hr/payroll/structures'
+      preLoaderRoute: typeof HrPayrollStructuresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/payroll/thr-bonus': {
+      id: '/hr/payroll/thr-bonus'
+      path: '/hr/payroll/thr-bonus'
+      fullPath: '/hr/payroll/thr-bonus'
+      preLoaderRoute: typeof HrPayrollThrBonusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/schedules/': {
       id: '/hr/schedules/'
       path: '/hr/schedules'
@@ -702,12 +842,19 @@ const rootRouteChildren: RootRouteChildren = {
   HrEmployeesTransfersRoute: HrEmployeesTransfersRoute,
   HrLeaveQuotasRoute: HrLeaveQuotasRoute,
   HrLeaveRequestsRoute: HrLeaveRequestsRoute,
+  HrPayrollComponentsRoute: HrPayrollComponentsRoute,
+  HrPayrollDeductionsRoute: HrPayrollDeductionsRoute,
+  HrPayrollHistoryRoute: HrPayrollHistoryRoute,
+  HrPayrollRunsRoute: HrPayrollRunsRoute,
+  HrPayrollStructuresRoute: HrPayrollStructuresRoute,
+  HrPayrollThrBonusRoute: HrPayrollThrBonusRoute,
   HrSchedulesRosterRoute: HrSchedulesRosterRoute,
   HrSchedulesSwapsRoute: HrSchedulesSwapsRoute,
   HrAttendanceIndexRoute: HrAttendanceIndexRoute,
   HrEmployeesIndexRoute: HrEmployeesIndexRoute,
   HrLeaveIndexRoute: HrLeaveIndexRoute,
   HrOvertimeIndexRoute: HrOvertimeIndexRoute,
+  HrPayrollIndexRoute: HrPayrollIndexRoute,
   HrSchedulesIndexRoute: HrSchedulesIndexRoute,
 }
 export const routeTree = rootRouteImport
