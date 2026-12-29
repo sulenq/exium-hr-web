@@ -37,6 +37,21 @@ import { Route as HrEmployeesTransfersRouteImport } from './routes/hr/employees/
 import { Route as HrLeaveIndexRouteImport } from './routes/hr/leave/index'
 import { Route as HrLeaveQuotasRouteImport } from './routes/hr/leave/quotas'
 import { Route as HrLeaveRequestsRouteImport } from './routes/hr/leave/requests'
+import { Route as HrMasterApprovalsRouteImport } from './routes/hr/master/approvals'
+import { Route as HrMasterBranchesRouteImport } from './routes/hr/master/branches'
+import { Route as HrMasterDepartmentsRouteImport } from './routes/hr/master/departments'
+import { Route as HrMasterEducationsRouteImport } from './routes/hr/master/educations'
+import { Route as HrMasterEmploymentStatusesRouteImport } from './routes/hr/master/employment-statuses'
+import { Route as HrMasterHolidaysRouteImport } from './routes/hr/master/holidays'
+import { Route as HrMasterLeaveTypesRouteImport } from './routes/hr/master/leave-types'
+import { Route as HrMasterLookupTablesRouteImport } from './routes/hr/master/lookup-tables'
+import { Route as HrMasterNonShiftHoursRouteImport } from './routes/hr/master/non-shift-hours'
+import { Route as HrMasterOvertimePoliciesRouteImport } from './routes/hr/master/overtime-policies'
+import { Route as HrMasterPayrollSchedulesRouteImport } from './routes/hr/master/payroll-schedules'
+import { Route as HrMasterPositionsRouteImport } from './routes/hr/master/positions'
+import { Route as HrMasterPtkpRouteImport } from './routes/hr/master/ptkp'
+import { Route as HrMasterRolesRouteImport } from './routes/hr/master/roles'
+import { Route as HrMasterShiftsRouteImport } from './routes/hr/master/shifts'
 import { Route as HrOvertimeIndexRouteImport } from './routes/hr/overtime/index'
 import { Route as HrPayrollIndexRouteImport } from './routes/hr/payroll/index'
 import { Route as HrPayrollComponentsRouteImport } from './routes/hr/payroll/components'
@@ -202,6 +217,84 @@ const HrLeaveRequestsRoute = HrLeaveRequestsRouteImport.update({
   path: '/hr/leave/requests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrMasterApprovalsRoute = HrMasterApprovalsRouteImport.update({
+  id: '/hr/master/approvals',
+  path: '/hr/master/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterBranchesRoute = HrMasterBranchesRouteImport.update({
+  id: '/hr/master/branches',
+  path: '/hr/master/branches',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterDepartmentsRoute = HrMasterDepartmentsRouteImport.update({
+  id: '/hr/master/departments',
+  path: '/hr/master/departments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterEducationsRoute = HrMasterEducationsRouteImport.update({
+  id: '/hr/master/educations',
+  path: '/hr/master/educations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterEmploymentStatusesRoute =
+  HrMasterEmploymentStatusesRouteImport.update({
+    id: '/hr/master/employment-statuses',
+    path: '/hr/master/employment-statuses',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HrMasterHolidaysRoute = HrMasterHolidaysRouteImport.update({
+  id: '/hr/master/holidays',
+  path: '/hr/master/holidays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterLeaveTypesRoute = HrMasterLeaveTypesRouteImport.update({
+  id: '/hr/master/leave-types',
+  path: '/hr/master/leave-types',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterLookupTablesRoute = HrMasterLookupTablesRouteImport.update({
+  id: '/hr/master/lookup-tables',
+  path: '/hr/master/lookup-tables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterNonShiftHoursRoute = HrMasterNonShiftHoursRouteImport.update({
+  id: '/hr/master/non-shift-hours',
+  path: '/hr/master/non-shift-hours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterOvertimePoliciesRoute =
+  HrMasterOvertimePoliciesRouteImport.update({
+    id: '/hr/master/overtime-policies',
+    path: '/hr/master/overtime-policies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HrMasterPayrollSchedulesRoute =
+  HrMasterPayrollSchedulesRouteImport.update({
+    id: '/hr/master/payroll-schedules',
+    path: '/hr/master/payroll-schedules',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HrMasterPositionsRoute = HrMasterPositionsRouteImport.update({
+  id: '/hr/master/positions',
+  path: '/hr/master/positions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterPtkpRoute = HrMasterPtkpRouteImport.update({
+  id: '/hr/master/ptkp',
+  path: '/hr/master/ptkp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterRolesRoute = HrMasterRolesRouteImport.update({
+  id: '/hr/master/roles',
+  path: '/hr/master/roles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrMasterShiftsRoute = HrMasterShiftsRouteImport.update({
+  id: '/hr/master/shifts',
+  path: '/hr/master/shifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrOvertimeIndexRoute = HrOvertimeIndexRouteImport.update({
   id: '/hr/overtime/',
   path: '/hr/overtime/',
@@ -344,6 +437,21 @@ export interface FileRoutesByFullPath {
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/master/approvals': typeof HrMasterApprovalsRoute
+  '/hr/master/branches': typeof HrMasterBranchesRoute
+  '/hr/master/departments': typeof HrMasterDepartmentsRoute
+  '/hr/master/educations': typeof HrMasterEducationsRoute
+  '/hr/master/employment-statuses': typeof HrMasterEmploymentStatusesRoute
+  '/hr/master/holidays': typeof HrMasterHolidaysRoute
+  '/hr/master/leave-types': typeof HrMasterLeaveTypesRoute
+  '/hr/master/lookup-tables': typeof HrMasterLookupTablesRoute
+  '/hr/master/non-shift-hours': typeof HrMasterNonShiftHoursRoute
+  '/hr/master/overtime-policies': typeof HrMasterOvertimePoliciesRoute
+  '/hr/master/payroll-schedules': typeof HrMasterPayrollSchedulesRoute
+  '/hr/master/positions': typeof HrMasterPositionsRoute
+  '/hr/master/ptkp': typeof HrMasterPtkpRoute
+  '/hr/master/roles': typeof HrMasterRolesRoute
+  '/hr/master/shifts': typeof HrMasterShiftsRoute
   '/hr/payroll/components': typeof HrPayrollComponentsRoute
   '/hr/payroll/deductions': typeof HrPayrollDeductionsRoute
   '/hr/payroll/history': typeof HrPayrollHistoryRoute
@@ -397,6 +505,21 @@ export interface FileRoutesByTo {
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/master/approvals': typeof HrMasterApprovalsRoute
+  '/hr/master/branches': typeof HrMasterBranchesRoute
+  '/hr/master/departments': typeof HrMasterDepartmentsRoute
+  '/hr/master/educations': typeof HrMasterEducationsRoute
+  '/hr/master/employment-statuses': typeof HrMasterEmploymentStatusesRoute
+  '/hr/master/holidays': typeof HrMasterHolidaysRoute
+  '/hr/master/leave-types': typeof HrMasterLeaveTypesRoute
+  '/hr/master/lookup-tables': typeof HrMasterLookupTablesRoute
+  '/hr/master/non-shift-hours': typeof HrMasterNonShiftHoursRoute
+  '/hr/master/overtime-policies': typeof HrMasterOvertimePoliciesRoute
+  '/hr/master/payroll-schedules': typeof HrMasterPayrollSchedulesRoute
+  '/hr/master/positions': typeof HrMasterPositionsRoute
+  '/hr/master/ptkp': typeof HrMasterPtkpRoute
+  '/hr/master/roles': typeof HrMasterRolesRoute
+  '/hr/master/shifts': typeof HrMasterShiftsRoute
   '/hr/payroll/components': typeof HrPayrollComponentsRoute
   '/hr/payroll/deductions': typeof HrPayrollDeductionsRoute
   '/hr/payroll/history': typeof HrPayrollHistoryRoute
@@ -451,6 +574,21 @@ export interface FileRoutesById {
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/master/approvals': typeof HrMasterApprovalsRoute
+  '/hr/master/branches': typeof HrMasterBranchesRoute
+  '/hr/master/departments': typeof HrMasterDepartmentsRoute
+  '/hr/master/educations': typeof HrMasterEducationsRoute
+  '/hr/master/employment-statuses': typeof HrMasterEmploymentStatusesRoute
+  '/hr/master/holidays': typeof HrMasterHolidaysRoute
+  '/hr/master/leave-types': typeof HrMasterLeaveTypesRoute
+  '/hr/master/lookup-tables': typeof HrMasterLookupTablesRoute
+  '/hr/master/non-shift-hours': typeof HrMasterNonShiftHoursRoute
+  '/hr/master/overtime-policies': typeof HrMasterOvertimePoliciesRoute
+  '/hr/master/payroll-schedules': typeof HrMasterPayrollSchedulesRoute
+  '/hr/master/positions': typeof HrMasterPositionsRoute
+  '/hr/master/ptkp': typeof HrMasterPtkpRoute
+  '/hr/master/roles': typeof HrMasterRolesRoute
+  '/hr/master/shifts': typeof HrMasterShiftsRoute
   '/hr/payroll/components': typeof HrPayrollComponentsRoute
   '/hr/payroll/deductions': typeof HrPayrollDeductionsRoute
   '/hr/payroll/history': typeof HrPayrollHistoryRoute
@@ -506,6 +644,21 @@ export interface FileRouteTypes {
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
+    | '/hr/master/approvals'
+    | '/hr/master/branches'
+    | '/hr/master/departments'
+    | '/hr/master/educations'
+    | '/hr/master/employment-statuses'
+    | '/hr/master/holidays'
+    | '/hr/master/leave-types'
+    | '/hr/master/lookup-tables'
+    | '/hr/master/non-shift-hours'
+    | '/hr/master/overtime-policies'
+    | '/hr/master/payroll-schedules'
+    | '/hr/master/positions'
+    | '/hr/master/ptkp'
+    | '/hr/master/roles'
+    | '/hr/master/shifts'
     | '/hr/payroll/components'
     | '/hr/payroll/deductions'
     | '/hr/payroll/history'
@@ -559,6 +712,21 @@ export interface FileRouteTypes {
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
+    | '/hr/master/approvals'
+    | '/hr/master/branches'
+    | '/hr/master/departments'
+    | '/hr/master/educations'
+    | '/hr/master/employment-statuses'
+    | '/hr/master/holidays'
+    | '/hr/master/leave-types'
+    | '/hr/master/lookup-tables'
+    | '/hr/master/non-shift-hours'
+    | '/hr/master/overtime-policies'
+    | '/hr/master/payroll-schedules'
+    | '/hr/master/positions'
+    | '/hr/master/ptkp'
+    | '/hr/master/roles'
+    | '/hr/master/shifts'
     | '/hr/payroll/components'
     | '/hr/payroll/deductions'
     | '/hr/payroll/history'
@@ -612,6 +780,21 @@ export interface FileRouteTypes {
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
+    | '/hr/master/approvals'
+    | '/hr/master/branches'
+    | '/hr/master/departments'
+    | '/hr/master/educations'
+    | '/hr/master/employment-statuses'
+    | '/hr/master/holidays'
+    | '/hr/master/leave-types'
+    | '/hr/master/lookup-tables'
+    | '/hr/master/non-shift-hours'
+    | '/hr/master/overtime-policies'
+    | '/hr/master/payroll-schedules'
+    | '/hr/master/positions'
+    | '/hr/master/ptkp'
+    | '/hr/master/roles'
+    | '/hr/master/shifts'
     | '/hr/payroll/components'
     | '/hr/payroll/deductions'
     | '/hr/payroll/history'
@@ -666,6 +849,21 @@ export interface RootRouteChildren {
   HrEmployeesTransfersRoute: typeof HrEmployeesTransfersRoute
   HrLeaveQuotasRoute: typeof HrLeaveQuotasRoute
   HrLeaveRequestsRoute: typeof HrLeaveRequestsRoute
+  HrMasterApprovalsRoute: typeof HrMasterApprovalsRoute
+  HrMasterBranchesRoute: typeof HrMasterBranchesRoute
+  HrMasterDepartmentsRoute: typeof HrMasterDepartmentsRoute
+  HrMasterEducationsRoute: typeof HrMasterEducationsRoute
+  HrMasterEmploymentStatusesRoute: typeof HrMasterEmploymentStatusesRoute
+  HrMasterHolidaysRoute: typeof HrMasterHolidaysRoute
+  HrMasterLeaveTypesRoute: typeof HrMasterLeaveTypesRoute
+  HrMasterLookupTablesRoute: typeof HrMasterLookupTablesRoute
+  HrMasterNonShiftHoursRoute: typeof HrMasterNonShiftHoursRoute
+  HrMasterOvertimePoliciesRoute: typeof HrMasterOvertimePoliciesRoute
+  HrMasterPayrollSchedulesRoute: typeof HrMasterPayrollSchedulesRoute
+  HrMasterPositionsRoute: typeof HrMasterPositionsRoute
+  HrMasterPtkpRoute: typeof HrMasterPtkpRoute
+  HrMasterRolesRoute: typeof HrMasterRolesRoute
+  HrMasterShiftsRoute: typeof HrMasterShiftsRoute
   HrPayrollComponentsRoute: typeof HrPayrollComponentsRoute
   HrPayrollDeductionsRoute: typeof HrPayrollDeductionsRoute
   HrPayrollHistoryRoute: typeof HrPayrollHistoryRoute
@@ -892,6 +1090,111 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrLeaveRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/master/approvals': {
+      id: '/hr/master/approvals'
+      path: '/hr/master/approvals'
+      fullPath: '/hr/master/approvals'
+      preLoaderRoute: typeof HrMasterApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/branches': {
+      id: '/hr/master/branches'
+      path: '/hr/master/branches'
+      fullPath: '/hr/master/branches'
+      preLoaderRoute: typeof HrMasterBranchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/departments': {
+      id: '/hr/master/departments'
+      path: '/hr/master/departments'
+      fullPath: '/hr/master/departments'
+      preLoaderRoute: typeof HrMasterDepartmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/educations': {
+      id: '/hr/master/educations'
+      path: '/hr/master/educations'
+      fullPath: '/hr/master/educations'
+      preLoaderRoute: typeof HrMasterEducationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/employment-statuses': {
+      id: '/hr/master/employment-statuses'
+      path: '/hr/master/employment-statuses'
+      fullPath: '/hr/master/employment-statuses'
+      preLoaderRoute: typeof HrMasterEmploymentStatusesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/holidays': {
+      id: '/hr/master/holidays'
+      path: '/hr/master/holidays'
+      fullPath: '/hr/master/holidays'
+      preLoaderRoute: typeof HrMasterHolidaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/leave-types': {
+      id: '/hr/master/leave-types'
+      path: '/hr/master/leave-types'
+      fullPath: '/hr/master/leave-types'
+      preLoaderRoute: typeof HrMasterLeaveTypesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/lookup-tables': {
+      id: '/hr/master/lookup-tables'
+      path: '/hr/master/lookup-tables'
+      fullPath: '/hr/master/lookup-tables'
+      preLoaderRoute: typeof HrMasterLookupTablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/non-shift-hours': {
+      id: '/hr/master/non-shift-hours'
+      path: '/hr/master/non-shift-hours'
+      fullPath: '/hr/master/non-shift-hours'
+      preLoaderRoute: typeof HrMasterNonShiftHoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/overtime-policies': {
+      id: '/hr/master/overtime-policies'
+      path: '/hr/master/overtime-policies'
+      fullPath: '/hr/master/overtime-policies'
+      preLoaderRoute: typeof HrMasterOvertimePoliciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/payroll-schedules': {
+      id: '/hr/master/payroll-schedules'
+      path: '/hr/master/payroll-schedules'
+      fullPath: '/hr/master/payroll-schedules'
+      preLoaderRoute: typeof HrMasterPayrollSchedulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/positions': {
+      id: '/hr/master/positions'
+      path: '/hr/master/positions'
+      fullPath: '/hr/master/positions'
+      preLoaderRoute: typeof HrMasterPositionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/ptkp': {
+      id: '/hr/master/ptkp'
+      path: '/hr/master/ptkp'
+      fullPath: '/hr/master/ptkp'
+      preLoaderRoute: typeof HrMasterPtkpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/roles': {
+      id: '/hr/master/roles'
+      path: '/hr/master/roles'
+      fullPath: '/hr/master/roles'
+      preLoaderRoute: typeof HrMasterRolesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/master/shifts': {
+      id: '/hr/master/shifts'
+      path: '/hr/master/shifts'
+      fullPath: '/hr/master/shifts'
+      preLoaderRoute: typeof HrMasterShiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/overtime/': {
       id: '/hr/overtime/'
       path: '/hr/overtime'
@@ -1082,6 +1385,21 @@ const rootRouteChildren: RootRouteChildren = {
   HrEmployeesTransfersRoute: HrEmployeesTransfersRoute,
   HrLeaveQuotasRoute: HrLeaveQuotasRoute,
   HrLeaveRequestsRoute: HrLeaveRequestsRoute,
+  HrMasterApprovalsRoute: HrMasterApprovalsRoute,
+  HrMasterBranchesRoute: HrMasterBranchesRoute,
+  HrMasterDepartmentsRoute: HrMasterDepartmentsRoute,
+  HrMasterEducationsRoute: HrMasterEducationsRoute,
+  HrMasterEmploymentStatusesRoute: HrMasterEmploymentStatusesRoute,
+  HrMasterHolidaysRoute: HrMasterHolidaysRoute,
+  HrMasterLeaveTypesRoute: HrMasterLeaveTypesRoute,
+  HrMasterLookupTablesRoute: HrMasterLookupTablesRoute,
+  HrMasterNonShiftHoursRoute: HrMasterNonShiftHoursRoute,
+  HrMasterOvertimePoliciesRoute: HrMasterOvertimePoliciesRoute,
+  HrMasterPayrollSchedulesRoute: HrMasterPayrollSchedulesRoute,
+  HrMasterPositionsRoute: HrMasterPositionsRoute,
+  HrMasterPtkpRoute: HrMasterPtkpRoute,
+  HrMasterRolesRoute: HrMasterRolesRoute,
+  HrMasterShiftsRoute: HrMasterShiftsRoute,
   HrPayrollComponentsRoute: HrPayrollComponentsRoute,
   HrPayrollDeductionsRoute: HrPayrollDeductionsRoute,
   HrPayrollHistoryRoute: HrPayrollHistoryRoute,
