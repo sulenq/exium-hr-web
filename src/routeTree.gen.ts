@@ -26,11 +26,21 @@ import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback
 import { Route as EssRequestsLeaveRouteImport } from './routes/ess/requests/leave'
 import { Route as EssRequestsOvertimeRouteImport } from './routes/ess/requests/overtime'
 import { Route as EssRequestsShiftSwapRouteImport } from './routes/ess/requests/shift-swap'
+import { Route as HrAttendanceIndexRouteImport } from './routes/hr/attendance/index'
+import { Route as HrAttendanceCorrectionsRouteImport } from './routes/hr/attendance/corrections'
+import { Route as HrAttendanceLogsRouteImport } from './routes/hr/attendance/logs'
 import { Route as HrEmployeesIndexRouteImport } from './routes/hr/employees/index'
 import { Route as HrEmployeesChangeRequestsRouteImport } from './routes/hr/employees/change-requests'
 import { Route as HrEmployeesChangesRouteImport } from './routes/hr/employees/changes'
 import { Route as HrEmployeesDocumentsRouteImport } from './routes/hr/employees/documents'
 import { Route as HrEmployeesTransfersRouteImport } from './routes/hr/employees/transfers'
+import { Route as HrLeaveIndexRouteImport } from './routes/hr/leave/index'
+import { Route as HrLeaveQuotasRouteImport } from './routes/hr/leave/quotas'
+import { Route as HrLeaveRequestsRouteImport } from './routes/hr/leave/requests'
+import { Route as HrOvertimeIndexRouteImport } from './routes/hr/overtime/index'
+import { Route as HrSchedulesIndexRouteImport } from './routes/hr/schedules/index'
+import { Route as HrSchedulesRosterRouteImport } from './routes/hr/schedules/roster'
+import { Route as HrSchedulesSwapsRouteImport } from './routes/hr/schedules/swaps'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -117,6 +127,21 @@ const EssRequestsShiftSwapRoute = EssRequestsShiftSwapRouteImport.update({
   path: '/ess/requests/shift-swap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrAttendanceIndexRoute = HrAttendanceIndexRouteImport.update({
+  id: '/hr/attendance/',
+  path: '/hr/attendance/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrAttendanceCorrectionsRoute = HrAttendanceCorrectionsRouteImport.update({
+  id: '/hr/attendance/corrections',
+  path: '/hr/attendance/corrections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrAttendanceLogsRoute = HrAttendanceLogsRouteImport.update({
+  id: '/hr/attendance/logs',
+  path: '/hr/attendance/logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrEmployeesIndexRoute = HrEmployeesIndexRouteImport.update({
   id: '/hr/employees/',
   path: '/hr/employees/',
@@ -143,6 +168,41 @@ const HrEmployeesTransfersRoute = HrEmployeesTransfersRouteImport.update({
   path: '/hr/employees/transfers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrLeaveIndexRoute = HrLeaveIndexRouteImport.update({
+  id: '/hr/leave/',
+  path: '/hr/leave/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrLeaveQuotasRoute = HrLeaveQuotasRouteImport.update({
+  id: '/hr/leave/quotas',
+  path: '/hr/leave/quotas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrLeaveRequestsRoute = HrLeaveRequestsRouteImport.update({
+  id: '/hr/leave/requests',
+  path: '/hr/leave/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrOvertimeIndexRoute = HrOvertimeIndexRouteImport.update({
+  id: '/hr/overtime/',
+  path: '/hr/overtime/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrSchedulesIndexRoute = HrSchedulesIndexRouteImport.update({
+  id: '/hr/schedules/',
+  path: '/hr/schedules/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrSchedulesRosterRoute = HrSchedulesRosterRouteImport.update({
+  id: '/hr/schedules/roster',
+  path: '/hr/schedules/roster',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrSchedulesSwapsRoute = HrSchedulesSwapsRouteImport.update({
+  id: '/hr/schedules/swaps',
+  path: '/hr/schedules/swaps',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -162,11 +222,21 @@ export interface FileRoutesByFullPath {
   '/ess/requests/leave': typeof EssRequestsLeaveRoute
   '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
+  '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
+  '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
+  '/hr/leave/quotas': typeof HrLeaveQuotasRoute
+  '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/schedules/roster': typeof HrSchedulesRosterRoute
+  '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
+  '/hr/attendance/': typeof HrAttendanceIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
+  '/hr/leave/': typeof HrLeaveIndexRoute
+  '/hr/overtime/': typeof HrOvertimeIndexRoute
+  '/hr/schedules/': typeof HrSchedulesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -186,11 +256,21 @@ export interface FileRoutesByTo {
   '/ess/requests/leave': typeof EssRequestsLeaveRoute
   '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
+  '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
+  '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
+  '/hr/leave/quotas': typeof HrLeaveQuotasRoute
+  '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/schedules/roster': typeof HrSchedulesRosterRoute
+  '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
+  '/hr/attendance': typeof HrAttendanceIndexRoute
   '/hr/employees': typeof HrEmployeesIndexRoute
+  '/hr/leave': typeof HrLeaveIndexRoute
+  '/hr/overtime': typeof HrOvertimeIndexRoute
+  '/hr/schedules': typeof HrSchedulesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -211,11 +291,21 @@ export interface FileRoutesById {
   '/ess/requests/leave': typeof EssRequestsLeaveRoute
   '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
+  '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
+  '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
+  '/hr/leave/quotas': typeof HrLeaveQuotasRoute
+  '/hr/leave/requests': typeof HrLeaveRequestsRoute
+  '/hr/schedules/roster': typeof HrSchedulesRosterRoute
+  '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
+  '/hr/attendance/': typeof HrAttendanceIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
+  '/hr/leave/': typeof HrLeaveIndexRoute
+  '/hr/overtime/': typeof HrOvertimeIndexRoute
+  '/hr/schedules/': typeof HrSchedulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -237,11 +327,21 @@ export interface FileRouteTypes {
     | '/ess/requests/leave'
     | '/ess/requests/overtime'
     | '/ess/requests/shift-swap'
+    | '/hr/attendance/corrections'
+    | '/hr/attendance/logs'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
     | '/hr/employees/transfers'
+    | '/hr/leave/quotas'
+    | '/hr/leave/requests'
+    | '/hr/schedules/roster'
+    | '/hr/schedules/swaps'
+    | '/hr/attendance/'
     | '/hr/employees/'
+    | '/hr/leave/'
+    | '/hr/overtime/'
+    | '/hr/schedules/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -261,11 +361,21 @@ export interface FileRouteTypes {
     | '/ess/requests/leave'
     | '/ess/requests/overtime'
     | '/ess/requests/shift-swap'
+    | '/hr/attendance/corrections'
+    | '/hr/attendance/logs'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
     | '/hr/employees/transfers'
+    | '/hr/leave/quotas'
+    | '/hr/leave/requests'
+    | '/hr/schedules/roster'
+    | '/hr/schedules/swaps'
+    | '/hr/attendance'
     | '/hr/employees'
+    | '/hr/leave'
+    | '/hr/overtime'
+    | '/hr/schedules'
   id:
     | '__root__'
     | '/'
@@ -285,11 +395,21 @@ export interface FileRouteTypes {
     | '/ess/requests/leave'
     | '/ess/requests/overtime'
     | '/ess/requests/shift-swap'
+    | '/hr/attendance/corrections'
+    | '/hr/attendance/logs'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
     | '/hr/employees/transfers'
+    | '/hr/leave/quotas'
+    | '/hr/leave/requests'
+    | '/hr/schedules/roster'
+    | '/hr/schedules/swaps'
+    | '/hr/attendance/'
     | '/hr/employees/'
+    | '/hr/leave/'
+    | '/hr/overtime/'
+    | '/hr/schedules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -310,11 +430,21 @@ export interface RootRouteChildren {
   EssRequestsLeaveRoute: typeof EssRequestsLeaveRoute
   EssRequestsOvertimeRoute: typeof EssRequestsOvertimeRoute
   EssRequestsShiftSwapRoute: typeof EssRequestsShiftSwapRoute
+  HrAttendanceCorrectionsRoute: typeof HrAttendanceCorrectionsRoute
+  HrAttendanceLogsRoute: typeof HrAttendanceLogsRoute
   HrEmployeesChangeRequestsRoute: typeof HrEmployeesChangeRequestsRoute
   HrEmployeesChangesRoute: typeof HrEmployeesChangesRoute
   HrEmployeesDocumentsRoute: typeof HrEmployeesDocumentsRoute
   HrEmployeesTransfersRoute: typeof HrEmployeesTransfersRoute
+  HrLeaveQuotasRoute: typeof HrLeaveQuotasRoute
+  HrLeaveRequestsRoute: typeof HrLeaveRequestsRoute
+  HrSchedulesRosterRoute: typeof HrSchedulesRosterRoute
+  HrSchedulesSwapsRoute: typeof HrSchedulesSwapsRoute
+  HrAttendanceIndexRoute: typeof HrAttendanceIndexRoute
   HrEmployeesIndexRoute: typeof HrEmployeesIndexRoute
+  HrLeaveIndexRoute: typeof HrLeaveIndexRoute
+  HrOvertimeIndexRoute: typeof HrOvertimeIndexRoute
+  HrSchedulesIndexRoute: typeof HrSchedulesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -438,6 +568,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssRequestsShiftSwapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/attendance/': {
+      id: '/hr/attendance/'
+      path: '/hr/attendance'
+      fullPath: '/hr/attendance/'
+      preLoaderRoute: typeof HrAttendanceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/attendance/corrections': {
+      id: '/hr/attendance/corrections'
+      path: '/hr/attendance/corrections'
+      fullPath: '/hr/attendance/corrections'
+      preLoaderRoute: typeof HrAttendanceCorrectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/attendance/logs': {
+      id: '/hr/attendance/logs'
+      path: '/hr/attendance/logs'
+      fullPath: '/hr/attendance/logs'
+      preLoaderRoute: typeof HrAttendanceLogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/employees/': {
       id: '/hr/employees/'
       path: '/hr/employees'
@@ -473,6 +624,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrEmployeesTransfersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/leave/': {
+      id: '/hr/leave/'
+      path: '/hr/leave'
+      fullPath: '/hr/leave/'
+      preLoaderRoute: typeof HrLeaveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/leave/quotas': {
+      id: '/hr/leave/quotas'
+      path: '/hr/leave/quotas'
+      fullPath: '/hr/leave/quotas'
+      preLoaderRoute: typeof HrLeaveQuotasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/leave/requests': {
+      id: '/hr/leave/requests'
+      path: '/hr/leave/requests'
+      fullPath: '/hr/leave/requests'
+      preLoaderRoute: typeof HrLeaveRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/overtime/': {
+      id: '/hr/overtime/'
+      path: '/hr/overtime'
+      fullPath: '/hr/overtime/'
+      preLoaderRoute: typeof HrOvertimeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/schedules/': {
+      id: '/hr/schedules/'
+      path: '/hr/schedules'
+      fullPath: '/hr/schedules/'
+      preLoaderRoute: typeof HrSchedulesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/schedules/roster': {
+      id: '/hr/schedules/roster'
+      path: '/hr/schedules/roster'
+      fullPath: '/hr/schedules/roster'
+      preLoaderRoute: typeof HrSchedulesRosterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/schedules/swaps': {
+      id: '/hr/schedules/swaps'
+      path: '/hr/schedules/swaps'
+      fullPath: '/hr/schedules/swaps'
+      preLoaderRoute: typeof HrSchedulesSwapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -494,11 +694,21 @@ const rootRouteChildren: RootRouteChildren = {
   EssRequestsLeaveRoute: EssRequestsLeaveRoute,
   EssRequestsOvertimeRoute: EssRequestsOvertimeRoute,
   EssRequestsShiftSwapRoute: EssRequestsShiftSwapRoute,
+  HrAttendanceCorrectionsRoute: HrAttendanceCorrectionsRoute,
+  HrAttendanceLogsRoute: HrAttendanceLogsRoute,
   HrEmployeesChangeRequestsRoute: HrEmployeesChangeRequestsRoute,
   HrEmployeesChangesRoute: HrEmployeesChangesRoute,
   HrEmployeesDocumentsRoute: HrEmployeesDocumentsRoute,
   HrEmployeesTransfersRoute: HrEmployeesTransfersRoute,
+  HrLeaveQuotasRoute: HrLeaveQuotasRoute,
+  HrLeaveRequestsRoute: HrLeaveRequestsRoute,
+  HrSchedulesRosterRoute: HrSchedulesRosterRoute,
+  HrSchedulesSwapsRoute: HrSchedulesSwapsRoute,
+  HrAttendanceIndexRoute: HrAttendanceIndexRoute,
   HrEmployeesIndexRoute: HrEmployeesIndexRoute,
+  HrLeaveIndexRoute: HrLeaveIndexRoute,
+  HrOvertimeIndexRoute: HrOvertimeIndexRoute,
+  HrSchedulesIndexRoute: HrSchedulesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
