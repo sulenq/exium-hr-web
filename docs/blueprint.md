@@ -21,41 +21,24 @@ Dokumen ringkas untuk pegangan perencanaan produk, skema DB/API, dan eksekusi pe
 flowchart LR
   HRMS["Modular HRMS Base App"]
 
-  HRMS --> CORE["1. Core (Always On)"]
-  CORE --> AUTH["Auth & Session"]
-  CORE --> ORG["Organization & Master Data"]
-  ORG --> ORG1["Cabang, Divisi, Jabatan/Level"]
-  ORG --> ORG2["Employee Status, PTKP (code, label, annual_amount, ter_category)"]
-  CORE --> EMP["Employee"]
-  EMP --> EMP1["Profil & Data Dasar"]
-  EMP --> EMP2["Policy Assignment (FK per modul + effective_from + Bulk Assign)"]
-  EMP --> EMP3["Override Opsional per Karyawan"]
-  EMP --> EMP4["Extension Slot Tabs (Documents, STR/SIP, Payroll, dll.)"]
-  CORE --> SET["Settings & Permissions"]
+  HRMS --> CORE["1. Core (Default ON)"]
+  CORE --> AUTH["Auth & Session (1 Auth, Switch App)"]
+  CORE --> MASTER["Master Data & Kebijakan (Group Terpisah)"]
+  MASTER --> ORG1["Organisasi: Cabang & Lokasi, Divisi/Unit, Jabatan & Grade"]
+  MASTER --> ORG2["Kepegawaian & Akses: Status, Pendidikan, Role, Approval"]
+  MASTER --> ORG3["Kebijakan Waktu: Shift, Non-Shift, Libur, Tipe Cuti, Lembur"]
+  MASTER --> ORG4["Penggajian & Pajak: PTKP, Jadwal Payroll, Tabel Referensi"]
+  CORE --> EMP["Employee (Direktori, Mutasi, Dokumen)"]
+  CORE --> ATT["Waktu & Kehadiran (Presensi, Jadwal, Cuti, Lembur)"]
+  CORE --> PAY["Payroll & Formula Engine (Run Payroll, THR, Skema, Potongan)"]
+  CORE --> RPT["Laporan (Kehadiran, Cuti/Lembur, Payroll/Pajak)"]
+  CORE --> ESS["ESS Shell (/ess/* — Portal Karyawan Mobile-First)"]
+  CORE --> SET["Settings (Khusus App & Akun)"]
 
   HRMS --> MOD["2. Optional Modules (Feature Flags)"]
-  MOD --> ATT["Attendance & Shift"]
-  ATT --> ATT1["Jadwal & Rotasi Shift (termasuk 24/7)"]
-  ATT --> ATT2["Roster Matrix & Tukar Shift"]
-  ATT --> ATT3["ScheduleCalendar (Month/Agenda + ContextPanel)"]
-  ATT --> ATT4["Lembur & Denda Keterlambatan"]
-  MOD --> LEAVE["Leave / Cuti"]
-  LEAVE --> LEAVE1["Policy Cuti & Kuota Prorata"]
-  LEAVE --> LEAVE2["Pengajuan & Approval"]
-  MOD --> PAY["Payroll"]
-  PAY --> PAY1["Komponen Gaji (Fixed / Persentase / Formula)"]
-  PAY --> PAY2["Skema/Struktur Gaji (bundle komponen)"]
-  PAY --> PAY3["Run Payroll (Batch Topo Sort, Delta, Lock Badge F)"]
-  PAY --> PAY4["Immutable Snapshot saat Close Period"]
-  PAY --> PAY5["Slip Gaji (PrintLayout)"]
-  MOD --> FORM["Formula Engine & Lookup"]
-  FORM --> FORM1["FormulaBuilder (AST, Excel VLOOKUP, BRACKET_PROGRESSIVE)"]
-  FORM --> FORM2["Variables (Whitelist BE dari DB entitas/karyawan)"]
-  FORM --> FORM3["Lookup Tables: master (read-only) + custom (prefix lookup_table_)"]
-  MOD --> MORE["Next Modules"]
-  MORE --> MORE1["Documents & Expiry Reminder (PKWT, STR/SIP)"]
-  MORE --> MORE2["Performance / KPI / Komisi"]
-  MORE --> MORE3["Recruitment"]
+  MOD --> TRN["Diklat (Internal, Eksternal, Riwayat)"]
+  MOD --> PERF["Kinerja / KPI"]
+  MOD --> REC["Rekrutmen (Lowongan, Kandidat)"]
 
   HRMS --> EXT["3. Extensibility & Integrations"]
   EXT --> CUST["Custom Client Features (src/features/custom/* via registry)"]
@@ -82,12 +65,18 @@ flowchart LR
 
 ## 4. Arsitektur Modular Frontend
 
-### 4.1 Struktur `src/features/`
+### 4.1 Struktur `src/features/` & Dual Shell (1 Repo, 1 Auth)
 
-- **Core (selalu aktif):** `auth`, `settings`, `organization`, `employee`
-- **Modul opsional (dikontrol _module flags_):** `attendance`, `leave`, `payroll`, `formula`, `documents`, `performance`, `recruitment`, `integration`
-- **Shared lintas fitur:** `features/shared/` (mis. `EmployeeSelect`, badge status, filter umum)
-- **Custom klien (opsional):** `features/custom/<feature-or-client>/` (didaftarkan via registry/slot)
+- **Core (default ON, tetap bisa di-toggle via flag jika dibutuhkan):** `auth`, `settings`, `organization`, `employee`, `attendance`, `leave`, `payroll`, `formula`, `master-data`, `reports`, `ess`
+- **Modul opsional (feature flags):** `training`, `performance`, `recruitment`
+- **Shared lintas fitur:** `features/shared/` (termasuk `HrAppShell`, `EssAppShell`, `EmployeeSelect`, badge status, filter umum)
+- **Custom klien (opsional):** `features/custom/<feature-or-client>/` (mis. STR/SIP medis, spesialisasi dokter, koperasi — didaftarkan via registry/slot)
+- **Dedicated Shells (berbasis `CommonAppShell2`) & Named Navs:**
+  - **HR Admin (`/hr/*`):** `HrAppShell` + `HR_NAVS` (`hr.navs.ts`) + `HR_NAV_GROUPS` (`hr.nav-groups.ts`) + `HrNavKey`
+  - **ESS Karyawan (`/ess/*`):** `EssAppShell` + `ESS_NAVS` (`ess.navs.ts`) + `ESS_NAV_GROUPS` (`ess.nav-groups.ts`) + `EssNavKey`
+  - 1 sesi auth yang sama; user dengan akses HR Admin dapat switch antar `/hr` dan `/ess` tanpa login ulang.
+- **Konvensi Data Layer (WAJIB):** setiap fitur wajib memisahkan file **`.api`** (HTTP endpoint & raw response) dan **`.service`** (query/mutation, mapping, cache invalidation, fallback) — dilarang digabung dalam 1 file.
+- **Pemisahan `Master Data` vs `Settings`:** `Master Data` adalah group tersendiri di sidebar utama `HR_NAV_GROUPS`; `Settings` khusus pengaturan aplikasi & akun (`Profil`, `Sesi Aktif`, `Privasi`, `Notifikasi`, `Tampilan`, `Bahasa`, `Regional & Format`, `Integrasi`, `Lanjutan`, `Dukungan`, `Tentang`).
 
 ### 4.2 Aturan Ketergantungan
 
@@ -119,15 +108,17 @@ flowchart LR
 - Untuk perubahan massal, **wajib** sediakan **Bulk Assign** di halaman detail policy dengan filter (`Cabang`, `Divisi`, `Level`, `Status`).
 - Pengecualian untuk 1–2 karyawan cukup memakai **override opsional** di profil karyawan tersebut (tidak perlu bikin skema baru untuk 1 orang).
 
-### 5.2 Formula Engine & Pure Excel Lookup Tables
+### 5.2 Formula Engine & Lookup Tables
 
 - `FormulaBuilder` tetap **100% domain-agnostic** (murni menghitung angka, **tanpa `eval`**).
-- **Syntax `VLOOKUP` 1:1 dengan Excel** (tanpa `table.mode`, tanpa `min`/`max` ganda):
-  - `VLOOKUP(lookupValue, "tableId", [columnKey], [rangeLookup])`
-    - `rangeLookup = true` _(default)_ → urutkan `key` angka ascending, ambil baris terbesar dengan `key <= lookupValue`.
+- **Syntax `LOOKUP` berbasis `columnKey`** (bukan nomor urut kolom Excel yang rapuh saat kolom di-reorder):
+  - `LOOKUP(lookupValue, "tableId", [columnKey], [rangeLookup])`
+    - Jika `rangeLookup` tidak diisi, otomatis mengikuti `table.matchMode` (`"range"` atau `"exact"`).
+    - `rangeLookup = true` → urutkan `key` angka ascending, ambil baris terbesar dengan `key <= lookupValue`.
     - `rangeLookup = false` → kecocokan persis `key == lookupValue`.
-  - `BRACKET_PROGRESSIVE("tableId", value, [columnKey])` → kalkulasi kumulatif berlapis; batas atas tiap lapisan otomatis dari `key` baris berikutnya (baris terakhir sampai `+∞`).
-- **Tampilan UI `key`-first** di seluruh panel (`Palette`, `Autocomplete`, `Legend`, `Input Simulasi`) agar cocok 1:1 dengan teks rumus; `Rincian Rumus` (`Formula Breakdown`) murni `mono`, deduplikasi variabel, dan format angka lokal (`id-ID`).
+  - `BRACKET_PROGRESSIVE("tableId", value, [columnKey])` → kalkulasi kumulatif berlapis; batas atas tiap lapisan otomatis dari `key` baris berikutnya (baris terakhir sampai `>= +∞`).
+- **Tampilan UI Label-First, Key-Second** di tampilan read-only, `Palette`, dan `Sample Inputs` (mudah dibaca HR non-teknis), dengan key monospace muted + `<ClipboardButton />` 1-klik copy. Mode edit tetap menampilkan validasi key yang ketat (`key` wajib & unik sebagai SSOT).
+- `Rincian Rumus` (`Formula Breakdown`) murni `mono`, deduplikasi variabel, dan mengikuti format angka global (`useAppConfigStore.numberFormat`).
 
 ### 5.3 Pemisahan `variables` vs `master_*` vs `lookup_table_*`
 
@@ -177,7 +168,7 @@ flowchart LR
   - _Shift Roster / Attendance Matrix_ (baris = karyawan, kolom = tanggal 1–31)
   - _Excel/CSV Import Wizard_ (upload → mapping kolom → preview error)
   - Verifikasi mode _date range_ pada `DatePicker`
-- **Catatan non-blocker:** masih ada kegagalan test lama di suite Vitest penuh (seperti `chakra-system.contrast.test.ts` & `registry.smoke.test.tsx`) yang perlu dirapikan terpisah.
+- **Status verifikasi:** `prettier`, `eslint`, `tsc -p tsconfig.app.json --noEmit`, dan full suite Vitest **24/24 file lulus (298/298 test hijau)** — termasuk `chakra-system.contrast.test.ts` (APCA 88/88) dan `registry.smoke.test.tsx` (65/65).
 
 ---
 
