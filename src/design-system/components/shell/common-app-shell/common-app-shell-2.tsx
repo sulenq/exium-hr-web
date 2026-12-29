@@ -99,10 +99,11 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
   useEffect(() => {
     const navKey = getNavKeyFromPathname(navs, pathname);
     const navItem = navKey ? navs[navKey] : undefined;
-    if (navItem?.pathname && navItem?.titleKey) {
+    if (navItem?.pathname && (navItem.titleKey || navItem.title)) {
       recordRecentNav({
         pathname: navItem.pathname,
         titleKey: navItem.titleKey,
+        title: navItem.title,
       });
     }
   }, [navs, pathname]);

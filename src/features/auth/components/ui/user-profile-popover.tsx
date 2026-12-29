@@ -79,7 +79,7 @@ export const UserProfilePopoverTrigger = (
             <HStack gap={4} align={"center"} p={4}>
               <Avatar
                 name={displayName || displayEmail || "User"}
-                size={"xl"}
+                size={"lg"}
                 colorPalette={colorPalette}
                 flexShrink={0}
               />

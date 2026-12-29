@@ -1,20 +1,14 @@
 // src/routes/ess/index.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { NavLink } from "@/design-system/components/navigation/link/link";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import {
-  ArrowsLeftRightIcon,
   CalendarDotsIcon,
   FingerprintIcon,
   NotebookIcon,
@@ -59,30 +53,15 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"start"}
-          gap={4}
-          flexWrap={"wrap"}
-          w={"full"}
-        >
-          <VStack gap={1}>
-            <Heading size={"xl"}>
-              {user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
-            </Heading>
+        <VStack gap={1}>
+          <Heading size={"xl"}>
+            {user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
+          </Heading>
 
-            <P color={"fg.muted"}>
-              {"Ringkasan aktivitas, jadwal, dan kebutuhan mandiri Anda."}
-            </P>
-          </VStack>
-
-          <NavLink to={"/hr"} asChild={true}>
-            <Button variant={"subtle"} colorPalette={"neutral"}>
-              <AppIcon icon={ArrowsLeftRightIcon} />
-              {"Switch ke HR Admin"}
-            </Button>
-          </NavLink>
-        </HStack>
+          <P color={"fg.muted"}>
+            {"Ringkasan aktivitas, jadwal, dan kebutuhan mandiri Anda."}
+          </P>
+        </VStack>
 
         <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} w={"full"}>
           {ESS_QUICK_ITEMS.map((item) => (
