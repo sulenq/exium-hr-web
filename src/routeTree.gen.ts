@@ -26,6 +26,11 @@ import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback
 import { Route as EssRequestsLeaveRouteImport } from './routes/ess/requests/leave'
 import { Route as EssRequestsOvertimeRouteImport } from './routes/ess/requests/overtime'
 import { Route as EssRequestsShiftSwapRouteImport } from './routes/ess/requests/shift-swap'
+import { Route as HrEmployeesIndexRouteImport } from './routes/hr/employees/index'
+import { Route as HrEmployeesChangeRequestsRouteImport } from './routes/hr/employees/change-requests'
+import { Route as HrEmployeesChangesRouteImport } from './routes/hr/employees/changes'
+import { Route as HrEmployeesDocumentsRouteImport } from './routes/hr/employees/documents'
+import { Route as HrEmployeesTransfersRouteImport } from './routes/hr/employees/transfers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -112,6 +117,32 @@ const EssRequestsShiftSwapRoute = EssRequestsShiftSwapRouteImport.update({
   path: '/ess/requests/shift-swap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrEmployeesIndexRoute = HrEmployeesIndexRouteImport.update({
+  id: '/hr/employees/',
+  path: '/hr/employees/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrEmployeesChangeRequestsRoute =
+  HrEmployeesChangeRequestsRouteImport.update({
+    id: '/hr/employees/change-requests',
+    path: '/hr/employees/change-requests',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HrEmployeesChangesRoute = HrEmployeesChangesRouteImport.update({
+  id: '/hr/employees/changes',
+  path: '/hr/employees/changes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrEmployeesDocumentsRoute = HrEmployeesDocumentsRouteImport.update({
+  id: '/hr/employees/documents',
+  path: '/hr/employees/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrEmployeesTransfersRoute = HrEmployeesTransfersRouteImport.update({
+  id: '/hr/employees/transfers',
+  path: '/hr/employees/transfers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -131,6 +162,11 @@ export interface FileRoutesByFullPath {
   '/ess/requests/leave': typeof EssRequestsLeaveRoute
   '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
+  '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
+  '/hr/employees/changes': typeof HrEmployeesChangesRoute
+  '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
+  '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
+  '/hr/employees/': typeof HrEmployeesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -150,6 +186,11 @@ export interface FileRoutesByTo {
   '/ess/requests/leave': typeof EssRequestsLeaveRoute
   '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
+  '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
+  '/hr/employees/changes': typeof HrEmployeesChangesRoute
+  '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
+  '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
+  '/hr/employees': typeof HrEmployeesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -170,6 +211,11 @@ export interface FileRoutesById {
   '/ess/requests/leave': typeof EssRequestsLeaveRoute
   '/ess/requests/overtime': typeof EssRequestsOvertimeRoute
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
+  '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
+  '/hr/employees/changes': typeof HrEmployeesChangesRoute
+  '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
+  '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
+  '/hr/employees/': typeof HrEmployeesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -191,6 +237,11 @@ export interface FileRouteTypes {
     | '/ess/requests/leave'
     | '/ess/requests/overtime'
     | '/ess/requests/shift-swap'
+    | '/hr/employees/change-requests'
+    | '/hr/employees/changes'
+    | '/hr/employees/documents'
+    | '/hr/employees/transfers'
+    | '/hr/employees/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -210,6 +261,11 @@ export interface FileRouteTypes {
     | '/ess/requests/leave'
     | '/ess/requests/overtime'
     | '/ess/requests/shift-swap'
+    | '/hr/employees/change-requests'
+    | '/hr/employees/changes'
+    | '/hr/employees/documents'
+    | '/hr/employees/transfers'
+    | '/hr/employees'
   id:
     | '__root__'
     | '/'
@@ -229,6 +285,11 @@ export interface FileRouteTypes {
     | '/ess/requests/leave'
     | '/ess/requests/overtime'
     | '/ess/requests/shift-swap'
+    | '/hr/employees/change-requests'
+    | '/hr/employees/changes'
+    | '/hr/employees/documents'
+    | '/hr/employees/transfers'
+    | '/hr/employees/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -249,6 +310,11 @@ export interface RootRouteChildren {
   EssRequestsLeaveRoute: typeof EssRequestsLeaveRoute
   EssRequestsOvertimeRoute: typeof EssRequestsOvertimeRoute
   EssRequestsShiftSwapRoute: typeof EssRequestsShiftSwapRoute
+  HrEmployeesChangeRequestsRoute: typeof HrEmployeesChangeRequestsRoute
+  HrEmployeesChangesRoute: typeof HrEmployeesChangesRoute
+  HrEmployeesDocumentsRoute: typeof HrEmployeesDocumentsRoute
+  HrEmployeesTransfersRoute: typeof HrEmployeesTransfersRoute
+  HrEmployeesIndexRoute: typeof HrEmployeesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -372,6 +438,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssRequestsShiftSwapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/employees/': {
+      id: '/hr/employees/'
+      path: '/hr/employees'
+      fullPath: '/hr/employees/'
+      preLoaderRoute: typeof HrEmployeesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/employees/change-requests': {
+      id: '/hr/employees/change-requests'
+      path: '/hr/employees/change-requests'
+      fullPath: '/hr/employees/change-requests'
+      preLoaderRoute: typeof HrEmployeesChangeRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/employees/changes': {
+      id: '/hr/employees/changes'
+      path: '/hr/employees/changes'
+      fullPath: '/hr/employees/changes'
+      preLoaderRoute: typeof HrEmployeesChangesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/employees/documents': {
+      id: '/hr/employees/documents'
+      path: '/hr/employees/documents'
+      fullPath: '/hr/employees/documents'
+      preLoaderRoute: typeof HrEmployeesDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/employees/transfers': {
+      id: '/hr/employees/transfers'
+      path: '/hr/employees/transfers'
+      fullPath: '/hr/employees/transfers'
+      preLoaderRoute: typeof HrEmployeesTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -393,6 +494,11 @@ const rootRouteChildren: RootRouteChildren = {
   EssRequestsLeaveRoute: EssRequestsLeaveRoute,
   EssRequestsOvertimeRoute: EssRequestsOvertimeRoute,
   EssRequestsShiftSwapRoute: EssRequestsShiftSwapRoute,
+  HrEmployeesChangeRequestsRoute: HrEmployeesChangeRequestsRoute,
+  HrEmployeesChangesRoute: HrEmployeesChangesRoute,
+  HrEmployeesDocumentsRoute: HrEmployeesDocumentsRoute,
+  HrEmployeesTransfersRoute: HrEmployeesTransfersRoute,
+  HrEmployeesIndexRoute: HrEmployeesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
