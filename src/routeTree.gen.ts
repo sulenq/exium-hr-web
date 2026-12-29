@@ -17,6 +17,7 @@ import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
 import { Route as EssIndexRouteImport } from './routes/ess/index'
 import { Route as EssAttendanceRouteImport } from './routes/ess/attendance'
 import { Route as EssDocumentsRouteImport } from './routes/ess/documents'
+import { Route as EssNotificationsRouteImport } from './routes/ess/notifications'
 import { Route as EssPayslipsRouteImport } from './routes/ess/payslips'
 import { Route as EssSchedulesRouteImport } from './routes/ess/schedules'
 import { Route as HrIndexRouteImport } from './routes/hr/index'
@@ -65,6 +66,11 @@ const EssDocumentsRoute = EssDocumentsRouteImport.update({
   path: '/ess/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssNotificationsRoute = EssNotificationsRouteImport.update({
+  id: '/ess/notifications',
+  path: '/ess/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EssPayslipsRoute = EssPayslipsRouteImport.update({
   id: '/ess/payslips',
   path: '/ess/payslips',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/attendance': typeof EssAttendanceRoute
   '/ess/documents': typeof EssDocumentsRoute
+  '/ess/notifications': typeof EssNotificationsRoute
   '/ess/payslips': typeof EssPayslipsRoute
   '/ess/schedules': typeof EssSchedulesRoute
   '/ess/': typeof EssIndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/attendance': typeof EssAttendanceRoute
   '/ess/documents': typeof EssDocumentsRoute
+  '/ess/notifications': typeof EssNotificationsRoute
   '/ess/payslips': typeof EssPayslipsRoute
   '/ess/schedules': typeof EssSchedulesRoute
   '/ess': typeof EssIndexRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/attendance': typeof EssAttendanceRoute
   '/ess/documents': typeof EssDocumentsRoute
+  '/ess/notifications': typeof EssNotificationsRoute
   '/ess/payslips': typeof EssPayslipsRoute
   '/ess/schedules': typeof EssSchedulesRoute
   '/ess/': typeof EssIndexRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/design-system/ui'
     | '/ess/attendance'
     | '/ess/documents'
+    | '/ess/notifications'
     | '/ess/payslips'
     | '/ess/schedules'
     | '/ess/'
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/design-system/ui'
     | '/ess/attendance'
     | '/ess/documents'
+    | '/ess/notifications'
     | '/ess/payslips'
     | '/ess/schedules'
     | '/ess'
@@ -197,6 +208,7 @@ export interface FileRouteTypes {
     | '/design-system/ui'
     | '/ess/attendance'
     | '/ess/documents'
+    | '/ess/notifications'
     | '/ess/payslips'
     | '/ess/schedules'
     | '/ess/'
@@ -215,6 +227,7 @@ export interface RootRouteChildren {
   DesignSystemUiRoute: typeof DesignSystemUiRoute
   EssAttendanceRoute: typeof EssAttendanceRoute
   EssDocumentsRoute: typeof EssDocumentsRoute
+  EssNotificationsRoute: typeof EssNotificationsRoute
   EssPayslipsRoute: typeof EssPayslipsRoute
   EssSchedulesRoute: typeof EssSchedulesRoute
   EssIndexRoute: typeof EssIndexRoute
@@ -283,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssDocumentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ess/notifications': {
+      id: '/ess/notifications'
+      path: '/ess/notifications'
+      fullPath: '/ess/notifications'
+      preLoaderRoute: typeof EssNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ess/payslips': {
       id: '/ess/payslips'
       path: '/ess/payslips'
@@ -343,6 +363,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesignSystemUiRoute: DesignSystemUiRoute,
   EssAttendanceRoute: EssAttendanceRoute,
   EssDocumentsRoute: EssDocumentsRoute,
+  EssNotificationsRoute: EssNotificationsRoute,
   EssPayslipsRoute: EssPayslipsRoute,
   EssSchedulesRoute: EssSchedulesRoute,
   EssIndexRoute: EssIndexRoute,
