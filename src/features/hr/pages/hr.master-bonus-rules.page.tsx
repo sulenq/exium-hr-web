@@ -108,20 +108,20 @@ export function HrMasterBonusRulesPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"Aturan Bonus & Insentif"}
+        title={"Kebijakan Insentif"}
         description={
-          "Kelola formula bonus otomatis (mis. bonus presensi on-time Rp 200.000) yang dievaluasi saat run payroll."
+          "Kelola aturan insentif otomatis berbasis presensi, shift, atau KPI (mis. insentif on-time Rp 200.000) yang dievaluasi saat run payroll."
         }
         actions={
           <Button
             primary={true}
             variant={"ghost"}
             onClick={() => {
-              toast.info("Tambah aturan bonus baru — demo");
+              toast.info("Tambah kebijakan insentif baru — demo");
             }}
           >
             <AppIcon icon={PlusIcon} />
-            {"Tambah Aturan"}
+            {"Tambah Kebijakan"}
           </Button>
         }
       />

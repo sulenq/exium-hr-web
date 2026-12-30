@@ -19,11 +19,11 @@ import {
   getActiveNavKeyFromGroups,
   getNavKeyFromPathname,
 } from "@/design-system/components/navigation/utils/navs.utils";
+import { VNavs } from "@/design-system/components/navigation/v-navs/v-navs";
 import {
   ContextPanel,
   useContextPanel,
 } from "@/design-system/components/overlay/context-panel/context-panel";
-import { VNavs } from "@/design-system/components/navigation/v-navs/v-navs";
 import type {
   CommonAppShellProps,
   CommonAppShellSidebarConfig,
@@ -42,22 +42,20 @@ import type { SearchIndex } from "@/design-system/types/search.type";
 import { UserProfileMenuTrigger } from "@/features/auth/components/ui/user-profile-menu";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import type { UserProfileSwitchAppConfig } from "@/features/auth/types/user-profile-menu.type";
-import { SettingsTrigger } from "@/features/settings/components/settings";
 import { APP_NAV_GROUPS_LIST } from "@/shared/constants/app.nav-groups";
 import { APP_NAVS_SSOT } from "@/shared/constants/app.navs";
 import { t } from "@/shared/libs/i18n";
 import type { NavGroup, NavItem, NavNode } from "@/shared/types/nav.type";
 import { recordRecentNav } from "@/shared/utils/navigation/recent-nav.utils";
+import { resolveColorToken, tintLight } from "@/shared/utils/style/color";
 import { getUserSession } from "@/shared/utils/user/user-session.utils";
 import {
   CaretDoubleLeftIcon,
   CaretDoubleRightIcon,
-  GearFineIcon,
   MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
 import { Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
-import { resolveColorToken, tintLight } from "@/shared/utils/style/color";
 
 const SIDEBAR_KEY = "common-app2";
 const DEFAULT_SIDEBAR_EXPANDED = false;
@@ -442,7 +440,7 @@ const AppSidebarFooter = (props: {
       <VStack gap={1} w={"full"}>
         {sidebarFooterExtra?.(Boolean(isExpanded))}
 
-        <SettingsTrigger modalKey={"settings"}>
+        {/* <SettingsTrigger modalKey={"settings"}>
           <NavButton
             w={isExpanded ? "full" : undefined}
             h={"40px"}
@@ -456,7 +454,7 @@ const AppSidebarFooter = (props: {
 
             {isExpanded && t["common.settings"]()}
           </NavButton>
-        </SettingsTrigger>
+        </SettingsTrigger> */}
 
         <UserProfileMenuTrigger switchApp={switchApp}>
           <NavButton

@@ -27,10 +27,10 @@ flowchart LR
   MASTER --> ORG1["Organisasi: Cabang & Lokasi, Divisi/Unit, Jabatan & Grade"]
   MASTER --> ORG2["Kepegawaian & Akses: Status, Pendidikan, Role, Approval"]
   MASTER --> ORG3["Kebijakan Waktu: Shift, Non-Shift, Libur, Tipe Cuti, Lembur"]
-  MASTER --> ORG4["Penggajian & Pajak: PTKP, Jadwal Payroll, Tabel Referensi"]
+  MASTER --> ORG4["Penggajian & Pajak: PTKP, Jadwal Payroll, Tabel Referensi, Kebijakan Insentif"]
   CORE --> EMP["Employee (Direktori, Mutasi, Dokumen)"]
   CORE --> ATT["Waktu & Kehadiran (Presensi, Jadwal, Cuti, Lembur)"]
-  CORE --> PAY["Payroll & Formula Engine (Run Payroll, THR, Skema, Potongan)"]
+  CORE --> PAY["Payroll & Formula Engine (Run Payroll, Pencairan THR & Bonus, Skema, Potongan)"]
   CORE --> RPT["Laporan (Kehadiran, Cuti/Lembur, Payroll/Pajak)"]
   CORE --> ESS["ESS Shell (/ess/* — Portal Karyawan Mobile-First)"]
   CORE --> SET["Settings (Khusus App & Akun)"]
@@ -77,6 +77,7 @@ flowchart LR
   - 1 sesi auth yang sama; user dengan akses HR Admin dapat switch antar `/hr` dan `/ess` tanpa login ulang.
 - **Konvensi Data Layer (WAJIB):** setiap fitur wajib memisahkan file **`.api`** (HTTP endpoint & raw response) dan **`.service`** (query/mutation, mapping, cache invalidation, fallback) — dilarang digabung dalam 1 file.
 - **Pemisahan `Master Data` vs `Settings`:** `Master Data` adalah group tersendiri di sidebar utama `HR_NAV_GROUPS`; `Settings` khusus pengaturan aplikasi & akun (`Profil`, `Sesi Aktif`, `Privasi`, `Notifikasi`, `Tampilan`, `Bahasa`, `Regional & Format`, `Integrasi`, `Lanjutan`, `Dukungan`, `Tentang`).
+- **Spesifikasi Detail Per Menu:** Lihat [menu-spec.md](./menu-spec.md) untuk daftar lengkap seluruh menu HR Admin & ESS beserta route, permission, konten, dan action masing-masing.
 
 ### 4.2 Aturan Ketergantungan
 

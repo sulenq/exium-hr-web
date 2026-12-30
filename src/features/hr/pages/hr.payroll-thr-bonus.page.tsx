@@ -54,8 +54,10 @@ export function HrPayrollThrBonusPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"THR & Bonus"}
-        description={"Kelola perhitungan THR keagamaan dan bonus karyawan."}
+        title={"Pencairan THR & Bonus"}
+        description={
+          "Kelola batch pencairan THR keagamaan (parameter cut-off dan prorata masa kerja) serta pembayaran bonus karyawan."
+        }
         actions={
           <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />

@@ -204,7 +204,7 @@ export const HR_NAVS = {
   },
   hr_thr_bonus: {
     icon: GiftIcon,
-    title: "THR & Bonus",
+    title: "Pencairan THR & Bonus",
     pathname: "/hr/payroll/thr-bonus",
     permission: "hr.payroll.thr.view",
   },
@@ -444,7 +444,7 @@ export const HR_NAVS = {
   },
   hr_master_bonus_rules: {
     icon: SparkleIcon,
-    title: "Aturan Bonus & Insentif",
+    title: "Kebijakan Insentif",
     pathname: "/hr/master/bonus-rules",
     permission: "hr.master.payroll.view",
   },
