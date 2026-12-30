@@ -10,6 +10,16 @@ export const isDummyDataEnabled = (): boolean => {
 };
 
 /**
+ * Checks whether auth guard (401/403 session redirect & route protection) is enabled
+ * via VITE_ENABLE_AUTH_GUARD. Defaults to true when unset.
+ */
+export const isAuthGuardEnabled = (): boolean => {
+  const envVal = import.meta.env.VITE_ENABLE_AUTH_GUARD;
+  if (envVal === undefined || envVal === "") return true;
+  return envVal === "true" || envVal === true;
+};
+
+/**
  * Checks whether dev mode is enabled via environment variable VITE_ENABLE_DEV_MODE or VITE_DEV_MODE.
  * When true, renders development purpose features (e.g. dev login with credentials on Mitra portal).
  */

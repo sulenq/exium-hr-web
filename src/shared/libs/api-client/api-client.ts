@@ -3,6 +3,7 @@
 import { toast } from "@/design-system/components/toast";
 import { ApiError } from "@/shared/libs/api-client/api-error";
 import { t } from "@/shared/libs/i18n";
+import { isAuthGuardEnabled } from "@/shared/utils/env/env.utils";
 
 import type { RequestOptions } from "@/shared/types/api-client.type";
 
@@ -88,7 +89,7 @@ export const apiClient = {
           (!isAuthLoginEndpoint &&
             (response.status === 401 || response.status === 403));
 
-        if (isAuthExpired) {
+        if (isAuthExpired && isAuthGuardEnabled()) {
           if (typeof window !== "undefined") {
             const currentPath =
               window.location.pathname.replace(/\/$/, "") || "/";
