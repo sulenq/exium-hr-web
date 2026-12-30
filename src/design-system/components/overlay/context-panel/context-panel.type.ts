@@ -22,6 +22,7 @@ export type ContextPanelStateValue = {
   isOpen: boolean;
   canGoBack: boolean;
   content: ReactNode | null;
+  stack: ContextPanelStackEntry[];
   maxW: string;
   variant: ContextPanelVariant;
 };

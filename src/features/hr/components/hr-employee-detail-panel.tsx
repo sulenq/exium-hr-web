@@ -14,6 +14,7 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
+import { HrEmployeeProfileView } from "@/features/hr/components/hr-employee-profile-view";
 import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
 import type {
   HrEmployeeDetailPanelProps,
@@ -159,6 +160,10 @@ export const HrEmployeeDetailPanel = (props: HrEmployeeDetailPanelProps) => {
                   transition={"background-color 120ms ease"}
                   _hover={{ bg: "bg.subtle" }}
                   onClick={() => {
+                    if (menu.key === "profile") {
+                      push(<HrEmployeeProfileView employee={employee} />);
+                      return;
+                    }
                     push(
                       <HrEmployeeSubmenuView employee={employee} menu={menu} />,
                     );

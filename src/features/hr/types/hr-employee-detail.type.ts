@@ -1,5 +1,6 @@
 // src/features/hr/types/hr-employee-detail.type.ts
 
+import type { DetailSectionField } from "@/features/shared/types/detail-section-card.type";
 import type { Icon } from "@phosphor-icons/react";
 
 export type HrEmployeeDetailPageProps = {
@@ -32,4 +33,27 @@ export type HrEmployeeDetailPanelProps = {
 export type HrEmployeeSubmenuViewProps = {
   employee: HrEmployeeSummary;
   menu: HrEmployeeSubmenuItem;
+};
+
+export type HrEmployeeProfileField = DetailSectionField;
+
+export type HrEmployeeProfileSection = {
+  key: string;
+  title: string;
+  icon: Icon;
+  fields: readonly HrEmployeeProfileField[];
+};
+
+export type HrEmployeeProfileData = {
+  personal: readonly HrEmployeeProfileField[];
+  identity: readonly HrEmployeeProfileField[];
+  contact: readonly HrEmployeeProfileField[];
+  address: readonly HrEmployeeProfileField[];
+  bank: readonly HrEmployeeProfileField[];
+  educationAndPhysical: readonly HrEmployeeProfileField[];
+  metadata: readonly HrEmployeeProfileField[];
+};
+
+export type HrEmployeeProfileViewProps = {
+  employee: HrEmployeeSummary;
 };

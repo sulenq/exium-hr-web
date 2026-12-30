@@ -32,9 +32,9 @@ export const EssAnnouncementsCard = () => {
         pr={2}
       >
         <HStack gap={2} align={"center"}>
-          <AppIcon icon={MegaphoneIcon} color={"fg.muted"} />
+          <AppIcon icon={MegaphoneIcon} />
 
-          <P fontWeight={"semibold"}>{"Pengumuman"}</P>
+          <P fontWeight={"medium"}>{"Pengumuman"}</P>
         </HStack>
 
         <Button

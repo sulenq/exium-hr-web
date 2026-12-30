@@ -358,10 +358,11 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
       isOpen,
       canGoBack,
       content: activeEntry?.content ?? null,
+      stack,
       maxW: resolvedMaxW,
       variant: resolvedVariant,
     }),
-    [isOpen, canGoBack, activeEntry, resolvedMaxW, resolvedVariant],
+    [isOpen, canGoBack, activeEntry, stack, resolvedMaxW, resolvedVariant],
   );
 
   const actionsValue = useMemo<ContextPanelActionsValue>(
@@ -411,13 +412,43 @@ const ContextPanelContent = forwardRef<
   const { "aria-label": ariaLabel = "Context panel", ...restProps } = props;
 
   // Contexts
-  const { isOpen, content, maxW, variant } = useContextPanelState();
+  const { isOpen, stack, maxW, variant } = useContextPanelState();
 
   // Hooks
   const isSmallViewport = useIsSmallViewport();
 
   // Derived Values
   const isOverlay = variant === "overlay";
+  const lastIdx = stack.length - 1;
+
+  // Keep every stack entry mounted with visibility toggling so scrollTop and
+  // local state survive push/back navigation without display:none resets.
+  const stackNode = (
+    <Box pos={"relative"} flex={1} minH={0} w={"full"} overflow={"hidden"}>
+      {stack.map((entry, idx) => {
+        const isActive = idx === lastIdx;
+        return (
+          <Box
+            key={entry.id}
+            pos={"absolute"}
+            inset={0}
+            display={"flex"}
+            flexDir={"column"}
+            minH={0}
+            w={"full"}
+            h={"full"}
+            overflow={"hidden"}
+            visibility={isActive ? "visible" : "hidden"}
+            pointerEvents={isActive ? "auto" : "none"}
+            aria-hidden={!isActive || undefined}
+            inert={!isActive || undefined}
+          >
+            {entry.content}
+          </Box>
+        );
+      })}
+    </Box>
+  );
 
   if (isSmallViewport) {
     return (
@@ -447,7 +478,7 @@ const ContextPanelContent = forwardRef<
         }
         {...restProps}
       >
-        {content}
+        {stackNode}
       </Box>
     );
   }
@@ -478,7 +509,7 @@ const ContextPanelContent = forwardRef<
         transition={"transform 180ms, opacity 180ms"}
         {...restProps}
       >
-        {content}
+        {stackNode}
       </Box>
     );
   }
@@ -507,7 +538,7 @@ const ContextPanelContent = forwardRef<
         display={"flex"}
         flexDir={"column"}
       >
-        {content}
+        {stackNode}
       </Box>
     </Box>
   );

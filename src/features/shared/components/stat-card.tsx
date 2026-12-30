@@ -33,7 +33,7 @@ export const StatCard = (props: StatCardProps) => {
     <VStack
       justify={"space-between"}
       gap={3}
-      p={5}
+      p={4}
       rounded={radii.container}
       bg={"bg.body"}
       w={"full"}
@@ -59,7 +59,7 @@ export const StatCard = (props: StatCardProps) => {
         )}
       </HStack>
 
-      <VStack gap={1} w={"full"}>
+      <VStack gap={1} w={"full"} mt={"auto"}>
         <Heading
           size={"2xl"}
           fontSize={"2xl"}
