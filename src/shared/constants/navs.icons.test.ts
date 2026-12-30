@@ -24,3 +24,4 @@ describe("Navigation icon uniqueness", () => {
     expect(findDuplicateIcons(HR_NAVS)).toEqual([]);
   });
 });
+
