@@ -12,7 +12,7 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { useThemeColorPalette } from "@/design-system/stores/theme-store";
-import { tintDark, tintLight } from "@/shared/utils/style/color";
+import { tintLight } from "@/shared/utils/style/color";
 import { useRef, useState } from "react";
 
 export const AnimatedBlobBackground = (props: AnimatedBlobBackgroundProps) => {
@@ -125,8 +125,8 @@ export const AnimatedGlassPillarsBackground = (
       {Array.from({ length: pillarCount }, (_, i) => {
         const pillarX = pillarCount > 1 ? i / (pillarCount - 1) : 0.5;
         const distance = Math.abs(pillarX - activeCursorX);
-        const lightTintPercent = Math.round(distance * 35);
-        const darkTintPercent = Math.round(distance * 25);
+        const lightTintPercent = Math.round(distance * 55);
+        const darkTintPercent = Math.round(distance * 30);
         const solidColor = `var(--chakra-colors-${colorPalette}-solid)`;
 
         return (
@@ -134,7 +134,7 @@ export const AnimatedGlassPillarsBackground = (
             key={i}
             flex={1}
             h={"full"}
-            bg={tintDark(solidColor, lightTintPercent)}
+            bg={tintLight(solidColor, lightTintPercent)}
             _dark={{
               bg: tintLight(solidColor, darkTintPercent),
               // borderColor: "whiteAlpha.100",
