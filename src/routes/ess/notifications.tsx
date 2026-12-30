@@ -7,11 +7,11 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { BellIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const NOTIFICATION_ITEMS = [
@@ -49,13 +49,12 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Notifikasi"}</Heading>
-
-          <P color={"fg.muted"}>
-            {"Pembaruan terkait presensi, jadwal, pengajuan, dan penggajian."}
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Notifikasi"}
+          description={
+            "Pembaruan terkait presensi, jadwal, pengajuan, dan penggajian."
+          }
+        />
 
         <VStack
           rounded={radii.container}

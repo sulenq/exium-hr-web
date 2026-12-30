@@ -16,6 +16,7 @@ import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PlusIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const OVERTIME_SUMMARY = [
@@ -123,13 +124,10 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Lembur"}</Heading>
-
-            <P color={"fg.muted"}>
-              {"Ajukan jam lembur dan pantau riwayat persetujuannya."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Lembur"}
+            description={"Ajukan jam lembur dan pantau riwayat persetujuannya."}
+          />
 
           <Button primary={true}>
             <AppIcon icon={PlusIcon} />

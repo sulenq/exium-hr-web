@@ -10,6 +10,7 @@ import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const STATS = [
@@ -109,12 +110,10 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Presensi"}</Heading>
-          <P color={"fg.muted"}>
-            {"Ringkasan kehadiran harian seluruh karyawan."}
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Presensi"}
+          description={"Ringkasan kehadiran harian seluruh karyawan."}
+        />
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
           {STATS.map((s) => (
             <VStack

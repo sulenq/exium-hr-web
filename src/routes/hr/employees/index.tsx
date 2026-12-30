@@ -22,6 +22,7 @@ import {
 } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 
@@ -182,13 +183,12 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Direktori Karyawan"}</Heading>
-
-            <P color={"fg.muted"}>
-              {"Kelola data induk, jabatan, divisi, dan status kepegawaian."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Direktori Karyawan"}
+            description={
+              "Kelola data induk, jabatan, divisi, dan status kepegawaian."
+            }
+          />
 
           <Button primary={true}>
             <AppIcon icon={PlusIcon} />

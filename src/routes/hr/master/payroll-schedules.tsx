@@ -9,11 +9,11 @@ import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PlusIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
@@ -59,12 +59,12 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Jadwal Penggajian"}</Heading>
-            <P color={"fg.muted"}>
-              {"Atur tanggal cut-off presensi dan jadwal pembayaran gaji."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Jadwal Penggajian"}
+            description={
+              "Atur tanggal cut-off presensi dan jadwal pembayaran gaji."
+            }
+          />
           <Button primary={true}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Jadwal"}

@@ -7,11 +7,11 @@ import type { DataViewItemActionsGenerator } from "@/design-system/components/da
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const CHANGE_REQUESTS = [
@@ -120,13 +120,10 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Permintaan Ubah Data"}</Heading>
-
-          <P color={"fg.muted"}>
-            {"Tinjau pengajuan perubahan data pribadi dari karyawan."}
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Permintaan Ubah Data"}
+          description={"Tinjau pengajuan perubahan data pribadi dari karyawan."}
+        />
 
         <VStack
           rounded={radii.container}

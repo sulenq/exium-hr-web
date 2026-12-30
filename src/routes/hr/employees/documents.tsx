@@ -12,11 +12,11 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { DownloadSimpleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const DOCUMENT_RECORDS = [
@@ -106,13 +106,12 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Dokumen & Kontrak"}</Heading>
-
-            <P color={"fg.muted"}>
-              {"Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Dokumen & Kontrak"}
+            description={
+              "Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."
+            }
+          />
 
           <Button primary={true}>
             <AppIcon icon={UploadSimpleIcon} />

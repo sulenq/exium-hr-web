@@ -7,11 +7,11 @@ import type { DataViewItemActionsGenerator } from "@/design-system/components/da
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const DOCUMENT_ITEMS = [
@@ -118,15 +118,12 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Dokumen"}</Heading>
-
-          <P color={"fg.muted"}>
-            {
-              "Akses kontrak kerja, surat keterangan, dan sertifikat pribadi Anda."
-            }
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Dokumen"}
+          description={
+            "Akses kontrak kerja, surat keterangan, dan sertifikat pribadi Anda."
+          }
+        />
 
         <VStack
           rounded={radii.container}

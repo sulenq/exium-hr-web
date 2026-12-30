@@ -16,6 +16,7 @@ import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PlusIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const LEAVE_QUOTAS = [
@@ -117,13 +118,12 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Cuti & Izin"}</Heading>
-
-            <P color={"fg.muted"}>
-              {"Ajukan cuti atau izin dan pantau status persetujuannya."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Cuti & Izin"}
+            description={
+              "Ajukan cuti atau izin dan pantau status persetujuannya."
+            }
+          />
 
           <Button primary={true}>
             <AppIcon icon={PlusIcon} />

@@ -11,11 +11,11 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
@@ -102,12 +102,10 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Laporan Penggajian & Pajak"}</Heading>
-            <P color={"fg.muted"}>
-              {"Ringkasan payroll, iuran BPJS, dan potongan PPh 21."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Laporan Penggajian & Pajak"}
+            description={"Ringkasan payroll, iuran BPJS, dan potongan PPh 21."}
+          />
           <Button variant={"outline"}>
             <AppIcon icon={DownloadSimpleIcon} />
             {"Ekspor PDF"}

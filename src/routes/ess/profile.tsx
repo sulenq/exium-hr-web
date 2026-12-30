@@ -18,6 +18,7 @@ import {
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { UserIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const PROFILE_FIELDS = [
@@ -48,13 +49,10 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Profil Saya"}</Heading>
-
-          <P color={"fg.muted"}>
-            {"Informasi akun dan data kepegawaian Anda."}
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Profil Saya"}
+          description={"Informasi akun dan data kepegawaian Anda."}
+        />
 
         <VStack
           gap={5}

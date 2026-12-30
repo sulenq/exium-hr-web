@@ -3,7 +3,6 @@
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
@@ -12,6 +11,7 @@ import {
   FileTextIcon,
   FingerprintIcon,
 } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const REPORTS = [
@@ -41,12 +41,12 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Laporan"}</Heading>
-          <P color={"fg.muted"}>
-            {"Pusat laporan operasional HR, kehadiran, dan penggajian."}
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Laporan"}
+          description={
+            "Pusat laporan operasional HR, kehadiran, dan penggajian."
+          }
+        />
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
           {REPORTS.map((r) => (
             <VStack

@@ -10,11 +10,11 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PlusIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
@@ -107,12 +107,12 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Komponen Gaji"}</Heading>
-            <P color={"fg.muted"}>
-              {"Atur komponen pendapatan, potongan, dan formula perhitungan."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Komponen Gaji"}
+            description={
+              "Atur komponen pendapatan, potongan, dan formula perhitungan."
+            }
+          />
           <Button primary={true}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Komponen"}

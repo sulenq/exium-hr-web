@@ -3,7 +3,6 @@
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
@@ -14,6 +13,7 @@ import {
   NotebookIcon,
   ReceiptIcon,
 } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ESS_QUICK_ITEMS = [
@@ -53,15 +53,12 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>
-            {user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
-          </Heading>
-
-          <P color={"fg.muted"}>
-            {"Ringkasan aktivitas, jadwal, dan kebutuhan mandiri Anda."}
-          </P>
-        </VStack>
+        <PageTitle
+          title={user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
+          description={
+            "Ringkasan aktivitas, jadwal, dan kebutuhan mandiri Anda."
+          }
+        />
 
         <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} w={"full"}>
           {ESS_QUICK_ITEMS.map((item) => (

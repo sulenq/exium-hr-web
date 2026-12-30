@@ -23,6 +23,7 @@ import {
   SignInIcon,
   SignOutIcon,
 } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -177,15 +178,12 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <VStack gap={1}>
-          <Heading size={"xl"}>{"Presensi"}</Heading>
-
-          <P color={"fg.muted"}>
-            {
-              "Catat kehadiran masuk dan pulang serta pantau riwayat presensi Anda."
-            }
-          </P>
-        </VStack>
+        <PageTitle
+          title={"Presensi"}
+          description={
+            "Catat kehadiran masuk dan pulang serta pantau riwayat presensi Anda."
+          }
+        />
 
         <VStack
           gap={4}

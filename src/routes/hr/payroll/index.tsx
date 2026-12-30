@@ -16,6 +16,7 @@ import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PlayIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 
 const STATS = [
@@ -117,12 +118,10 @@ function RouteComponent() {
           flexWrap={"wrap"}
           gap={3}
         >
-          <VStack gap={1}>
-            <Heading size={"xl"}>{"Proses Payroll"}</Heading>
-            <P color={"fg.muted"}>
-              {"Ringkasan perhitungan dan pembayaran gaji bulanan."}
-            </P>
-          </VStack>
+          <PageTitle
+            title={"Proses Payroll"}
+            description={"Ringkasan perhitungan dan pembayaran gaji bulanan."}
+          />
           <Button primary={true}>
             <AppIcon icon={PlayIcon} />
             {"Jalankan Payroll"}
