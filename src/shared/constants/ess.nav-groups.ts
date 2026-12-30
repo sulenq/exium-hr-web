@@ -3,12 +3,16 @@
 import type { EssNavKey } from "@/shared/types/ess-navs.type";
 import type { NavGroup } from "@/shared/types/nav.type";
 
+/**
+ * Core ESS navigation (6 items) tailored for mobile Snackbar & clean desktop rail.
+ * Additional services (Patroli, Dokumen, BPJS & Pajak, Pengumuman, dll) live in the
+ * colored service grid on `/ess` (Beranda) and remain searchable via FocusSearch.
+ */
 export const ESS_NAV_GROUPS: NavGroup<EssNavKey>[] = [
   {
     items: [
       { key: "ess_home" },
       { key: "ess_attendance" },
-      { key: "ess_patrol" },
       { key: "ess_my_schedule" },
       {
         key: "ess_requests",
@@ -21,11 +25,7 @@ export const ESS_NAV_GROUPS: NavGroup<EssNavKey>[] = [
         ],
       },
       { key: "ess_payslips" },
-      { key: "ess_tax_documents" },
-      { key: "ess_documents" },
-      { key: "ess_announcements" },
       { key: "ess_notifications" },
-      { key: "ess_profile" },
     ],
   },
 ];

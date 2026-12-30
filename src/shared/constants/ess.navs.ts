@@ -8,6 +8,7 @@ import {
   CalendarCheckIcon,
   CalendarDotsIcon,
   ClockCountdownIcon,
+  FileTextIcon,
   FilesIcon,
   FingerprintIcon,
   HouseIcon,
@@ -91,7 +92,7 @@ export const ESS_NAVS = {
     pathname: "/ess/patrol",
   },
   ess_tax_documents: {
-    icon: FilesIcon,
+    icon: FileTextIcon,
     title: "BPJS & Pajak",
     pathname: "/ess/tax-documents",
   },
