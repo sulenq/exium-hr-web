@@ -7,7 +7,8 @@ function resolveColorToken(color: string): string {
     trimmed.startsWith("var(") ||
     trimmed.startsWith("rgb") ||
     trimmed.startsWith("oklch") ||
-    trimmed.startsWith("hsl")
+    trimmed.startsWith("hsl") ||
+    trimmed.includes("colorPalette")
   ) {
     return trimmed;
   }
