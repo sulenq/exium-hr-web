@@ -98,7 +98,7 @@ function RouteComponent() {
   const radii = useThemeRadii();
   return (
     <HrAppShell showSwitchToEss={true}>
-      <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
+      <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
         <PageTitle
           title={"Pengajuan Cuti"}
           description={"Antrean persetujuan cuti dan izin karyawan."}

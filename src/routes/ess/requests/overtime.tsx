@@ -117,7 +117,7 @@ function RouteComponent() {
 
   return (
     <EssAppShell canAccessHr={true}>
-      <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
+      <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
         <HStack
           justify={"space-between"}
           align={"center"}

@@ -116,7 +116,7 @@ function RouteComponent() {
 
   return (
     <EssAppShell canAccessHr={true}>
-      <VStack gap={6} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
+      <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
         <PageTitle
           title={"Slip Gaji"}
           description={"Tinjau dan unduh riwayat slip gaji bulanan Anda."}
