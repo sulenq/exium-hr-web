@@ -519,12 +519,14 @@ const MobileBottomNav = (props: {
           h={"auto"}
           p={2}
           minW={"68px"}
+          maxW={"110px"}
           flexShrink={0}
         >
-          <VStack align={"center"} justify={"center"} gap={1} minW={"50px"}>
+          <VStack align={"center"} justify={"center"} gap={1} minW={0}>
             <Avatar
               name={displayName || "User"}
               size={"2xs"}
+              boxSize={5}
               colorPalette={colorPalette}
               flexShrink={0}
             />
