@@ -96,7 +96,6 @@ const UserProfileMenuContent = (props: {
 
       <VStack gap={1} p={2} w={"full"}>
         <Button
-          size={"sm"}
           w={"full"}
           px={2}
           clicky={false}
@@ -113,7 +112,6 @@ const UserProfileMenuContent = (props: {
 
         {switchApp && (
           <Button
-            size={"sm"}
             w={"full"}
             px={2}
             clicky={false}
@@ -130,13 +128,7 @@ const UserProfileMenuContent = (props: {
         )}
 
         <SettingsTrigger modalKey={settingsModalKey}>
-          <Button
-            size={"sm"}
-            w={"full"}
-            px={2}
-            clicky={false}
-            justifyContent={"start"}
-          >
+          <Button w={"full"} px={2} clicky={false} justifyContent={"start"}>
             <AppIcon icon={GearFineIcon} color={"fg.muted"} />
 
             {t["common.settings"]()}
@@ -148,7 +140,7 @@ const UserProfileMenuContent = (props: {
           <Button
             justifyContent={"space-between"}
             px={2}
-            size={"sm"}
+
             w={"full"}
             clicky={false}
           >
@@ -169,13 +161,7 @@ const UserProfileMenuContent = (props: {
           modalKey={resetPasswordModalKey}
           defaultEmail={user?.email}
         >
-          <Button
-            size={"sm"}
-            w={"full"}
-            px={2}
-            clicky={false}
-            justifyContent={"start"}
-          >
+          <Button w={"full"} px={2} clicky={false} justifyContent={"start"}>
             <AppIcon icon={LockIcon} color={"fg.muted"} />
             {"Reset Kata Sandi"}
           </Button>
@@ -185,7 +171,6 @@ const UserProfileMenuContent = (props: {
         <SignoutTrigger modalKey={signoutModalKey} onConfirm={onClose}>
           <Button
             colorPalette={"red"}
-            size={"sm"}
             w={"full"}
             px={2}
             clicky={false}

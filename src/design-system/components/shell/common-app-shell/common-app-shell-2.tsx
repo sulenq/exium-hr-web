@@ -80,6 +80,9 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
     ...restProps
   } = props;
 
+  // Stores
+  const showSnackbarLabels = useShowSnackbarLabels();
+
   // Hooks
   const isSmallViewport = useIsSmallViewport();
   const pathname = useLocation().pathname;
@@ -143,7 +146,7 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
           overflowY={"auto"}
           pb={
             isSmallViewport
-              ? "calc(env(safe-area-inset-bottom) + 62px)"
+              ? `calc(env(safe-area-inset-bottom) + ${showSnackbarLabels ? 72 : 60}px)`
               : undefined
           }
         >

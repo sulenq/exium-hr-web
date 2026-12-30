@@ -21,16 +21,13 @@ import { t } from "@/shared/libs/i18n";
 import { CaretLeftIcon } from "@phosphor-icons/react";
 
 export const SettingsSidebar = () => {
-  // Contexts
-  const { isSmallViewport } = useNavModalContext();
-
   return (
     <VStack
       className={"settings-menu"}
       h={"full"}
       overflow={"hidden"}
       minW={["full", null, "250px"]}
-      bg={isSmallViewport ? "bg.canvas" : "bg.body"}
+      bg={"bg.body"}
     >
       <SettingsSidebarHeader />
 
