@@ -61,8 +61,8 @@ export const StatCard = (props: StatCardProps) => {
 
       <VStack gap={1} w={"full"}>
         <Heading
-          size={"4xl"}
-          fontSize={"4xl"}
+          size={"2xl"}
+          fontSize={"2xl"}
           fontWeight={"medium"}
           letterSpacing={"tight"}
           fontVariantNumeric={"tabular-nums"}
