@@ -1,31 +1,50 @@
 // src/routes/hr/master/overtime-policies.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { ClockCountdownIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Lembur Hari Kerja",
-    subtitle: "Jam ke-1: 1.5x • Jam ke-2 dst: 2x upah/jam",
+    name: "Lembur Hari Kerja",
+    formula: "Jam ke-1: 1.5x • Jam ke-2 dst: 2x upah/jam",
   },
   {
     id: "2",
-    title: "Lembur Hari Libur",
-    subtitle: "Jam 1–7: 2x • Jam ke-8: 3x • Jam ke-9+: 4x",
+    name: "Lembur Hari Libur",
+    formula: "Jam 1–7: 2x • Jam ke-8: 3x • Jam ke-9+: 4x",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "name",
+    th: "Kebijakan",
+    accessor: "name",
+    sortable: true,
+    width: "200px",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "formula",
+    th: "Aturan Pengali",
+    accessor: "formula",
+    width: "minmax(260px, 1fr)",
+  },
+];
 
 export const Route = createFileRoute("/hr/master/overtime-policies")({
   component: RouteComponent,
@@ -60,38 +79,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ClockCountdownIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Daftar Kebijakan"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

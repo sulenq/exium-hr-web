@@ -1,40 +1,88 @@
 // src/routes/hr/master/lookup-tables.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { PlusIcon, TableIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Tabel PTKP Tahunan",
-    subtitle: "ptkp_table • 8 baris",
+    name: "Tabel PTKP Tahunan",
+    key: "ptkp_table",
+    rows: 8,
     mode: "Kunci Tunggal",
   },
   {
     id: "2",
-    title: "Tarif PPh 21 Progresif",
-    subtitle: "pph21_brackets • 5 baris",
+    name: "Tarif PPh 21 Progresif",
+    key: "pph21_brackets",
+    rows: 5,
     mode: "Range",
   },
   {
     id: "3",
-    title: "Tunjangan Masa Kerja",
-    subtitle: "tenure_allowance • 4 baris",
+    name: "Tunjangan Masa Kerja",
+    key: "tenure_allowance",
+    rows: 4,
     mode: "Range",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "name",
+    th: "Nama Tabel",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "key",
+    th: "Key Referensi",
+    accessor: "key",
+    width: "180px",
+    cell: (row) => (
+      <P fontFamily={"mono"} fontSize={"sm"} color={"fg.muted"}>
+        {row.key}
+      </P>
+    ),
+  },
+  {
+    key: "rows",
+    th: "Jumlah Baris",
+    accessor: "rows",
+    dataType: "number",
+    align: "end",
+    width: "130px",
+    cell: (row) => <P>{`${row.rows} baris`}</P>,
+  },
+  {
+    key: "mode",
+    th: "Tipe",
+    accessor: "mode",
+    align: "start",
+    width: "140px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={"blue"}>
+        {row.mode}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/master/lookup-tables")({
   component: RouteComponent,
@@ -71,41 +119,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={TableIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Daftar Tabel Lookup"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"220px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <Badge variant={"subtle"} colorPalette={"blue"}>
-                    {item.mode}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

@@ -1,40 +1,68 @@
 // src/routes/hr/master/employment-statuses.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
-import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { DatabaseIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Tetap (PKWTT)",
-    subtitle: "Karyawan permanen",
-    count: "94 karyawan",
+    name: "Tetap (PKWTT)",
+    description: "Karyawan permanen",
+    employees: 94,
   },
   {
     id: "2",
-    title: "Kontrak (PKWT)",
-    subtitle: "Perjanjian kerja waktu tertentu",
-    count: "28 karyawan",
+    name: "Kontrak (PKWT)",
+    description: "Perjanjian kerja waktu tertentu",
+    employees: 28,
   },
   {
     id: "3",
-    title: "Magang / Internship",
-    subtitle: "Program magang",
-    count: "6 karyawan",
+    name: "Magang / Internship",
+    description: "Program magang",
+    employees: 6,
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "name",
+    th: "Status Kerja",
+    accessor: "name",
+    sortable: true,
+    width: "200px",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "description",
+    th: "Keterangan",
+    accessor: "description",
+    width: "minmax(220px, 1fr)",
+  },
+  {
+    key: "employees",
+    th: "Jumlah",
+    accessor: "employees",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "120px",
+    cell: (row) => <P>{`${row.employees} org`}</P>,
+  },
+];
 
 export const Route = createFileRoute("/hr/master/employment-statuses")({
   component: RouteComponent,
@@ -69,41 +97,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={DatabaseIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Daftar Status"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"220px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <Badge variant={"subtle"} colorPalette={"neutral"}>
-                    {item.count}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>
