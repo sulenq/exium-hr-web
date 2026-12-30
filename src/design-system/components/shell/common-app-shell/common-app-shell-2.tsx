@@ -368,6 +368,16 @@ const AppSidebarBody = (props: {
               modalKey={searchModalKey}
               queryKey={searchQueryKey}
               searchIndex={searchIndex}
+              onResultSelect={(result) => {
+                const to = navs[result.id]?.pathname;
+                if (!to || to === ".") return;
+                setTimeout(() => {
+                  void navigate({
+                    to,
+                    resetScroll: false,
+                  });
+                }, 200);
+              }}
             >
               <NavButton
                 aria-label={t["action.search"]()}
