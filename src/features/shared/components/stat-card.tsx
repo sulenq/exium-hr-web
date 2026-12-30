@@ -17,7 +17,14 @@ import type { StatCardProps } from "@/features/shared/types/stat-card.type";
  */
 export const StatCard = (props: StatCardProps) => {
   // Props
-  const { label, value, helper, icon, colorPalette = "neutral" } = props;
+  const {
+    label,
+    value,
+    helper,
+    icon,
+    colorPalette = "neutral",
+    ...restProps
+  } = props;
 
   // Stores
   const radii = useThemeRadii();
@@ -32,7 +39,7 @@ export const StatCard = (props: StatCardProps) => {
       w={"full"}
       h={"full"}
       transition={"background-color 150ms ease"}
-      _hover={{ bg: "bg.subtle" }}
+      {...restProps}
     >
       <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
         <P
