@@ -15,7 +15,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>((props, ref) => {
     props;
 
   return (
-    <ChakraAvatar.Root ref={ref} bg={"an2"} {...restProps}>
+    <ChakraAvatar.Root ref={ref} bg={"an1"} {...restProps}>
       <ChakraAvatar.Fallback name={name}>
         {icon || fallback}
       </ChakraAvatar.Fallback>
