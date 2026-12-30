@@ -1,7 +1,7 @@
 // src/features/ess/pages/ess.home.page.tsx
 
 import {
-  HStack,
+  AStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { AnimatedGrid } from "@/design-system/components/layout/grid/animated-grid";
@@ -46,12 +46,7 @@ export function EssHomePage() {
         ))}
       </SimpleGrid>
 
-      <HStack
-        align={"start"}
-        flexDir={{ base: "column", lg: "row" }}
-        gap={4}
-        w={"full"}
-      >
+      <AStack align={"start"} gap={4} w={"full"}>
         <VStack flex={1} minW={0} w={"full"} gap={2}>
           <AnimatedGrid minChildWidth={110} gap={2} w={"full"}>
             {ESS_SERVICES.map((item) => {
@@ -107,7 +102,7 @@ export function EssHomePage() {
         <VStack w={{ base: "full", lg: "340px" }} flexShrink={0}>
           <EssAnnouncementsCard />
         </VStack>
-      </HStack>
+      </AStack>
     </AppContentContainer>
   );
 }

@@ -30,7 +30,6 @@ import { Route as HrDashboardRouteImport } from './routes/hr/dashboard'
 import { Route as HrReimbursementsRouteImport } from './routes/hr/reimbursements'
 import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
 import { Route as EssHomeIndexRouteImport } from './routes/ess/home/index'
-import { Route as EssHomeAnnouncementsRouteImport } from './routes/ess/home/announcements'
 import { Route as EssHomeBusinessTripsRouteImport } from './routes/ess/home/business-trips'
 import { Route as EssHomeCashAdvanceRouteImport } from './routes/ess/home/cash-advance'
 import { Route as EssHomeDocumentsRouteImport } from './routes/ess/home/documents'
@@ -95,6 +94,8 @@ import { Route as HrTrainingIndexRouteImport } from './routes/hr/training/index'
 import { Route as HrTrainingExternalRouteImport } from './routes/hr/training/external'
 import { Route as HrTrainingHistoryRouteImport } from './routes/hr/training/history'
 import { Route as HrTrainingInternalRouteImport } from './routes/hr/training/internal'
+import { Route as EssHomeAnnouncementsIndexRouteImport } from './routes/ess/home/announcements/index'
+import { Route as EssHomeAnnouncementsAnnouncementIdRouteImport } from './routes/ess/home/announcements/$announcementId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -199,11 +200,6 @@ const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
 const EssHomeIndexRoute = EssHomeIndexRouteImport.update({
   id: '/home/',
   path: '/home/',
-  getParentRoute: () => EssRouteRoute,
-} as any)
-const EssHomeAnnouncementsRoute = EssHomeAnnouncementsRouteImport.update({
-  id: '/home/announcements',
-  path: '/home/announcements',
   getParentRoute: () => EssRouteRoute,
 } as any)
 const EssHomeBusinessTripsRoute = EssHomeBusinessTripsRouteImport.update({
@@ -530,6 +526,18 @@ const HrTrainingInternalRoute = HrTrainingInternalRouteImport.update({
   path: '/training/internal',
   getParentRoute: () => HrRouteRoute,
 } as any)
+const EssHomeAnnouncementsIndexRoute =
+  EssHomeAnnouncementsIndexRouteImport.update({
+    id: '/home/announcements/',
+    path: '/home/announcements/',
+    getParentRoute: () => EssRouteRoute,
+  } as any)
+const EssHomeAnnouncementsAnnouncementIdRoute =
+  EssHomeAnnouncementsAnnouncementIdRouteImport.update({
+    id: '/home/announcements/$announcementId',
+    path: '/home/announcements/$announcementId',
+    getParentRoute: () => EssRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -552,7 +560,6 @@ export interface FileRoutesByFullPath {
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
-  '/ess/home/announcements': typeof EssHomeAnnouncementsRoute
   '/ess/home/business-trips': typeof EssHomeBusinessTripsRoute
   '/ess/home/cash-advance': typeof EssHomeCashAdvanceRoute
   '/ess/home/documents': typeof EssHomeDocumentsRoute
@@ -618,6 +625,8 @@ export interface FileRoutesByFullPath {
   '/hr/reports/': typeof HrReportsIndexRoute
   '/hr/schedules/': typeof HrSchedulesIndexRoute
   '/hr/training/': typeof HrTrainingIndexRoute
+  '/ess/home/announcements/$announcementId': typeof EssHomeAnnouncementsAnnouncementIdRoute
+  '/ess/home/announcements/': typeof EssHomeAnnouncementsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -638,7 +647,6 @@ export interface FileRoutesByTo {
   '/ess': typeof EssIndexRoute
   '/hr': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
-  '/ess/home/announcements': typeof EssHomeAnnouncementsRoute
   '/ess/home/business-trips': typeof EssHomeBusinessTripsRoute
   '/ess/home/cash-advance': typeof EssHomeCashAdvanceRoute
   '/ess/home/documents': typeof EssHomeDocumentsRoute
@@ -704,6 +712,8 @@ export interface FileRoutesByTo {
   '/hr/reports': typeof HrReportsIndexRoute
   '/hr/schedules': typeof HrSchedulesIndexRoute
   '/hr/training': typeof HrTrainingIndexRoute
+  '/ess/home/announcements/$announcementId': typeof EssHomeAnnouncementsAnnouncementIdRoute
+  '/ess/home/announcements': typeof EssHomeAnnouncementsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -727,7 +737,6 @@ export interface FileRoutesById {
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
-  '/ess/home/announcements': typeof EssHomeAnnouncementsRoute
   '/ess/home/business-trips': typeof EssHomeBusinessTripsRoute
   '/ess/home/cash-advance': typeof EssHomeCashAdvanceRoute
   '/ess/home/documents': typeof EssHomeDocumentsRoute
@@ -793,6 +802,8 @@ export interface FileRoutesById {
   '/hr/reports/': typeof HrReportsIndexRoute
   '/hr/schedules/': typeof HrSchedulesIndexRoute
   '/hr/training/': typeof HrTrainingIndexRoute
+  '/ess/home/announcements/$announcementId': typeof EssHomeAnnouncementsAnnouncementIdRoute
+  '/ess/home/announcements/': typeof EssHomeAnnouncementsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -817,7 +828,6 @@ export interface FileRouteTypes {
     | '/ess/'
     | '/hr/'
     | '/auth/callback/keycloak'
-    | '/ess/home/announcements'
     | '/ess/home/business-trips'
     | '/ess/home/cash-advance'
     | '/ess/home/documents'
@@ -883,6 +893,8 @@ export interface FileRouteTypes {
     | '/hr/reports/'
     | '/hr/schedules/'
     | '/hr/training/'
+    | '/ess/home/announcements/$announcementId'
+    | '/ess/home/announcements/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -903,7 +915,6 @@ export interface FileRouteTypes {
     | '/ess'
     | '/hr'
     | '/auth/callback/keycloak'
-    | '/ess/home/announcements'
     | '/ess/home/business-trips'
     | '/ess/home/cash-advance'
     | '/ess/home/documents'
@@ -969,6 +980,8 @@ export interface FileRouteTypes {
     | '/hr/reports'
     | '/hr/schedules'
     | '/hr/training'
+    | '/ess/home/announcements/$announcementId'
+    | '/ess/home/announcements'
   id:
     | '__root__'
     | '/'
@@ -991,7 +1004,6 @@ export interface FileRouteTypes {
     | '/ess/'
     | '/hr/'
     | '/auth/callback/keycloak'
-    | '/ess/home/announcements'
     | '/ess/home/business-trips'
     | '/ess/home/cash-advance'
     | '/ess/home/documents'
@@ -1057,6 +1069,8 @@ export interface FileRouteTypes {
     | '/hr/reports/'
     | '/hr/schedules/'
     | '/hr/training/'
+    | '/ess/home/announcements/$announcementId'
+    | '/ess/home/announcements/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1217,13 +1231,6 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/ess/home/'
       preLoaderRoute: typeof EssHomeIndexRouteImport
-      parentRoute: typeof EssRouteRoute
-    }
-    '/ess/home/announcements': {
-      id: '/ess/home/announcements'
-      path: '/home/announcements'
-      fullPath: '/ess/home/announcements'
-      preLoaderRoute: typeof EssHomeAnnouncementsRouteImport
       parentRoute: typeof EssRouteRoute
     }
     '/ess/home/business-trips': {
@@ -1674,6 +1681,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrTrainingInternalRouteImport
       parentRoute: typeof HrRouteRoute
     }
+    '/ess/home/announcements/': {
+      id: '/ess/home/announcements/'
+      path: '/home/announcements'
+      fullPath: '/ess/home/announcements/'
+      preLoaderRoute: typeof EssHomeAnnouncementsIndexRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/home/announcements/$announcementId': {
+      id: '/ess/home/announcements/$announcementId'
+      path: '/home/announcements/$announcementId'
+      fullPath: '/ess/home/announcements/$announcementId'
+      preLoaderRoute: typeof EssHomeAnnouncementsAnnouncementIdRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
   }
 }
 
@@ -1683,7 +1704,6 @@ interface EssRouteRouteChildren {
   EssProfileRoute: typeof EssProfileRoute
   EssSchedulesRoute: typeof EssSchedulesRoute
   EssIndexRoute: typeof EssIndexRoute
-  EssHomeAnnouncementsRoute: typeof EssHomeAnnouncementsRoute
   EssHomeBusinessTripsRoute: typeof EssHomeBusinessTripsRoute
   EssHomeCashAdvanceRoute: typeof EssHomeCashAdvanceRoute
   EssHomeDocumentsRoute: typeof EssHomeDocumentsRoute
@@ -1695,6 +1715,8 @@ interface EssRouteRouteChildren {
   EssHomeShiftSwapRoute: typeof EssHomeShiftSwapRoute
   EssHomeTaxDocumentsRoute: typeof EssHomeTaxDocumentsRoute
   EssHomeIndexRoute: typeof EssHomeIndexRoute
+  EssHomeAnnouncementsAnnouncementIdRoute: typeof EssHomeAnnouncementsAnnouncementIdRoute
+  EssHomeAnnouncementsIndexRoute: typeof EssHomeAnnouncementsIndexRoute
 }
 
 const EssRouteRouteChildren: EssRouteRouteChildren = {
@@ -1703,7 +1725,6 @@ const EssRouteRouteChildren: EssRouteRouteChildren = {
   EssProfileRoute: EssProfileRoute,
   EssSchedulesRoute: EssSchedulesRoute,
   EssIndexRoute: EssIndexRoute,
-  EssHomeAnnouncementsRoute: EssHomeAnnouncementsRoute,
   EssHomeBusinessTripsRoute: EssHomeBusinessTripsRoute,
   EssHomeCashAdvanceRoute: EssHomeCashAdvanceRoute,
   EssHomeDocumentsRoute: EssHomeDocumentsRoute,
@@ -1715,6 +1736,9 @@ const EssRouteRouteChildren: EssRouteRouteChildren = {
   EssHomeShiftSwapRoute: EssHomeShiftSwapRoute,
   EssHomeTaxDocumentsRoute: EssHomeTaxDocumentsRoute,
   EssHomeIndexRoute: EssHomeIndexRoute,
+  EssHomeAnnouncementsAnnouncementIdRoute:
+    EssHomeAnnouncementsAnnouncementIdRoute,
+  EssHomeAnnouncementsIndexRoute: EssHomeAnnouncementsIndexRoute,
 }
 
 const EssRouteRouteWithChildren = EssRouteRoute._addFileChildren(

@@ -2,6 +2,7 @@
 
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { Container } from "@/design-system/components/layout/container/container";
 import {
   HStack,
   VStack,
@@ -23,16 +24,22 @@ export const EssAnnouncementsCard = () => {
   const navigate = useNavigate();
 
   return (
-    <VStack gap={2} p={4} w={"full"} rounded={radii.container} bg={"bg.body"}>
-      <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
+    <Container.Root rounded={radii.container} bg={"bg.body"} overflow={"clip"}>
+      <Container.Header
+        justify={"space-between"}
+        align={"center"}
+        gap={2}
+        pr={2}
+      >
         <HStack gap={2} align={"center"}>
           <AppIcon icon={MegaphoneIcon} color={"fg.muted"} />
+
           <P fontWeight={"semibold"}>{"Pengumuman"}</P>
         </HStack>
 
         <Button
           variant={"ghost"}
-          size={"xs"}
+          pr={3}
           color={"fg.muted"}
           onClick={() => {
             void navigate({ to: "/ess/home/announcements" });
@@ -41,9 +48,11 @@ export const EssAnnouncementsCard = () => {
           {"Lihat semua"}
           <AppIcon icon={ArrowRightIcon} size={"xs"} />
         </Button>
-      </HStack>
+      </Container.Header>
 
-      <VStack gap={1} w={"full"}>
+      <Separator />
+
+      <Container.Body p={2} gap={2} bg={"transparent"} rounded={0}>
         {DUMMY_ESS_ANNOUNCEMENTS_ITEMS.map((item, idx) => (
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
@@ -60,7 +69,10 @@ export const EssAnnouncementsCard = () => {
               transition={"background-color 120ms ease"}
               _hover={{ bg: "bg.subtle" }}
               onClick={() => {
-                void navigate({ to: "/ess/home/announcements" });
+                void navigate({
+                  to: "/ess/home/announcements/$announcementId",
+                  params: { announcementId: item.id },
+                });
               }}
             >
               <HStack
@@ -72,6 +84,7 @@ export const EssAnnouncementsCard = () => {
                 <Badge variant={"subtle"} colorPalette={item.colorPalette}>
                   {item.tag}
                 </Badge>
+
                 <P fontSize={"xs"} color={"fg.subtle"}>
                   {item.dateLabel}
                 </P>
@@ -87,7 +100,7 @@ export const EssAnnouncementsCard = () => {
             </VStack>
           </Fragment>
         ))}
-      </VStack>
-    </VStack>
+      </Container.Body>
+    </Container.Root>
   );
 };

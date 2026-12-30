@@ -3,6 +3,7 @@
 import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
@@ -10,6 +11,7 @@ import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_ESS_ANNOUNCEMENTS_ITEMS } from "@/shared/constants/dummy-data/ess/announcements.dummy";
+import { useNavigate } from "@tanstack/react-router";
 
 const COLUMNS: DataViewTableColumn<
   (typeof DUMMY_ESS_ANNOUNCEMENTS_ITEMS)[number]
@@ -47,7 +49,28 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function EssAnnouncementsPage() {
+  // Stores
   const radii = useThemeRadii();
+
+  // Hooks
+  const navigate = useNavigate();
+
+  // Derived Values
+  const itemActions: DataViewItemActionsGenerator<
+    (typeof DUMMY_ESS_ANNOUNCEMENTS_ITEMS)[number]
+  >[] = [
+    {
+      key: "read",
+      label: "Baca",
+      onClick: (row) => {
+        void navigate({
+          to: "/ess/home/announcements/$announcementId",
+          params: { announcementId: row.id },
+        });
+      },
+    },
+  ];
+
   return (
     <AppContentContainer>
       <PageTitle
@@ -58,6 +81,7 @@ export function EssAnnouncementsPage() {
         <DataViewTable.Root
           data={DUMMY_ESS_ANNOUNCEMENTS_ITEMS}
           columns={COLUMNS}
+          itemActions={itemActions}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
