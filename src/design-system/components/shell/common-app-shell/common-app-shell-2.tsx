@@ -350,9 +350,7 @@ const AppSidebarBody = (props: {
           >
             <NavButton
               aria-label={t["action.search"]()}
-              w={isExpanded ? "full" : "40px"}
-              maxW={isExpanded ? undefined : "40px"}
-              justifyContent={isExpanded ? "start" : "center"}
+              w={"full"}
               tooltip={!isExpanded ? t["action.search"]() : undefined}
               tooltipProps={{
                 positioning: { placement: "right" },
