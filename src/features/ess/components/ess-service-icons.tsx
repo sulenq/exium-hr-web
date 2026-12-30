@@ -373,8 +373,6 @@ export function PayslipSpotIcon(props: EssServiceIconProps) {
           "M9 11C9 8.23858 11.2386 6 14 6H30C32.7614 6 35 8.23858 35 11V41L30.5 38.2L26.2 41L22 38.2L17.8 41L13.5 38.2L9 41V11Z"
         }
         fill={"#FFFFFF"}
-        stroke={"#CBD5E1"}
-        strokeWidth={"1.8"}
         strokeLinejoin={"round"}
       />
       <path

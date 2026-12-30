@@ -1,6 +1,5 @@
 // src/design-system/components/navigation/h-navs/h-navs.leaf.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import {
   ACTIVE_ICON_WEIGHT,
@@ -8,6 +7,7 @@ import {
 } from "@/design-system/components/navigation/h-navs/h-navs.constants";
 import { useHNavsContext } from "@/design-system/components/navigation/h-navs/h-navs.context";
 import type { HNavModeProps } from "@/design-system/components/navigation/h-navs/h-navs.type";
+import { NavStackedIcon } from "@/design-system/components/navigation/nav/nav-stacked-icon";
 import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { P } from "@/design-system/components/typography/p/p";
 import { useShowSnackbarLabels } from "@/design-system/stores/layout-store";
@@ -41,8 +41,9 @@ export const HNavLeaf = (props: HNavModeProps) => {
     >
       <VStack gap={1} align={"center"} justify={"center"} w={"full"} minW={0}>
         {nav.icon && (
-          <AppIcon
+          <NavStackedIcon
             icon={nav.icon}
+            active={isActive}
             weight={isActive ? ACTIVE_ICON_WEIGHT : ICON_WEIGHT}
             color={isActive ? `${colorPalette}.fg` : "fg.muted"}
           />

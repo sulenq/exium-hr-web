@@ -11,6 +11,7 @@ import type {
   HNavMenuNodeProps,
   HNavModeProps,
 } from "@/design-system/components/navigation/h-navs/h-navs.type";
+import { NavStackedIcon } from "@/design-system/components/navigation/nav/nav-stacked-icon";
 import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { Modal } from "@/design-system/components/overlay/modal/modal";
@@ -61,8 +62,9 @@ export const HNavGroup = (props: HNavModeProps) => {
             minW={0}
           >
             {nav.icon && (
-              <AppIcon
+              <NavStackedIcon
                 icon={nav.icon}
+                active={isHighlighted}
                 weight={isHighlighted ? ACTIVE_ICON_WEIGHT : ICON_WEIGHT}
                 color={isHighlighted ? `${colorPalette}.fg` : "fg.muted"}
               />
@@ -154,8 +156,9 @@ const HNavMenuNode = (props: HNavMenuNodeProps) => {
             bg={isChildActive ? "bg.subtle" : undefined}
           >
             {nav.icon && showChildrenNodeIcon && (
-              <AppIcon
+              <NavStackedIcon
                 icon={nav.icon}
+                active={isHighlighted}
                 weight={isHighlighted ? ACTIVE_ICON_WEIGHT : ICON_WEIGHT}
                 color={isHighlighted ? `${colorPalette}.fg` : "fg.muted"}
               />
@@ -216,8 +219,9 @@ const HNavMenuNode = (props: HNavMenuNodeProps) => {
       }}
     >
       {nav.icon && showChildrenNodeIcon && (
-        <AppIcon
+        <NavStackedIcon
           icon={nav.icon}
+          active={isChildActive}
           weight={isChildActive ? ACTIVE_ICON_WEIGHT : ICON_WEIGHT}
           color={isChildActive ? `${colorPalette}.fg` : "fg.muted"}
         />
