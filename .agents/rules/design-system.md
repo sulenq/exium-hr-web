@@ -38,3 +38,6 @@ Wajib dipatuhi untuk semua kode di `src/`. Aturan mengalahkan contoh jika bentro
 - Proxy WMS wajib lewat `buildWmsProxyUrl()` (`@/shared/utils/url/wms-proxy.utils`).
 - Tabel/DataList: wajib 1 `useMemo` implicit return berisi `{ headers, items, batchActions, itemActions }`.
 - `isLoading`: tampilkan `<Skeleton />`. `isFetching`: tabel tetap tampil + overlay `<Loader size={"md"} />` (`bg={"bg.canvas/50"}`).
+
+## 5. Sinkronisasi Repo Design System
+- Setiap perubahan pada file di `src/design-system/` (atau utilitas desain terkait seperti `src/shared/utils/style/color.ts`) **wajib** disinkronkan juga ke repo `/home/sulenq/-_-/Works/-_-/FE Tempaltes/exium-design-system`.

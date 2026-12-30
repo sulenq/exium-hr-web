@@ -62,7 +62,7 @@ import { tintLight } from "@/shared/utils/style/color";
 const SIDEBAR_KEY = "common-app2";
 const DEFAULT_SIDEBAR_EXPANDED = false;
 const CONTAINER_BG = "bg.bodyAlpha";
-const CONTAINER_LAYER_STYLE = "";
+const CONTAINER_LAYER_STYLE = "glass";
 
 export const CommonAppShell2 = (props: CommonAppShellProps) => {
   // Props
@@ -133,7 +133,17 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
       >
         {!isSmallViewport && <CommonAppSidebar {...sidebarConfig} />}
 
-        <Box as={"main"} flex={1} minW={0} overflowY={"auto"}>
+        <Box
+          as={"main"}
+          flex={1}
+          minW={0}
+          overflowY={"auto"}
+          pb={
+            isSmallViewport
+              ? "calc(env(safe-area-inset-bottom) + 84px)"
+              : undefined
+          }
+        >
           {content}
         </Box>
 
@@ -335,55 +345,59 @@ const AppSidebarBody = (props: {
   return (
     <Sidebar.Body showTopBorderOnScroll={false}>
       <VStack
-        gap={1}
-        overflowY={"auto"}
+        overflow={"hidden"}
+        maxH={"full"}
         w={"full"}
-        p={2}
         layerStyle={CONTAINER_LAYER_STYLE}
         bg={CONTAINER_BG}
         rounded={radii.container}
       >
-        <Center
+        <VStack
+          pos={"relative"}
+          zIndex={1}
+          gap={1}
+          overflowY={"auto"}
+          minH={0}
           w={"full"}
-          layerStyle={CONTAINER_LAYER_STYLE}
-          bg={CONTAINER_BG}
-          rounded={radii.container}
+          p={2}
         >
-          <FocusSearchTrigger
-            modalKey={searchModalKey}
-            queryKey={searchQueryKey}
-            searchIndex={searchIndex}
-          >
-            <NavButton
-              aria-label={t["action.search"]()}
-              w={"full"}
-              tooltip={!isExpanded ? t["action.search"]() : undefined}
-              tooltipProps={{
-                positioning: { placement: "right" },
-                openDelay: 0,
-              }}
+          <Center w={"full"}>
+            <FocusSearchTrigger
+              modalKey={searchModalKey}
+              queryKey={searchQueryKey}
+              searchIndex={searchIndex}
             >
-              <AppIcon icon={MagnifyingGlassIcon} />
+              <NavButton
+                aria-label={t["action.search"]()}
+                w={"full"}
+                tooltip={!isExpanded ? t["action.search"]() : undefined}
+                tooltipProps={{
+                  positioning: { placement: "right" },
+                  openDelay: 0,
+                }}
+              >
+                <AppIcon icon={MagnifyingGlassIcon} />
 
-              {isExpanded && t["action.search"]()}
-            </NavButton>
-          </FocusSearchTrigger>
-        </Center>
+                {isExpanded && t["action.search"]()}
+              </NavButton>
+            </FocusSearchTrigger>
+          </Center>
 
-        <VNavs
-          groups={navGroups}
-          navs={navs}
-          activeKey={activeKey}
-          expanded={isExpanded}
-          onNavClick={(key) => {
-            const to = navs[key]?.pathname;
-            if (!to || to === ".") return;
-            navigate({
-              to,
-              resetScroll: false,
-            });
-          }}
-        />
+          <VNavs
+            groups={navGroups}
+            navs={navs}
+            activeKey={activeKey}
+            expanded={isExpanded}
+            onNavClick={(key) => {
+              const to = navs[key]?.pathname;
+              if (!to || to === ".") return;
+              navigate({
+                to,
+                resetScroll: false,
+              });
+            }}
+          />
+        </VStack>
       </VStack>
     </Sidebar.Body>
   );
@@ -494,11 +508,19 @@ const MobileBottomNav = (props: {
   return (
     <SnackbarContainer
       pointerEvents={"auto"}
+      pos={"absolute"}
+      bottom={0}
+      left={0}
+      right={0}
+      zIndex={10}
+      overflow={"hidden"}
+      layerStyle={CONTAINER_LAYER_STYLE}
+      bg={CONTAINER_BG}
       css={{ justifyContent: "safe center" }}
       gap={2}
       px={2}
     >
-      <Box minW={0} overflow={"hidden"}>
+      <Box pos={"relative"} zIndex={1} minW={0} overflow={"hidden"}>
         <HNavs<string>
           navs={navs}
           items={allNavNodes}
@@ -520,6 +542,8 @@ const MobileBottomNav = (props: {
       <UserProfileMenuTrigger switchApp={switchApp}>
         <NavButton
           aria-label={displayName || t["app.navs.profile"]()}
+          pos={"relative"}
+          zIndex={1}
           variant={"ghost"}
           size={"sm"}
           display={"inline-flex"}
