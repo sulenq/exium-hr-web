@@ -14,27 +14,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_PAYROLL_THR_BONUS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/thr-bonus.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    title: "THR Keagamaan 2026",
-    employees: 120,
-    schedule: "15 Mar 2026",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-  {
-    id: "2",
-    title: "Bonus Kinerja Tahunan",
-    employees: 128,
-    schedule: "Estimasi Mar 2027",
-    status: "Draf",
-    colorPalette: "orange",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_PAYROLL_THR_BONUS_ITEMS)[number]
+>[] = [
   {
     key: "title",
     th: "Program",
@@ -87,15 +71,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_PAYROLL_THR_BONUS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_PAYROLL_THR_BONUS_ITEMS.length}
+            totalData={DUMMY_HR_PAYROLL_THR_BONUS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

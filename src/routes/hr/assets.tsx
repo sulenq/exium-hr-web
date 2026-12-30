@@ -14,38 +14,9 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_ASSETS_ITEMS } from "@/shared/constants/dummy-data/hr/assets.dummy";
 
-const ITEMS = [
-  {
-    id: "as-1",
-    code: "AST-LP-001",
-    name: "MacBook Air M2",
-    holder: "Dimas Saputra",
-    condition: "Baik",
-    status: "Dipinjam",
-    colorPalette: "blue",
-  },
-  {
-    id: "as-2",
-    code: "AST-HT-014",
-    name: "Handy Talky Motorola",
-    holder: "Site Klien A — Regu Pagi",
-    condition: "Baik",
-    status: "Dipinjam",
-    colorPalette: "blue",
-  },
-  {
-    id: "as-3",
-    code: "AST-ID-088",
-    name: "Kartu Akses Gedung",
-    holder: "-",
-    condition: "Baik",
-    status: "Tersedia",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_ASSETS_ITEMS)[number]>[] = [
   {
     key: "code",
     th: "Kode Aset",
@@ -104,15 +75,15 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root data={DUMMY_HR_ASSETS_ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_ASSETS_ITEMS.length}
+            totalData={DUMMY_HR_ASSETS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

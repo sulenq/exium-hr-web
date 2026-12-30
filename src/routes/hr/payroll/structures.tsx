@@ -13,23 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_PAYROLL_STRUCTURES_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/structures.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Struktur Staf Reguler",
-    components: "Gaji Pokok + Transport + Makan + BPJS",
-    employees: 64,
-  },
-  {
-    id: "2",
-    name: "Struktur Supervisor & Manajer",
-    components: "Gaji Pokok + Tunj. Jabatan + BPJS + PPh 21",
-    employees: 22,
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_PAYROLL_STRUCTURES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Nama Struktur",
@@ -78,15 +66,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_PAYROLL_STRUCTURES_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_PAYROLL_STRUCTURES_ITEMS.length}
+            totalData={DUMMY_HR_PAYROLL_STRUCTURES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

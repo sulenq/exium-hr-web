@@ -13,23 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_NON_SHIFT_HOURS_ITEMS } from "@/shared/constants/dummy-data/hr/master/non-shift-hours.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    days: "Senin – Kamis",
-    workHours: "08:00 – 16:30",
-    breakHours: "12:00 – 13:00",
-  },
-  {
-    id: "2",
-    days: "Jumat",
-    workHours: "08:00 – 17:00",
-    breakHours: "11:30 – 13:00",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_NON_SHIFT_HOURS_ITEMS)[number]
+>[] = [
   {
     key: "days",
     th: "Hari",
@@ -66,15 +54,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_NON_SHIFT_HOURS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_NON_SHIFT_HOURS_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_NON_SHIFT_HOURS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

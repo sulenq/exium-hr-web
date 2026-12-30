@@ -14,27 +14,11 @@ import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_ESS_BUSINESS_TRIPS_ITEMS } from "@/shared/constants/dummy-data/ess/business-trips.dummy";
 
-const ITEMS = [
-  {
-    id: "bt-1",
-    destination: "Bandung (Site Klien A)",
-    period: "6 – 8 Jan 2027",
-    purpose: "Audit operasional lapangan",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "bt-2",
-    destination: "Surabaya",
-    period: "10 – 11 Des 2026",
-    purpose: "Koordinasi cabang",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_ESS_BUSINESS_TRIPS_ITEMS)[number]
+>[] = [
   {
     key: "destination",
     th: "Tujuan",
@@ -84,15 +68,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_ESS_BUSINESS_TRIPS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_ESS_BUSINESS_TRIPS_ITEMS.length}
+            totalData={DUMMY_ESS_BUSINESS_TRIPS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

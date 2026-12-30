@@ -14,31 +14,11 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS } from "@/shared/constants/dummy-data/hr/attendance/corrections.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Budi Santoso",
-    date: "2026-12-26",
-    dateLabel: "26 Des 2026",
-    type: "Lupa clock-out",
-    detail: "Usulan: 16:15 WIB",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "2",
-    employee: "Rina Pratama",
-    date: "2026-12-22",
-    dateLabel: "22 Des 2026",
-    type: "Anulir keterlambatan",
-    detail: "Alasan: Dinas luar",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -77,7 +57,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS)[number]
+>[] = [
   {
     key: "approve",
     label: "Setujui",
@@ -117,7 +99,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -127,8 +109,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS.length}
+            totalData={DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

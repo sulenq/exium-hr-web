@@ -14,32 +14,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_LEAVE_TYPES_ITEMS } from "@/shared/constants/dummy-data/hr/master/leave-types.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Cuti Tahunan",
-    rule: "Kuota 12 hari / tahun",
-    payType: "Berbayar",
-    colorPalette: "blue",
-  },
-  {
-    id: "2",
-    name: "Cuti Sakit",
-    rule: "Wajib surat dokter > 1 hari",
-    payType: "Berbayar",
-    colorPalette: "blue",
-  },
-  {
-    id: "3",
-    name: "Izin Tanpa Upah",
-    rule: "Memotong gaji prorata",
-    payType: "Potong Gaji",
-    colorPalette: "orange",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_LEAVE_TYPES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Tipe Cuti",
@@ -90,15 +69,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_LEAVE_TYPES_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_LEAVE_TYPES_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_LEAVE_TYPES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

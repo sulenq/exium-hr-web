@@ -14,61 +14,42 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_TRAINING_ITEMS } from "@/shared/constants/dummy-data/hr/training/index.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    title: "Pelatihan K3 & Tanggap Darurat",
-    scope: "Internal",
-    date: "18 Jan 2027",
-    participants: 32,
-    status: "Terjadwal",
-    colorPalette: "blue",
-  },
-  {
-    id: "2",
-    title: "Workshop Payroll & PPh 21 TER",
-    scope: "Eksternal",
-    date: "5 Des 2026",
-    participants: 6,
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
-  {
-    key: "title",
-    th: "Program",
-    accessor: "title",
-    sortable: true,
-    width: "minmax(240px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
-  },
-  { key: "scope", th: "Jenis", accessor: "scope", width: "120px" },
-  { key: "date", th: "Tanggal", accessor: "date", width: "140px" },
-  {
-    key: "participants",
-    th: "Peserta",
-    accessor: "participants",
-    dataType: "number",
-    align: "end",
-    width: "110px",
-    cell: (row) => <P>{`${row.participants} org`}</P>,
-  },
-  {
-    key: "status",
-    th: "Status",
-    accessor: "status",
-    align: "start",
-    width: "130px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.status}
-      </Badge>
-    ),
-  },
-];
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_TRAINING_ITEMS)[number]>[] =
+  [
+    {
+      key: "title",
+      th: "Program",
+      accessor: "title",
+      sortable: true,
+      width: "minmax(240px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
+    },
+    { key: "scope", th: "Jenis", accessor: "scope", width: "120px" },
+    { key: "date", th: "Tanggal", accessor: "date", width: "140px" },
+    {
+      key: "participants",
+      th: "Peserta",
+      accessor: "participants",
+      dataType: "number",
+      align: "end",
+      width: "110px",
+      cell: (row) => <P>{`${row.participants} org`}</P>,
+    },
+    {
+      key: "status",
+      th: "Status",
+      accessor: "status",
+      align: "start",
+      width: "130px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+          {row.status}
+        </Badge>
+      ),
+    },
+  ];
 
 export const Route = createFileRoute("/hr/training/")({
   component: RouteComponent,
@@ -90,15 +71,15 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root data={DUMMY_HR_TRAINING_ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_TRAINING_ITEMS.length}
+            totalData={DUMMY_HR_TRAINING_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

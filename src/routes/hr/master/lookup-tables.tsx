@@ -14,32 +14,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_LOOKUP_TABLES_ITEMS } from "@/shared/constants/dummy-data/hr/master/lookup-tables.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Tabel PTKP Tahunan",
-    key: "ptkp_table",
-    rows: 8,
-    mode: "Kunci Tunggal",
-  },
-  {
-    id: "2",
-    name: "Tarif PPh 21 Progresif",
-    key: "pph21_brackets",
-    rows: 5,
-    mode: "Range",
-  },
-  {
-    id: "3",
-    name: "Tunjangan Masa Kerja",
-    key: "tenure_allowance",
-    rows: 4,
-    mode: "Range",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_LOOKUP_TABLES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Nama Tabel",
@@ -104,15 +83,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_LOOKUP_TABLES_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_LOOKUP_TABLES_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_LOOKUP_TABLES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

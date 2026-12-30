@@ -14,31 +14,11 @@ import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_PAYROLL_HISTORY_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/history.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    period: "Desember 2026",
-    slips: 128,
-    paidAt: "25 Des 2026",
-    totalNet: 1084500000,
-    totalNetLabel: "Rp 1.084.500.000",
-    status: "Terbit",
-    colorPalette: "green",
-  },
-  {
-    id: "2",
-    period: "November 2026",
-    slips: 126,
-    paidAt: "25 Nov 2026",
-    totalNet: 1061200000,
-    totalNetLabel: "Rp 1.061.200.000",
-    status: "Terbit",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_PAYROLL_HISTORY_ITEMS)[number]
+>[] = [
   {
     key: "period",
     th: "Periode",
@@ -85,7 +65,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_PAYROLL_HISTORY_ITEMS)[number]
+>[] = [
   {
     key: "download",
     label: "Unduh Rekap",
@@ -113,7 +95,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_PAYROLL_HISTORY_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -123,8 +105,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_PAYROLL_HISTORY_ITEMS.length}
+            totalData={DUMMY_HR_PAYROLL_HISTORY_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

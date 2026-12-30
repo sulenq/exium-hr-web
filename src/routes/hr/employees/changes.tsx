@@ -11,31 +11,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_CHANGE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/changes.dummy";
 
-const CHANGE_ITEMS = [
-  {
-    id: "chg-1",
-    employee: "Budi Santoso",
-    type: "Promosi Jabatan",
-    detail: "Payroll Officer → Payroll Specialist",
-    effectiveDate: "2027-01-01",
-    effectiveDateLabel: "1 Jan 2027",
-    status: "Terjadwal",
-    colorPalette: "blue",
-  },
-  {
-    id: "chg-2",
-    employee: "Rina Pratama",
-    type: "Perubahan Status",
-    detail: "PKWT → PKWTT",
-    effectiveDate: "2026-12-01",
-    effectiveDateLabel: "1 Des 2026",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const CHANGE_COLUMNS: DataViewTableColumn<(typeof CHANGE_ITEMS)[number]>[] = [
+const CHANGE_COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_CHANGE_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -99,7 +79,10 @@ function RouteComponent() {
         />
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={CHANGE_ITEMS} columns={CHANGE_COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_CHANGE_ITEMS}
+            columns={CHANGE_COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
@@ -107,8 +90,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={CHANGE_ITEMS.length}
-            totalData={CHANGE_ITEMS.length}
+            currentDataLength={DUMMY_CHANGE_ITEMS.length}
+            totalData={DUMMY_CHANGE_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -11,29 +11,11 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_ATTENDANCE_PATROL_ITEMS } from "@/shared/constants/dummy-data/hr/attendance/patrol.dummy";
 
-const ITEMS = [
-  {
-    id: "pt-1",
-    guard: "Hendra Gunawan",
-    site: "Site Klien A",
-    checkpoint: "Pos 1 → Pos 2 → Pos 3",
-    progress: "2 / 3",
-    sync: "Menunggu Sync (1)",
-    colorPalette: "orange",
-  },
-  {
-    id: "pt-2",
-    guard: "Joko Widodo",
-    site: "Site Klien B",
-    checkpoint: "Pos A → Pos B → Pos C",
-    progress: "3 / 3",
-    sync: "Lengkap",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_ATTENDANCE_PATROL_ITEMS)[number]
+>[] = [
   {
     key: "guard",
     th: "Petugas",
@@ -86,15 +68,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_ATTENDANCE_PATROL_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_ATTENDANCE_PATROL_ITEMS.length}
+            totalData={DUMMY_HR_ATTENDANCE_PATROL_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

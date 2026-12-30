@@ -26,55 +26,10 @@ import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
-
-const EMPLOYEE_STATS = [
-  { label: "Total Karyawan", value: "128", helper: "Aktif di seluruh cabang" },
-  { label: "Karyawan Tetap", value: "94", helper: "PKWTT" },
-  { label: "Kontrak & Magang", value: "34", helper: "PKWT & Internship" },
-] as const;
-
-const EMPLOYEE_ITEMS = [
-  {
-    id: "emp-1",
-    nip: "EXM-2024-0101",
-    name: "Alya Putri Rahma",
-    role: "HR Manager",
-    department: "People Operations",
-    branch: "Kantor Pusat",
-    status: "Aktif",
-    colorPalette: "green",
-  },
-  {
-    id: "emp-2",
-    nip: "EXM-2024-0108",
-    name: "Budi Santoso",
-    role: "Payroll Specialist",
-    department: "Finance & Payroll",
-    branch: "Kantor Pusat",
-    status: "Aktif",
-    colorPalette: "green",
-  },
-  {
-    id: "emp-3",
-    nip: "EXM-2025-0214",
-    name: "Citra Lestari",
-    role: "Operations Supervisor",
-    department: "Operasional",
-    branch: "Cabang Bandung",
-    status: "Cuti",
-    colorPalette: "orange",
-  },
-  {
-    id: "emp-4",
-    nip: "EXM-2026-0302",
-    name: "Dimas Saputra",
-    role: "Software Engineer",
-    department: "Teknologi",
-    branch: "Kantor Pusat",
-    status: "Masa Percobaan",
-    colorPalette: "blue",
-  },
-];
+import {
+  DUMMY_EMPLOYEE_STATS,
+  DUMMY_EMPLOYEE_ITEMS,
+} from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 
 export const Route = createFileRoute("/hr/employees/")({
   component: RouteComponent,
@@ -90,7 +45,7 @@ function RouteComponent() {
 
   // Derived Values
   const itemActions = useMemo<
-    DataViewItemActionsGenerator<(typeof EMPLOYEE_ITEMS)[number]>[]
+    DataViewItemActionsGenerator<(typeof DUMMY_EMPLOYEE_ITEMS)[number]>[]
   >(
     () => [
       {
@@ -119,7 +74,7 @@ function RouteComponent() {
 
   // Derived Values
   const columns = useMemo<
-    DataViewTableColumn<(typeof EMPLOYEE_ITEMS)[number]>[]
+    DataViewTableColumn<(typeof DUMMY_EMPLOYEE_ITEMS)[number]>[]
   >(
     () => [
       {
@@ -203,7 +158,7 @@ function RouteComponent() {
         />
 
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {EMPLOYEE_STATS.map((item) => (
+          {DUMMY_EMPLOYEE_STATS.map((item) => (
             <VStack
               key={item.label}
               gap={1}
@@ -226,7 +181,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={EMPLOYEE_ITEMS}
+            data={DUMMY_EMPLOYEE_ITEMS}
             columns={columns}
             itemActions={itemActions}
             withStickyMenu={true}
@@ -238,8 +193,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={EMPLOYEE_ITEMS.length}
-            totalData={EMPLOYEE_ITEMS.length}
+            currentDataLength={DUMMY_EMPLOYEE_ITEMS.length}
+            totalData={DUMMY_EMPLOYEE_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

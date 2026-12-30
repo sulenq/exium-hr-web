@@ -14,89 +14,58 @@ import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_DOCUMENT_ITEMS } from "@/shared/constants/dummy-data/ess/documents.dummy";
 
-const DOCUMENT_ITEMS = [
+const DOCUMENT_COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_DOCUMENT_ITEMS)[number]
+>[] = [
   {
-    id: "doc-1",
-    name: "Kontrak Kerja PKWT 2026",
-    category: "Kontrak",
-    updatedAt: "2026-01-10",
-    updatedAtLabel: "10 Jan 2026",
-    size: "420 KB",
-    status: "Aktif",
-    colorPalette: "green",
+    key: "name",
+    th: "Nama Dokumen",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
   },
   {
-    id: "doc-2",
-    name: "Surat Keterangan Kerja",
-    category: "Administrasi",
-    updatedAt: "2026-08-18",
-    updatedAtLabel: "18 Agu 2026",
-    size: "180 KB",
-    status: "Terverifikasi",
-    colorPalette: "blue",
+    key: "category",
+    th: "Kategori",
+    accessor: "category",
+    sortable: true,
+    width: "140px",
   },
   {
-    id: "doc-3",
-    name: "Sertifikat Pelatihan K3",
-    category: "Sertifikat",
-    updatedAt: "2026-11-04",
-    updatedAtLabel: "04 Nov 2026",
-    size: "1.2 MB",
-    status: "Terverifikasi",
-    colorPalette: "blue",
+    key: "size",
+    th: "Ukuran",
+    accessor: "size",
+    align: "end",
+    width: "110px",
+  },
+  {
+    key: "updatedAt",
+    th: "Diperbarui",
+    accessor: "updatedAt",
+    dataType: "date",
+    sortable: true,
+    width: "140px",
+    cell: (row) => <P>{row.updatedAtLabel}</P>,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "140px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
   },
 ];
 
-const DOCUMENT_COLUMNS: DataViewTableColumn<(typeof DOCUMENT_ITEMS)[number]>[] =
-  [
-    {
-      key: "name",
-      th: "Nama Dokumen",
-      accessor: "name",
-      sortable: true,
-      width: "minmax(220px, 1fr)",
-      cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
-    },
-    {
-      key: "category",
-      th: "Kategori",
-      accessor: "category",
-      sortable: true,
-      width: "140px",
-    },
-    {
-      key: "size",
-      th: "Ukuran",
-      accessor: "size",
-      align: "end",
-      width: "110px",
-    },
-    {
-      key: "updatedAt",
-      th: "Diperbarui",
-      accessor: "updatedAt",
-      dataType: "date",
-      sortable: true,
-      width: "140px",
-      cell: (row) => <P>{row.updatedAtLabel}</P>,
-    },
-    {
-      key: "status",
-      th: "Status",
-      accessor: "status",
-      align: "start",
-      width: "140px",
-      cell: (row) => (
-        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-          {row.status}
-        </Badge>
-      ),
-    },
-  ];
-
 const DOCUMENT_ACTIONS: DataViewItemActionsGenerator<
-  (typeof DOCUMENT_ITEMS)[number]
+  (typeof DUMMY_DOCUMENT_ITEMS)[number]
 >[] = [
   {
     key: "download",
@@ -128,7 +97,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={DOCUMENT_ITEMS}
+            data={DUMMY_DOCUMENT_ITEMS}
             columns={DOCUMENT_COLUMNS}
             itemActions={DOCUMENT_ACTIONS}
           >
@@ -139,8 +108,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={DOCUMENT_ITEMS.length}
-            totalData={DOCUMENT_ITEMS.length}
+            currentDataLength={DUMMY_DOCUMENT_ITEMS.length}
+            totalData={DUMMY_DOCUMENT_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

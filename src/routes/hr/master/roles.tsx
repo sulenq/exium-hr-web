@@ -13,29 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_ROLES_ITEMS } from "@/shared/constants/dummy-data/hr/master/roles.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Super Admin HR",
-    scope: "Akses penuh seluruh modul HR & Master Data",
-    users: 2,
-  },
-  {
-    id: "2",
-    name: "Payroll Officer",
-    scope: "Akses modul penggajian & laporan pajak",
-    users: 3,
-  },
-  {
-    id: "3",
-    name: "Karyawan (ESS)",
-    scope: "Akses portal mandiri karyawan",
-    users: 128,
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_ROLES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Role",
@@ -82,15 +64,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_ROLES_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_ROLES_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_ROLES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

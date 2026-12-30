@@ -13,39 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_PTKP_ITEMS } from "@/shared/constants/dummy-data/hr/master/ptkp.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    code: "TK/0",
-    description: "Tidak Kawin, 0 tanggungan",
-    amount: 54000000,
-    amountLabel: "Rp 54.000.000",
-  },
-  {
-    id: "2",
-    code: "K/0",
-    description: "Kawin, 0 tanggungan",
-    amount: 58500000,
-    amountLabel: "Rp 58.500.000",
-  },
-  {
-    id: "3",
-    code: "K/1",
-    description: "Kawin, 1 tanggungan",
-    amount: 63000000,
-    amountLabel: "Rp 63.000.000",
-  },
-  {
-    id: "4",
-    code: "K/2",
-    description: "Kawin, 2 tanggungan",
-    amount: 67500000,
-    amountLabel: "Rp 67.500.000",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_PTKP_ITEMS)[number]
+>[] = [
   {
     key: "code",
     th: "Kode PTKP",
@@ -102,15 +74,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_PTKP_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_PTKP_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_PTKP_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

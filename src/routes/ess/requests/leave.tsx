@@ -16,44 +16,14 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  DUMMY_LEAVE_QUOTAS,
+  DUMMY_LEAVE_REQUESTS,
+} from "@/shared/constants/dummy-data/ess/requests/leave.dummy";
 
-const LEAVE_QUOTAS = [
-  { label: "Cuti Tahunan", value: "8 hari", helper: "Dari kuota 12 hari" },
-  { label: "Cuti Sakit", value: "2 hari", helper: "Digunakan tahun ini" },
-  { label: "Menunggu Persetujuan", value: "1 pengajuan", helper: "Tahunan" },
-] as const;
-
-const LEAVE_REQUESTS = [
-  {
-    id: "lv-1",
-    type: "Cuti Tahunan",
-    dateRange: "12 – 13 Jan 2027",
-    days: 2,
-    reason: "Urusan keluarga",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "lv-2",
-    type: "Cuti Sakit",
-    dateRange: "10 Des 2026",
-    days: 1,
-    reason: "Pemeriksaan dokter",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-  {
-    id: "lv-3",
-    type: "Izin Keperluan Khusus",
-    dateRange: "28 Nov 2026",
-    days: 1,
-    reason: "Acara pernikahan saudara",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
-
-const LEAVE_COLUMNS: DataViewTableColumn<(typeof LEAVE_REQUESTS)[number]>[] = [
+const LEAVE_COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_LEAVE_REQUESTS)[number]
+>[] = [
   {
     key: "type",
     th: "Jenis Cuti",
@@ -125,7 +95,7 @@ function RouteComponent() {
         />
 
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {LEAVE_QUOTAS.map((item) => (
+          {DUMMY_LEAVE_QUOTAS.map((item) => (
             <VStack
               key={item.label}
               gap={1}
@@ -147,7 +117,10 @@ function RouteComponent() {
         </SimpleGrid>
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={LEAVE_REQUESTS} columns={LEAVE_COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_LEAVE_REQUESTS}
+            columns={LEAVE_COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
@@ -155,8 +128,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={LEAVE_REQUESTS.length}
-            totalData={LEAVE_REQUESTS.length}
+            currentDataLength={DUMMY_LEAVE_REQUESTS.length}
+            totalData={DUMMY_LEAVE_REQUESTS.length}
           />
         </VStack>
       </AppContentContainer>

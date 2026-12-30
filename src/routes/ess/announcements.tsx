@@ -11,29 +11,11 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_ESS_ANNOUNCEMENTS_ITEMS } from "@/shared/constants/dummy-data/ess/announcements.dummy";
 
-const ITEMS = [
-  {
-    id: "an-1",
-    title: "Jadwal Libur Tahun Baru 2027",
-    date: "2026-12-28",
-    dateLabel: "28 Des 2026",
-    audience: "Seluruh Karyawan",
-    tag: "Penting",
-    colorPalette: "blue",
-  },
-  {
-    id: "an-2",
-    title: "Pembaruan Kebijakan Klaim Medis",
-    date: "2026-12-15",
-    dateLabel: "15 Des 2026",
-    audience: "Seluruh Karyawan",
-    tag: "Info",
-    colorPalette: "neutral",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_ESS_ANNOUNCEMENTS_ITEMS)[number]
+>[] = [
   {
     key: "title",
     th: "Judul Pengumuman",
@@ -80,15 +62,18 @@ function RouteComponent() {
           description={"Informasi dan broadcast resmi dari perusahaan."}
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_ESS_ANNOUNCEMENTS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_ESS_ANNOUNCEMENTS_ITEMS.length}
+            totalData={DUMMY_ESS_ANNOUNCEMENTS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -14,33 +14,11 @@ import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_ESS_REIMBURSEMENTS_ITEMS } from "@/shared/constants/dummy-data/ess/reimbursements.dummy";
 
-const ITEMS = [
-  {
-    id: "rb-1",
-    date: "2026-12-28",
-    dateLabel: "28 Des 2026",
-    category: "Klaim Medis",
-    description: "Pemeriksaan & obat klinik",
-    amount: 350000,
-    amountLabel: "Rp 350.000",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "rb-2",
-    date: "2026-12-12",
-    dateLabel: "12 Des 2026",
-    category: "Transport",
-    description: "Kunjungan site klien Bandung",
-    amount: 240000,
-    amountLabel: "Rp 240.000",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_ESS_REIMBURSEMENTS_ITEMS)[number]
+>[] = [
   {
     key: "date",
     th: "Tanggal",
@@ -113,15 +91,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_ESS_REIMBURSEMENTS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_ESS_REIMBURSEMENTS_ITEMS.length}
+            totalData={DUMMY_ESS_REIMBURSEMENTS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -11,27 +11,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS } from "@/shared/constants/dummy-data/hr/recruitment/candidates.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Nadia Kusuma",
-    position: "Frontend Engineer",
-    appliedAt: "28 Des 2026",
-    status: "Screening",
-    colorPalette: "blue",
-  },
-  {
-    id: "2",
-    name: "Rizky Pratama",
-    position: "Payroll Officer",
-    appliedAt: "24 Des 2026",
-    status: "Interview",
-    colorPalette: "orange",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Kandidat",
@@ -80,15 +64,18 @@ function RouteComponent() {
           description={"Daftar pelamar dan tahapan seleksi kandidat."}
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS.length}
+            totalData={DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

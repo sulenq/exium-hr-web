@@ -14,31 +14,11 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_SCHEDULES_SWAPS_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/swaps.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    requester: "Citra Lestari",
-    partner: "Rina Pratama",
-    date: "2026-12-31",
-    dateLabel: "Rab, 31 Des 2026",
-    detail: "Siang ↔ Pagi",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "2",
-    requester: "Budi Santoso",
-    partner: "Dimas Saputra",
-    date: "2026-12-12",
-    dateLabel: "Jum, 12 Des 2026",
-    detail: "Pagi ↔ Siang",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_SCHEDULES_SWAPS_ITEMS)[number]
+>[] = [
   {
     key: "requester",
     th: "Pengaju",
@@ -77,7 +57,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_SCHEDULES_SWAPS_ITEMS)[number]
+>[] = [
   {
     key: "approve",
     label: "Setujui",
@@ -115,7 +97,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_SCHEDULES_SWAPS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -125,8 +107,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_SCHEDULES_SWAPS_ITEMS.length}
+            totalData={DUMMY_HR_SCHEDULES_SWAPS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

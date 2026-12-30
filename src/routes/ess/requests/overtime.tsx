@@ -16,48 +16,13 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const OVERTIME_SUMMARY = [
-  { label: "Total Bulan Ini", value: "6 jam", helper: "3 pengajuan" },
-  { label: "Disetujui", value: "4 jam", helper: "Siap masuk payroll" },
-  { label: "Menunggu", value: "2 jam", helper: "Review atasan" },
-] as const;
-
-const OVERTIME_REQUESTS = [
-  {
-    id: "ot-1",
-    date: "2026-12-29",
-    dateLabel: "Sen, 29 Des 2026",
-    timeRange: "16:30 – 18:30",
-    hours: 2,
-    note: "Penyelesaian laporan bulanan",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "ot-2",
-    date: "2026-12-17",
-    dateLabel: "Rab, 17 Des 2026",
-    timeRange: "16:00 – 18:00",
-    hours: 2,
-    note: "Backup operasional unit",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-  {
-    id: "ot-3",
-    date: "2026-12-04",
-    dateLabel: "Kam, 4 Des 2026",
-    timeRange: "16:00 – 18:00",
-    hours: 2,
-    note: "Migrasi data internal",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
+import {
+  DUMMY_OVERTIME_SUMMARY,
+  DUMMY_OVERTIME_REQUESTS,
+} from "@/shared/constants/dummy-data/ess/requests/overtime.dummy";
 
 const OVERTIME_COLUMNS: DataViewTableColumn<
-  (typeof OVERTIME_REQUESTS)[number]
+  (typeof DUMMY_OVERTIME_REQUESTS)[number]
 >[] = [
   {
     key: "date",
@@ -129,7 +94,7 @@ function RouteComponent() {
         />
 
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {OVERTIME_SUMMARY.map((item) => (
+          {DUMMY_OVERTIME_SUMMARY.map((item) => (
             <VStack
               key={item.label}
               gap={1}
@@ -152,7 +117,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={OVERTIME_REQUESTS}
+            data={DUMMY_OVERTIME_REQUESTS}
             columns={OVERTIME_COLUMNS}
           >
             <DataViewTable.Header />
@@ -162,8 +127,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={OVERTIME_REQUESTS.length}
-            totalData={OVERTIME_REQUESTS.length}
+            currentDataLength={DUMMY_OVERTIME_REQUESTS.length}
+            totalData={DUMMY_OVERTIME_REQUESTS.length}
           />
         </VStack>
       </AppContentContainer>

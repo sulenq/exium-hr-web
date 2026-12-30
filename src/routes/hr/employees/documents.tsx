@@ -16,28 +16,10 @@ import { DownloadSimpleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const DOCUMENT_RECORDS = [
-  {
-    id: "edoc-1",
-    employee: "Alya Putri Rahma",
-    document: "Kontrak Kerja PKWTT",
-    expiry: "Permanen",
-    status: "Aktif",
-    colorPalette: "green",
-  },
-  {
-    id: "edoc-2",
-    employee: "Dimas Saputra",
-    document: "Kontrak Kerja PKWT 1 Tahun",
-    expiry: "31 Jan 2027",
-    status: "Akan Berakhir",
-    colorPalette: "orange",
-  },
-];
+import { DUMMY_DOCUMENT_RECORDS } from "@/shared/constants/dummy-data/hr/employees/documents.dummy";
 
 const DOCUMENT_COLUMNS: DataViewTableColumn<
-  (typeof DOCUMENT_RECORDS)[number]
+  (typeof DUMMY_DOCUMENT_RECORDS)[number]
 >[] = [
   {
     key: "document",
@@ -75,7 +57,7 @@ const DOCUMENT_COLUMNS: DataViewTableColumn<
 ];
 
 const DOCUMENT_ACTIONS: DataViewItemActionsGenerator<
-  (typeof DOCUMENT_RECORDS)[number]
+  (typeof DUMMY_DOCUMENT_RECORDS)[number]
 >[] = [
   {
     key: "download",
@@ -114,7 +96,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={DOCUMENT_RECORDS}
+            data={DUMMY_DOCUMENT_RECORDS}
             columns={DOCUMENT_COLUMNS}
             itemActions={DOCUMENT_ACTIONS}
           >
@@ -125,8 +107,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={DOCUMENT_RECORDS.length}
-            totalData={DOCUMENT_RECORDS.length}
+            currentDataLength={DUMMY_DOCUMENT_RECORDS.length}
+            totalData={DUMMY_DOCUMENT_RECORDS.length}
           />
         </VStack>
       </AppContentContainer>

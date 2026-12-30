@@ -13,29 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_APPROVALS_ITEMS } from "@/shared/constants/dummy-data/hr/master/approvals.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    module: "Pengajuan Cuti & Izin",
-    flow: "Atasan Langsung → HR Manager",
-    levels: 2,
-  },
-  {
-    id: "2",
-    module: "Pengajuan Lembur",
-    flow: "Atasan Langsung → HR Admin",
-    levels: 2,
-  },
-  {
-    id: "3",
-    module: "Tukar Shift",
-    flow: "Rekan Pengganti → Supervisor Unit",
-    levels: 2,
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_APPROVALS_ITEMS)[number]
+>[] = [
   {
     key: "module",
     th: "Jenis Pengajuan",
@@ -81,15 +63,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_APPROVALS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_APPROVALS_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_APPROVALS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

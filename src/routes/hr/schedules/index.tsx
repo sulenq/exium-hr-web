@@ -14,38 +14,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_SCHEDULES_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/index.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Shift Pagi",
-    hours: "08:00 – 16:00",
-    days: "Sen – Jum",
-    employees: 42,
-    status: "Aktif",
-    colorPalette: "blue",
-  },
-  {
-    id: "2",
-    name: "Shift Siang",
-    hours: "13:00 – 21:00",
-    days: "Sen – Sab",
-    employees: 28,
-    status: "Aktif",
-    colorPalette: "orange",
-  },
-  {
-    id: "3",
-    name: "Non-Shift (Reguler)",
-    hours: "08:30 – 17:00",
-    days: "Sen – Jum",
-    employees: 58,
-    status: "Aktif",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_SCHEDULES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Nama Jadwal",
@@ -100,15 +73,15 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root data={DUMMY_HR_SCHEDULES_ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_SCHEDULES_ITEMS.length}
+            totalData={DUMMY_HR_SCHEDULES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

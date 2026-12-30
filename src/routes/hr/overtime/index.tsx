@@ -14,73 +14,59 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_OVERTIME_ITEMS } from "@/shared/constants/dummy-data/hr/overtime/index.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Dimas Saputra",
-    date: "2026-12-29",
-    dateLabel: "29 Des 2026",
-    timeRange: "16:30 – 18:30",
-    hours: 2,
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "2",
-    employee: "Budi Santoso",
-    date: "2026-12-17",
-    dateLabel: "17 Des 2026",
-    timeRange: "16:00 – 18:00",
-    hours: 2,
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_OVERTIME_ITEMS)[number]>[] =
+  [
+    {
+      key: "employee",
+      th: "Karyawan",
+      accessor: "employee",
+      sortable: true,
+      width: "minmax(200px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+    },
+    {
+      key: "date",
+      th: "Tanggal",
+      accessor: "date",
+      dataType: "date",
+      sortable: true,
+      width: "140px",
+      cell: (row) => <P>{row.dateLabel}</P>,
+    },
+    {
+      key: "timeRange",
+      th: "Jam Lembur",
+      accessor: "timeRange",
+      width: "140px",
+    },
+    {
+      key: "hours",
+      th: "Durasi",
+      accessor: "hours",
+      dataType: "number",
+      align: "end",
+      width: "100px",
+      cell: (row) => <P>{`${row.hours} jam`}</P>,
+    },
+    {
+      key: "status",
+      th: "Status",
+      accessor: "status",
+      align: "start",
+      width: "130px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+          {row.status}
+        </Badge>
+      ),
+    },
+  ];
 
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
-  {
-    key: "employee",
-    th: "Karyawan",
-    accessor: "employee",
-    sortable: true,
-    width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
-  },
-  {
-    key: "date",
-    th: "Tanggal",
-    accessor: "date",
-    dataType: "date",
-    sortable: true,
-    width: "140px",
-    cell: (row) => <P>{row.dateLabel}</P>,
-  },
-  { key: "timeRange", th: "Jam Lembur", accessor: "timeRange", width: "140px" },
-  {
-    key: "hours",
-    th: "Durasi",
-    accessor: "hours",
-    dataType: "number",
-    align: "end",
-    width: "100px",
-    cell: (row) => <P>{`${row.hours} jam`}</P>,
-  },
-  {
-    key: "status",
-    th: "Status",
-    accessor: "status",
-    align: "start",
-    width: "130px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.status}
-      </Badge>
-    ),
-  },
-];
-
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_OVERTIME_ITEMS)[number]
+>[] = [
   {
     key: "approve",
     label: "Setujui",
@@ -118,7 +104,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_OVERTIME_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -128,8 +114,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_OVERTIME_ITEMS.length}
+            totalData={DUMMY_HR_OVERTIME_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

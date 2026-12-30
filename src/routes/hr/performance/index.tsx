@@ -11,27 +11,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_PERFORMANCE_ITEMS } from "@/shared/constants/dummy-data/hr/performance/index.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    cycle: "Evaluasi KPI Q4 2026",
-    unit: "People Operations",
-    progress: "85%",
-    status: "Berjalan",
-    colorPalette: "blue",
-  },
-  {
-    id: "2",
-    cycle: "Evaluasi KPI Q3 2026",
-    unit: "Seluruh Unit",
-    progress: "Skor 4.2 / 5",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_PERFORMANCE_ITEMS)[number]
+>[] = [
   {
     key: "cycle",
     th: "Siklus",
@@ -78,15 +62,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_PERFORMANCE_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_PERFORMANCE_ITEMS.length}
+            totalData={DUMMY_HR_PERFORMANCE_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

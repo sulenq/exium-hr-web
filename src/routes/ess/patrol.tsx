@@ -14,76 +14,50 @@ import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_ESS_PATROL_ITEMS } from "@/shared/constants/dummy-data/ess/patrol.dummy";
 
-const ITEMS = [
-  {
-    id: "cp-1",
-    order: 1,
-    checkpoint: "Pos 1 — Gerbang Utama",
-    site: "Site Klien A",
-    time: "22:05",
-    sync: "Tersinkron",
-    colorPalette: "green",
-  },
-  {
-    id: "cp-2",
-    order: 2,
-    checkpoint: "Pos 2 — Lobby Timur",
-    site: "Site Klien A",
-    time: "22:18",
-    sync: "Antrean Offline",
-    colorPalette: "orange",
-  },
-  {
-    id: "cp-3",
-    order: 3,
-    checkpoint: "Pos 3 — Area Parkir B",
-    site: "Site Klien A",
-    time: "-",
-    sync: "Belum Check-in",
-    colorPalette: "neutral",
-  },
-];
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_ESS_PATROL_ITEMS)[number]>[] =
+  [
+    {
+      key: "order",
+      th: "Urutan",
+      accessor: "order",
+      dataType: "number",
+      align: "center",
+      width: "90px",
+    },
+    {
+      key: "checkpoint",
+      th: "Checkpoint",
+      accessor: "checkpoint",
+      width: "minmax(220px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.checkpoint}</P>,
+    },
+    { key: "site", th: "Site / Klien", accessor: "site", width: "160px" },
+    {
+      key: "time",
+      th: "Waktu Scan",
+      accessor: "time",
+      align: "center",
+      width: "120px",
+    },
+    {
+      key: "sync",
+      th: "Status Sinkron",
+      accessor: "sync",
+      align: "start",
+      width: "150px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+          {row.sync}
+        </Badge>
+      ),
+    },
+  ];
 
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
-  {
-    key: "order",
-    th: "Urutan",
-    accessor: "order",
-    dataType: "number",
-    align: "center",
-    width: "90px",
-  },
-  {
-    key: "checkpoint",
-    th: "Checkpoint",
-    accessor: "checkpoint",
-    width: "minmax(220px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.checkpoint}</P>,
-  },
-  { key: "site", th: "Site / Klien", accessor: "site", width: "160px" },
-  {
-    key: "time",
-    th: "Waktu Scan",
-    accessor: "time",
-    align: "center",
-    width: "120px",
-  },
-  {
-    key: "sync",
-    th: "Status Sinkron",
-    accessor: "sync",
-    align: "start",
-    width: "150px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.sync}
-      </Badge>
-    ),
-  },
-];
-
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_ESS_PATROL_ITEMS)[number]
+>[] = [
   {
     key: "checkin",
     label: "Check-in Pos",
@@ -112,7 +86,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_ESS_PATROL_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
             withNumbering={false}
@@ -123,8 +97,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_ESS_PATROL_ITEMS.length}
+            totalData={DUMMY_ESS_PATROL_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

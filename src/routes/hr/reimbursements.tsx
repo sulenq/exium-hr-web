@@ -14,33 +14,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_REIMBURSEMENTS_ITEMS } from "@/shared/constants/dummy-data/hr/reimbursements.dummy";
 
-const ITEMS = [
-  {
-    id: "rb-1",
-    employee: "Alya Putri Rahma",
-    category: "Klaim Medis",
-    date: "2026-12-28",
-    dateLabel: "28 Des 2026",
-    amount: 350000,
-    amountLabel: "Rp 350.000",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "rb-2",
-    employee: "Budi Santoso",
-    category: "Transport",
-    date: "2026-12-20",
-    dateLabel: "20 Des 2026",
-    amount: 240000,
-    amountLabel: "Rp 240.000",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -87,7 +65,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]
+>[] = [
   {
     key: "approve",
     label: "Setujui",
@@ -125,7 +105,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_REIMBURSEMENTS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -135,8 +115,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
+            totalData={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

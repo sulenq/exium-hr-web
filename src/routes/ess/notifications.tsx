@@ -14,30 +14,7 @@ import { BellIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const NOTIFICATION_ITEMS = [
-  {
-    id: "nt-1",
-    title: "Slip gaji Desember 2026 sudah tersedia",
-    description: "Anda dapat mengunduh slip gaji melalui menu Slip Gaji.",
-    time: "2 jam lalu",
-    unread: true,
-  },
-  {
-    id: "nt-2",
-    title: "Pengajuan lembur menunggu persetujuan",
-    description: "Pengajuan lembur tanggal 29 Des 2026 sedang ditinjau atasan.",
-    time: "Kemarin",
-    unread: true,
-  },
-  {
-    id: "nt-3",
-    title: "Tukar shift disetujui",
-    description: "Permintaan tukar shift dengan Dimas Saputra telah disetujui.",
-    time: "12 Des 2026",
-    unread: false,
-  },
-] as const;
+import { DUMMY_NOTIFICATION_ITEMS } from "@/shared/constants/dummy-data/ess/notifications.dummy";
 
 export const Route = createFileRoute("/ess/notifications")({
   component: RouteComponent,
@@ -73,7 +50,7 @@ function RouteComponent() {
           <Separator />
 
           <VStack>
-            {NOTIFICATION_ITEMS.map((item, index) => (
+            {DUMMY_NOTIFICATION_ITEMS.map((item, index) => (
               <VStack key={item.id}>
                 {index > 0 && <Separator />}
 

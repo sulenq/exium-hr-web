@@ -13,88 +13,13 @@ import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const SCHEDULE_SUMMARY = [
-  { label: "Total Shift Minggu Ini", value: "5 hari", helper: "40 jam kerja" },
-  { label: "Hari Libur", value: "2 hari", helper: "Sabtu & Minggu" },
-  { label: "Shift Dominan", value: "Pagi", helper: "08:00 – 16:00 WIB" },
-] as const;
-
-const WEEKLY_SCHEDULES = [
-  {
-    id: "sch-1",
-    day: "Senin",
-    date: "2026-12-29",
-    dateLabel: "29 Des 2026",
-    shift: "Shift Pagi",
-    hours: "08:00 – 16:00",
-    location: "Kantor Pusat",
-    colorPalette: "blue",
-  },
-  {
-    id: "sch-2",
-    day: "Selasa",
-    date: "2026-12-30",
-    dateLabel: "30 Des 2026",
-    shift: "Shift Pagi",
-    hours: "08:00 – 16:00",
-    location: "Kantor Pusat",
-    colorPalette: "blue",
-  },
-  {
-    id: "sch-3",
-    day: "Rabu",
-    date: "2026-12-31",
-    dateLabel: "31 Des 2026",
-    shift: "Shift Siang",
-    hours: "13:00 – 21:00",
-    location: "Kantor Pusat",
-    colorPalette: "orange",
-  },
-  {
-    id: "sch-4",
-    day: "Kamis",
-    date: "2027-01-01",
-    dateLabel: "1 Jan 2027",
-    shift: "Libur Nasional",
-    hours: "-",
-    location: "-",
-    colorPalette: "neutral",
-  },
-  {
-    id: "sch-5",
-    day: "Jumat",
-    date: "2027-01-02",
-    dateLabel: "2 Jan 2027",
-    shift: "Shift Pagi",
-    hours: "08:00 – 16:00",
-    location: "Kantor Pusat",
-    colorPalette: "blue",
-  },
-  {
-    id: "sch-6",
-    day: "Sabtu",
-    date: "2027-01-03",
-    dateLabel: "3 Jan 2027",
-    shift: "Off",
-    hours: "-",
-    location: "-",
-    colorPalette: "neutral",
-  },
-  {
-    id: "sch-7",
-    day: "Minggu",
-    date: "2027-01-04",
-    dateLabel: "4 Jan 2027",
-    shift: "Off",
-    hours: "-",
-    location: "-",
-    colorPalette: "neutral",
-  },
-];
+import {
+  DUMMY_SCHEDULE_SUMMARY,
+  DUMMY_WEEKLY_SCHEDULES,
+} from "@/shared/constants/dummy-data/ess/schedules.dummy";
 
 const SCHEDULE_COLUMNS: DataViewTableColumn<
-  (typeof WEEKLY_SCHEDULES)[number]
+  (typeof DUMMY_WEEKLY_SCHEDULES)[number]
 >[] = [
   {
     key: "day",
@@ -156,7 +81,7 @@ function RouteComponent() {
         />
 
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {SCHEDULE_SUMMARY.map((item) => (
+          {DUMMY_SCHEDULE_SUMMARY.map((item) => (
             <VStack
               key={item.label}
               gap={1}
@@ -179,7 +104,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={WEEKLY_SCHEDULES}
+            data={DUMMY_WEEKLY_SCHEDULES}
             columns={SCHEDULE_COLUMNS}
             getRowDim={(row) => row.hours === "-"}
           >
@@ -190,8 +115,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={WEEKLY_SCHEDULES.length}
-            totalData={WEEKLY_SCHEDULES.length}
+            currentDataLength={DUMMY_WEEKLY_SCHEDULES.length}
+            totalData={DUMMY_WEEKLY_SCHEDULES.length}
           />
         </VStack>
       </AppContentContainer>

@@ -14,32 +14,11 @@ import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_ESS_TAX_DOCUMENTS_ITEMS } from "@/shared/constants/dummy-data/ess/tax-documents.dummy";
 
-const ITEMS = [
-  {
-    id: "tax-1",
-    name: "Bukti Potong 1721-A1",
-    period: "Tahun 2026",
-    status: "Tersedia",
-    colorPalette: "green",
-  },
-  {
-    id: "tax-2",
-    name: "Kartu BPJS Kesehatan",
-    period: "Aktif",
-    status: "Terverifikasi",
-    colorPalette: "blue",
-  },
-  {
-    id: "tax-3",
-    name: "Kartu BPJS Ketenagakerjaan",
-    period: "Aktif",
-    status: "Terverifikasi",
-    colorPalette: "blue",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_ESS_TAX_DOCUMENTS_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Dokumen",
@@ -63,7 +42,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_ESS_TAX_DOCUMENTS_ITEMS)[number]
+>[] = [
   {
     key: "download",
     label: "Unduh PDF",
@@ -89,7 +70,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_ESS_TAX_DOCUMENTS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -99,8 +80,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
+            totalData={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -14,27 +14,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_ANNOUNCEMENTS_ITEMS } from "@/shared/constants/dummy-data/hr/announcements.dummy";
 
-const ITEMS = [
-  {
-    id: "bc-1",
-    title: "Jadwal Libur Tahun Baru 2027",
-    audience: "Seluruh Karyawan",
-    sentAt: "28 Des 2026",
-    status: "Terkirim",
-    colorPalette: "green",
-  },
-  {
-    id: "bc-2",
-    title: "Briefing Shift Malam Site Klien A",
-    audience: "Site Klien A",
-    sentAt: "Draf",
-    status: "Draf",
-    colorPalette: "orange",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_ANNOUNCEMENTS_ITEMS)[number]
+>[] = [
   {
     key: "title",
     th: "Judul Broadcast",
@@ -81,15 +65,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_ANNOUNCEMENTS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_ANNOUNCEMENTS_ITEMS.length}
+            totalData={DUMMY_HR_ANNOUNCEMENTS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

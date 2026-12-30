@@ -11,27 +11,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_TRAINING_HISTORY_ITEMS } from "@/shared/constants/dummy-data/hr/training/history.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Alya Putri Rahma",
-    program: "Workshop Payroll & PPh 21 TER",
-    date: "5 Des 2026",
-    status: "Lulus",
-    colorPalette: "green",
-  },
-  {
-    id: "2",
-    employee: "Budi Santoso",
-    program: "Pelatihan K3 Dasar",
-    date: "4 Nov 2026",
-    status: "Lulus",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_TRAINING_HISTORY_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -75,15 +59,18 @@ function RouteComponent() {
           description={"Arsip keikutsertaan dan kelulusan diklat karyawan."}
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_TRAINING_HISTORY_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_TRAINING_HISTORY_ITEMS.length}
+            totalData={DUMMY_HR_TRAINING_HISTORY_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -13,39 +13,12 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  DUMMY_HR_LEAVE_STATS,
+  DUMMY_HR_LEAVE_ITEMS,
+} from "@/shared/constants/dummy-data/hr/leave/index.dummy";
 
-const STATS = [
-  {
-    label: "Pengajuan Menunggu",
-    value: "5",
-    helper: "Perlu tindakan HR/Atasan",
-  },
-  { label: "Sedang Cuti Hari Ini", value: "4", helper: "Karyawan aktif" },
-  { label: "Disetujui Bulan Ini", value: "19", helper: "Cuti & izin" },
-] as const;
-
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Alya Putri Rahma",
-    type: "Cuti Tahunan",
-    dateRange: "12 – 13 Jan 2027",
-    days: 2,
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "2",
-    employee: "Citra Lestari",
-    type: "Cuti Sakit",
-    dateRange: "29 Des 2026",
-    days: 1,
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_LEAVE_ITEMS)[number]>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -93,7 +66,7 @@ function RouteComponent() {
           description={"Ringkasan pengajuan cuti dan izin karyawan."}
         />
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {STATS.map((s) => (
+          {DUMMY_HR_LEAVE_STATS.map((s) => (
             <VStack
               key={s.label}
               gap={1}
@@ -112,15 +85,15 @@ function RouteComponent() {
           ))}
         </SimpleGrid>
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root data={DUMMY_HR_LEAVE_ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_LEAVE_ITEMS.length}
+            totalData={DUMMY_HR_LEAVE_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -14,29 +14,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS } from "@/shared/constants/dummy-data/hr/employees/offboarding.dummy";
 
-const ITEMS = [
-  {
-    id: "ob-1",
-    employee: "Rina Pratama",
-    reason: "Resign",
-    lastDay: "31 Jan 2027",
-    clearance: "2 / 4 selesai",
-    status: "Berjalan",
-    colorPalette: "blue",
-  },
-  {
-    id: "ob-2",
-    employee: "Andi Wijaya",
-    reason: "Habis Kontrak",
-    lastDay: "15 Des 2026",
-    clearance: "4 / 4 selesai",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -89,15 +71,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS.length}
+            totalData={DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

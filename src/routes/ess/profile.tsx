@@ -21,15 +21,7 @@ import { UserIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const PROFILE_FIELDS = [
-  { label: "NIP", value: "EXM-2024-0142" },
-  { label: "Jabatan", value: "HR Specialist" },
-  { label: "Divisi / Unit", value: "People Operations" },
-  { label: "Status Karyawan", value: "Tetap (PKWTT)" },
-  { label: "Tanggal Bergabung", value: "12 Januari 2024" },
-  { label: "Lokasi Kerja", value: "Kantor Pusat" },
-] as const;
+import { DUMMY_PROFILE_FIELDS } from "@/shared/constants/dummy-data/ess/profile.dummy";
 
 export const Route = createFileRoute("/ess/profile")({
   component: RouteComponent,
@@ -88,7 +80,7 @@ function RouteComponent() {
           </HStack>
 
           <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} w={"full"}>
-            {PROFILE_FIELDS.map((field) => (
+            {DUMMY_PROFILE_FIELDS.map((field) => (
               <VStack key={field.label} gap={1}>
                 <P fontSize={"xs"} color={"fg.subtle"}>
                   {field.label}

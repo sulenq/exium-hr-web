@@ -13,15 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_EDUCATIONS_ITEMS } from "@/shared/constants/dummy-data/hr/master/educations.dummy";
 
-const ITEMS = [
-  { id: "1", code: "SMA / SMK", description: "Pendidikan Menengah" },
-  { id: "2", code: "D3", description: "Diploma 3" },
-  { id: "3", code: "S1", description: "Sarjana" },
-  { id: "4", code: "S2", description: "Magister" },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_EDUCATIONS_ITEMS)[number]
+>[] = [
   {
     key: "code",
     th: "Jenjang",
@@ -58,15 +54,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_EDUCATIONS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_EDUCATIONS_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_EDUCATIONS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

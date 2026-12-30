@@ -14,29 +14,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/tax-bpjs.dummy";
 
-const ITEMS = [
-  {
-    id: "tb-1",
-    employee: "Alya Putri Rahma",
-    npwp: "12.345.678.9-012.000",
-    pph21: "Rp 420.000",
-    bpjs: "Terdaftar",
-    status: "Terbit",
-    colorPalette: "green",
-  },
-  {
-    id: "tb-2",
-    employee: "Budi Santoso",
-    npwp: "98.765.432.1-012.000",
-    pph21: "Rp 285.000",
-    bpjs: "Terdaftar",
-    status: "Terbit",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -78,7 +60,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS)[number]
+>[] = [
   {
     key: "download",
     label: "Unduh 1721-A1",
@@ -106,7 +90,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -116,8 +100,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS.length}
+            totalData={DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

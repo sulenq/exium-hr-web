@@ -27,82 +27,13 @@ import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-
-const ATTENDANCE_SUMMARY = [
-  {
-    label: "Hadir Bulan Ini",
-    value: "18 hari",
-    helper: "Target 22 hari kerja",
-  },
-  { label: "Terlambat", value: "1 kali", helper: "Toleransi 3 kali / bulan" },
-  { label: "Rata-rata Durasi", value: "8j 12m", helper: "Normal 8 jam / hari" },
-] as const;
-
-const ATTENDANCE_LOGS = [
-  {
-    id: "att-1",
-    date: "2026-12-29",
-    dateLabel: "Sen, 29 Des 2026",
-    shift: "Shift Pagi",
-    clockIn: "07:54",
-    clockOut: "16:12",
-    durationMinutes: 498,
-    durationLabel: "8j 18m",
-    status: "Tepat Waktu",
-    colorPalette: "green",
-  },
-  {
-    id: "att-2",
-    date: "2026-12-26",
-    dateLabel: "Jum, 26 Des 2026",
-    shift: "Shift Pagi",
-    clockIn: "08:09",
-    clockOut: "16:20",
-    durationMinutes: 491,
-    durationLabel: "8j 11m",
-    status: "Terlambat",
-    colorPalette: "orange",
-  },
-  {
-    id: "att-3",
-    date: "2026-12-25",
-    dateLabel: "Kam, 25 Des 2026",
-    shift: "Libur Nasional",
-    clockIn: "-",
-    clockOut: "-",
-    durationMinutes: 0,
-    durationLabel: "-",
-    status: "Libur",
-    colorPalette: "neutral",
-  },
-  {
-    id: "att-4",
-    date: "2026-12-24",
-    dateLabel: "Rab, 24 Des 2026",
-    shift: "Shift Pagi",
-    clockIn: "07:48",
-    clockOut: "16:05",
-    durationMinutes: 497,
-    durationLabel: "8j 17m",
-    status: "Tepat Waktu",
-    colorPalette: "green",
-  },
-  {
-    id: "att-5",
-    date: "2026-12-23",
-    dateLabel: "Sel, 23 Des 2026",
-    shift: "Shift Pagi",
-    clockIn: "07:58",
-    clockOut: "16:01",
-    durationMinutes: 483,
-    durationLabel: "8j 03m",
-    status: "Tepat Waktu",
-    colorPalette: "green",
-  },
-];
+import {
+  DUMMY_ATTENDANCE_SUMMARY,
+  DUMMY_ATTENDANCE_LOGS,
+} from "@/shared/constants/dummy-data/ess/attendance.dummy";
 
 const ATTENDANCE_COLUMNS: DataViewTableColumn<
-  (typeof ATTENDANCE_LOGS)[number]
+  (typeof DUMMY_ATTENDANCE_LOGS)[number]
 >[] = [
   {
     key: "date",
@@ -251,8 +182,8 @@ function RouteComponent() {
           </HStack>
         </VStack>
 
-        <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {ATTENDANCE_SUMMARY.map((item) => (
+        <SimpleGrid columns={{ base: 1, md: 3 }} gap={2} w={"full"}>
+          {DUMMY_ATTENDANCE_SUMMARY.map((item) => (
             <VStack
               key={item.label}
               gap={1}
@@ -275,7 +206,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ATTENDANCE_LOGS}
+            data={DUMMY_ATTENDANCE_LOGS}
             columns={ATTENDANCE_COLUMNS}
             getRowDim={(row) => row.status === "Libur"}
           >
@@ -286,8 +217,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ATTENDANCE_LOGS.length}
-            totalData={ATTENDANCE_LOGS.length}
+            currentDataLength={DUMMY_ATTENDANCE_LOGS.length}
+            totalData={DUMMY_ATTENDANCE_LOGS.length}
           />
         </VStack>
       </AppContentContainer>

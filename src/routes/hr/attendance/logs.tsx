@@ -11,44 +11,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_ATTENDANCE_LOGS_ITEMS } from "@/shared/constants/dummy-data/hr/attendance/logs.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Alya Putri Rahma",
-    date: "2026-12-29",
-    dateLabel: "29 Des 2026",
-    clockIn: "07:54",
-    clockOut: "16:12",
-    duration: "8j 18m",
-    status: "Valid",
-    colorPalette: "green",
-  },
-  {
-    id: "2",
-    employee: "Budi Santoso",
-    date: "2026-12-29",
-    dateLabel: "29 Des 2026",
-    clockIn: "08:11",
-    clockOut: "16:25",
-    duration: "8j 14m",
-    status: "Terlambat",
-    colorPalette: "orange",
-  },
-  {
-    id: "3",
-    employee: "Dimas Saputra",
-    date: "2026-12-29",
-    dateLabel: "29 Des 2026",
-    clockIn: "07:59",
-    clockOut: "16:04",
-    duration: "8j 05m",
-    status: "Valid",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_ATTENDANCE_LOGS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -118,15 +85,18 @@ function RouteComponent() {
           description={"Catatan mentah clock-in dan clock-out karyawan."}
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_ATTENDANCE_LOGS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_ATTENDANCE_LOGS_ITEMS.length}
+            totalData={DUMMY_HR_ATTENDANCE_LOGS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

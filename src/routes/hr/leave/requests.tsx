@@ -14,29 +14,11 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_LEAVE_REQUESTS_ITEMS } from "@/shared/constants/dummy-data/hr/leave/requests.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Alya Putri Rahma",
-    type: "Cuti Tahunan",
-    dateRange: "12 – 13 Jan 2027",
-    days: 2,
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "2",
-    employee: "Budi Santoso",
-    type: "Izin Keperluan Keluarga",
-    dateRange: "5 Jan 2027",
-    days: 1,
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_LEAVE_REQUESTS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -70,7 +52,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_LEAVE_REQUESTS_ITEMS)[number]
+>[] = [
   {
     key: "approve",
     label: "Setujui",
@@ -106,7 +90,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_LEAVE_REQUESTS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -116,8 +100,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_LEAVE_REQUESTS_ITEMS.length}
+            totalData={DUMMY_HR_LEAVE_REQUESTS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

@@ -10,35 +10,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_LEAVE_QUOTAS_ITEMS } from "@/shared/constants/dummy-data/hr/leave/quotas.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Alya Putri Rahma",
-    department: "People Operations",
-    used: 4,
-    remaining: 8,
-    total: 12,
-  },
-  {
-    id: "2",
-    employee: "Budi Santoso",
-    department: "Finance & Payroll",
-    used: 2,
-    remaining: 10,
-    total: 12,
-  },
-  {
-    id: "3",
-    employee: "Citra Lestari",
-    department: "Operasional",
-    used: 7,
-    remaining: 5,
-    total: 12,
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_LEAVE_QUOTAS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -99,15 +75,18 @@ function RouteComponent() {
           description={"Monitoring sisa saldo cuti tahunan per karyawan."}
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_LEAVE_QUOTAS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_LEAVE_QUOTAS_ITEMS.length}
+            totalData={DUMMY_HR_LEAVE_QUOTAS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

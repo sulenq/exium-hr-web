@@ -14,41 +14,11 @@ import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_PAYSLIP_ITEMS } from "@/shared/constants/dummy-data/ess/payslips.dummy";
 
-const PAYSLIP_ITEMS = [
-  {
-    id: "ps-2026-12",
-    period: "Desember 2026",
-    paidAt: "2026-12-25",
-    paidAtLabel: "25 Des 2026",
-    netSalary: 8450000,
-    netSalaryLabel: "Rp 8.450.000",
-    status: "Dibayar",
-    colorPalette: "green",
-  },
-  {
-    id: "ps-2026-11",
-    period: "November 2026",
-    paidAt: "2026-11-25",
-    paidAtLabel: "25 Nov 2026",
-    netSalary: 8200000,
-    netSalaryLabel: "Rp 8.200.000",
-    status: "Dibayar",
-    colorPalette: "green",
-  },
-  {
-    id: "ps-2026-10",
-    period: "Oktober 2026",
-    paidAt: "2026-10-25",
-    paidAtLabel: "25 Okt 2026",
-    netSalary: 8200000,
-    netSalaryLabel: "Rp 8.200.000",
-    status: "Dibayar",
-    colorPalette: "green",
-  },
-];
-
-const PAYSLIP_COLUMNS: DataViewTableColumn<(typeof PAYSLIP_ITEMS)[number]>[] = [
+const PAYSLIP_COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_PAYSLIP_ITEMS)[number]
+>[] = [
   {
     key: "period",
     th: "Periode",
@@ -95,7 +65,7 @@ const PAYSLIP_COLUMNS: DataViewTableColumn<(typeof PAYSLIP_ITEMS)[number]>[] = [
 ];
 
 const PAYSLIP_ACTIONS: DataViewItemActionsGenerator<
-  (typeof PAYSLIP_ITEMS)[number]
+  (typeof DUMMY_PAYSLIP_ITEMS)[number]
 >[] = [
   {
     key: "download",
@@ -125,7 +95,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={PAYSLIP_ITEMS}
+            data={DUMMY_PAYSLIP_ITEMS}
             columns={PAYSLIP_COLUMNS}
             itemActions={PAYSLIP_ACTIONS}
           >
@@ -136,8 +106,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={PAYSLIP_ITEMS.length}
-            totalData={PAYSLIP_ITEMS.length}
+            currentDataLength={DUMMY_PAYSLIP_ITEMS.length}
+            totalData={DUMMY_PAYSLIP_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

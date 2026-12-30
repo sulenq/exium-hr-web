@@ -14,25 +14,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_HOLIDAYS_ITEMS } from "@/shared/constants/dummy-data/hr/master/holidays.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Tahun Baru 2027",
-    date: "2027-01-01",
-    dateLabel: "1 Jan 2027",
-    type: "Nasional",
-  },
-  {
-    id: "2",
-    name: "Hari Raya Natal",
-    date: "2026-12-25",
-    dateLabel: "25 Des 2026",
-    type: "Nasional",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_HOLIDAYS_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Nama Hari Libur",
@@ -84,15 +70,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_HOLIDAYS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_HOLIDAYS_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_HOLIDAYS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

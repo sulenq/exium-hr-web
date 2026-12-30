@@ -13,21 +13,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_MASTER_OVERTIME_POLICIES_ITEMS } from "@/shared/constants/dummy-data/hr/master/overtime-policies.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    name: "Lembur Hari Kerja",
-    formula: "Jam ke-1: 1.5x • Jam ke-2 dst: 2x upah/jam",
-  },
-  {
-    id: "2",
-    name: "Lembur Hari Libur",
-    formula: "Jam 1–7: 2x • Jam ke-8: 3x • Jam ke-9+: 4x",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_OVERTIME_POLICIES_ITEMS)[number]
+>[] = [
   {
     key: "name",
     th: "Kebijakan",
@@ -64,15 +54,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_MASTER_OVERTIME_POLICIES_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_MASTER_OVERTIME_POLICIES_ITEMS.length}
+            totalData={DUMMY_HR_MASTER_OVERTIME_POLICIES_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

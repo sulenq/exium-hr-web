@@ -14,27 +14,11 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_TRAINING_EXTERNAL_ITEMS } from "@/shared/constants/dummy-data/hr/training/external.dummy";
 
-const ITEMS = [
-  {
-    id: "1",
-    title: "Seminar Ketenagakerjaan 2027",
-    provider: "Vendor Eksternal",
-    participants: 4,
-    status: "Diajukan",
-    colorPalette: "orange",
-  },
-  {
-    id: "2",
-    title: "Workshop Payroll & PPh 21 TER",
-    provider: "Lembaga Pelatihan",
-    participants: 6,
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_TRAINING_EXTERNAL_ITEMS)[number]
+>[] = [
   {
     key: "title",
     th: "Program",
@@ -94,15 +78,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_TRAINING_EXTERNAL_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_TRAINING_EXTERNAL_ITEMS.length}
+            totalData={DUMMY_HR_TRAINING_EXTERNAL_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

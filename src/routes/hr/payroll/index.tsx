@@ -16,90 +16,58 @@ import { PlayIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  DUMMY_HR_PAYROLL_STATS,
+  DUMMY_HR_PAYROLL_ITEMS,
+} from "@/shared/constants/dummy-data/hr/payroll/index.dummy";
 
-const STATS = [
-  {
-    label: "Total Payroll Des 2026",
-    value: "Rp 1.08M",
-    helper: "128 karyawan",
-  },
-  { label: "Status Periode", value: "Selesai", helper: "Dibayar 25 Des 2026" },
-  {
-    label: "Periode Berikutnya",
-    value: "Jan 2027",
-    helper: "Cut-off 20 Jan 2027",
-  },
-] as const;
-
-const ITEMS = [
-  {
-    id: "1",
-    period: "Desember 2026",
-    employees: 128,
-    totalNet: 1084500000,
-    totalNetLabel: "Rp 1.084.500.000",
-    paidAt: "25 Des 2026",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-  {
-    id: "2",
-    period: "November 2026",
-    employees: 126,
-    totalNet: 1061200000,
-    totalNetLabel: "Rp 1.061.200.000",
-    paidAt: "25 Nov 2026",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
-  {
-    key: "period",
-    th: "Periode",
-    accessor: "period",
-    sortable: true,
-    width: "minmax(180px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
-  },
-  {
-    key: "employees",
-    th: "Karyawan",
-    accessor: "employees",
-    dataType: "number",
-    align: "end",
-    width: "110px",
-    cell: (row) => <P>{`${row.employees} org`}</P>,
-  },
-  {
-    key: "totalNet",
-    th: "Total Netto",
-    accessor: "totalNet",
-    dataType: "number",
-    sortable: true,
-    align: "end",
-    width: "180px",
-    cell: (row) => (
-      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-        {row.totalNetLabel}
-      </P>
-    ),
-  },
-  { key: "paidAt", th: "Tanggal Bayar", accessor: "paidAt", width: "150px" },
-  {
-    key: "status",
-    th: "Status",
-    accessor: "status",
-    align: "start",
-    width: "130px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.status}
-      </Badge>
-    ),
-  },
-];
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_PAYROLL_ITEMS)[number]>[] =
+  [
+    {
+      key: "period",
+      th: "Periode",
+      accessor: "period",
+      sortable: true,
+      width: "minmax(180px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
+    },
+    {
+      key: "employees",
+      th: "Karyawan",
+      accessor: "employees",
+      dataType: "number",
+      align: "end",
+      width: "110px",
+      cell: (row) => <P>{`${row.employees} org`}</P>,
+    },
+    {
+      key: "totalNet",
+      th: "Total Netto",
+      accessor: "totalNet",
+      dataType: "number",
+      sortable: true,
+      align: "end",
+      width: "180px",
+      cell: (row) => (
+        <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+          {row.totalNetLabel}
+        </P>
+      ),
+    },
+    { key: "paidAt", th: "Tanggal Bayar", accessor: "paidAt", width: "150px" },
+    {
+      key: "status",
+      th: "Status",
+      accessor: "status",
+      align: "start",
+      width: "130px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+          {row.status}
+        </Badge>
+      ),
+    },
+  ];
 
 export const Route = createFileRoute("/hr/payroll/")({
   component: RouteComponent,
@@ -121,7 +89,7 @@ function RouteComponent() {
           }
         />
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {STATS.map((s) => (
+          {DUMMY_HR_PAYROLL_STATS.map((s) => (
             <VStack
               key={s.label}
               gap={1}
@@ -140,15 +108,15 @@ function RouteComponent() {
           ))}
         </SimpleGrid>
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root data={DUMMY_HR_PAYROLL_ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_PAYROLL_ITEMS.length}
+            totalData={DUMMY_HR_PAYROLL_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

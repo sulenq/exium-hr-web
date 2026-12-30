@@ -14,74 +14,53 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_TRANSFER_ITEMS } from "@/shared/constants/dummy-data/hr/employees/transfers.dummy";
 
-const TRANSFER_ITEMS = [
+const TRANSFER_COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_TRANSFER_ITEMS)[number]
+>[] = [
   {
-    id: "tr-1",
-    employee: "Citra Lestari",
-    fromUnit: "Cabang Bandung • Operasional",
-    toUnit: "Kantor Pusat • Operasional",
-    effectiveDate: "2027-01-15",
-    effectiveDateLabel: "15 Jan 2027",
-    status: "Menunggu",
-    colorPalette: "orange",
+    key: "employee",
+    th: "Karyawan",
+    accessor: "employee",
+    sortable: true,
+    width: "170px",
+    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
   },
   {
-    id: "tr-2",
-    employee: "Dimas Saputra",
-    fromUnit: "Cabang Surabaya • IT Support",
-    toUnit: "Kantor Pusat • Teknologi",
-    effectiveDate: "2026-11-01",
-    effectiveDateLabel: "1 Nov 2026",
-    status: "Selesai",
-    colorPalette: "green",
+    key: "fromUnit",
+    th: "Unit Asal",
+    accessor: "fromUnit",
+    width: "minmax(200px, 1fr)",
+  },
+  {
+    key: "toUnit",
+    th: "Unit Tujuan",
+    accessor: "toUnit",
+    width: "minmax(200px, 1fr)",
+  },
+  {
+    key: "effectiveDate",
+    th: "Tanggal Efektif",
+    accessor: "effectiveDate",
+    dataType: "date",
+    sortable: true,
+    width: "150px",
+    cell: (row) => <P>{row.effectiveDateLabel}</P>,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
   },
 ];
-
-const TRANSFER_COLUMNS: DataViewTableColumn<(typeof TRANSFER_ITEMS)[number]>[] =
-  [
-    {
-      key: "employee",
-      th: "Karyawan",
-      accessor: "employee",
-      sortable: true,
-      width: "170px",
-      cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
-    },
-    {
-      key: "fromUnit",
-      th: "Unit Asal",
-      accessor: "fromUnit",
-      width: "minmax(200px, 1fr)",
-    },
-    {
-      key: "toUnit",
-      th: "Unit Tujuan",
-      accessor: "toUnit",
-      width: "minmax(200px, 1fr)",
-    },
-    {
-      key: "effectiveDate",
-      th: "Tanggal Efektif",
-      accessor: "effectiveDate",
-      dataType: "date",
-      sortable: true,
-      width: "150px",
-      cell: (row) => <P>{row.effectiveDateLabel}</P>,
-    },
-    {
-      key: "status",
-      th: "Status",
-      accessor: "status",
-      align: "start",
-      width: "130px",
-      cell: (row) => (
-        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-          {row.status}
-        </Badge>
-      ),
-    },
-  ];
 
 export const Route = createFileRoute("/hr/employees/transfers")({
   component: RouteComponent,
@@ -109,7 +88,10 @@ function RouteComponent() {
         />
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={TRANSFER_ITEMS} columns={TRANSFER_COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_TRANSFER_ITEMS}
+            columns={TRANSFER_COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
@@ -117,8 +99,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={TRANSFER_ITEMS.length}
-            totalData={TRANSFER_ITEMS.length}
+            currentDataLength={DUMMY_TRANSFER_ITEMS.length}
+            totalData={DUMMY_TRANSFER_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

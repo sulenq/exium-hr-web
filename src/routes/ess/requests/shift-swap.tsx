@@ -14,32 +14,10 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const SHIFT_SWAP_REQUESTS = [
-  {
-    id: "sw-1",
-    date: "2026-12-31",
-    dateLabel: "Rab, 31 Des 2026",
-    fromShift: "Shift Siang (13:00 – 21:00)",
-    toShift: "Shift Pagi (08:00 – 16:00)",
-    partner: "Rina Pratama",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "sw-2",
-    date: "2026-12-12",
-    dateLabel: "Jum, 12 Des 2026",
-    fromShift: "Shift Pagi (08:00 – 16:00)",
-    toShift: "Shift Siang (13:00 – 21:00)",
-    partner: "Dimas Saputra",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
+import { DUMMY_SHIFT_SWAP_REQUESTS } from "@/shared/constants/dummy-data/ess/requests/shift-swap.dummy";
 
 const SHIFT_SWAP_COLUMNS: DataViewTableColumn<
-  (typeof SHIFT_SWAP_REQUESTS)[number]
+  (typeof DUMMY_SHIFT_SWAP_REQUESTS)[number]
 >[] = [
   {
     key: "date",
@@ -111,7 +89,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={SHIFT_SWAP_REQUESTS}
+            data={DUMMY_SHIFT_SWAP_REQUESTS}
             columns={SHIFT_SWAP_COLUMNS}
           >
             <DataViewTable.Header />
@@ -121,8 +99,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={SHIFT_SWAP_REQUESTS.length}
-            totalData={SHIFT_SWAP_REQUESTS.length}
+            currentDataLength={DUMMY_SHIFT_SWAP_REQUESTS.length}
+            totalData={DUMMY_SHIFT_SWAP_REQUESTS.length}
           />
         </VStack>
       </AppContentContainer>

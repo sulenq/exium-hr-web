@@ -13,47 +13,14 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  DUMMY_HR_ATTENDANCE_STATS,
+  DUMMY_HR_ATTENDANCE_ITEMS,
+} from "@/shared/constants/dummy-data/hr/attendance/index.dummy";
 
-const STATS = [
-  { label: "Hadir Hari Ini", value: "118", helper: "Dari 128 karyawan" },
-  { label: "Terlambat", value: "6", helper: "Melewati batas toleransi" },
-  { label: "Cuti / Izin", value: "4", helper: "Tercatat di sistem" },
-] as const;
-
-const ITEMS = [
-  {
-    id: "1",
-    employee: "Alya Putri Rahma",
-    shift: "Shift Pagi",
-    clockIn: "07:55",
-    clockOut: "-",
-    branch: "Kantor Pusat",
-    status: "Hadir",
-    colorPalette: "green",
-  },
-  {
-    id: "2",
-    employee: "Budi Santoso",
-    shift: "Shift Pagi",
-    clockIn: "08:11",
-    clockOut: "-",
-    branch: "Kantor Pusat",
-    status: "Terlambat",
-    colorPalette: "orange",
-  },
-  {
-    id: "3",
-    employee: "Citra Lestari",
-    shift: "Cuti Tahunan",
-    clockIn: "-",
-    clockOut: "-",
-    branch: "Cabang Bandung",
-    status: "Cuti",
-    colorPalette: "blue",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_ATTENDANCE_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -116,7 +83,7 @@ function RouteComponent() {
           description={"Ringkasan kehadiran harian seluruh karyawan."}
         />
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {STATS.map((s) => (
+          {DUMMY_HR_ATTENDANCE_STATS.map((s) => (
             <VStack
               key={s.label}
               gap={1}
@@ -135,15 +102,18 @@ function RouteComponent() {
           ))}
         </SimpleGrid>
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_ATTENDANCE_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_ATTENDANCE_ITEMS.length}
+            totalData={DUMMY_HR_ATTENDANCE_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

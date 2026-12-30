@@ -11,38 +11,11 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_AUDIT_LOGS_ITEMS } from "@/shared/constants/dummy-data/hr/audit-logs.dummy";
 
-const ITEMS = [
-  {
-    id: "al-1",
-    timestamp: "2026-12-30 14:12",
-    actor: "Alya Putri Rahma",
-    module: "Payroll",
-    action: "Mengubah komponen gaji Budi Santoso",
-    severity: "Sensitif",
-    colorPalette: "red",
-  },
-  {
-    id: "al-2",
-    timestamp: "2026-12-30 10:45",
-    actor: "Budi Santoso",
-    module: "Karyawan",
-    action: "Menyetujui perubahan alamat Dimas Saputra",
-    severity: "Info",
-    colorPalette: "blue",
-  },
-  {
-    id: "al-3",
-    timestamp: "2026-12-29 17:02",
-    actor: "Sistem",
-    module: "Presensi",
-    action: "Sinkronisasi 14 log patroli offline dari Site Klien A",
-    severity: "Info",
-    colorPalette: "neutral",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_AUDIT_LOGS_ITEMS)[number]
+>[] = [
   {
     key: "timestamp",
     th: "Waktu",
@@ -105,15 +78,18 @@ function RouteComponent() {
           }
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+          <DataViewTable.Root
+            data={DUMMY_HR_AUDIT_LOGS_ITEMS}
+            columns={COLUMNS}
+          >
             <DataViewTable.Header />
             <DataViewTable.Body />
           </DataViewTable.Root>
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_AUDIT_LOGS_ITEMS.length}
+            totalData={DUMMY_HR_AUDIT_LOGS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

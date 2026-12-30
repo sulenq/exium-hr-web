@@ -14,27 +14,11 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { DUMMY_HR_BUSINESS_TRIPS_ITEMS } from "@/shared/constants/dummy-data/hr/business-trips.dummy";
 
-const ITEMS = [
-  {
-    id: "bt-1",
-    employee: "Citra Lestari",
-    destination: "Bandung (Site Klien A)",
-    period: "6 – 8 Jan 2027",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "bt-2",
-    employee: "Dimas Saputra",
-    destination: "Surabaya",
-    period: "10 – 11 Des 2026",
-    status: "Selesai",
-    colorPalette: "green",
-  },
-];
-
-const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_BUSINESS_TRIPS_ITEMS)[number]
+>[] = [
   {
     key: "employee",
     th: "Karyawan",
@@ -64,7 +48,9 @@ const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_BUSINESS_TRIPS_ITEMS)[number]
+>[] = [
   {
     key: "approve",
     label: "Setujui",
@@ -104,7 +90,7 @@ function RouteComponent() {
         />
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={ITEMS}
+            data={DUMMY_HR_BUSINESS_TRIPS_ITEMS}
             columns={COLUMNS}
             itemActions={ACTIONS}
           >
@@ -114,8 +100,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={ITEMS.length}
-            totalData={ITEMS.length}
+            currentDataLength={DUMMY_HR_BUSINESS_TRIPS_ITEMS.length}
+            totalData={DUMMY_HR_BUSINESS_TRIPS_ITEMS.length}
           />
         </VStack>
       </AppContentContainer>

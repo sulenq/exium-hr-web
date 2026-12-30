@@ -14,32 +14,10 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
-
-const CHANGE_REQUESTS = [
-  {
-    id: "cr-1",
-    employee: "Alya Putri Rahma",
-    field: "Alamat Domisili",
-    detail: "Pembaruan alamat rumah & kode pos",
-    submittedAt: "2026-12-29",
-    submittedAtLabel: "29 Des 2026",
-    status: "Menunggu",
-    colorPalette: "orange",
-  },
-  {
-    id: "cr-2",
-    employee: "Dimas Saputra",
-    field: "Rekening Bank",
-    detail: "Perubahan nomor rekening penggajian",
-    submittedAt: "2026-12-27",
-    submittedAtLabel: "27 Des 2026",
-    status: "Disetujui",
-    colorPalette: "green",
-  },
-];
+import { DUMMY_CHANGE_REQUESTS } from "@/shared/constants/dummy-data/hr/employees/change-requests.dummy";
 
 const CHANGE_REQUEST_COLUMNS: DataViewTableColumn<
-  (typeof CHANGE_REQUESTS)[number]
+  (typeof DUMMY_CHANGE_REQUESTS)[number]
 >[] = [
   {
     key: "employee",
@@ -86,7 +64,7 @@ const CHANGE_REQUEST_COLUMNS: DataViewTableColumn<
 ];
 
 const CHANGE_REQUEST_ACTIONS: DataViewItemActionsGenerator<
-  (typeof CHANGE_REQUESTS)[number]
+  (typeof DUMMY_CHANGE_REQUESTS)[number]
 >[] = [
   {
     key: "approve",
@@ -128,7 +106,7 @@ function RouteComponent() {
 
         <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
-            data={CHANGE_REQUESTS}
+            data={DUMMY_CHANGE_REQUESTS}
             columns={CHANGE_REQUEST_COLUMNS}
             itemActions={CHANGE_REQUEST_ACTIONS}
           >
@@ -139,8 +117,8 @@ function RouteComponent() {
           <DataViewFooter
             page={1}
             pageSize={20}
-            currentDataLength={CHANGE_REQUESTS.length}
-            totalData={CHANGE_REQUESTS.length}
+            currentDataLength={DUMMY_CHANGE_REQUESTS.length}
+            totalData={DUMMY_CHANGE_REQUESTS.length}
           />
         </VStack>
       </AppContentContainer>
