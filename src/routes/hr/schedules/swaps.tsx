@@ -83,8 +83,9 @@ const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
     icon: CheckIcon,
     colorPalette: "green",
     hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) =>
-      toast.success(`Menyetujui tukar shift ${row.requester} (demo)`),
+    onClick: (row) => {
+      toast.success(`Menyetujui tukar shift ${row.requester} (demo)`);
+    },
   },
   {
     key: "reject",
@@ -92,7 +93,9 @@ const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
     icon: XIcon,
     colorPalette: "red",
     hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => toast.info(`Menolak tukar shift ${row.requester} (demo)`),
+    onClick: (row) => {
+      toast.info(`Menolak tukar shift ${row.requester} (demo)`);
+    },
   },
 ];
 

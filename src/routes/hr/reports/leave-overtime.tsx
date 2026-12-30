@@ -58,7 +58,9 @@ const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
     key: "download",
     label: "Unduh",
     icon: DownloadSimpleIcon,
-    onClick: (row) => toast.info(`Mengunduh laporan ${row.period} (demo)`),
+    onClick: (row) => {
+      toast.info(`Mengunduh laporan ${row.period} (demo)`);
+    },
   },
 ];
 

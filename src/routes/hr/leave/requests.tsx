@@ -75,14 +75,18 @@ const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
     label: "Setujui",
     icon: CheckIcon,
     colorPalette: "green",
-    onClick: (row) => toast.success(`Menyetujui cuti ${row.employee} (demo)`),
+    onClick: (row) => {
+      toast.success(`Menyetujui cuti ${row.employee} (demo)`);
+    },
   },
   {
     key: "reject",
     label: "Tolak",
     icon: XIcon,
     colorPalette: "red",
-    onClick: (row) => toast.info(`Menolak cuti ${row.employee} (demo)`),
+    onClick: (row) => {
+      toast.info(`Menolak cuti ${row.employee} (demo)`);
+    },
   },
 ];
 

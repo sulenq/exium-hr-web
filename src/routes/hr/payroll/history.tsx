@@ -89,8 +89,9 @@ const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
     key: "download",
     label: "Unduh Rekap",
     icon: DownloadSimpleIcon,
-    onClick: (row) =>
-      toast.info(`Mengunduh rekap payroll ${row.period} (demo)`),
+    onClick: (row) => {
+      toast.info(`Mengunduh rekap payroll ${row.period} (demo)`);
+    },
   },
 ];
 
