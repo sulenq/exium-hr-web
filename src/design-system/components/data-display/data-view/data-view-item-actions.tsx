@@ -716,6 +716,12 @@ export const DataListItemActionsTrigger = <T,>(
     restProps.onOpenChange?.(details);
   };
 
+  const handleActionClick = () => {
+    if (metaContext?.setActiveItemMenuId) {
+      metaContext.setActiveItemMenuId(null);
+    }
+  };
+
   const positioning = contextedTrigger
     ? undefined
     : {
@@ -748,6 +754,7 @@ export const DataListItemActionsTrigger = <T,>(
         item={item}
         rowId={rowId}
         itemActions={itemActions}
+        onActionClick={handleActionClick}
       />
     </Menu.Root>
   );

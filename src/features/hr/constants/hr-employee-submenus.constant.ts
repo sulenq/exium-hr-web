@@ -73,7 +73,7 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
   {
     key: "attendance",
     icon: IdentificationBadgeIcon,
-    colorPalette: "green",
+    colorPalette: "jade",
     title: "Presensi & Jadwal",
     description: "Riwayat hadir, pola shift, keterlambatan, dan lokasi site.",
   },
@@ -108,14 +108,14 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
   {
     key: "reimbursements",
     icon: WalletIcon,
-    colorPalette: "blue",
+    colorPalette: "gold",
     title: "Klaim & Perjalanan Dinas",
     description: "Riwayat reimbursement medis/operasional dan SPPD.",
   },
   {
     key: "performance",
     icon: TargetIcon,
-    colorPalette: "purple",
+    colorPalette: "lavender",
     title: "Kinerja & Disiplin",
     description: "Evaluasi KPI, penghargaan, teguran, dan surat peringatan.",
   },
@@ -129,7 +129,7 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
   {
     key: "activity",
     icon: ClockUserIcon,
-    colorPalette: "teal",
+    colorPalette: "salmon",
     title: "Log Aktivitas Karyawan",
     description: "Riwayat perubahan data, mutasi, login, dan audit tindakan.",
   },

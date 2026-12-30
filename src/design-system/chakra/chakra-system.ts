@@ -2578,44 +2578,44 @@ export const chakraConfig = defineConfig({
           },
           fg: {
             value: {
-              base: "{colors.purple.500}",
-              _dark: "{colors.purple.400}",
+              base: "{colors.purple.500} !important",
+              _dark: "{colors.purple.400} !important",
             },
           },
           subtle: {
             value: {
-              base: "{colors.purple.50}",
-              _dark: "{colors.purple.950}",
+              base: "{colors.purple.50} !important",
+              _dark: "{colors.purple.950} !important",
             },
           },
           muted: {
             value: {
-              base: "{colors.purple.100}",
-              _dark: "{colors.purple.900}",
+              base: "{colors.purple.100} !important",
+              _dark: "{colors.purple.900} !important",
             },
           },
           emphasized: {
             value: {
-              base: "{colors.purple.200}",
-              _dark: "{colors.purple.800}",
+              base: "{colors.purple.200} !important",
+              _dark: "{colors.purple.800} !important",
             },
           },
           solid: {
             value: {
-              base: "{colors.purple.500}",
-              _dark: "{colors.purple.500}",
+              base: "{colors.purple.500} !important",
+              _dark: "{colors.purple.500} !important",
             },
           },
           focusRing: {
             value: {
-              base: "{colors.purple.500}",
-              _dark: "{colors.purple.700}",
+              base: "{colors.purple.500} !important",
+              _dark: "{colors.purple.700} !important",
             },
           },
           border: {
             value: {
-              base: "{colors.purple.100}",
-              _dark: "{colors.purple.900}",
+              base: "{colors.purple.100} !important",
+              _dark: "{colors.purple.900} !important",
             },
           },
         },
@@ -2686,8 +2686,8 @@ export const chakraConfig = defineConfig({
           },
           subtle: {
             value: {
-              base: "{colors.pink.50}",
-              _dark: "{colors.pink.950}",
+              base: "{colors.pink.50} !important",
+              _dark: "{colors.pink.950} !important",
             },
           },
           muted: {
@@ -2710,8 +2710,8 @@ export const chakraConfig = defineConfig({
           },
           focusRing: {
             value: {
-              base: "{colors.pink.500}",
-              _dark: "{colors.pink.700}",
+              base: "{colors.pink.500} !important",
+              _dark: "{colors.pink.700} !important",
             },
           },
           border: {

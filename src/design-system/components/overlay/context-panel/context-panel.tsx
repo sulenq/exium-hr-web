@@ -203,11 +203,12 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
         open(nextContent, options);
         return;
       }
+      const currentEntry = stackRef.current[stackRef.current.length - 1];
       const entry: ContextPanelStackEntry = {
         id: nextIdRef.current++,
         content: nextContent,
-        maxW: options?.maxW ?? null,
-        variant: options?.variant ?? null,
+        maxW: options?.maxW ?? currentEntry?.maxW ?? null,
+        variant: options?.variant ?? currentEntry?.variant ?? null,
       };
       const nextDepth = stackRef.current.length + 1;
       setStack((prev) => [...prev, entry]);
@@ -580,6 +581,7 @@ const ContextPanelBody = forwardRef<HTMLDivElement, ContextPanelBodyProps>(
         minH={0}
         transition={"none"}
         p={4}
+        scrollbarGutter={"stable"}
         {...restProps}
       >
         {children}

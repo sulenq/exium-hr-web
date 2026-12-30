@@ -118,7 +118,7 @@ export const HrEmployeeDetailPanel = (props: HrEmployeeDetailPanelProps) => {
         <VStack gap={10} w={"full"}>
           <VStack align={"center"} gap={4} w={"full"}>
             <UserIdCard
-              maxW={"180px"}
+              maxW={"200px"}
               user={idCardUser}
               subtitle={`${employee.role} • ${employee.department}`}
               badge={
