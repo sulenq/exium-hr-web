@@ -29,12 +29,12 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ### Peta 4 Lapis & Fase Implementasi
 
-| Lapis | Peran | Contoh Menu | Strategi Eksekusi |
-| --- | --- | --- | --- |
-| **Lapis 1 — Master & Kebijakan** | Aturan main (jarang berubah, diset di awal). | Cabang, Divisi, Jabatan, Status, Role, Approval, Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi, Kebijakan Insentif. | **Fase 1 (MVP)** kecuali `Kebijakan Insentif` (**Fase 2**). |
-| **Lapis 2 — Transaksi & Approval** | Input harian dengan pola seragam `submit → approve/reject`. | Presensi, Koreksi, Jadwal, Tukar Shift, Cuti, Lembur, Mutasi, Permintaan Ubah Data, Dokumen, Offboarding, Reimbursement, Dinas, Kas Bon. | **Fase 1 (MVP)** untuk inti kehadiran/cuti/lembur; Reimbursement, Dinas, Kas Bon, Offboarding (**Fase 2**). |
-| **Lapis 3 — Engine & Output** | Membaca Lapis 1 + 2 menjadi hasil final, snapshot, & laporan. | Run Payroll, Riwayat & Slip, Pencairan THR & Bonus, BPJS & Pajak, Laporan, Audit Log. | **Fase 1 (MVP)** untuk inti payroll & slip; THR/Bonus, Pajak 1721-A1, Laporan lanjutan (**Fase 2**). |
-| **Lapis 4 — Opsional** | Bisa dimatikan lewat _module flag_ per tenant. | Diklat, Kinerja / KPI, Rekrutmen, Patroli & Checkpoint, Aset Perusahaan. | **Opsional** (aktif saat klien membutuhkan). |
+| Lapis                              | Peran                                                         | Contoh Menu                                                                                                                                  | Strategi Eksekusi                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Lapis 1 — Master & Kebijakan**   | Aturan main (jarang berubah, diset di awal).                  | Cabang, Divisi, Jabatan, Status, Role, Approval, Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi, Kebijakan Insentif. | **Fase 1 (MVP)** kecuali `Kebijakan Insentif` (**Fase 2**).                                                 |
+| **Lapis 2 — Transaksi & Approval** | Input harian dengan pola seragam `submit → approve/reject`.   | Presensi, Koreksi, Jadwal, Tukar Shift, Cuti, Lembur, Mutasi, Permintaan Ubah Data, Dokumen, Offboarding, Reimbursement, Dinas, Kas Bon.     | **Fase 1 (MVP)** untuk inti kehadiran/cuti/lembur; Reimbursement, Dinas, Kas Bon, Offboarding (**Fase 2**). |
+| **Lapis 3 — Engine & Output**      | Membaca Lapis 1 + 2 menjadi hasil final, snapshot, & laporan. | Run Payroll, Riwayat & Slip, Pencairan THR & Bonus, BPJS & Pajak, Laporan, Audit Log.                                                        | **Fase 1 (MVP)** untuk inti payroll & slip; THR/Bonus, Pajak 1721-A1, Laporan lanjutan (**Fase 2**).        |
+| **Lapis 4 — Opsional**             | Bisa dimatikan lewat _module flag_ per tenant.                | Diklat, Kinerja / KPI, Rekrutmen, Patroli & Checkpoint, Aset Perusahaan.                                                                     | **Opsional** (aktif saat klien membutuhkan).                                                                |
 
 > Kerjakan per **vertical slice** (contoh: _Master Shift → Presensi → Koreksi → Lembur → Run Payroll → Slip Gaji_), bukan paralel semua menu sekaligus. Lihat prinsip lengkap di [blueprint.md](./blueprint.md#11-model-mental-4-lapis--strategi-vertical-slice).
 
