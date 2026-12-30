@@ -1,18 +1,15 @@
 // src/routes/ess/schedules.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
-import { CalendarDotsIcon, ClockIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const SCHEDULE_SUMMARY = [
@@ -25,7 +22,8 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-1",
     day: "Senin",
-    date: "29 Des 2026",
+    date: "2026-12-29",
+    dateLabel: "29 Des 2026",
     shift: "Shift Pagi",
     hours: "08:00 – 16:00",
     location: "Kantor Pusat",
@@ -34,7 +32,8 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-2",
     day: "Selasa",
-    date: "30 Des 2026",
+    date: "2026-12-30",
+    dateLabel: "30 Des 2026",
     shift: "Shift Pagi",
     hours: "08:00 – 16:00",
     location: "Kantor Pusat",
@@ -43,7 +42,8 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-3",
     day: "Rabu",
-    date: "31 Des 2026",
+    date: "2026-12-31",
+    dateLabel: "31 Des 2026",
     shift: "Shift Siang",
     hours: "13:00 – 21:00",
     location: "Kantor Pusat",
@@ -52,7 +52,8 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-4",
     day: "Kamis",
-    date: "1 Jan 2027",
+    date: "2027-01-01",
+    dateLabel: "1 Jan 2027",
     shift: "Libur Nasional",
     hours: "-",
     location: "-",
@@ -61,7 +62,8 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-5",
     day: "Jumat",
-    date: "2 Jan 2027",
+    date: "2027-01-02",
+    dateLabel: "2 Jan 2027",
     shift: "Shift Pagi",
     hours: "08:00 – 16:00",
     location: "Kantor Pusat",
@@ -70,7 +72,8 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-6",
     day: "Sabtu",
-    date: "3 Jan 2027",
+    date: "2027-01-03",
+    dateLabel: "3 Jan 2027",
     shift: "Off",
     hours: "-",
     location: "-",
@@ -79,13 +82,60 @@ const WEEKLY_SCHEDULES = [
   {
     id: "sch-7",
     day: "Minggu",
-    date: "4 Jan 2027",
+    date: "2027-01-04",
+    dateLabel: "4 Jan 2027",
     shift: "Off",
     hours: "-",
     location: "-",
     colorPalette: "neutral",
   },
-] as const;
+];
+
+const SCHEDULE_COLUMNS: DataViewTableColumn<
+  (typeof WEEKLY_SCHEDULES)[number]
+>[] = [
+  {
+    key: "day",
+    th: "Hari",
+    accessor: "day",
+    width: "120px",
+    cell: (row) => <P fontWeight={"medium"}>{row.day}</P>,
+  },
+  {
+    key: "date",
+    th: "Tanggal",
+    accessor: "date",
+    dataType: "date",
+    sortable: true,
+    width: "minmax(150px, 1fr)",
+    cell: (row) => <P>{row.dateLabel}</P>,
+  },
+  {
+    key: "hours",
+    th: "Jam Kerja",
+    accessor: "hours",
+    width: "150px",
+  },
+  {
+    key: "location",
+    th: "Lokasi",
+    accessor: "location",
+    width: "160px",
+  },
+  {
+    key: "shift",
+    th: "Shift",
+    accessor: "shift",
+    sortable: true,
+    align: "start",
+    width: "150px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.shift}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/ess/schedules")({
   component: RouteComponent,
@@ -137,58 +187,21 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={CalendarDotsIcon} color={"fg.muted"} />
+          <DataViewTable.Root
+            data={WEEKLY_SCHEDULES}
+            columns={SCHEDULE_COLUMNS}
+            getRowDim={(row) => row.hours === "-"}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-              <P fontWeight={"semibold"}>{"Minggu Ini"}</P>
-            </HStack>
-
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"29 Des 2026 – 4 Jan 2027 (dummy)"}
-            </P>
-          </HStack>
-
-          <Separator />
-
-          <VStack>
-            {WEEKLY_SCHEDULES.map((item, index) => (
-              <VStack key={item.id}>
-                {index > 0 && <Separator />}
-
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"150px"}>
-                    <P fontWeight={"medium"}>{item.day}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.date}
-                    </P>
-                  </VStack>
-
-                  <HStack gap={2} align={"center"} minW={"140px"}>
-                    <AppIcon icon={ClockIcon} color={"fg.subtle"} />
-
-                    <P fontSize={"sm"}>{item.hours}</P>
-                  </HStack>
-
-                  <P fontSize={"sm"} color={"fg.muted"} minW={"120px"}>
-                    {item.location}
-                  </P>
-
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.shift}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={WEEKLY_SCHEDULES.length}
+            totalData={WEEKLY_SCHEDULES.length}
+          />
         </VStack>
       </VStack>
     </EssAppShell>

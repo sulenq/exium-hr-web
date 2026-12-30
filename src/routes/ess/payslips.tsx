@@ -1,46 +1,110 @@
 // src/routes/ess/payslips.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
-import { DownloadSimpleIcon, ReceiptIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const PAYSLIP_ITEMS = [
   {
     id: "ps-2026-12",
     period: "Desember 2026",
-    paidAt: "25 Des 2026",
-    netSalary: "Rp 8.450.000",
+    paidAt: "2026-12-25",
+    paidAtLabel: "25 Des 2026",
+    netSalary: 8450000,
+    netSalaryLabel: "Rp 8.450.000",
     status: "Dibayar",
     colorPalette: "green",
   },
   {
     id: "ps-2026-11",
     period: "November 2026",
-    paidAt: "25 Nov 2026",
-    netSalary: "Rp 8.200.000",
+    paidAt: "2026-11-25",
+    paidAtLabel: "25 Nov 2026",
+    netSalary: 8200000,
+    netSalaryLabel: "Rp 8.200.000",
     status: "Dibayar",
     colorPalette: "green",
   },
   {
     id: "ps-2026-10",
     period: "Oktober 2026",
-    paidAt: "25 Okt 2026",
-    netSalary: "Rp 8.200.000",
+    paidAt: "2026-10-25",
+    paidAtLabel: "25 Okt 2026",
+    netSalary: 8200000,
+    netSalaryLabel: "Rp 8.200.000",
     status: "Dibayar",
     colorPalette: "green",
   },
-] as const;
+];
+
+const PAYSLIP_COLUMNS: DataViewTableColumn<(typeof PAYSLIP_ITEMS)[number]>[] = [
+  {
+    key: "period",
+    th: "Periode",
+    accessor: "period",
+    sortable: true,
+    width: "minmax(180px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
+  },
+  {
+    key: "paidAt",
+    th: "Tanggal Bayar",
+    accessor: "paidAt",
+    dataType: "date",
+    sortable: true,
+    width: "160px",
+    cell: (row) => <P>{row.paidAtLabel}</P>,
+  },
+  {
+    key: "netSalary",
+    th: "Gaji Bersih",
+    accessor: "netSalary",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "160px",
+    cell: (row) => (
+      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+        {row.netSalaryLabel}
+      </P>
+    ),
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
+
+const PAYSLIP_ACTIONS: DataViewItemActionsGenerator<
+  (typeof PAYSLIP_ITEMS)[number]
+>[] = [
+  {
+    key: "download",
+    label: "Unduh PDF",
+    icon: DownloadSimpleIcon,
+    onClick: (row) => {
+      toast.info(`Mengunduh slip gaji ${row.period} (demo)`);
+    },
+  },
+];
 
 export const Route = createFileRoute("/ess/payslips")({
   component: RouteComponent,
@@ -68,61 +132,23 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ReceiptIcon} color={"fg.muted"} />
+          <DataViewTable.Root
+            data={PAYSLIP_ITEMS}
+            columns={PAYSLIP_COLUMNS}
+            itemActions={PAYSLIP_ACTIONS}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-              <P fontWeight={"semibold"}>{"Riwayat Slip Gaji"}</P>
-            </HStack>
-
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-
-          <Separator />
-
-          <VStack>
-            {PAYSLIP_ITEMS.map((item, index) => (
-              <VStack key={item.id}>
-                {index > 0 && <Separator />}
-
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"160px"}>
-                    <P fontWeight={"medium"}>{item.period}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {`Dibayar: ${item.paidAt}`}
-                    </P>
-                  </VStack>
-
-                  <P fontWeight={"semibold"} minW={"140px"}>
-                    {item.netSalary}
-                  </P>
-
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-
-                  <Button variant={"outline"} size={"sm"}>
-                    <AppIcon icon={DownloadSimpleIcon} />
-
-                    {"Unduh PDF"}
-                  </Button>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={PAYSLIP_ITEMS.length}
+            totalData={PAYSLIP_ITEMS.length}
+          />
         </VStack>
       </VStack>
     </EssAppShell>
   );
 }
-

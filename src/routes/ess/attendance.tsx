@@ -1,6 +1,9 @@
 // src/routes/ess/attendance.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
@@ -36,55 +39,129 @@ const ATTENDANCE_SUMMARY = [
 const ATTENDANCE_LOGS = [
   {
     id: "att-1",
-    date: "Sen, 29 Des 2026",
+    date: "2026-12-29",
+    dateLabel: "Sen, 29 Des 2026",
     shift: "Shift Pagi",
     clockIn: "07:54",
     clockOut: "16:12",
-    duration: "8j 18m",
+    durationMinutes: 498,
+    durationLabel: "8j 18m",
     status: "Tepat Waktu",
     colorPalette: "green",
   },
   {
     id: "att-2",
-    date: "Jum, 26 Des 2026",
+    date: "2026-12-26",
+    dateLabel: "Jum, 26 Des 2026",
     shift: "Shift Pagi",
     clockIn: "08:09",
     clockOut: "16:20",
-    duration: "8j 11m",
+    durationMinutes: 491,
+    durationLabel: "8j 11m",
     status: "Terlambat",
     colorPalette: "orange",
   },
   {
     id: "att-3",
-    date: "Kam, 25 Des 2026",
+    date: "2026-12-25",
+    dateLabel: "Kam, 25 Des 2026",
     shift: "Libur Nasional",
     clockIn: "-",
     clockOut: "-",
-    duration: "-",
+    durationMinutes: 0,
+    durationLabel: "-",
     status: "Libur",
     colorPalette: "neutral",
   },
   {
     id: "att-4",
-    date: "Rab, 24 Des 2026",
+    date: "2026-12-24",
+    dateLabel: "Rab, 24 Des 2026",
     shift: "Shift Pagi",
     clockIn: "07:48",
     clockOut: "16:05",
-    duration: "8j 17m",
+    durationMinutes: 497,
+    durationLabel: "8j 17m",
     status: "Tepat Waktu",
     colorPalette: "green",
   },
   {
     id: "att-5",
-    date: "Sel, 23 Des 2026",
+    date: "2026-12-23",
+    dateLabel: "Sel, 23 Des 2026",
     shift: "Shift Pagi",
     clockIn: "07:58",
     clockOut: "16:01",
-    duration: "8j 03m",
+    durationMinutes: 483,
+    durationLabel: "8j 03m",
     status: "Tepat Waktu",
     colorPalette: "green",
   },
-] as const;
+];
+
+const ATTENDANCE_COLUMNS: DataViewTableColumn<
+  (typeof ATTENDANCE_LOGS)[number]
+>[] = [
+  {
+    key: "date",
+    th: "Tanggal",
+    accessor: "date",
+    dataType: "date",
+    sortable: true,
+    width: "minmax(170px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.dateLabel}</P>,
+  },
+  {
+    key: "shift",
+    th: "Shift",
+    accessor: "shift",
+    sortable: true,
+    width: "150px",
+  },
+  {
+    key: "clockIn",
+    th: "Masuk",
+    accessor: "clockIn",
+    dataType: "time",
+    sortable: true,
+    align: "center",
+    width: "100px",
+  },
+  {
+    key: "clockOut",
+    th: "Pulang",
+    accessor: "clockOut",
+    dataType: "time",
+    sortable: true,
+    align: "center",
+    width: "100px",
+  },
+  {
+    key: "duration",
+    th: "Durasi",
+    accessor: "durationMinutes",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "110px",
+    cell: (row) => (
+      <P fontVariantNumeric={"tabular-nums"}>{row.durationLabel}</P>
+    ),
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    sortable: true,
+    align: "start",
+    width: "140px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/ess/attendance")({
   component: RouteComponent,
@@ -213,74 +290,21 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <P fontWeight={"semibold"}>{"Riwayat Presensi Terakhir"}</P>
+          <DataViewTable.Root
+            data={ATTENDANCE_LOGS}
+            columns={ATTENDANCE_COLUMNS}
+            getRowDim={(row) => row.status === "Libur"}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"5 hari terakhir (dummy)"}
-            </P>
-          </HStack>
-
-          <Separator />
-
-          <VStack>
-            {ATTENDANCE_LOGS.map((log, index) => (
-              <VStack key={log.id}>
-                {index > 0 && <Separator />}
-
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"160px"}>
-                    <P fontWeight={"medium"}>{log.date}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {log.shift}
-                    </P>
-                  </VStack>
-
-                  <HStack gap={6} flexWrap={"wrap"}>
-                    <VStack minW={"64px"}>
-                      <P fontSize={"xs"} color={"fg.subtle"}>
-                        {"Masuk"}
-                      </P>
-
-                      <P fontSize={"sm"} fontWeight={"medium"}>
-                        {log.clockIn}
-                      </P>
-                    </VStack>
-
-                    <VStack minW={"64px"}>
-                      <P fontSize={"xs"} color={"fg.subtle"}>
-                        {"Pulang"}
-                      </P>
-
-                      <P fontSize={"sm"} fontWeight={"medium"}>
-                        {log.clockOut}
-                      </P>
-                    </VStack>
-
-                    <VStack minW={"64px"}>
-                      <P fontSize={"xs"} color={"fg.subtle"}>
-                        {"Durasi"}
-                      </P>
-
-                      <P fontSize={"sm"}>{log.duration}</P>
-                    </VStack>
-                  </HStack>
-
-                  <Badge variant={"subtle"} colorPalette={log.colorPalette}>
-                    {log.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ATTENDANCE_LOGS.length}
+            totalData={ATTENDANCE_LOGS.length}
+          />
         </VStack>
       </VStack>
     </EssAppShell>

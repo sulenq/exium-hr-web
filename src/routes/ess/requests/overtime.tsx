@@ -1,19 +1,21 @@
 // src/routes/ess/requests/overtime.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { EssAppShell } from "@/features/shared/components/ess-app-shell";
-import { ClockCountdownIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const OVERTIME_SUMMARY = [
@@ -25,32 +27,84 @@ const OVERTIME_SUMMARY = [
 const OVERTIME_REQUESTS = [
   {
     id: "ot-1",
-    date: "Sen, 29 Des 2026",
+    date: "2026-12-29",
+    dateLabel: "Sen, 29 Des 2026",
     timeRange: "16:30 – 18:30",
-    duration: "2 jam",
+    hours: 2,
     note: "Penyelesaian laporan bulanan",
     status: "Menunggu",
     colorPalette: "orange",
   },
   {
     id: "ot-2",
-    date: "Rab, 17 Des 2026",
+    date: "2026-12-17",
+    dateLabel: "Rab, 17 Des 2026",
     timeRange: "16:00 – 18:00",
-    duration: "2 jam",
+    hours: 2,
     note: "Backup operasional unit",
     status: "Disetujui",
     colorPalette: "green",
   },
   {
     id: "ot-3",
-    date: "Kam, 4 Des 2026",
+    date: "2026-12-04",
+    dateLabel: "Kam, 4 Des 2026",
     timeRange: "16:00 – 18:00",
-    duration: "2 jam",
+    hours: 2,
     note: "Migrasi data internal",
     status: "Disetujui",
     colorPalette: "green",
   },
-] as const;
+];
+
+const OVERTIME_COLUMNS: DataViewTableColumn<
+  (typeof OVERTIME_REQUESTS)[number]
+>[] = [
+  {
+    key: "date",
+    th: "Tanggal",
+    accessor: "date",
+    dataType: "date",
+    sortable: true,
+    width: "160px",
+    cell: (row) => <P fontWeight={"medium"}>{row.dateLabel}</P>,
+  },
+  {
+    key: "timeRange",
+    th: "Rentang Jam",
+    accessor: "timeRange",
+    width: "140px",
+  },
+  {
+    key: "hours",
+    th: "Durasi",
+    accessor: "hours",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "100px",
+    cell: (row) => <P>{`${row.hours} jam`}</P>,
+  },
+  {
+    key: "note",
+    th: "Keterangan",
+    accessor: "note",
+    width: "minmax(220px, 1fr)",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    sortable: true,
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/ess/requests/overtime")({
   component: RouteComponent,
@@ -115,59 +169,22 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ClockCountdownIcon} color={"fg.muted"} />
+          <DataViewTable.Root
+            data={OVERTIME_REQUESTS}
+            columns={OVERTIME_COLUMNS}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-              <P fontWeight={"semibold"}>{"Riwayat Lembur"}</P>
-            </HStack>
-
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-
-          <Separator />
-
-          <VStack>
-            {OVERTIME_REQUESTS.map((item, index) => (
-              <VStack key={item.id}>
-                {index > 0 && <Separator />}
-
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"180px"}>
-                    <P fontWeight={"medium"}>{item.date}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.note}
-                    </P>
-                  </VStack>
-
-                  <VStack minW={"140px"}>
-                    <P fontSize={"sm"}>{item.timeRange}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.duration}
-                    </P>
-                  </VStack>
-
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={OVERTIME_REQUESTS.length}
+            totalData={OVERTIME_REQUESTS.length}
+          />
         </VStack>
       </VStack>
     </EssAppShell>
   );
 }
-
