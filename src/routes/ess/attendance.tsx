@@ -118,15 +118,16 @@ function RouteComponent() {
         />
 
         <VStack gap={4} p={5} rounded={radii.container} bg={"bg.body"}>
-          <HStack
-            justify={"space-between"}
-            align={"center"}
-            flexWrap={"wrap"}
-            gap={3}
-          >
-            <HStack gap={3} align={"center"}>
-              <AppIcon icon={FingerprintIcon} color={"fg.muted"} />
+          <HStack align={"start"} gap={3}>
+            <AppIcon icon={FingerprintIcon} color={"fg.muted"} mt={2} />
 
+            <HStack
+              flex={1}
+              wrap={"wrap"}
+              align={"center"}
+              justify={"space-between"}
+              gap={3}
+            >
               <VStack gap={1}>
                 <P fontWeight={"semibold"}>{"Hari Ini • Shift Pagi"}</P>
 
@@ -134,14 +135,14 @@ function RouteComponent() {
                   {"08:00 – 16:00 • Kantor Pusat"}
                 </P>
               </VStack>
-            </HStack>
 
-            <Badge
-              variant={"subtle"}
-              colorPalette={clockedIn ? "green" : "neutral"}
-            >
-              {clockedIn ? "Sedang Bekerja" : "Belum Clock In"}
-            </Badge>
+              <Badge
+                variant={"subtle"}
+                colorPalette={clockedIn ? "green" : "neutral"}
+              >
+                {clockedIn ? "Sedang Bekerja" : "Belum Clock In"}
+              </Badge>
+            </HStack>
           </HStack>
 
           <Separator />
@@ -150,7 +151,7 @@ function RouteComponent() {
             justify={"space-between"}
             align={"center"}
             flexWrap={"wrap"}
-            gap={3}
+            gap={4}
           >
             <HStack gap={4} flexWrap={"wrap"}>
               <HStack gap={2} align={"center"}>
