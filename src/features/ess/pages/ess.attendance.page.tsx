@@ -176,7 +176,7 @@ export function EssAttendancePage() {
         </HStack>
       </VStack>
 
-      <SimpleGrid columns={{ base: 1, md: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_ATTENDANCE_SUMMARY.map((item) => (
           <VStack
             key={item.label}

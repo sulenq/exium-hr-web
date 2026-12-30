@@ -1,7 +1,7 @@
 // src/features/ess/pages/ess.home.page.tsx
 
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { AnimatedGrid } from "@/design-system/components/layout/grid/animated-grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
@@ -118,12 +118,13 @@ export function EssHomePage() {
         description={"Akses cepat layanan mandiri lainnya di luar menu utama."}
       />
 
-      <SimpleGrid columns={{ base: 3, md: 5 }} gap={2} w={"full"}>
+      <AnimatedGrid minChildWidth={140} gap={2} w={"full"}>
         {ESS_SERVICES.map((item) => {
           const Icon = item.icon;
           return (
             <VStack
               key={item.id}
+              data-flip-id={item.id}
               as={"button"}
               align={"center"}
               justify={"start"}
@@ -163,7 +164,7 @@ export function EssHomePage() {
             </VStack>
           );
         })}
-      </SimpleGrid>
+      </AnimatedGrid>
     </AppContentContainer>
   );
 }

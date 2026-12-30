@@ -50,7 +50,7 @@ export function HrDashboardPage() {
         }
       />
 
-      <SimpleGrid columns={{ base: 1, sm: 2 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {HR_OVERVIEW_ITEMS.map((item) => (
           <VStack
             key={item.title}

@@ -85,7 +85,7 @@ export function EssRequestsLeavePage() {
         }
       />
 
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_LEAVE_QUOTAS.map((item) => (
           <VStack
             key={item.label}

@@ -113,7 +113,7 @@ export function EssCashAdvancePage() {
         }
       />
 
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_ESS_CASH_ADVANCE_SUMMARY.map((item) => (
           <VStack
             key={item.label}

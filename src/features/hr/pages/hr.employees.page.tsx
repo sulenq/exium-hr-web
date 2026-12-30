@@ -151,7 +151,7 @@ export function HrEmployeesPage() {
         }
       />
 
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_EMPLOYEE_STATS.map((item) => (
           <VStack
             key={item.label}

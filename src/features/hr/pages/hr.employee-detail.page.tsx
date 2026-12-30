@@ -139,7 +139,7 @@ export function HrEmployeeDetailPage(props: HrEmployeeDetailPageProps) {
         </VStack>
       </HStack>
 
-      <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {EMPLOYEE_SUBMENUS.map((menu) => (
           <VStack
             key={menu.key}

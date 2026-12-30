@@ -81,7 +81,7 @@ export function HrPayrollPage() {
           </Button>
         }
       />
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_HR_PAYROLL_STATS.map((s) => (
           <VStack
             key={s.label}

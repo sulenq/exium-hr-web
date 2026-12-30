@@ -38,7 +38,7 @@ export function HrReportsPage() {
         title={"Laporan"}
         description={"Pusat laporan operasional HR, kehadiran, dan penggajian."}
       />
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {REPORTS.map((r) => (
           <VStack
             key={r.title}

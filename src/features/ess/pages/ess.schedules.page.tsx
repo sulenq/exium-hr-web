@@ -73,7 +73,7 @@ export function EssSchedulesPage() {
         description={"Lihat jadwal shift dan jam kerja Anda minggu ini."}
       />
 
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_SCHEDULE_SUMMARY.map((item) => (
           <VStack
             key={item.label}
