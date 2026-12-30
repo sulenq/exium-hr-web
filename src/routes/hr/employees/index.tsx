@@ -24,7 +24,7 @@ import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 
 const EMPLOYEE_STATS = [
@@ -76,36 +76,46 @@ const EMPLOYEE_ITEMS = [
   },
 ];
 
-const EMPLOYEE_ACTIONS: DataViewItemActionsGenerator<
-  (typeof EMPLOYEE_ITEMS)[number]
->[] = [
-  {
-    key: "view",
-    label: "Detail",
-    icon: EyeIcon,
-    onClick: (row) => {
-      toast.info(`Membuka profil ${row.name} (demo)`);
-    },
-  },
-  {
-    key: "edit",
-    label: "Edit",
-    icon: PencilSimpleIcon,
-    showInRow: false,
-    onClick: (row) => {
-      toast.info(`Mengedit ${row.name} (demo)`);
-    },
-  },
-];
-
 export const Route = createFileRoute("/hr/employees/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  // Hooks
+  const navigate = useNavigate();
+
   // Stores
   const radii = useThemeRadii();
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+
+  // Derived Values
+  const itemActions = useMemo<
+    DataViewItemActionsGenerator<(typeof EMPLOYEE_ITEMS)[number]>[]
+  >(
+    () => [
+      {
+        key: "view",
+        label: "Detail",
+        icon: EyeIcon,
+        onClick: (row) => {
+          void navigate({
+            to: "/hr/employees/$employeeId",
+            params: { employeeId: row.id },
+          });
+        },
+      },
+      {
+        key: "edit",
+        label: "Edit",
+        icon: PencilSimpleIcon,
+        showInRow: false,
+        onClick: (row) => {
+          toast.info(`Mengedit ${row.name} (demo)`);
+        },
+      },
+    ],
+    [navigate],
+  );
 
   // Derived Values
   const columns = useMemo<
@@ -226,7 +236,7 @@ function RouteComponent() {
           <DataViewTable.Root
             data={EMPLOYEE_ITEMS}
             columns={columns}
-            itemActions={EMPLOYEE_ACTIONS}
+            itemActions={itemActions}
             withStickyMenu={true}
           >
             <DataViewTable.Header />

@@ -2,6 +2,7 @@
 
 import type { NavItem } from "@/shared/types/nav.type";
 import {
+  AirplaneTakeoffIcon,
   ArrowsLeftRightIcon,
   BriefcaseIcon,
   BuildingsIcon,
@@ -13,6 +14,7 @@ import {
   ChartPieIcon,
   ClockCountdownIcon,
   ClockIcon,
+  ClockUserIcon,
   CurrencyCircleDollarIcon,
   DatabaseIcon,
   FileTextIcon,
@@ -22,7 +24,9 @@ import {
   GiftIcon,
   GraduationCapIcon,
   IdentificationBadgeIcon,
+  LaptopIcon,
   ListChecksIcon,
+  MegaphoneIcon,
   PercentIcon,
   ReceiptIcon,
   ScalesIcon,
@@ -31,6 +35,7 @@ import {
   StackIcon,
   TableIcon,
   TargetIcon,
+  UserMinusIcon,
   UserPlusIcon,
   UsersFourIcon,
   UsersIcon,
@@ -381,5 +386,54 @@ export const HR_NAVS = {
     pathname: "/hr/master/lookup-tables",
     permission: "hr.master.lookup.view",
   },
-} as const satisfies Record<string, NavItem>;
 
+  // Tambahan Operasional & Kepatuhan
+  hr_offboarding: {
+    icon: UserMinusIcon,
+    title: "Offboarding & Resign",
+    pathname: "/hr/employees/offboarding",
+    permission: "hr.employee.offboarding.view",
+  },
+  hr_patrol: {
+    icon: ShieldCheckIcon,
+    title: "Patroli & Checkpoint",
+    pathname: "/hr/attendance/patrol",
+    permission: "hr.attendance.patrol.view",
+  },
+  hr_reimbursements: {
+    icon: WalletIcon,
+    title: "Reimbursement",
+    pathname: "/hr/reimbursements",
+    permission: "hr.reimbursement.view",
+  },
+  hr_business_trips: {
+    icon: AirplaneTakeoffIcon,
+    title: "Perjalanan Dinas",
+    pathname: "/hr/business-trips",
+    permission: "hr.business_trip.view",
+  },
+  hr_tax_bpjs: {
+    icon: ReceiptIcon,
+    title: "BPJS & Pajak (1721-A1)",
+    pathname: "/hr/payroll/tax-bpjs",
+    permission: "hr.payroll.tax.view",
+  },
+  hr_assets: {
+    icon: LaptopIcon,
+    title: "Aset Perusahaan",
+    pathname: "/hr/assets",
+    permission: "hr.asset.view",
+  },
+  hr_announcements: {
+    icon: MegaphoneIcon,
+    title: "Pengumuman & Broadcast",
+    pathname: "/hr/announcements",
+    permission: "hr.announcement.view",
+  },
+  hr_audit_logs: {
+    icon: ClockUserIcon,
+    title: "Audit Log",
+    pathname: "/hr/audit-logs",
+    permission: "hr.audit_log.view",
+  },
+} as const satisfies Record<string, NavItem>;

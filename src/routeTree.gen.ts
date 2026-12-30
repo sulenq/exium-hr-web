@@ -15,13 +15,23 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
 import { Route as EssIndexRouteImport } from './routes/ess/index'
+import { Route as EssAnnouncementsRouteImport } from './routes/ess/announcements'
 import { Route as EssAttendanceRouteImport } from './routes/ess/attendance'
+import { Route as EssBusinessTripsRouteImport } from './routes/ess/business-trips'
 import { Route as EssDocumentsRouteImport } from './routes/ess/documents'
 import { Route as EssNotificationsRouteImport } from './routes/ess/notifications'
+import { Route as EssPatrolRouteImport } from './routes/ess/patrol'
 import { Route as EssPayslipsRouteImport } from './routes/ess/payslips'
 import { Route as EssProfileRouteImport } from './routes/ess/profile'
+import { Route as EssReimbursementsRouteImport } from './routes/ess/reimbursements'
 import { Route as EssSchedulesRouteImport } from './routes/ess/schedules'
+import { Route as EssTaxDocumentsRouteImport } from './routes/ess/tax-documents'
 import { Route as HrIndexRouteImport } from './routes/hr/index'
+import { Route as HrAnnouncementsRouteImport } from './routes/hr/announcements'
+import { Route as HrAssetsRouteImport } from './routes/hr/assets'
+import { Route as HrAuditLogsRouteImport } from './routes/hr/audit-logs'
+import { Route as HrBusinessTripsRouteImport } from './routes/hr/business-trips'
+import { Route as HrReimbursementsRouteImport } from './routes/hr/reimbursements'
 import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
 import { Route as EssRequestsLeaveRouteImport } from './routes/ess/requests/leave'
 import { Route as EssRequestsOvertimeRouteImport } from './routes/ess/requests/overtime'
@@ -29,10 +39,13 @@ import { Route as EssRequestsShiftSwapRouteImport } from './routes/ess/requests/
 import { Route as HrAttendanceIndexRouteImport } from './routes/hr/attendance/index'
 import { Route as HrAttendanceCorrectionsRouteImport } from './routes/hr/attendance/corrections'
 import { Route as HrAttendanceLogsRouteImport } from './routes/hr/attendance/logs'
+import { Route as HrAttendancePatrolRouteImport } from './routes/hr/attendance/patrol'
 import { Route as HrEmployeesIndexRouteImport } from './routes/hr/employees/index'
+import { Route as HrEmployeesEmployeeIdRouteImport } from './routes/hr/employees/$employeeId'
 import { Route as HrEmployeesChangeRequestsRouteImport } from './routes/hr/employees/change-requests'
 import { Route as HrEmployeesChangesRouteImport } from './routes/hr/employees/changes'
 import { Route as HrEmployeesDocumentsRouteImport } from './routes/hr/employees/documents'
+import { Route as HrEmployeesOffboardingRouteImport } from './routes/hr/employees/offboarding'
 import { Route as HrEmployeesTransfersRouteImport } from './routes/hr/employees/transfers'
 import { Route as HrLeaveIndexRouteImport } from './routes/hr/leave/index'
 import { Route as HrLeaveQuotasRouteImport } from './routes/hr/leave/quotas'
@@ -59,6 +72,7 @@ import { Route as HrPayrollDeductionsRouteImport } from './routes/hr/payroll/ded
 import { Route as HrPayrollHistoryRouteImport } from './routes/hr/payroll/history'
 import { Route as HrPayrollRunsRouteImport } from './routes/hr/payroll/runs'
 import { Route as HrPayrollStructuresRouteImport } from './routes/hr/payroll/structures'
+import { Route as HrPayrollTaxBpjsRouteImport } from './routes/hr/payroll/tax-bpjs'
 import { Route as HrPayrollThrBonusRouteImport } from './routes/hr/payroll/thr-bonus'
 import { Route as HrPerformanceIndexRouteImport } from './routes/hr/performance/index'
 import { Route as HrRecruitmentIndexRouteImport } from './routes/hr/recruitment/index'
@@ -106,9 +120,19 @@ const EssIndexRoute = EssIndexRouteImport.update({
   path: '/ess/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssAnnouncementsRoute = EssAnnouncementsRouteImport.update({
+  id: '/ess/announcements',
+  path: '/ess/announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EssAttendanceRoute = EssAttendanceRouteImport.update({
   id: '/ess/attendance',
   path: '/ess/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EssBusinessTripsRoute = EssBusinessTripsRouteImport.update({
+  id: '/ess/business-trips',
+  path: '/ess/business-trips',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EssDocumentsRoute = EssDocumentsRouteImport.update({
@@ -121,6 +145,11 @@ const EssNotificationsRoute = EssNotificationsRouteImport.update({
   path: '/ess/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssPatrolRoute = EssPatrolRouteImport.update({
+  id: '/ess/patrol',
+  path: '/ess/patrol',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EssPayslipsRoute = EssPayslipsRouteImport.update({
   id: '/ess/payslips',
   path: '/ess/payslips',
@@ -131,14 +160,49 @@ const EssProfileRoute = EssProfileRouteImport.update({
   path: '/ess/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssReimbursementsRoute = EssReimbursementsRouteImport.update({
+  id: '/ess/reimbursements',
+  path: '/ess/reimbursements',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EssSchedulesRoute = EssSchedulesRouteImport.update({
   id: '/ess/schedules',
   path: '/ess/schedules',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssTaxDocumentsRoute = EssTaxDocumentsRouteImport.update({
+  id: '/ess/tax-documents',
+  path: '/ess/tax-documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrIndexRoute = HrIndexRouteImport.update({
   id: '/hr/',
   path: '/hr/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrAnnouncementsRoute = HrAnnouncementsRouteImport.update({
+  id: '/hr/announcements',
+  path: '/hr/announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrAssetsRoute = HrAssetsRouteImport.update({
+  id: '/hr/assets',
+  path: '/hr/assets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrAuditLogsRoute = HrAuditLogsRouteImport.update({
+  id: '/hr/audit-logs',
+  path: '/hr/audit-logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrBusinessTripsRoute = HrBusinessTripsRouteImport.update({
+  id: '/hr/business-trips',
+  path: '/hr/business-trips',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrReimbursementsRoute = HrReimbursementsRouteImport.update({
+  id: '/hr/reimbursements',
+  path: '/hr/reimbursements',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
@@ -176,9 +240,19 @@ const HrAttendanceLogsRoute = HrAttendanceLogsRouteImport.update({
   path: '/hr/attendance/logs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrAttendancePatrolRoute = HrAttendancePatrolRouteImport.update({
+  id: '/hr/attendance/patrol',
+  path: '/hr/attendance/patrol',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrEmployeesIndexRoute = HrEmployeesIndexRouteImport.update({
   id: '/hr/employees/',
   path: '/hr/employees/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrEmployeesEmployeeIdRoute = HrEmployeesEmployeeIdRouteImport.update({
+  id: '/hr/employees/$employeeId',
+  path: '/hr/employees/$employeeId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HrEmployeesChangeRequestsRoute =
@@ -195,6 +269,11 @@ const HrEmployeesChangesRoute = HrEmployeesChangesRouteImport.update({
 const HrEmployeesDocumentsRoute = HrEmployeesDocumentsRouteImport.update({
   id: '/hr/employees/documents',
   path: '/hr/employees/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrEmployeesOffboardingRoute = HrEmployeesOffboardingRouteImport.update({
+  id: '/hr/employees/offboarding',
+  path: '/hr/employees/offboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HrEmployeesTransfersRoute = HrEmployeesTransfersRouteImport.update({
@@ -330,6 +409,11 @@ const HrPayrollStructuresRoute = HrPayrollStructuresRouteImport.update({
   path: '/hr/payroll/structures',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrPayrollTaxBpjsRoute = HrPayrollTaxBpjsRouteImport.update({
+  id: '/hr/payroll/tax-bpjs',
+  path: '/hr/payroll/tax-bpjs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HrPayrollThrBonusRoute = HrPayrollThrBonusRouteImport.update({
   id: '/hr/payroll/thr-bonus',
   path: '/hr/payroll/thr-bonus',
@@ -417,12 +501,22 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
+  '/ess/announcements': typeof EssAnnouncementsRoute
   '/ess/attendance': typeof EssAttendanceRoute
+  '/ess/business-trips': typeof EssBusinessTripsRoute
   '/ess/documents': typeof EssDocumentsRoute
   '/ess/notifications': typeof EssNotificationsRoute
+  '/ess/patrol': typeof EssPatrolRoute
   '/ess/payslips': typeof EssPayslipsRoute
   '/ess/profile': typeof EssProfileRoute
+  '/ess/reimbursements': typeof EssReimbursementsRoute
   '/ess/schedules': typeof EssSchedulesRoute
+  '/ess/tax-documents': typeof EssTaxDocumentsRoute
+  '/hr/announcements': typeof HrAnnouncementsRoute
+  '/hr/assets': typeof HrAssetsRoute
+  '/hr/audit-logs': typeof HrAuditLogsRoute
+  '/hr/business-trips': typeof HrBusinessTripsRoute
+  '/hr/reimbursements': typeof HrReimbursementsRoute
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
@@ -431,9 +525,12 @@ export interface FileRoutesByFullPath {
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
+  '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
+  '/hr/employees/$employeeId': typeof HrEmployeesEmployeeIdRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
+  '/hr/employees/offboarding': typeof HrEmployeesOffboardingRoute
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
@@ -457,6 +554,7 @@ export interface FileRoutesByFullPath {
   '/hr/payroll/history': typeof HrPayrollHistoryRoute
   '/hr/payroll/runs': typeof HrPayrollRunsRoute
   '/hr/payroll/structures': typeof HrPayrollStructuresRoute
+  '/hr/payroll/tax-bpjs': typeof HrPayrollTaxBpjsRoute
   '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
   '/hr/recruitment/candidates': typeof HrRecruitmentCandidatesRoute
   '/hr/recruitment/jobs': typeof HrRecruitmentJobsRoute
@@ -485,12 +583,22 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
+  '/ess/announcements': typeof EssAnnouncementsRoute
   '/ess/attendance': typeof EssAttendanceRoute
+  '/ess/business-trips': typeof EssBusinessTripsRoute
   '/ess/documents': typeof EssDocumentsRoute
   '/ess/notifications': typeof EssNotificationsRoute
+  '/ess/patrol': typeof EssPatrolRoute
   '/ess/payslips': typeof EssPayslipsRoute
   '/ess/profile': typeof EssProfileRoute
+  '/ess/reimbursements': typeof EssReimbursementsRoute
   '/ess/schedules': typeof EssSchedulesRoute
+  '/ess/tax-documents': typeof EssTaxDocumentsRoute
+  '/hr/announcements': typeof HrAnnouncementsRoute
+  '/hr/assets': typeof HrAssetsRoute
+  '/hr/audit-logs': typeof HrAuditLogsRoute
+  '/hr/business-trips': typeof HrBusinessTripsRoute
+  '/hr/reimbursements': typeof HrReimbursementsRoute
   '/ess': typeof EssIndexRoute
   '/hr': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
@@ -499,9 +607,12 @@ export interface FileRoutesByTo {
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
+  '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
+  '/hr/employees/$employeeId': typeof HrEmployeesEmployeeIdRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
+  '/hr/employees/offboarding': typeof HrEmployeesOffboardingRoute
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
@@ -525,6 +636,7 @@ export interface FileRoutesByTo {
   '/hr/payroll/history': typeof HrPayrollHistoryRoute
   '/hr/payroll/runs': typeof HrPayrollRunsRoute
   '/hr/payroll/structures': typeof HrPayrollStructuresRoute
+  '/hr/payroll/tax-bpjs': typeof HrPayrollTaxBpjsRoute
   '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
   '/hr/recruitment/candidates': typeof HrRecruitmentCandidatesRoute
   '/hr/recruitment/jobs': typeof HrRecruitmentJobsRoute
@@ -554,12 +666,22 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
   '/design-system/ui': typeof DesignSystemUiRoute
+  '/ess/announcements': typeof EssAnnouncementsRoute
   '/ess/attendance': typeof EssAttendanceRoute
+  '/ess/business-trips': typeof EssBusinessTripsRoute
   '/ess/documents': typeof EssDocumentsRoute
   '/ess/notifications': typeof EssNotificationsRoute
+  '/ess/patrol': typeof EssPatrolRoute
   '/ess/payslips': typeof EssPayslipsRoute
   '/ess/profile': typeof EssProfileRoute
+  '/ess/reimbursements': typeof EssReimbursementsRoute
   '/ess/schedules': typeof EssSchedulesRoute
+  '/ess/tax-documents': typeof EssTaxDocumentsRoute
+  '/hr/announcements': typeof HrAnnouncementsRoute
+  '/hr/assets': typeof HrAssetsRoute
+  '/hr/audit-logs': typeof HrAuditLogsRoute
+  '/hr/business-trips': typeof HrBusinessTripsRoute
+  '/hr/reimbursements': typeof HrReimbursementsRoute
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
@@ -568,9 +690,12 @@ export interface FileRoutesById {
   '/ess/requests/shift-swap': typeof EssRequestsShiftSwapRoute
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
+  '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
+  '/hr/employees/$employeeId': typeof HrEmployeesEmployeeIdRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
+  '/hr/employees/offboarding': typeof HrEmployeesOffboardingRoute
   '/hr/employees/transfers': typeof HrEmployeesTransfersRoute
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
@@ -594,6 +719,7 @@ export interface FileRoutesById {
   '/hr/payroll/history': typeof HrPayrollHistoryRoute
   '/hr/payroll/runs': typeof HrPayrollRunsRoute
   '/hr/payroll/structures': typeof HrPayrollStructuresRoute
+  '/hr/payroll/tax-bpjs': typeof HrPayrollTaxBpjsRoute
   '/hr/payroll/thr-bonus': typeof HrPayrollThrBonusRoute
   '/hr/recruitment/candidates': typeof HrRecruitmentCandidatesRoute
   '/hr/recruitment/jobs': typeof HrRecruitmentJobsRoute
@@ -624,12 +750,22 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/welcome'
     | '/design-system/ui'
+    | '/ess/announcements'
     | '/ess/attendance'
+    | '/ess/business-trips'
     | '/ess/documents'
     | '/ess/notifications'
+    | '/ess/patrol'
     | '/ess/payslips'
     | '/ess/profile'
+    | '/ess/reimbursements'
     | '/ess/schedules'
+    | '/ess/tax-documents'
+    | '/hr/announcements'
+    | '/hr/assets'
+    | '/hr/audit-logs'
+    | '/hr/business-trips'
+    | '/hr/reimbursements'
     | '/ess/'
     | '/hr/'
     | '/auth/callback/keycloak'
@@ -638,9 +774,12 @@ export interface FileRouteTypes {
     | '/ess/requests/shift-swap'
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
+    | '/hr/attendance/patrol'
+    | '/hr/employees/$employeeId'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
+    | '/hr/employees/offboarding'
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
@@ -664,6 +803,7 @@ export interface FileRouteTypes {
     | '/hr/payroll/history'
     | '/hr/payroll/runs'
     | '/hr/payroll/structures'
+    | '/hr/payroll/tax-bpjs'
     | '/hr/payroll/thr-bonus'
     | '/hr/recruitment/candidates'
     | '/hr/recruitment/jobs'
@@ -692,12 +832,22 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/welcome'
     | '/design-system/ui'
+    | '/ess/announcements'
     | '/ess/attendance'
+    | '/ess/business-trips'
     | '/ess/documents'
     | '/ess/notifications'
+    | '/ess/patrol'
     | '/ess/payslips'
     | '/ess/profile'
+    | '/ess/reimbursements'
     | '/ess/schedules'
+    | '/ess/tax-documents'
+    | '/hr/announcements'
+    | '/hr/assets'
+    | '/hr/audit-logs'
+    | '/hr/business-trips'
+    | '/hr/reimbursements'
     | '/ess'
     | '/hr'
     | '/auth/callback/keycloak'
@@ -706,9 +856,12 @@ export interface FileRouteTypes {
     | '/ess/requests/shift-swap'
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
+    | '/hr/attendance/patrol'
+    | '/hr/employees/$employeeId'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
+    | '/hr/employees/offboarding'
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
@@ -732,6 +885,7 @@ export interface FileRouteTypes {
     | '/hr/payroll/history'
     | '/hr/payroll/runs'
     | '/hr/payroll/structures'
+    | '/hr/payroll/tax-bpjs'
     | '/hr/payroll/thr-bonus'
     | '/hr/recruitment/candidates'
     | '/hr/recruitment/jobs'
@@ -760,12 +914,22 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/welcome'
     | '/design-system/ui'
+    | '/ess/announcements'
     | '/ess/attendance'
+    | '/ess/business-trips'
     | '/ess/documents'
     | '/ess/notifications'
+    | '/ess/patrol'
     | '/ess/payslips'
     | '/ess/profile'
+    | '/ess/reimbursements'
     | '/ess/schedules'
+    | '/ess/tax-documents'
+    | '/hr/announcements'
+    | '/hr/assets'
+    | '/hr/audit-logs'
+    | '/hr/business-trips'
+    | '/hr/reimbursements'
     | '/ess/'
     | '/hr/'
     | '/auth/callback/keycloak'
@@ -774,9 +938,12 @@ export interface FileRouteTypes {
     | '/ess/requests/shift-swap'
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
+    | '/hr/attendance/patrol'
+    | '/hr/employees/$employeeId'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
+    | '/hr/employees/offboarding'
     | '/hr/employees/transfers'
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
@@ -800,6 +967,7 @@ export interface FileRouteTypes {
     | '/hr/payroll/history'
     | '/hr/payroll/runs'
     | '/hr/payroll/structures'
+    | '/hr/payroll/tax-bpjs'
     | '/hr/payroll/thr-bonus'
     | '/hr/recruitment/candidates'
     | '/hr/recruitment/jobs'
@@ -829,12 +997,22 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   WelcomeRoute: typeof WelcomeRoute
   DesignSystemUiRoute: typeof DesignSystemUiRoute
+  EssAnnouncementsRoute: typeof EssAnnouncementsRoute
   EssAttendanceRoute: typeof EssAttendanceRoute
+  EssBusinessTripsRoute: typeof EssBusinessTripsRoute
   EssDocumentsRoute: typeof EssDocumentsRoute
   EssNotificationsRoute: typeof EssNotificationsRoute
+  EssPatrolRoute: typeof EssPatrolRoute
   EssPayslipsRoute: typeof EssPayslipsRoute
   EssProfileRoute: typeof EssProfileRoute
+  EssReimbursementsRoute: typeof EssReimbursementsRoute
   EssSchedulesRoute: typeof EssSchedulesRoute
+  EssTaxDocumentsRoute: typeof EssTaxDocumentsRoute
+  HrAnnouncementsRoute: typeof HrAnnouncementsRoute
+  HrAssetsRoute: typeof HrAssetsRoute
+  HrAuditLogsRoute: typeof HrAuditLogsRoute
+  HrBusinessTripsRoute: typeof HrBusinessTripsRoute
+  HrReimbursementsRoute: typeof HrReimbursementsRoute
   EssIndexRoute: typeof EssIndexRoute
   HrIndexRoute: typeof HrIndexRoute
   AuthCallbackKeycloakRoute: typeof AuthCallbackKeycloakRoute
@@ -843,9 +1021,12 @@ export interface RootRouteChildren {
   EssRequestsShiftSwapRoute: typeof EssRequestsShiftSwapRoute
   HrAttendanceCorrectionsRoute: typeof HrAttendanceCorrectionsRoute
   HrAttendanceLogsRoute: typeof HrAttendanceLogsRoute
+  HrAttendancePatrolRoute: typeof HrAttendancePatrolRoute
+  HrEmployeesEmployeeIdRoute: typeof HrEmployeesEmployeeIdRoute
   HrEmployeesChangeRequestsRoute: typeof HrEmployeesChangeRequestsRoute
   HrEmployeesChangesRoute: typeof HrEmployeesChangesRoute
   HrEmployeesDocumentsRoute: typeof HrEmployeesDocumentsRoute
+  HrEmployeesOffboardingRoute: typeof HrEmployeesOffboardingRoute
   HrEmployeesTransfersRoute: typeof HrEmployeesTransfersRoute
   HrLeaveQuotasRoute: typeof HrLeaveQuotasRoute
   HrLeaveRequestsRoute: typeof HrLeaveRequestsRoute
@@ -869,6 +1050,7 @@ export interface RootRouteChildren {
   HrPayrollHistoryRoute: typeof HrPayrollHistoryRoute
   HrPayrollRunsRoute: typeof HrPayrollRunsRoute
   HrPayrollStructuresRoute: typeof HrPayrollStructuresRoute
+  HrPayrollTaxBpjsRoute: typeof HrPayrollTaxBpjsRoute
   HrPayrollThrBonusRoute: typeof HrPayrollThrBonusRoute
   HrRecruitmentCandidatesRoute: typeof HrRecruitmentCandidatesRoute
   HrRecruitmentJobsRoute: typeof HrRecruitmentJobsRoute
@@ -936,11 +1118,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ess/announcements': {
+      id: '/ess/announcements'
+      path: '/ess/announcements'
+      fullPath: '/ess/announcements'
+      preLoaderRoute: typeof EssAnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ess/attendance': {
       id: '/ess/attendance'
       path: '/ess/attendance'
       fullPath: '/ess/attendance'
       preLoaderRoute: typeof EssAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess/business-trips': {
+      id: '/ess/business-trips'
+      path: '/ess/business-trips'
+      fullPath: '/ess/business-trips'
+      preLoaderRoute: typeof EssBusinessTripsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ess/documents': {
@@ -957,6 +1153,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ess/patrol': {
+      id: '/ess/patrol'
+      path: '/ess/patrol'
+      fullPath: '/ess/patrol'
+      preLoaderRoute: typeof EssPatrolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ess/payslips': {
       id: '/ess/payslips'
       path: '/ess/payslips'
@@ -971,6 +1174,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ess/reimbursements': {
+      id: '/ess/reimbursements'
+      path: '/ess/reimbursements'
+      fullPath: '/ess/reimbursements'
+      preLoaderRoute: typeof EssReimbursementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ess/schedules': {
       id: '/ess/schedules'
       path: '/ess/schedules'
@@ -978,11 +1188,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssSchedulesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ess/tax-documents': {
+      id: '/ess/tax-documents'
+      path: '/ess/tax-documents'
+      fullPath: '/ess/tax-documents'
+      preLoaderRoute: typeof EssTaxDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/': {
       id: '/hr/'
       path: '/hr'
       fullPath: '/hr/'
       preLoaderRoute: typeof HrIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/announcements': {
+      id: '/hr/announcements'
+      path: '/hr/announcements'
+      fullPath: '/hr/announcements'
+      preLoaderRoute: typeof HrAnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/assets': {
+      id: '/hr/assets'
+      path: '/hr/assets'
+      fullPath: '/hr/assets'
+      preLoaderRoute: typeof HrAssetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/audit-logs': {
+      id: '/hr/audit-logs'
+      path: '/hr/audit-logs'
+      fullPath: '/hr/audit-logs'
+      preLoaderRoute: typeof HrAuditLogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/business-trips': {
+      id: '/hr/business-trips'
+      path: '/hr/business-trips'
+      fullPath: '/hr/business-trips'
+      preLoaderRoute: typeof HrBusinessTripsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/reimbursements': {
+      id: '/hr/reimbursements'
+      path: '/hr/reimbursements'
+      fullPath: '/hr/reimbursements'
+      preLoaderRoute: typeof HrReimbursementsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback/keycloak': {
@@ -1034,11 +1286,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrAttendanceLogsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/attendance/patrol': {
+      id: '/hr/attendance/patrol'
+      path: '/hr/attendance/patrol'
+      fullPath: '/hr/attendance/patrol'
+      preLoaderRoute: typeof HrAttendancePatrolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/employees/': {
       id: '/hr/employees/'
       path: '/hr/employees'
       fullPath: '/hr/employees/'
       preLoaderRoute: typeof HrEmployeesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/employees/$employeeId': {
+      id: '/hr/employees/$employeeId'
+      path: '/hr/employees/$employeeId'
+      fullPath: '/hr/employees/$employeeId'
+      preLoaderRoute: typeof HrEmployeesEmployeeIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hr/employees/change-requests': {
@@ -1060,6 +1326,13 @@ declare module '@tanstack/react-router' {
       path: '/hr/employees/documents'
       fullPath: '/hr/employees/documents'
       preLoaderRoute: typeof HrEmployeesDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr/employees/offboarding': {
+      id: '/hr/employees/offboarding'
+      path: '/hr/employees/offboarding'
+      fullPath: '/hr/employees/offboarding'
+      preLoaderRoute: typeof HrEmployeesOffboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hr/employees/transfers': {
@@ -1244,6 +1517,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrPayrollStructuresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hr/payroll/tax-bpjs': {
+      id: '/hr/payroll/tax-bpjs'
+      path: '/hr/payroll/tax-bpjs'
+      fullPath: '/hr/payroll/tax-bpjs'
+      preLoaderRoute: typeof HrPayrollTaxBpjsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hr/payroll/thr-bonus': {
       id: '/hr/payroll/thr-bonus'
       path: '/hr/payroll/thr-bonus'
@@ -1365,12 +1645,22 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   WelcomeRoute: WelcomeRoute,
   DesignSystemUiRoute: DesignSystemUiRoute,
+  EssAnnouncementsRoute: EssAnnouncementsRoute,
   EssAttendanceRoute: EssAttendanceRoute,
+  EssBusinessTripsRoute: EssBusinessTripsRoute,
   EssDocumentsRoute: EssDocumentsRoute,
   EssNotificationsRoute: EssNotificationsRoute,
+  EssPatrolRoute: EssPatrolRoute,
   EssPayslipsRoute: EssPayslipsRoute,
   EssProfileRoute: EssProfileRoute,
+  EssReimbursementsRoute: EssReimbursementsRoute,
   EssSchedulesRoute: EssSchedulesRoute,
+  EssTaxDocumentsRoute: EssTaxDocumentsRoute,
+  HrAnnouncementsRoute: HrAnnouncementsRoute,
+  HrAssetsRoute: HrAssetsRoute,
+  HrAuditLogsRoute: HrAuditLogsRoute,
+  HrBusinessTripsRoute: HrBusinessTripsRoute,
+  HrReimbursementsRoute: HrReimbursementsRoute,
   EssIndexRoute: EssIndexRoute,
   HrIndexRoute: HrIndexRoute,
   AuthCallbackKeycloakRoute: AuthCallbackKeycloakRoute,
@@ -1379,9 +1669,12 @@ const rootRouteChildren: RootRouteChildren = {
   EssRequestsShiftSwapRoute: EssRequestsShiftSwapRoute,
   HrAttendanceCorrectionsRoute: HrAttendanceCorrectionsRoute,
   HrAttendanceLogsRoute: HrAttendanceLogsRoute,
+  HrAttendancePatrolRoute: HrAttendancePatrolRoute,
+  HrEmployeesEmployeeIdRoute: HrEmployeesEmployeeIdRoute,
   HrEmployeesChangeRequestsRoute: HrEmployeesChangeRequestsRoute,
   HrEmployeesChangesRoute: HrEmployeesChangesRoute,
   HrEmployeesDocumentsRoute: HrEmployeesDocumentsRoute,
+  HrEmployeesOffboardingRoute: HrEmployeesOffboardingRoute,
   HrEmployeesTransfersRoute: HrEmployeesTransfersRoute,
   HrLeaveQuotasRoute: HrLeaveQuotasRoute,
   HrLeaveRequestsRoute: HrLeaveRequestsRoute,
@@ -1405,6 +1698,7 @@ const rootRouteChildren: RootRouteChildren = {
   HrPayrollHistoryRoute: HrPayrollHistoryRoute,
   HrPayrollRunsRoute: HrPayrollRunsRoute,
   HrPayrollStructuresRoute: HrPayrollStructuresRoute,
+  HrPayrollTaxBpjsRoute: HrPayrollTaxBpjsRoute,
   HrPayrollThrBonusRoute: HrPayrollThrBonusRoute,
   HrRecruitmentCandidatesRoute: HrRecruitmentCandidatesRoute,
   HrRecruitmentJobsRoute: HrRecruitmentJobsRoute,

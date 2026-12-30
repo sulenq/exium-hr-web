@@ -20,6 +20,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
         ],
       },
       { key: "hr_employee_documents" },
+      { key: "hr_offboarding" },
     ],
   },
 
@@ -31,6 +32,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
         children: [
           { key: "hr_attendance_logs" },
           { key: "hr_attendance_corrections" },
+          { key: "hr_patrol" },
         ],
       },
       {
@@ -61,6 +63,18 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
         ],
       },
       { key: "hr_deductions_loans" },
+      { key: "hr_tax_bpjs" },
+      { key: "hr_reimbursements" },
+      { key: "hr_business_trips" },
+    ],
+  },
+
+  {
+    title: "Operasional & Sistem",
+    items: [
+      { key: "hr_announcements" },
+      { key: "hr_assets" },
+      { key: "hr_audit_logs" },
     ],
   },
 
@@ -141,4 +155,3 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
     ],
   },
 ];
-

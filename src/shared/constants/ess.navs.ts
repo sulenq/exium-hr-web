@@ -2,6 +2,7 @@
 
 import type { NavItem } from "@/shared/types/nav.type";
 import {
+  AirplaneTakeoffIcon,
   ArrowsLeftRightIcon,
   BellIcon,
   CalendarCheckIcon,
@@ -10,9 +11,12 @@ import {
   FilesIcon,
   FingerprintIcon,
   HouseIcon,
+  MegaphoneIcon,
   NotebookIcon,
   ReceiptIcon,
+  ShieldCheckIcon,
   UserIcon,
+  WalletIcon,
 } from "@phosphor-icons/react";
 
 export const ESS_NAVS = {
@@ -71,5 +75,29 @@ export const ESS_NAVS = {
     title: "Profil Saya",
     pathname: "/ess/profile",
   },
+  ess_reimbursements: {
+    icon: WalletIcon,
+    title: "Reimbursement",
+    pathname: "/ess/reimbursements",
+  },
+  ess_business_trips: {
+    icon: AirplaneTakeoffIcon,
+    title: "Perjalanan Dinas",
+    pathname: "/ess/business-trips",
+  },
+  ess_patrol: {
+    icon: ShieldCheckIcon,
+    title: "Patroli / Checkpoint",
+    pathname: "/ess/patrol",
+  },
+  ess_tax_documents: {
+    icon: FilesIcon,
+    title: "BPJS & Pajak",
+    pathname: "/ess/tax-documents",
+  },
+  ess_announcements: {
+    icon: MegaphoneIcon,
+    title: "Pengumuman",
+    pathname: "/ess/announcements",
+  },
 } as const satisfies Record<string, NavItem>;
-
