@@ -6,10 +6,7 @@ import { DataViewTable } from "@/design-system/components/data-display/data-view
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
@@ -100,25 +97,19 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Dokumen & Kontrak"}
-            description={
-              "Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."
-            }
-          />
+        <PageTitle
+          title={"Dokumen & Kontrak"}
+          description={
+            "Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."
+          }
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={UploadSimpleIcon} />
 
-          <Button primary={true}>
-            <AppIcon icon={UploadSimpleIcon} />
-
-            {"Unggah Dokumen"}
-          </Button>
-        </HStack>
+              {"Unggah Dokumen"}
+            </Button>
+          }
+        />
 
         <VStack
           rounded={radii.container}

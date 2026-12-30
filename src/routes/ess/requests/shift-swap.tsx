@@ -5,10 +5,7 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
@@ -97,25 +94,19 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Tukar Shift"}
-            description={
-              "Ajukan pertukaran jadwal shift dengan rekan kerja Anda."
-            }
-          />
+        <PageTitle
+          title={"Tukar Shift"}
+          description={
+            "Ajukan pertukaran jadwal shift dengan rekan kerja Anda."
+          }
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={PlusIcon} />
 
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-
-            {"Ajukan Tukar Shift"}
-          </Button>
-        </HStack>
+              {"Ajukan Tukar Shift"}
+            </Button>
+          }
+        />
 
         <VStack
           rounded={radii.container}

@@ -5,10 +5,7 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
@@ -118,23 +115,17 @@ function RouteComponent() {
   return (
     <EssAppShell canAccessHr={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Lembur"}
-            description={"Ajukan jam lembur dan pantau riwayat persetujuannya."}
-          />
+        <PageTitle
+          title={"Lembur"}
+          description={"Ajukan jam lembur dan pantau riwayat persetujuannya."}
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={PlusIcon} />
 
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-
-            {"Ajukan Lembur"}
-          </Button>
-        </HStack>
+              {"Ajukan Lembur"}
+            </Button>
+          }
+        />
 
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
           {OVERTIME_SUMMARY.map((item) => (

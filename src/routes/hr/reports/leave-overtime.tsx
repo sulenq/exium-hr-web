@@ -6,10 +6,7 @@ import { DataViewTable } from "@/design-system/components/data-display/data-view
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
@@ -73,21 +70,16 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Laporan Cuti & Lembur"}
-            description={"Rekap penggunaan cuti dan total jam lembur karyawan."}
-          />
-          <Button variant={"outline"}>
-            <AppIcon icon={DownloadSimpleIcon} />
-            {"Ekspor CSV"}
-          </Button>
-        </HStack>
+        <PageTitle
+          title={"Laporan Cuti & Lembur"}
+          description={"Rekap penggunaan cuti dan total jam lembur karyawan."}
+          actions={
+            <Button variant={"outline"}>
+              <AppIcon icon={DownloadSimpleIcon} />
+              {"Ekspor CSV"}
+            </Button>
+          }
+        />
         <VStack
           rounded={radii.container}
           bg={"bg.body"}

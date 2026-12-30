@@ -5,10 +5,7 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
@@ -93,23 +90,18 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Tabel Referensi"}
-            description={
-              "Kelola tabel lookup untuk formula payroll dan perhitungan pajak."
-            }
-          />
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Tabel"}
-          </Button>
-        </HStack>
+        <PageTitle
+          title={"Tabel Referensi"}
+          description={
+            "Kelola tabel lookup untuk formula payroll dan perhitungan pajak."
+          }
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Tabel"}
+            </Button>
+          }
+        />
         <VStack
           rounded={radii.container}
           bg={"bg.body"}

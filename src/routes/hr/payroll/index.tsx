@@ -5,10 +5,7 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
@@ -112,21 +109,16 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Proses Payroll"}
-            description={"Ringkasan perhitungan dan pembayaran gaji bulanan."}
-          />
-          <Button primary={true}>
-            <AppIcon icon={PlayIcon} />
-            {"Jalankan Payroll"}
-          </Button>
-        </HStack>
+        <PageTitle
+          title={"Proses Payroll"}
+          description={"Ringkasan perhitungan dan pembayaran gaji bulanan."}
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={PlayIcon} />
+              {"Jalankan Payroll"}
+            </Button>
+          }
+        />
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
           {STATS.map((s) => (
             <VStack

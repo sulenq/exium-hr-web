@@ -5,10 +5,7 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
@@ -55,23 +52,16 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Kebijakan Lembur"}
-            description={
-              "Aturan pengali upah lembur hari kerja dan hari libur."
-            }
-          />
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Kebijakan"}
-          </Button>
-        </HStack>
+        <PageTitle
+          title={"Kebijakan Lembur"}
+          description={"Aturan pengali upah lembur hari kerja dan hari libur."}
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Kebijakan"}
+            </Button>
+          }
+        />
         <VStack
           rounded={radii.container}
           bg={"bg.body"}

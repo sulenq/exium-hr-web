@@ -6,5 +6,5 @@ import type { ReactNode } from "react";
 export type PageTitleProps = Omit<StackProps, "title"> & {
   title: ReactNode;
   description?: ReactNode;
+  actions?: ReactNode;
 };
-

@@ -7,20 +7,33 @@ import type { PageTitleProps } from "@/features/shared/types/page-title.type";
 
 export const PageTitle = (props: PageTitleProps) => {
   // Props
-  const { title, description, ...restProps } = props;
+  const { title, description, actions, ...restProps } = props;
 
   return (
-    <HStack align={"center"} gap={2} minW={0} {...restProps}>
-      <Heading fontSize={"3xl"}>{title}</Heading>
+    <HStack
+      flexShrink={0}
+      wrap={"wrap"}
+      align={"center"}
+      justify={"space-between"}
+      gap={3}
+      w={"full"}
+      minH={"headerH"}
+      {...restProps}
+    >
+      <HStack align={"center"} gap={2} minW={0}>
+        <Heading fontSize={"3xl"}>{title}</Heading>
 
-      {description && (
-        <InfoTip
-          contentProps={{ maxW: "320px", px: 3, py: 2 }}
-          appIconProps={{ color: "fg.muted" }}
-        >
-          {description}
-        </InfoTip>
-      )}
+        {description && (
+          <InfoTip
+            contentProps={{ maxW: "320px", px: 3, py: 2 }}
+            appIconProps={{ color: "fg.muted" }}
+          >
+            {description}
+          </InfoTip>
+        )}
+      </HStack>
+
+      {actions}
     </HStack>
   );
 };

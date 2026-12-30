@@ -177,25 +177,19 @@ function RouteComponent() {
   return (
     <HrAppShell showSwitchToEss={true}>
       <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={3}
-        >
-          <PageTitle
-            title={"Direktori Karyawan"}
-            description={
-              "Kelola data induk, jabatan, divisi, dan status kepegawaian."
-            }
-          />
+        <PageTitle
+          title={"Direktori Karyawan"}
+          description={
+            "Kelola data induk, jabatan, divisi, dan status kepegawaian."
+          }
+          actions={
+            <Button primary={true}>
+              <AppIcon icon={PlusIcon} />
 
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-
-            {"Tambah Karyawan"}
-          </Button>
-        </HStack>
+              {"Tambah Karyawan"}
+            </Button>
+          }
+        />
 
         <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
           {EMPLOYEE_STATS.map((item) => (
