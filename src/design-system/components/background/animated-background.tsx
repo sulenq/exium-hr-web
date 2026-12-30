@@ -12,6 +12,7 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { useThemeColorPalette } from "@/design-system/stores/theme-store";
+import { tintDark, tintLight } from "@/shared/utils/style/color";
 import { useRef, useState } from "react";
 
 export const AnimatedBlobBackground = (props: AnimatedBlobBackgroundProps) => {
@@ -123,24 +124,24 @@ export const AnimatedGlassPillarsBackground = (
     >
       {Array.from({ length: pillarCount }, (_, i) => {
         const pillarX = pillarCount > 1 ? i / (pillarCount - 1) : 0.5;
-        const opacity = Math.abs(pillarX - activeCursorX);
+        const distance = Math.abs(pillarX - activeCursorX);
+        const tintPercent = Math.round(distance * 40);
 
         return (
           <Box
             key={i}
             flex={1}
             h={"full"}
-            bg={`${colorPalette}.emphasized`}
+            bg={tintDark(`{colors.${colorPalette}.emphasized}`, tintPercent)}
             _dark={{
-              bg: `${colorPalette}.950`,
+              bg: tintLight(`{colors.${colorPalette}.950}`, tintPercent),
               borderColor: "whiteAlpha.100",
             }}
             backdropFilter={"blur(18px)"}
             borderX={"1px solid"}
             borderColor={"whiteAlpha.200"}
             shadow={"sm"}
-            transition={"opacity 100ms ease-out"}
-            opacity={opacity}
+            transition={"background-color 100ms ease-out"}
           />
         );
       })}
