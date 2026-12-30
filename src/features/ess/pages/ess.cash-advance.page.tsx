@@ -9,10 +9,10 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
+import { StatCard } from "@/features/shared/components/stat-card";
 import {
   DUMMY_ESS_CASH_ADVANCE_ITEMS,
   DUMMY_ESS_CASH_ADVANCE_SUMMARY,
@@ -115,23 +115,12 @@ export function EssCashAdvancePage() {
 
       <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {DUMMY_ESS_CASH_ADVANCE_SUMMARY.map((item) => (
-          <VStack
+          <StatCard
             key={item.label}
-            gap={1}
-            p={5}
-            rounded={radii.container}
-            bg={"bg.body"}
-          >
-            <P fontSize={"sm"} color={"fg.muted"}>
-              {item.label}
-            </P>
-
-            <Heading size={"lg"}>{item.value}</Heading>
-
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {item.helper}
-            </P>
-          </VStack>
+            label={item.label}
+            value={item.value}
+            helper={item.helper}
+          />
         ))}
       </SimpleGrid>
 
@@ -154,4 +143,3 @@ export function EssCashAdvancePage() {
     </AppContentContainer>
   );
 }
-
