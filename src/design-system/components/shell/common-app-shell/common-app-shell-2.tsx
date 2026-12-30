@@ -264,7 +264,13 @@ const AppSidebarHeader = (props: { sidebarKey: string; homePath: string }) => {
           rounded={radii.container}
         >
           <NavButton
-            w={"full"}
+            aria-label={
+              isExpanded ? t["action.collapse"]() : t["action.expand"]()
+            }
+            w={isExpanded ? "full" : "40px"}
+            maxW={isExpanded ? undefined : "40px"}
+            justifyContent={isExpanded ? "start" : "center"}
+            tooltip={!isExpanded ? t["action.expand"]() : undefined}
             tooltipProps={{
               positioning: { placement: "right" },
               openDelay: 0,
@@ -275,11 +281,9 @@ const AppSidebarHeader = (props: { sidebarKey: string; homePath: string }) => {
           >
             <AppIcon
               icon={isExpanded ? CaretDoubleLeftIcon : CaretDoubleRightIcon}
-              // size={"sm"}
-              // ml={"3px"}
             />
 
-            {isExpanded ? t["action.collapse"]() : t["action.expand"]()}
+            {isExpanded && t["action.collapse"]()}
           </NavButton>
         </Center>
       </VStack>
@@ -342,7 +346,11 @@ const AppSidebarBody = (props: {
             searchIndex={searchIndex}
           >
             <NavButton
-              w={"full"}
+              aria-label={t["action.search"]()}
+              w={isExpanded ? "full" : "40px"}
+              maxW={isExpanded ? undefined : "40px"}
+              justifyContent={isExpanded ? "start" : "center"}
+              tooltip={!isExpanded ? t["action.search"]() : undefined}
               tooltipProps={{
                 positioning: { placement: "right" },
                 openDelay: 0,
@@ -350,7 +358,7 @@ const AppSidebarBody = (props: {
             >
               <AppIcon icon={MagnifyingGlassIcon} />
 
-              {t["action.search"]()}
+              {isExpanded && t["action.search"]()}
             </NavButton>
           </FocusSearchTrigger>
         </Center>
