@@ -6,6 +6,7 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
+import { AttendanceQuickActionCard } from "@/features/ess/components/attendance-quick-action-card";
 import {
   AnnouncementsSpotIcon,
   BusinessTripSpotIcon,
@@ -115,8 +116,10 @@ export function EssHomePage() {
     <AppContentContainer>
       <PageTitle
         title={user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
-        description={"Akses cepat layanan mandiri lainnya di luar menu utama."}
+        description={"Akses cepat presensi dan layanan mandiri karyawan."}
       />
+
+      <AttendanceQuickActionCard />
 
       <AnimatedGrid minChildWidth={140} gap={2} w={"full"}>
         {ESS_SERVICES.map((item) => {
