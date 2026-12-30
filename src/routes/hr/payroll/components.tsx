@@ -1,50 +1,96 @@
 // src/routes/hr/payroll/components.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { PlusIcon, SlidersHorizontalIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Gaji Pokok",
-    subtitle: "basic_salary • Tetap",
+    name: "Gaji Pokok",
+    code: "basic_salary",
+    calculation: "Tetap",
     type: "Pendapatan",
     colorPalette: "green",
   },
   {
     id: "2",
-    title: "Tunjangan Transport",
-    subtitle: "transport_allowance • Harian",
+    name: "Tunjangan Transport",
+    code: "transport_allowance",
+    calculation: "Harian",
     type: "Pendapatan",
     colorPalette: "green",
   },
   {
     id: "3",
-    title: "BPJS Kesehatan (1%)",
-    subtitle: "bpjs_kes_emp • Formula",
+    name: "BPJS Kesehatan (1%)",
+    code: "bpjs_kes_emp",
+    calculation: "Formula",
     type: "Potongan",
     colorPalette: "red",
   },
   {
     id: "4",
-    title: "PPh 21",
-    subtitle: "pph21_tax • Formula",
+    name: "PPh 21",
+    code: "pph21_tax",
+    calculation: "Formula",
     type: "Potongan",
     colorPalette: "red",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "name",
+    th: "Nama Komponen",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "code",
+    th: "Kode",
+    accessor: "code",
+    width: "180px",
+    cell: (row) => (
+      <P fontFamily={"mono"} fontSize={"sm"} color={"fg.muted"}>
+        {row.code}
+      </P>
+    ),
+  },
+  {
+    key: "calculation",
+    th: "Skema Hitung",
+    accessor: "calculation",
+    width: "140px",
+  },
+  {
+    key: "type",
+    th: "Tipe",
+    accessor: "type",
+    align: "start",
+    width: "140px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.type}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/payroll/components")({
   component: RouteComponent,
@@ -79,41 +125,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={SlidersHorizontalIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Daftar Komponen"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"220px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.type}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

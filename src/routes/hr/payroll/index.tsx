@@ -1,19 +1,21 @@
 // src/routes/hr/payroll/index.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { CurrencyCircleDollarIcon, PlayIcon } from "@phosphor-icons/react";
+import { PlayIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const STATS = [
@@ -33,19 +35,72 @@ const STATS = [
 const ITEMS = [
   {
     id: "1",
-    title: "Payroll Desember 2026",
-    subtitle: "128 karyawan • Rp 1.084.500.000",
+    period: "Desember 2026",
+    employees: 128,
+    totalNet: 1084500000,
+    totalNetLabel: "Rp 1.084.500.000",
+    paidAt: "25 Des 2026",
     status: "Selesai",
     colorPalette: "green",
   },
   {
     id: "2",
-    title: "Payroll November 2026",
-    subtitle: "126 karyawan • Rp 1.061.200.000",
+    period: "November 2026",
+    employees: 126,
+    totalNet: 1061200000,
+    totalNetLabel: "Rp 1.061.200.000",
+    paidAt: "25 Nov 2026",
     status: "Selesai",
     colorPalette: "green",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "period",
+    th: "Periode",
+    accessor: "period",
+    sortable: true,
+    width: "minmax(180px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
+  },
+  {
+    key: "employees",
+    th: "Karyawan",
+    accessor: "employees",
+    dataType: "number",
+    align: "end",
+    width: "110px",
+    cell: (row) => <P>{`${row.employees} org`}</P>,
+  },
+  {
+    key: "totalNet",
+    th: "Total Netto",
+    accessor: "totalNet",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "180px",
+    cell: (row) => (
+      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+        {row.totalNetLabel}
+      </P>
+    ),
+  },
+  { key: "paidAt", th: "Tanggal Bayar", accessor: "paidAt", width: "150px" },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/payroll/")({
   component: RouteComponent,
@@ -101,41 +156,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={CurrencyCircleDollarIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Periode Payroll"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"240px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>
