@@ -1,97 +1,12 @@
 // src/routes/hr/payroll/components.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
-import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
-import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlusIcon } from "@phosphor-icons/react";
-import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { HrPayrollComponentsPage } from "@/features/hr/pages/hr.payroll-components.page";
 import { createFileRoute } from "@tanstack/react-router";
-import { DUMMY_HR_PAYROLL_COMPONENTS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/components.dummy";
-
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_PAYROLL_COMPONENTS_ITEMS)[number]
->[] = [
-  {
-    key: "name",
-    th: "Nama Komponen",
-    accessor: "name",
-    sortable: true,
-    width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
-  },
-  {
-    key: "code",
-    th: "Kode",
-    accessor: "code",
-    width: "180px",
-    cell: (row) => (
-      <P fontFamily={"mono"} fontSize={"sm"} color={"fg.muted"}>
-        {row.code}
-      </P>
-    ),
-  },
-  {
-    key: "calculation",
-    th: "Skema Hitung",
-    accessor: "calculation",
-    width: "140px",
-  },
-  {
-    key: "type",
-    th: "Tipe",
-    accessor: "type",
-    align: "start",
-    width: "140px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.type}
-      </Badge>
-    ),
-  },
-];
 
 export const Route = createFileRoute("/hr/payroll/components")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const radii = useThemeRadii();
-  return (
-    <AppContentContainer>
-      <PageTitle
-        title={"Komponen Gaji"}
-        description={
-          "Atur komponen pendapatan, potongan, dan formula perhitungan."
-        }
-        actions={
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Komponen"}
-          </Button>
-        }
-      />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_HR_PAYROLL_COMPONENTS_ITEMS}
-          columns={COLUMNS}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_PAYROLL_COMPONENTS_ITEMS.length}
-          totalData={DUMMY_HR_PAYROLL_COMPONENTS_ITEMS.length}
-        />
-      </VStack>
-    </AppContentContainer>
-  );
+  return <HrPayrollComponentsPage />;
 }

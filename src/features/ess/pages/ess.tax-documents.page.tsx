@@ -1,0 +1,82 @@
+// src/features/ess/pages/ess.tax-documents.page.tsx
+
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { toast } from "@/design-system/components/toast";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { DUMMY_ESS_TAX_DOCUMENTS_ITEMS } from "@/shared/constants/dummy-data/ess/tax-documents.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_ESS_TAX_DOCUMENTS_ITEMS)[number]
+>[] = [
+  {
+    key: "name",
+    th: "Dokumen",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(240px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  { key: "period", th: "Periode", accessor: "period", width: "160px" },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "140px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
+
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_ESS_TAX_DOCUMENTS_ITEMS)[number]
+>[] = [
+  {
+    key: "download",
+    label: "Unduh PDF",
+    icon: DownloadSimpleIcon,
+    onClick: (row) => {
+      toast.info(`Mengunduh ${row.name} (demo)`);
+    },
+  },
+];
+
+export function EssTaxDocumentsPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"BPJS & Pajak"}
+        description={"Akses bukti potong 1721-A1 dan kartu BPJS Anda."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_ESS_TAX_DOCUMENTS_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
+          totalData={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

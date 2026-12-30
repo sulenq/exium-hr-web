@@ -1,0 +1,82 @@
+// src/features/hr/pages/hr.master-holidays.page.tsx
+
+import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { PlusIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { DUMMY_HR_MASTER_HOLIDAYS_ITEMS } from "@/shared/constants/dummy-data/hr/master/holidays.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_MASTER_HOLIDAYS_ITEMS)[number]
+>[] = [
+  {
+    key: "name",
+    th: "Nama Hari Libur",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "date",
+    th: "Tanggal",
+    accessor: "date",
+    dataType: "date",
+    sortable: true,
+    width: "160px",
+    cell: (row) => <P>{row.dateLabel}</P>,
+  },
+  {
+    key: "type",
+    th: "Jenis",
+    accessor: "type",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={"neutral"}>
+        {row.type}
+      </Badge>
+    ),
+  },
+];
+
+export function HrMasterHolidaysPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Hari Libur"}
+        description={"Kalender hari libur nasional dan cuti bersama."}
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={PlusIcon} />
+            {"Tambah Libur"}
+          </Button>
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_MASTER_HOLIDAYS_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_MASTER_HOLIDAYS_ITEMS.length}
+          totalData={DUMMY_HR_MASTER_HOLIDAYS_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

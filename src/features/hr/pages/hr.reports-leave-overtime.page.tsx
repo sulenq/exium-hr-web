@@ -1,0 +1,95 @@
+// src/features/hr/pages/hr.reports-leave-overtime.page.tsx
+
+import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { toast } from "@/design-system/components/toast";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { DUMMY_HR_REPORTS_LEAVE_OVERTIME_ITEMS } from "@/shared/constants/dummy-data/hr/reports/leave-overtime.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_REPORTS_LEAVE_OVERTIME_ITEMS)[number]
+>[] = [
+  {
+    key: "period",
+    th: "Periode",
+    accessor: "period",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{`Cuti & Lembur ${row.period}`}</P>,
+  },
+  {
+    key: "approvedLeaves",
+    th: "Cuti Disetujui",
+    accessor: "approvedLeaves",
+    dataType: "number",
+    align: "end",
+    width: "140px",
+    cell: (row) => <P>{`${row.approvedLeaves} pengajuan`}</P>,
+  },
+  {
+    key: "overtimeHours",
+    th: "Total Lembur",
+    accessor: "overtimeHours",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "140px",
+    cell: (row) => <P fontWeight={"semibold"}>{`${row.overtimeHours} jam`}</P>,
+  },
+];
+
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_REPORTS_LEAVE_OVERTIME_ITEMS)[number]
+>[] = [
+  {
+    key: "download",
+    label: "Unduh",
+    icon: DownloadSimpleIcon,
+    onClick: (row) => {
+      toast.info(`Mengunduh laporan ${row.period} (demo)`);
+    },
+  },
+];
+
+export function HrReportsLeaveOvertimePage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Laporan Cuti & Lembur"}
+        description={"Rekap penggunaan cuti dan total jam lembur karyawan."}
+        actions={
+          <Button variant={"outline"}>
+            <AppIcon icon={DownloadSimpleIcon} />
+            {"Ekspor CSV"}
+          </Button>
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_REPORTS_LEAVE_OVERTIME_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_REPORTS_LEAVE_OVERTIME_ITEMS.length}
+          totalData={DUMMY_HR_REPORTS_LEAVE_OVERTIME_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

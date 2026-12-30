@@ -1,85 +1,12 @@
 // src/routes/ess/business-trips.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
-import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
-import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PageTitle } from "@/features/shared/components/page-title";
-import { PlusIcon } from "@phosphor-icons/react";
+import { EssBusinessTripsPage } from "@/features/ess/pages/ess.business-trips.page";
 import { createFileRoute } from "@tanstack/react-router";
-import { DUMMY_ESS_BUSINESS_TRIPS_ITEMS } from "@/shared/constants/dummy-data/ess/business-trips.dummy";
-
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_ESS_BUSINESS_TRIPS_ITEMS)[number]
->[] = [
-  {
-    key: "destination",
-    th: "Tujuan",
-    accessor: "destination",
-    sortable: true,
-    width: "220px",
-    cell: (row) => <P fontWeight={"medium"}>{row.destination}</P>,
-  },
-  { key: "period", th: "Tanggal", accessor: "period", width: "160px" },
-  {
-    key: "purpose",
-    th: "Keperluan",
-    accessor: "purpose",
-    width: "minmax(220px, 1fr)",
-  },
-  {
-    key: "status",
-    th: "Status",
-    accessor: "status",
-    align: "start",
-    width: "130px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.status}
-      </Badge>
-    ),
-  },
-];
 
 export const Route = createFileRoute("/ess/business-trips")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const radii = useThemeRadii();
-  return (
-    <AppContentContainer>
-      <PageTitle
-        title={"Perjalanan Dinas"}
-        description={"Ajukan SPPD dan pantau status perjalanan dinas Anda."}
-        actions={
-          <Button primary={true}>
-            <AppIcon icon={PlusIcon} />
-            {"Ajukan SPPD"}
-          </Button>
-        }
-      />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_ESS_BUSINESS_TRIPS_ITEMS}
-          columns={COLUMNS}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_ESS_BUSINESS_TRIPS_ITEMS.length}
-          totalData={DUMMY_ESS_BUSINESS_TRIPS_ITEMS.length}
-        />
-      </VStack>
-    </AppContentContainer>
-  );
+  return <EssBusinessTripsPage />;
 }

@@ -1,0 +1,83 @@
+// src/features/hr/pages/hr.employees-offboarding.page.tsx
+
+import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { PlusIcon } from "@phosphor-icons/react";
+import { DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS } from "@/shared/constants/dummy-data/hr/employees/offboarding.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS)[number]
+>[] = [
+  {
+    key: "employee",
+    th: "Karyawan",
+    accessor: "employee",
+    sortable: true,
+    width: "minmax(190px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+  },
+  { key: "reason", th: "Alasan", accessor: "reason", width: "140px" },
+  { key: "lastDay", th: "Hari Terakhir", accessor: "lastDay", width: "140px" },
+  {
+    key: "clearance",
+    th: "Exit Clearance",
+    accessor: "clearance",
+    width: "150px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "120px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
+
+export function HrEmployeesOffboardingPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Offboarding & Resign"}
+        description={
+          "Kelola proses resign, habis kontrak, dan checklist exit clearance."
+        }
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={PlusIcon} />
+            {"Proses Offboarding"}
+          </Button>
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS.length}
+          totalData={DUMMY_HR_EMPLOYEES_OFFBOARDING_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

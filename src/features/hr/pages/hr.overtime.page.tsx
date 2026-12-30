@@ -1,0 +1,116 @@
+// src/features/hr/pages/hr.overtime.page.tsx
+
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { toast } from "@/design-system/components/toast";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { DUMMY_HR_OVERTIME_ITEMS } from "@/shared/constants/dummy-data/hr/overtime/index.dummy";
+
+const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_OVERTIME_ITEMS)[number]>[] =
+  [
+    {
+      key: "employee",
+      th: "Karyawan",
+      accessor: "employee",
+      sortable: true,
+      width: "minmax(200px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+    },
+    {
+      key: "date",
+      th: "Tanggal",
+      accessor: "date",
+      dataType: "date",
+      sortable: true,
+      width: "140px",
+      cell: (row) => <P>{row.dateLabel}</P>,
+    },
+    {
+      key: "timeRange",
+      th: "Jam Lembur",
+      accessor: "timeRange",
+      width: "140px",
+    },
+    {
+      key: "hours",
+      th: "Durasi",
+      accessor: "hours",
+      dataType: "number",
+      align: "end",
+      width: "100px",
+      cell: (row) => <P>{`${row.hours} jam`}</P>,
+    },
+    {
+      key: "status",
+      th: "Status",
+      accessor: "status",
+      align: "start",
+      width: "130px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+          {row.status}
+        </Badge>
+      ),
+    },
+  ];
+
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_OVERTIME_ITEMS)[number]
+>[] = [
+  {
+    key: "approve",
+    label: "Setujui",
+    icon: CheckIcon,
+    colorPalette: "green",
+    hidden: (row) => row.status !== "Menunggu",
+    onClick: (row) => {
+      toast.success(`Menyetujui lembur ${row.employee} (demo)`);
+    },
+  },
+  {
+    key: "reject",
+    label: "Tolak",
+    icon: XIcon,
+    colorPalette: "red",
+    hidden: (row) => row.status !== "Menunggu",
+    onClick: (row) => {
+      toast.info(`Menolak lembur ${row.employee} (demo)`);
+    },
+  },
+];
+
+export function HrOvertimePage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Lembur"}
+        description={"Rekap dan persetujuan jam lembur karyawan."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_OVERTIME_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_OVERTIME_ITEMS.length}
+          totalData={DUMMY_HR_OVERTIME_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

@@ -1,0 +1,76 @@
+// src/features/hr/pages/hr.recruitment-candidates.page.tsx
+
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS } from "@/shared/constants/dummy-data/hr/recruitment/candidates.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS)[number]
+>[] = [
+  {
+    key: "name",
+    th: "Kandidat",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "position",
+    th: "Posisi Dilamar",
+    accessor: "position",
+    width: "200px",
+  },
+  {
+    key: "appliedAt",
+    th: "Tanggal Lamar",
+    accessor: "appliedAt",
+    width: "150px",
+  },
+  {
+    key: "status",
+    th: "Tahap",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
+
+export function HrRecruitmentCandidatesPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Kandidat"}
+        description={"Daftar pelamar dan tahapan seleksi kandidat."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS.length}
+          totalData={DUMMY_HR_RECRUITMENT_CANDIDATES_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

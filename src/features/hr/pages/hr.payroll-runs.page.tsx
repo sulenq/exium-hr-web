@@ -1,0 +1,83 @@
+// src/features/hr/pages/hr.payroll-runs.page.tsx
+
+import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { PlayIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { DUMMY_HR_PAYROLL_RUNS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/runs.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_PAYROLL_RUNS_ITEMS)[number]
+>[] = [
+  {
+    key: "period",
+    th: "Batch / Periode",
+    accessor: "period",
+    sortable: true,
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
+  },
+  { key: "cutoff", th: "Cut-off", accessor: "cutoff", width: "150px" },
+  {
+    key: "employees",
+    th: "Karyawan",
+    accessor: "employees",
+    dataType: "number",
+    align: "end",
+    width: "120px",
+    cell: (row) => <P>{`${row.employees} org`}</P>,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
+
+export function HrPayrollRunsPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Run Payroll"}
+        description={"Eksekusi dan validasi batch penggajian."}
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={PlayIcon} />
+            {"Buat Run Baru"}
+          </Button>
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_PAYROLL_RUNS_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_PAYROLL_RUNS_ITEMS.length}
+          totalData={DUMMY_HR_PAYROLL_RUNS_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

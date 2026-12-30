@@ -1,0 +1,104 @@
+// src/features/hr/pages/hr.reports-payroll-tax.page.tsx
+
+import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { toast } from "@/design-system/components/toast";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { DUMMY_HR_REPORTS_PAYROLL_TAX_ITEMS } from "@/shared/constants/dummy-data/hr/reports/payroll-tax.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_REPORTS_PAYROLL_TAX_ITEMS)[number]
+>[] = [
+  {
+    key: "period",
+    th: "Periode",
+    accessor: "period",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => (
+      <P fontWeight={"medium"}>{`Payroll & PPh 21 ${row.period}`}</P>
+    ),
+  },
+  {
+    key: "totalNet",
+    th: "Total Netto",
+    accessor: "totalNet",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "180px",
+    cell: (row) => (
+      <P fontVariantNumeric={"tabular-nums"}>{row.totalNetLabel}</P>
+    ),
+  },
+  {
+    key: "pph21",
+    th: "PPh 21",
+    accessor: "pph21",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "160px",
+    cell: (row) => (
+      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+        {row.pph21Label}
+      </P>
+    ),
+  },
+];
+
+const ACTIONS: DataViewItemActionsGenerator<
+  (typeof DUMMY_HR_REPORTS_PAYROLL_TAX_ITEMS)[number]
+>[] = [
+  {
+    key: "download",
+    label: "Unduh",
+    icon: DownloadSimpleIcon,
+    onClick: (row) => {
+      toast.info(`Mengunduh laporan ${row.period} (demo)`);
+    },
+  },
+];
+
+export function HrReportsPayrollTaxPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Laporan Penggajian & Pajak"}
+        description={"Ringkasan payroll, iuran BPJS, dan potongan PPh 21."}
+        actions={
+          <Button variant={"outline"}>
+            <AppIcon icon={DownloadSimpleIcon} />
+            {"Ekspor PDF"}
+          </Button>
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_REPORTS_PAYROLL_TAX_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_REPORTS_PAYROLL_TAX_ITEMS.length}
+          totalData={DUMMY_HR_REPORTS_PAYROLL_TAX_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}

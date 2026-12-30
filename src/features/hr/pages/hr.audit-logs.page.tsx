@@ -1,0 +1,87 @@
+// src/features/hr/pages/hr.audit-logs.page.tsx
+
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { DUMMY_HR_AUDIT_LOGS_ITEMS } from "@/shared/constants/dummy-data/hr/audit-logs.dummy";
+
+const COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_HR_AUDIT_LOGS_ITEMS)[number]
+>[] = [
+  {
+    key: "timestamp",
+    th: "Waktu",
+    accessor: "timestamp",
+    width: "160px",
+    cell: (row) => (
+      <P fontFamily={"mono"} fontSize={"sm"}>
+        {row.timestamp}
+      </P>
+    ),
+  },
+  {
+    key: "actor",
+    th: "Pelaku",
+    accessor: "actor",
+    sortable: true,
+    width: "170px",
+    cell: (row) => <P fontWeight={"medium"}>{row.actor}</P>,
+  },
+  {
+    key: "module",
+    th: "Modul",
+    accessor: "module",
+    sortable: true,
+    width: "120px",
+  },
+  {
+    key: "action",
+    th: "Aktivitas",
+    accessor: "action",
+    width: "minmax(260px, 1fr)",
+  },
+  {
+    key: "severity",
+    th: "Level",
+    accessor: "severity",
+    align: "start",
+    width: "120px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.severity}
+      </Badge>
+    ),
+  },
+];
+
+export function HrAuditLogsPage() {
+  const radii = useThemeRadii();
+  return (
+    <AppContentContainer>
+      <PageTitle
+        title={"Audit Log"}
+        description={
+          "Jejak aktivitas sensitif sistem, perubahan gaji, data karyawan, dan sinkronisasi."
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root data={DUMMY_HR_AUDIT_LOGS_ITEMS} columns={COLUMNS}>
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_AUDIT_LOGS_ITEMS.length}
+          totalData={DUMMY_HR_AUDIT_LOGS_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
+  );
+}
