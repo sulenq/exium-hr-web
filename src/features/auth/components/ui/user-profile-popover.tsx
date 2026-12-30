@@ -22,7 +22,8 @@ import type { UserProfilePopoverTriggerProps } from "@/features/auth/types/user-
 import { SettingsTrigger } from "@/features/settings/components/settings";
 import { t } from "@/shared/libs/i18n";
 import {
-  ArrowsLeftRightIcon,
+  ArrowsClockwiseIcon,
+  DeviceRotateIcon,
   GearFineIcon,
   LockIcon,
   MoonIcon,
@@ -115,7 +116,7 @@ export const UserProfilePopoverTrigger = (
                     void navigate({ to: switchApp.to, resetScroll: false });
                   }}
                 >
-                  <AppIcon icon={ArrowsLeftRightIcon} color={"fg.muted"} />
+                  <AppIcon icon={DeviceRotateIcon} color={"fg.muted"} />
 
                   {switchApp.label}
                 </Button>
