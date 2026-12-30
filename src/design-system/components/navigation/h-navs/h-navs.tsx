@@ -15,7 +15,10 @@ import {
 } from "@/design-system/components/navigation/utils/navs.utils";
 import { t } from "@/shared/libs/i18n";
 import type { NavItem, NavNode } from "@/shared/types/nav.type";
-import { useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+
+// Persists horizontal scroll position across route remounts (keyed by nav node signature)
+const scrollPositionsByKey = new Map<string, number>();
 
 export const HNavs = <TNavKey extends string>(props: HNavsProps<TNavKey>) => {
   // Props
@@ -30,6 +33,9 @@ export const HNavs = <TNavKey extends string>(props: HNavsProps<TNavKey>) => {
     ...restProps
   } = props;
 
+  // Refs
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
   // Derived Values - Build normalized & permission-filtered nodes array
   const nodes = useMemo<NavNode<TNavKey>[]>(() => {
     const raw =
@@ -40,6 +46,11 @@ export const HNavs = <TNavKey extends string>(props: HNavsProps<TNavKey>) => {
           : [];
     return filterNavNodesByPermission(raw, navs, hasPermission);
   }, [items, navKeys, navs, hasPermission]);
+
+  const scrollKey = useMemo(
+    () => nodes.map((node) => node.key).join("|"),
+    [nodes],
+  );
 
   const activePathKeys = useMemo(() => {
     if (!activeKey) return new Set<string>();
@@ -58,9 +69,37 @@ export const HNavs = <TNavKey extends string>(props: HNavsProps<TNavKey>) => {
     [navs, activeKey, activePathKeys, showChildrenNodeIcon, onNavClick],
   );
 
+  // Effects — restore horizontal scroll position before paint across route remounts
+  useLayoutEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el || !scrollKey) return;
+
+    const saved = scrollPositionsByKey.get(scrollKey);
+    if (saved !== undefined) {
+      el.scrollLeft = saved;
+    }
+  }, [scrollKey]);
+
+  // Effects — persist horizontal scroll position on scroll
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el || !scrollKey) return;
+
+    const handleScroll = () => {
+      scrollPositionsByKey.set(scrollKey, el.scrollLeft);
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      scrollPositionsByKey.set(scrollKey, el.scrollLeft);
+      el.removeEventListener("scroll", handleScroll);
+    };
+  }, [scrollKey]);
+
   return (
     <HNavsContext.Provider value={contextValue}>
       <HScrollContainer
+        ref={scrollContainerRef}
         className={"noScrollbar"}
         align={"center"}
         gap={2}
