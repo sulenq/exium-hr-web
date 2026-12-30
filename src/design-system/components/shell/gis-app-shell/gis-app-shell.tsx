@@ -41,7 +41,7 @@ import { useSidebarStore } from "@/design-system/stores/sidebar-store";
 import { useSplitterStore } from "@/design-system/stores/splitter-store";
 import { useThemeStore } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
-import { UserProfilePopoverTrigger } from "@/features/auth/components/ui/user-profile-popover";
+import { UserProfileMenuTrigger } from "@/features/auth/components/ui/user-profile-menu";
 import { APP_NAV_GROUPS_LIST } from "@/shared/constants/app.nav-groups";
 import { APP_NAVS_SSOT } from "@/shared/constants/app.navs";
 import { t } from "@/shared/libs/i18n";
@@ -257,7 +257,7 @@ const SidebarFooter = () => {
         }}
       />
 
-      <UserProfilePopoverTrigger>
+      <UserProfileMenuTrigger>
         <NavButton
           aria-label={displayName || t["app.navs.profile"]()}
           variant={"ghost"}
@@ -283,7 +283,7 @@ const SidebarFooter = () => {
             </VStack>
           )}
         </NavButton>
-      </UserProfilePopoverTrigger>
+      </UserProfileMenuTrigger>
     </Sidebar.Footer>
   );
 };
@@ -587,7 +587,7 @@ const MobileBottomNav = () => {
         borderColor={"border.subtle"}
       /> */}
 
-      <UserProfilePopoverTrigger>
+      <UserProfileMenuTrigger>
         <NavButton
           aria-label={t["app.navs.profile"]()}
           variant={"ghost"}
@@ -614,7 +614,7 @@ const MobileBottomNav = () => {
             </P>
           </VStack>
         </NavButton>
-      </UserProfilePopoverTrigger>
+      </UserProfileMenuTrigger>
     </SnackbarContainer>
   );
 };

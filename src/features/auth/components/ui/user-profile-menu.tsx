@@ -1,4 +1,4 @@
-// src/features/auth/components/ui/user-profile-popover.tsx
+// src/features/auth/components/ui/user-profile-menu.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { ColorModeToggleTrigger } from "@/design-system/components/button/color-mode/color-mode";
@@ -22,13 +22,13 @@ import { SignoutTrigger } from "@/features/auth/components/ui/signout-modal";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { useSignoutMutation } from "@/features/auth/hooks/use-signout.mutation";
 import type {
-  UserProfilePopoverSwitchAppConfig,
-  UserProfilePopoverTriggerProps,
-} from "@/features/auth/types/user-profile-popover.type";
+  UserProfileSwitchAppConfig,
+  UserProfileMenuTriggerProps,
+} from "@/features/auth/types/user-profile-menu.type";
 import { SettingsTrigger } from "@/features/settings/components/settings";
 import { t } from "@/shared/libs/i18n";
 import {
-  DeviceRotateIcon,
+  ArrowsClockwiseIcon,
   GearFineIcon,
   LockIcon,
   MoonIcon,
@@ -39,7 +39,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
 const UserProfileMenuContent = (props: {
-  switchApp?: UserProfilePopoverSwitchAppConfig;
+  switchApp?: UserProfileSwitchAppConfig;
   parentModalKey?: string;
   onClose: () => void;
 }) => {
@@ -106,7 +106,7 @@ const UserProfileMenuContent = (props: {
               void navigate({ to: switchApp.to, resetScroll: false });
             }}
           >
-            <AppIcon icon={DeviceRotateIcon} color={"fg.muted"} />
+            <AppIcon icon={ArrowsClockwiseIcon} color={"fg.muted"} />
 
             {switchApp.label}
           </Button>
@@ -185,9 +185,7 @@ const UserProfileMenuContent = (props: {
   );
 };
 
-export const UserProfilePopoverTrigger = (
-  props: UserProfilePopoverTriggerProps,
-) => {
+export const UserProfileMenuTrigger = (props: UserProfileMenuTriggerProps) => {
   // Props
   const { children, switchApp } = props;
 

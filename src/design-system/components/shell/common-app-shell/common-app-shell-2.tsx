@@ -38,9 +38,9 @@ import {
   useThemeStore,
 } from "@/design-system/stores/theme-store";
 import type { SearchIndex } from "@/design-system/types/search.type";
-import { UserProfilePopoverTrigger } from "@/features/auth/components/ui/user-profile-popover";
+import { UserProfileMenuTrigger } from "@/features/auth/components/ui/user-profile-menu";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
-import type { UserProfilePopoverSwitchAppConfig } from "@/features/auth/types/user-profile-popover.type";
+import type { UserProfileSwitchAppConfig } from "@/features/auth/types/user-profile-menu.type";
 import { SettingsTrigger } from "@/features/settings/components/settings";
 import { APP_NAV_GROUPS_LIST } from "@/shared/constants/app.nav-groups";
 import { APP_NAVS_SSOT } from "@/shared/constants/app.navs";
@@ -387,7 +387,7 @@ const AppSidebarBody = (props: {
 const AppSidebarFooter = (props: {
   sidebarKey: string;
   sidebarFooterExtra?: (isExpanded: boolean) => React.ReactNode;
-  switchApp?: UserProfilePopoverSwitchAppConfig;
+  switchApp?: UserProfileSwitchAppConfig;
 }) => {
   // Props
   const { sidebarKey, sidebarFooterExtra, switchApp } = props;
@@ -427,7 +427,7 @@ const AppSidebarFooter = (props: {
           </NavButton>
         </SettingsTrigger>
 
-        <UserProfilePopoverTrigger switchApp={switchApp}>
+        <UserProfileMenuTrigger switchApp={switchApp}>
           <NavButton
             aria-label={displayName || t["app.navs.profile"]()}
             w={isExpanded ? "full" : undefined}
@@ -453,7 +453,7 @@ const AppSidebarFooter = (props: {
               </P>
             )}
           </NavButton>
-        </UserProfilePopoverTrigger>
+        </UserProfileMenuTrigger>
       </VStack>
     </Sidebar.Footer>
   );
@@ -464,7 +464,7 @@ const AppSidebarFooter = (props: {
 const MobileBottomNav = (props: {
   navs: Record<string, NavItem>;
   navGroups: NavGroup<string>[];
-  switchApp?: UserProfilePopoverSwitchAppConfig;
+  switchApp?: UserProfileSwitchAppConfig;
 }) => {
   // Props
   const { navs, navGroups, switchApp } = props;
@@ -505,7 +505,7 @@ const MobileBottomNav = (props: {
         />
       </Box>
 
-      <UserProfilePopoverTrigger switchApp={switchApp}>
+      <UserProfileMenuTrigger switchApp={switchApp}>
         <NavButton
           aria-label={displayName || t["app.navs.profile"]()}
           variant={"ghost"}
@@ -536,7 +536,7 @@ const MobileBottomNav = (props: {
             </P>
           </VStack>
         </NavButton>
-      </UserProfilePopoverTrigger>
+      </UserProfileMenuTrigger>
     </SnackbarContainer>
   );
 };
