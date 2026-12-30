@@ -516,17 +516,27 @@ const MobileBottomNav = (props: {
           aria-label={displayName || t["app.navs.profile"]()}
           variant={"ghost"}
           size={"sm"}
+          display={"inline-flex"}
+          alignItems={"center"}
+          justifyContent={"center"}
           h={"auto"}
           p={2}
           minW={"68px"}
           maxW={"110px"}
           flexShrink={0}
         >
-          <VStack align={"center"} justify={"center"} gap={1} minW={0}>
+          <VStack
+            gap={1}
+            align={"center"}
+            justify={"center"}
+            w={"full"}
+            minW={0}
+          >
             <Avatar
               name={displayName || "User"}
               size={"2xs"}
               boxSize={5}
+              css={{ "--avatar-size": "20px", "--avatar-font-size": "9px" }}
               colorPalette={colorPalette}
               flexShrink={0}
             />
@@ -539,6 +549,8 @@ const MobileBottomNav = (props: {
               textAlign={"center"}
               lineHeight={"normal"}
               pb={"1px"}
+              w={"full"}
+              maxW={"full"}
             >
               {t["app.navs.profile"]()}
             </P>
