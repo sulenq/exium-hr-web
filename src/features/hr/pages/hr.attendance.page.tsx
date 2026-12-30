@@ -75,7 +75,7 @@ export function HrAttendancePage() {
         title={"Presensi"}
         description={"Ringkasan kehadiran harian seluruh karyawan."}
       />
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
+      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
         {DUMMY_HR_ATTENDANCE_STATS.map((s) => (
           <VStack
             key={s.label}

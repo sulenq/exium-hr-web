@@ -72,7 +72,7 @@ export function EssProfilePage() {
           <P fontWeight={"semibold"}>{"Data Kepegawaian (dummy)"}</P>
         </HStack>
 
-        <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} w={"full"}>
+        <SimpleGrid columns={{ base: 1, sm: 2 }} gap={2} w={"full"}>
           {DUMMY_PROFILE_FIELDS.map((field) => (
             <VStack key={field.label} gap={1}>
               <P fontSize={"xs"} color={"fg.subtle"}>

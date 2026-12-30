@@ -118,7 +118,7 @@ export function EssHomePage() {
         description={"Akses cepat layanan mandiri lainnya di luar menu utama."}
       />
 
-      <SimpleGrid columns={{ base: 3, md: 5 }} gap={3} w={"full"}>
+      <SimpleGrid columns={{ base: 3, md: 5 }} gap={2} w={"full"}>
         {ESS_SERVICES.map((item) => {
           const Icon = item.icon;
           return (

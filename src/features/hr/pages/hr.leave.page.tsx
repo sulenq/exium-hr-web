@@ -58,7 +58,7 @@ export function HrLeavePage() {
         title={"Cuti & Izin"}
         description={"Ringkasan pengajuan cuti dan izin karyawan."}
       />
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
+      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={2} w={"full"}>
         {DUMMY_HR_LEAVE_STATS.map((s) => (
           <VStack
             key={s.label}
