@@ -56,8 +56,6 @@ function RouteComponent() {
               p={5}
               rounded={radii.container}
               bg={"bg.body"}
-              border={"1px solid"}
-              borderColor={"border.subtle"}
             >
               <AppIcon icon={r.icon} color={"fg.muted"} />
               <P fontWeight={"semibold"}>{r.title}</P>

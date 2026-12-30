@@ -19,6 +19,7 @@ Wajib dipatuhi untuk semua kode di `src/`. Aturan mengalahkan contoh jika bentro
 
 ## 2. Theme, Color Palette & Spacing
 - **DILARANG** `colorPalette={"gray"}` — selalu pakai **`neutral`** (`colorPalette={"neutral"}`).
+- **DILARANG** border pada container/card/section/wrapper tabel di halaman. Border container **hanya** boleh dipakai pada komponen overlay (`Popover`, `Menu`, `Modal`, `Dialog`, `Drawer`, dll.).
 - Spacing (`p`, `px`, `py`, `m`, `gap`, dll.) wajib **numeric scale** 4px (`1`, `2`, `3`, `4`, `6`, `8`, ...). String t-shirt (`xs`, `sm`, `md`, `lg`) hanya untuk prop `size`.
 - Jangan kecilkan `size` `Button`/`IconButton`/`AppIcon`/`Badge` kecuali diminta eksplisit; jangan tulis `fontSize={"md"}`.
 - Kolom/sel berisi `Badge` rata `"start"`.

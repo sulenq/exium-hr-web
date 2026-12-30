@@ -123,8 +123,6 @@ function RouteComponent() {
               p={5}
               rounded={radii.container}
               bg={"bg.body"}
-              border={"1px solid"}
-              borderColor={"border.subtle"}
             >
               <P fontSize={"sm"} color={"fg.muted"}>
                 {s.label}
@@ -136,13 +134,7 @@ function RouteComponent() {
             </VStack>
           ))}
         </SimpleGrid>
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />

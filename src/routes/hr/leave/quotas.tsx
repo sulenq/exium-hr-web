@@ -98,13 +98,7 @@ function RouteComponent() {
           title={"Kuota Cuti"}
           description={"Monitoring sisa saldo cuti tahunan per karyawan."}
         />
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />

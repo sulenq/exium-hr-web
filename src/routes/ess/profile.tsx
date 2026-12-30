@@ -55,14 +55,7 @@ function RouteComponent() {
           description={"Informasi akun dan data kepegawaian Anda."}
         />
 
-        <VStack
-          gap={5}
-          p={5}
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-        >
+        <VStack gap={5} p={5} rounded={radii.container} bg={"bg.body"}>
           <HStack gap={4} align={"center"} flexWrap={"wrap"}>
             <Avatar
               name={displayName}

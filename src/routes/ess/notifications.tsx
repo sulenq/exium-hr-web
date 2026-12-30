@@ -57,13 +57,7 @@ function RouteComponent() {
           }
         />
 
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <HStack px={5} py={4} justify={"space-between"} align={"center"}>
             <HStack gap={2} align={"center"}>
               <AppIcon icon={BellIcon} color={"fg.muted"} />

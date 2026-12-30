@@ -123,13 +123,7 @@ function RouteComponent() {
           description={"Tinjau dan unduh riwayat slip gaji bulanan Anda."}
         />
 
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
             data={PAYSLIP_ITEMS}
             columns={PAYSLIP_COLUMNS}

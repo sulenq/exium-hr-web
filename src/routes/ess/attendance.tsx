@@ -186,14 +186,7 @@ function RouteComponent() {
           }
         />
 
-        <VStack
-          gap={4}
-          p={5}
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-        >
+        <VStack gap={4} p={5} rounded={radii.container} bg={"bg.body"}>
           <HStack
             justify={"space-between"}
             align={"center"}
@@ -266,8 +259,6 @@ function RouteComponent() {
               p={5}
               rounded={radii.container}
               bg={"bg.body"}
-              border={"1px solid"}
-              borderColor={"border.subtle"}
             >
               <P fontSize={"sm"} color={"fg.muted"}>
                 {item.label}
@@ -282,13 +273,7 @@ function RouteComponent() {
           ))}
         </SimpleGrid>
 
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
             data={ATTENDANCE_LOGS}
             columns={ATTENDANCE_COLUMNS}

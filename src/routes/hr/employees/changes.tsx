@@ -98,13 +98,7 @@ function RouteComponent() {
           }
         />
 
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root data={CHANGE_ITEMS} columns={CHANGE_COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />

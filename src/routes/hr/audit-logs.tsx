@@ -104,13 +104,7 @@ function RouteComponent() {
             "Jejak aktivitas sensitif sistem, perubahan gaji, data karyawan, dan sinkronisasi."
           }
         />
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
             <DataViewTable.Header />
             <DataViewTable.Body />

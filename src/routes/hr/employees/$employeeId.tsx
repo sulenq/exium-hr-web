@@ -118,8 +118,6 @@ function RouteComponent() {
           flexWrap={"wrap"}
           rounded={radii.container}
           bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
         >
           <Avatar
             name={"Alya Putri Rahma"}
@@ -155,8 +153,6 @@ function RouteComponent() {
               p={5}
               rounded={radii.container}
               bg={"bg.body"}
-              border={"1px solid"}
-              borderColor={"border.subtle"}
               cursor={"pointer"}
               transition={"background-color 120ms ease"}
               _hover={{ bg: "bg.subtle" }}

@@ -109,13 +109,7 @@ function RouteComponent() {
           }
         />
 
-        <VStack
-          rounded={radii.container}
-          bg={"bg.body"}
-          border={"1px solid"}
-          borderColor={"border.subtle"}
-          overflow={"hidden"}
-        >
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
             data={SHIFT_SWAP_REQUESTS}
             columns={SHIFT_SWAP_COLUMNS}
