@@ -50,7 +50,7 @@ export function HrMasterEmploymentStatusesPage() {
         title={"Status Karyawan"}
         description={"Referensi status hubungan kerja karyawan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Status"}
           </Button>

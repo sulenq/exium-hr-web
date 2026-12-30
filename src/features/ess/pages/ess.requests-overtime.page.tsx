@@ -78,7 +78,7 @@ export function EssRequestsOvertimePage() {
         title={"Lembur"}
         description={"Ajukan jam lembur dan pantau riwayat persetujuannya."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
 
             {"Ajukan Lembur"}

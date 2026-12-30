@@ -75,7 +75,7 @@ export function HrPayrollPage() {
         title={"Proses Payroll"}
         description={"Ringkasan perhitungan dan pembayaran gaji bulanan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlayIcon} />
             {"Jalankan Payroll"}
           </Button>

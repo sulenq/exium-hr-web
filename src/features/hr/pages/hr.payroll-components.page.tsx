@@ -66,7 +66,7 @@ export function HrPayrollComponentsPage() {
           "Atur komponen pendapatan, potongan, dan formula perhitungan."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Komponen"}
           </Button>

@@ -55,7 +55,7 @@ export function HrMasterLeaveTypesPage() {
           "Konfigurasi jenis cuti, kuota default, dan aturan pemotongan."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Tipe"}
           </Button>

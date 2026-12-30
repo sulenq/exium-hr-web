@@ -50,7 +50,7 @@ export function HrMasterRolesPage() {
         title={"Role & Hak Akses"}
         description={"Kelola peran dan permission pengguna aplikasi."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Role"}
           </Button>

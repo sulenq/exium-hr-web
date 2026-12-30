@@ -77,7 +77,7 @@ export function HrEmployeesDocumentsPage() {
         title={"Dokumen & Kontrak"}
         description={"Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={UploadSimpleIcon} />
 
             {"Unggah Dokumen"}

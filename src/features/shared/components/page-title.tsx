@@ -20,7 +20,7 @@ export const PageTitle = (props: PageTitleProps) => {
       minH={"headerH"}
       {...restProps}
     >
-      <HStack align={"center"} gap={2} minW={0}>
+      <HStack align={"center"} gap={2} minW={0} pl={2}>
         <Heading fontSize={"3xl"}>{title}</Heading>
 
         {description && (

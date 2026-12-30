@@ -106,7 +106,7 @@ export function EssCashAdvancePage() {
           "Ajukan kas bon dengan pilihan tenor yang terhubung otomatis ke potongan penggajian."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Ajukan Kas Bon"}
           </Button>

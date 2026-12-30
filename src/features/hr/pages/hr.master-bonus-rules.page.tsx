@@ -115,6 +115,7 @@ export function HrMasterBonusRulesPage() {
         actions={
           <Button
             primary={true}
+            variant={"ghost"}
             onClick={() => {
               toast.info("Tambah aturan bonus baru — demo");
             }}
@@ -145,4 +146,3 @@ export function HrMasterBonusRulesPage() {
     </AppContentContainer>
   );
 }
-

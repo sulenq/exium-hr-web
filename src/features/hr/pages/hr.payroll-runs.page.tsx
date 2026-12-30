@@ -57,7 +57,7 @@ export function HrPayrollRunsPage() {
         title={"Run Payroll"}
         description={"Eksekusi dan validasi batch penggajian."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlayIcon} />
             {"Buat Run Baru"}
           </Button>

@@ -54,7 +54,7 @@ export function EssBusinessTripsPage() {
         title={"Perjalanan Dinas"}
         description={"Ajukan SPPD dan pantau status perjalanan dinas Anda."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Ajukan SPPD"}
           </Button>

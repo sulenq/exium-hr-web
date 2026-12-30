@@ -71,7 +71,7 @@ export function HrPayrollDeductionsPage() {
           "Kelola cicilan pinjaman, kasbon, dan potongan khusus karyawan."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Potongan"}
           </Button>

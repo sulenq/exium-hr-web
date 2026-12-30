@@ -40,7 +40,7 @@ export function HrMasterNonShiftHoursPage() {
         title={"Jam Kerja Non-Shift"}
         description={"Aturan jam kerja tetap untuk karyawan non-shift."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Aturan"}
           </Button>

@@ -57,7 +57,7 @@ export function HrMasterShiftsPage() {
         title={"Shift"}
         description={"Master definisi jam kerja shift."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Shift"}
           </Button>

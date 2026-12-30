@@ -60,7 +60,7 @@ export function HrMasterPtkpPage() {
           "Master Penghasilan Tidak Kena Pajak untuk perhitungan PPh 21."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah PTKP"}
           </Button>

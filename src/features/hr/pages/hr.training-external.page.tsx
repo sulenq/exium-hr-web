@@ -64,7 +64,7 @@ export function HrTrainingExternalPage() {
           "Pelatihan, seminar, dan sertifikasi dari pihak eksternal."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Ajukan Program"}
           </Button>

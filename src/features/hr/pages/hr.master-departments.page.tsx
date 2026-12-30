@@ -45,7 +45,7 @@ export function HrMasterDepartmentsPage() {
         title={"Divisi / Unit"}
         description={"Struktur divisi dan unit kerja organisasi."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Divisi"}
           </Button>

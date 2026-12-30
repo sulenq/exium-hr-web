@@ -49,7 +49,7 @@ export function HrRecruitmentJobsPage() {
         title={"Lowongan"}
         description={"Kelola publikasi lowongan pekerjaan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Lowongan"}
           </Button>

@@ -143,7 +143,7 @@ export function HrEmployeesPage() {
           "Kelola data induk, jabatan, divisi, dan status kepegawaian."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
 
             {"Tambah Karyawan"}

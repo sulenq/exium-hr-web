@@ -56,7 +56,7 @@ export function HrMasterHolidaysPage() {
         title={"Hari Libur"}
         description={"Kalender hari libur nasional dan cuti bersama."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Libur"}
           </Button>

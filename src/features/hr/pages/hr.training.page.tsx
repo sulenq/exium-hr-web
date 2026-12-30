@@ -57,7 +57,7 @@ export function HrTrainingPage() {
         title={"Diklat"}
         description={"Ringkasan program pelatihan internal dan eksternal."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Program"}
           </Button>

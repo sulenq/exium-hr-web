@@ -55,7 +55,7 @@ export function HrMasterBranchesPage() {
         title={"Cabang & Lokasi"}
         description={"Master lokasi kerja dan geofence presensi."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Cabang"}
           </Button>

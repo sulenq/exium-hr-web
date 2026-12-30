@@ -77,7 +77,7 @@ export function EssRequestsLeavePage() {
         title={"Cuti & Izin"}
         description={"Ajukan cuti atau izin dan pantau status persetujuannya."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
 
             {"Ajukan Cuti"}

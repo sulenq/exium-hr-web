@@ -69,7 +69,7 @@ export function HrMasterLookupTablesPage() {
           "Kelola tabel lookup untuk formula payroll dan perhitungan pajak."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Tabel"}
           </Button>

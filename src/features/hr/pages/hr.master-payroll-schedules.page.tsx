@@ -38,7 +38,7 @@ export function HrMasterPayrollSchedulesPage() {
           "Atur tanggal cut-off presensi dan jadwal pembayaran gaji."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Jadwal"}
           </Button>

@@ -57,7 +57,7 @@ export function HrRecruitmentPage() {
         title={"Rekrutmen"}
         description={"Ringkasan lowongan aktif dan pipeline kandidat."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Buat Lowongan"}
           </Button>

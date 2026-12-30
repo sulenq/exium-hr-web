@@ -70,7 +70,7 @@ export function EssRequestsShiftSwapPage() {
         title={"Tukar Shift"}
         description={"Ajukan pertukaran jadwal shift dengan rekan kerja Anda."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
 
             {"Ajukan Tukar Shift"}

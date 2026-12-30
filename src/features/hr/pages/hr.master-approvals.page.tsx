@@ -49,7 +49,7 @@ export function HrMasterApprovalsPage() {
         title={"Alur Persetujuan"}
         description={"Konfigurasi jenjang approval tiap jenis pengajuan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Alur"}
           </Button>

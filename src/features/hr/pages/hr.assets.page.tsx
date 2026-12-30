@@ -61,7 +61,7 @@ export function HrAssetsPage() {
           "Inventaris perangkat, seragam, HT, dan aset yang dipegang karyawan."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Aset"}
           </Button>

@@ -40,7 +40,7 @@ export function HrMasterEducationsPage() {
         title={"Pendidikan"}
         description={"Master jenjang pendidikan terakhir karyawan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Jenjang"}
           </Button>

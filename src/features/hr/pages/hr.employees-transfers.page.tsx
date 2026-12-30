@@ -72,7 +72,7 @@ export function HrEmployeesTransfersPage() {
           "Kelola perpindahan unit, divisi, maupun lokasi kerja karyawan."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
 
             {"Buat Mutasi"}

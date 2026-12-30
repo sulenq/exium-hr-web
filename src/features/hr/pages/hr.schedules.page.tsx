@@ -59,7 +59,7 @@ export function HrSchedulesPage() {
         title={"Jadwal & Shift"}
         description={"Kelola penugasan jadwal kerja dan pola shift unit."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Atur Jadwal"}
           </Button>

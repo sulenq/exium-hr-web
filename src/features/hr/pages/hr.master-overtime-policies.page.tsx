@@ -40,7 +40,7 @@ export function HrMasterOvertimePoliciesPage() {
         title={"Kebijakan Lembur"}
         description={"Aturan pengali upah lembur hari kerja dan hari libur."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Kebijakan"}
           </Button>

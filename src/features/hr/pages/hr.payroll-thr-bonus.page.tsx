@@ -57,7 +57,7 @@ export function HrPayrollThrBonusPage() {
         title={"THR & Bonus"}
         description={"Kelola perhitungan THR keagamaan dan bonus karyawan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Buat Program"}
           </Button>

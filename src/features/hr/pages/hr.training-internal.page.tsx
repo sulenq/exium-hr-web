@@ -57,7 +57,7 @@ export function HrTrainingInternalPage() {
         title={"Program Internal"}
         description={"Pelatihan dan workshop yang diselenggarakan internal."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Buat Program"}
           </Button>

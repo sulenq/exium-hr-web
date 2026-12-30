@@ -51,7 +51,7 @@ export function HrAnnouncementsPage() {
           "Kirim pengumuman ke seluruh karyawan atau per site/divisi."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Buat Broadcast"}
           </Button>

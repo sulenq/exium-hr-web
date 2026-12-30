@@ -48,7 +48,7 @@ export function HrMasterPositionsPage() {
         title={"Jabatan & Grade"}
         description={"Master jabatan, level, dan grading karyawan."}
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Jabatan"}
           </Button>

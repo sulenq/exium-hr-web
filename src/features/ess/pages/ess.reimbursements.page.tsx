@@ -77,7 +77,7 @@ export function EssReimbursementsPage() {
           "Ajukan klaim medis, transport, atau biaya operasional Anda."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Ajukan Klaim"}
           </Button>

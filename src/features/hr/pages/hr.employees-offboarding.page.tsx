@@ -57,7 +57,7 @@ export function HrEmployeesOffboardingPage() {
           "Kelola proses resign, habis kontrak, dan checklist exit clearance."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Proses Offboarding"}
           </Button>

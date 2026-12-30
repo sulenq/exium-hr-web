@@ -52,7 +52,7 @@ export function HrPayrollStructuresPage() {
           "Kelompokkan komponen gaji berdasarkan grade atau jabatan."
         }
         actions={
-          <Button primary={true}>
+          <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Struktur"}
           </Button>
