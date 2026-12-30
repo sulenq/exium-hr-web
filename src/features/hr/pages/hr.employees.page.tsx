@@ -12,6 +12,7 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Avatar } from "@/design-system/components/media/avatar/avatar";
+import { useContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
@@ -19,11 +20,11 @@ import {
   useThemeRadii,
   useThemeStore,
 } from "@/design-system/stores/theme-store";
+import { HrEmployeeDetailPanel } from "@/features/hr/components/hr-employee-detail-panel";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
   DUMMY_EMPLOYEE_STATS,
@@ -31,8 +32,8 @@ import {
 } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 
 export function HrEmployeesPage() {
-  // Hooks
-  const navigate = useNavigate();
+  // Contexts
+  const { open } = useContextPanel();
 
   // Stores
   const radii = useThemeRadii();
@@ -48,10 +49,7 @@ export function HrEmployeesPage() {
         label: "Detail",
         icon: EyeIcon,
         onClick: (row) => {
-          void navigate({
-            to: "/hr/employees/$employeeId",
-            params: { employeeId: row.id },
-          });
+          open(<HrEmployeeDetailPanel employee={row} />, { maxW: "440px" });
         },
       },
       {
@@ -64,7 +62,7 @@ export function HrEmployeesPage() {
         },
       },
     ],
-    [navigate],
+    [open],
   );
 
   // Derived Values

@@ -4,6 +4,7 @@ import { Logo } from "@/design-system/components/branding/logo/logo";
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Box, Circle } from "@/design-system/components/layout/box/box";
+import { Center } from "@/design-system/components/layout/center/center";
 import {
   HStack,
   VStack,
@@ -18,7 +19,7 @@ import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { useSignoutMutation } from "@/features/auth/hooks/use-signout.mutation";
 import type { UserIdCardProps } from "@/features/auth/types/user-id-card.type";
 import { UserRoleBadge } from "@/features/shared/components/user-role.badge";
-import { SignOutIcon } from "@phosphor-icons/react";
+import { SignOutIcon, UserIcon } from "@phosphor-icons/react";
 
 export const UserIdCard = (props: UserIdCardProps) => {
   // Props
@@ -27,6 +28,8 @@ export const UserIdCard = (props: UserIdCardProps) => {
     withSignoutButton = false,
     user: propUser,
     userAvatarSrc = "",
+    subtitle,
+    badge,
     ...restProps
   } = props;
 
@@ -109,14 +112,27 @@ export const UserIdCard = (props: UserIdCardProps) => {
           w={"full"}
           aspectRatio={1}
           objectFit={"cover"}
+          fallback={
+            <Center
+              w={"full"}
+              aspectRatio={1}
+              bg={"bg.subtle"}
+              color={"fg.subtle"}
+              flexShrink={0}
+            >
+              <AppIcon icon={UserIcon} boxSize={"44%"} />
+            </Center>
+          }
         />
 
         <VStack flex={1} justify={"space-between"} gap={4} p={3}>
           <VStack align={"start"} gap={1}>
-            <P fontWeight={"medium"}>{displayName}</P>
+            <P fontWeight={"medium"} lineClamp={2}>
+              {displayName}
+            </P>
 
-            <P fontSize={"sm"} color={"fg.subtle"}>
-              {user?.email}
+            <P fontSize={"sm"} color={"fg.subtle"} lineClamp={2}>
+              {subtitle ?? user?.email}
             </P>
           </VStack>
 
@@ -126,7 +142,7 @@ export const UserIdCard = (props: UserIdCardProps) => {
             w={"full"}
             pos={"relative"}
           >
-            <UserRoleBadge>{user?.role}</UserRoleBadge>
+            {badge ?? <UserRoleBadge>{user?.role}</UserRoleBadge>}
 
             {withSignoutButton && (
               <SignoutTrigger>

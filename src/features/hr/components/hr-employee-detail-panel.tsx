@@ -1,0 +1,200 @@
+// src/features/hr/components/hr-employee-detail-panel.tsx
+
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { Center } from "@/design-system/components/layout/center/center";
+import {
+  HStack,
+  VStack,
+} from "@/design-system/components/layout/flex-box/flex-box";
+import {
+  ContextPanel,
+  useContextPanel,
+} from "@/design-system/components/overlay/context-panel/context-panel";
+import { Badge } from "@/design-system/components/typography/badge/badge";
+import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
+import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
+import type {
+  HrEmployeeDetailPanelProps,
+  HrEmployeeSubmenuViewProps,
+} from "@/features/hr/types/hr-employee-detail.type";
+import { CaretRightIcon } from "@phosphor-icons/react";
+
+const HrEmployeeSubmenuView = (props: HrEmployeeSubmenuViewProps) => {
+  // Props
+  const { employee, menu } = props;
+
+  // Stores
+  const radii = useThemeRadii();
+
+  return (
+    <>
+      <ContextPanel.Header>
+        <P fontWeight={"semibold"} lineClamp={1}>
+          {menu.title}
+        </P>
+      </ContextPanel.Header>
+
+      <ContextPanel.Body>
+        <VStack gap={4} w={"full"}>
+          <HStack gap={3} align={"center"} w={"full"}>
+            <Center
+              boxSize={"40px"}
+              rounded={"full"}
+              bg={`${menu.colorPalette}.subtle`}
+              color={`${menu.colorPalette}.fg`}
+              flexShrink={0}
+            >
+              <AppIcon icon={menu.icon} />
+            </Center>
+
+            <VStack gap={0.5} minW={0}>
+              <P fontWeight={"semibold"} lineClamp={1}>
+                {employee.name}
+              </P>
+
+              <P fontSize={"xs"} color={"fg.subtle"} lineClamp={1}>
+                {`${employee.nip} • ${employee.department}`}
+              </P>
+            </VStack>
+          </HStack>
+
+          <VStack
+            gap={2}
+            p={4}
+            rounded={radii.container}
+            bg={"bg.subtle"}
+            w={"full"}
+          >
+            <P fontSize={"sm"} fontWeight={"medium"}>
+              {menu.title}
+            </P>
+
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {menu.description}
+            </P>
+
+            <P fontSize={"xs"} color={"fg.subtle"}>
+              {"Konten detail modul ini akan terhubung ke API terkait."}
+            </P>
+          </VStack>
+        </VStack>
+      </ContextPanel.Body>
+    </>
+  );
+};
+
+export const HrEmployeeDetailPanel = (props: HrEmployeeDetailPanelProps) => {
+  // Props
+  const { employee } = props;
+
+  // Contexts
+  const { push } = useContextPanel();
+
+  // Stores
+  const radii = useThemeRadii();
+
+  // Derived Values
+  const idCardUser = {
+    id: employee.id,
+    name: employee.name,
+    email: employee.nip,
+    role: "internal" as const,
+    department: employee.department,
+    createdAt: "",
+    updatedAt: "",
+  };
+
+  return (
+    <>
+      <ContextPanel.Header>
+        <P fontWeight={"semibold"} lineClamp={1}>
+          {"Detail Karyawan"}
+        </P>
+      </ContextPanel.Header>
+
+      <ContextPanel.Body>
+        <VStack gap={10} w={"full"}>
+          <VStack align={"center"} gap={4} w={"full"}>
+            <UserIdCard
+              maxW={"180px"}
+              user={idCardUser}
+              subtitle={`${employee.role} • ${employee.department}`}
+              badge={
+                <Badge variant={"subtle"} colorPalette={employee.colorPalette}>
+                  {employee.status}
+                </Badge>
+              }
+            />
+
+            <P fontSize={"xs"} color={"fg.subtle"} textAlign={"center"}>
+              {`${employee.nip} • ${employee.branch}`}
+            </P>
+          </VStack>
+
+          <VStack gap={1} w={"full"}>
+            <P
+              fontSize={"xs"}
+              fontWeight={"semibold"}
+              color={"fg.subtle"}
+              px={2}
+            >
+              {"Data & Riwayat Karyawan"}
+            </P>
+
+            <VStack gap={1} w={"full"}>
+              {EMPLOYEE_SUBMENUS.map((menu) => (
+                <HStack
+                  key={menu.key}
+                  as={"button"}
+                  gap={3}
+                  px={2}
+                  py={2}
+                  align={"center"}
+                  w={"full"}
+                  textAlign={"left"}
+                  rounded={radii.component}
+                  cursor={"pointer"}
+                  transition={"background-color 120ms ease"}
+                  _hover={{ bg: "bg.subtle" }}
+                  onClick={() => {
+                    push(
+                      <HrEmployeeSubmenuView employee={employee} menu={menu} />,
+                    );
+                  }}
+                >
+                  <Center
+                    boxSize={"36px"}
+                    rounded={"full"}
+                    bg={`${menu.colorPalette}.subtle`}
+                    color={`${menu.colorPalette}.fg`}
+                    flexShrink={0}
+                  >
+                    <AppIcon icon={menu.icon} />
+                  </Center>
+
+                  <VStack flex={1} minW={0}>
+                    <P fontSize={"sm"} fontWeight={"medium"} lineClamp={1}>
+                      {menu.title}
+                    </P>
+
+                    <P fontSize={"xs"} color={"fg.subtle"} lineClamp={1}>
+                      {menu.description}
+                    </P>
+                  </VStack>
+
+                  <AppIcon
+                    icon={CaretRightIcon}
+                    color={"fg.subtle"}
+                    flexShrink={0}
+                  />
+                </HStack>
+              ))}
+            </VStack>
+          </VStack>
+        </VStack>
+      </ContextPanel.Body>
+    </>
+  );
+};
