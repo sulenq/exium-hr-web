@@ -486,8 +486,13 @@ const MobileBottomNav = (props: {
   const activeKey = getActiveNavKeyFromGroups(navs, navGroups, pathname);
 
   return (
-    <SnackbarContainer pointerEvents={"auto"}>
-      <Box flex={1} minW={0} overflow={"hidden"}>
+    <SnackbarContainer
+      pointerEvents={"auto"}
+      css={{ justifyContent: "safe center" }}
+      gap={2}
+      px={2}
+    >
+      <Box minW={0} overflow={"hidden"}>
         <HNavs<string>
           navs={navs}
           items={allNavNodes}
@@ -501,7 +506,8 @@ const MobileBottomNav = (props: {
               });
             }
           }}
-          px={2}
+          w={"auto"}
+          maxW={"full"}
         />
       </Box>
 
@@ -512,7 +518,7 @@ const MobileBottomNav = (props: {
           size={"sm"}
           h={"auto"}
           p={2}
-          mx={2}
+          minW={"68px"}
           flexShrink={0}
         >
           <VStack align={"center"} justify={"center"} gap={1} minW={"50px"}>
