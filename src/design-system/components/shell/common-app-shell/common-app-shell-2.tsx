@@ -53,7 +53,6 @@ import {
   CaretDoubleRightIcon,
   GearFineIcon,
   MagnifyingGlassIcon,
-  UserIcon,
 } from "@phosphor-icons/react";
 import { Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
@@ -470,11 +469,16 @@ const MobileBottomNav = (props: {
   // Props
   const { navs, navGroups, switchApp } = props;
 
+  // Stores
+  const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+
   // Hooks
+  const { user } = useAuthSession();
   const pathname = useLocation().pathname;
   const navigate = useNavigate();
 
   // Derived Values
+  const displayName = user?.name || t["auth.not_signed_in"]();
   const allNavNodes = useMemo<NavNode<string>[]>(() => {
     return navGroups.flatMap((g) => g.items);
   }, [navGroups]);
@@ -497,13 +501,13 @@ const MobileBottomNav = (props: {
               });
             }
           }}
-          pl={2}
+          px={2}
         />
       </Box>
 
       <UserProfilePopoverTrigger switchApp={switchApp}>
         <NavButton
-          aria-label={t["app.navs.profile"]()}
+          aria-label={displayName || t["app.navs.profile"]()}
           variant={"ghost"}
           size={"sm"}
           h={"auto"}
@@ -512,7 +516,12 @@ const MobileBottomNav = (props: {
           flexShrink={0}
         >
           <VStack align={"center"} justify={"center"} gap={1} minW={"50px"}>
-            <AppIcon icon={UserIcon} color={"fg.muted"} />
+            <Avatar
+              name={displayName || "User"}
+              size={"2xs"}
+              colorPalette={colorPalette}
+              flexShrink={0}
+            />
 
             <P
               lineClamp={1}

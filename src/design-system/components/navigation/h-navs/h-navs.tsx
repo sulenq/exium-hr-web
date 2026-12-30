@@ -102,6 +102,7 @@ export const HNavs = <TNavKey extends string>(props: HNavsProps<TNavKey>) => {
         ref={scrollContainerRef}
         className={"noScrollbar"}
         align={"center"}
+        css={{ justifyContent: "safe center" }}
         gap={2}
         w={"full"}
         {...restProps}
