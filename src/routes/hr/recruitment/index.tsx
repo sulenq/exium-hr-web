@@ -1,36 +1,73 @@
 // src/routes/hr/recruitment/index.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { PlusIcon, UserPlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
     title: "Frontend Engineer",
-    subtitle: "Teknologi • 14 pelamar",
+    department: "Teknologi",
+    applicants: 14,
     status: "Terbuka",
     colorPalette: "green",
   },
   {
     id: "2",
     title: "Payroll Officer",
-    subtitle: "Finance & Payroll • 8 pelamar",
+    department: "Finance & Payroll",
+    applicants: 8,
     status: "Interview",
     colorPalette: "blue",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "title",
+    th: "Posisi",
+    accessor: "title",
+    sortable: true,
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
+  },
+  { key: "department", th: "Divisi", accessor: "department", width: "180px" },
+  {
+    key: "applicants",
+    th: "Pelamar",
+    accessor: "applicants",
+    dataType: "number",
+    align: "end",
+    width: "120px",
+    cell: (row) => <P>{`${row.applicants} org`}</P>,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/recruitment/")({
   component: RouteComponent,
@@ -65,41 +102,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={UserPlusIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Lowongan Aktif"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"220px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>
