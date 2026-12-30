@@ -57,6 +57,7 @@ import {
 } from "@phosphor-icons/react";
 import { Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
+import { tintLight } from "@/shared/utils/style/color";
 
 const SIDEBAR_KEY = "common-app2";
 const DEFAULT_SIDEBAR_EXPANDED = false;
@@ -242,10 +243,15 @@ const AppSidebarHeader = (props: { sidebarKey: string; homePath: string }) => {
             w={"full"}
             h={"56px"}
             p={4}
-            bg={`${themeColorPalette}.solid`}
+            // bg={`${themeColorPalette}.solid`}
+            bg={`radial-gradient(ellipse at 50% 100%, ${tintLight(`var(--chakra-colors-${themeColorPalette}-solid)`, 15)}, var(--chakra-colors-${themeColorPalette}-solid) 75%)`}
             rounded={radii.container}
           >
-            <Logo flexShrink={0} boxSize={20} color={"white"} />
+            <Logo
+              flexShrink={0}
+              boxSize={20}
+              color={`${themeColorPalette}.contrast`}
+            />
 
             {/* {isExpanded && (
               <P
