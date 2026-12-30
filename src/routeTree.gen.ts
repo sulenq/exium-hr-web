@@ -19,6 +19,7 @@ import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
 import { Route as EssIndexRouteImport } from './routes/ess/index'
 import { Route as EssAttendanceRouteImport } from './routes/ess/attendance'
 import { Route as EssNotificationsRouteImport } from './routes/ess/notifications'
+import { Route as EssProfileRouteImport } from './routes/ess/profile'
 import { Route as EssSchedulesRouteImport } from './routes/ess/schedules'
 import { Route as HrIndexRouteImport } from './routes/hr/index'
 import { Route as HrAnnouncementsRouteImport } from './routes/hr/announcements'
@@ -36,7 +37,6 @@ import { Route as EssHomeLeaveRouteImport } from './routes/ess/home/leave'
 import { Route as EssHomeOvertimeRouteImport } from './routes/ess/home/overtime'
 import { Route as EssHomePatrolRouteImport } from './routes/ess/home/patrol'
 import { Route as EssHomePayslipsRouteImport } from './routes/ess/home/payslips'
-import { Route as EssHomeProfileRouteImport } from './routes/ess/home/profile'
 import { Route as EssHomeReimbursementsRouteImport } from './routes/ess/home/reimbursements'
 import { Route as EssHomeShiftSwapRouteImport } from './routes/ess/home/shift-swap'
 import { Route as EssHomeTaxDocumentsRouteImport } from './routes/ess/home/tax-documents'
@@ -144,6 +144,11 @@ const EssNotificationsRoute = EssNotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => EssRouteRoute,
 } as any)
+const EssProfileRoute = EssProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => EssRouteRoute,
+} as any)
 const EssSchedulesRoute = EssSchedulesRouteImport.update({
   id: '/schedules',
   path: '/schedules',
@@ -227,11 +232,6 @@ const EssHomePatrolRoute = EssHomePatrolRouteImport.update({
 const EssHomePayslipsRoute = EssHomePayslipsRouteImport.update({
   id: '/home/payslips',
   path: '/home/payslips',
-  getParentRoute: () => EssRouteRoute,
-} as any)
-const EssHomeProfileRoute = EssHomeProfileRouteImport.update({
-  id: '/home/profile',
-  path: '/home/profile',
   getParentRoute: () => EssRouteRoute,
 } as any)
 const EssHomeReimbursementsRoute = EssHomeReimbursementsRouteImport.update({
@@ -529,6 +529,7 @@ export interface FileRoutesByFullPath {
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/attendance': typeof EssAttendanceRoute
   '/ess/notifications': typeof EssNotificationsRoute
+  '/ess/profile': typeof EssProfileRoute
   '/ess/schedules': typeof EssSchedulesRoute
   '/hr/announcements': typeof HrAnnouncementsRoute
   '/hr/assets': typeof HrAssetsRoute
@@ -546,7 +547,6 @@ export interface FileRoutesByFullPath {
   '/ess/home/overtime': typeof EssHomeOvertimeRoute
   '/ess/home/patrol': typeof EssHomePatrolRoute
   '/ess/home/payslips': typeof EssHomePayslipsRoute
-  '/ess/home/profile': typeof EssHomeProfileRoute
   '/ess/home/reimbursements': typeof EssHomeReimbursementsRoute
   '/ess/home/shift-swap': typeof EssHomeShiftSwapRoute
   '/ess/home/tax-documents': typeof EssHomeTaxDocumentsRoute
@@ -613,6 +613,7 @@ export interface FileRoutesByTo {
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/attendance': typeof EssAttendanceRoute
   '/ess/notifications': typeof EssNotificationsRoute
+  '/ess/profile': typeof EssProfileRoute
   '/ess/schedules': typeof EssSchedulesRoute
   '/hr/announcements': typeof HrAnnouncementsRoute
   '/hr/assets': typeof HrAssetsRoute
@@ -630,7 +631,6 @@ export interface FileRoutesByTo {
   '/ess/home/overtime': typeof EssHomeOvertimeRoute
   '/ess/home/patrol': typeof EssHomePatrolRoute
   '/ess/home/payslips': typeof EssHomePayslipsRoute
-  '/ess/home/profile': typeof EssHomeProfileRoute
   '/ess/home/reimbursements': typeof EssHomeReimbursementsRoute
   '/ess/home/shift-swap': typeof EssHomeShiftSwapRoute
   '/ess/home/tax-documents': typeof EssHomeTaxDocumentsRoute
@@ -700,6 +700,7 @@ export interface FileRoutesById {
   '/design-system/ui': typeof DesignSystemUiRoute
   '/ess/attendance': typeof EssAttendanceRoute
   '/ess/notifications': typeof EssNotificationsRoute
+  '/ess/profile': typeof EssProfileRoute
   '/ess/schedules': typeof EssSchedulesRoute
   '/hr/announcements': typeof HrAnnouncementsRoute
   '/hr/assets': typeof HrAssetsRoute
@@ -717,7 +718,6 @@ export interface FileRoutesById {
   '/ess/home/overtime': typeof EssHomeOvertimeRoute
   '/ess/home/patrol': typeof EssHomePatrolRoute
   '/ess/home/payslips': typeof EssHomePayslipsRoute
-  '/ess/home/profile': typeof EssHomeProfileRoute
   '/ess/home/reimbursements': typeof EssHomeReimbursementsRoute
   '/ess/home/shift-swap': typeof EssHomeShiftSwapRoute
   '/ess/home/tax-documents': typeof EssHomeTaxDocumentsRoute
@@ -788,6 +788,7 @@ export interface FileRouteTypes {
     | '/design-system/ui'
     | '/ess/attendance'
     | '/ess/notifications'
+    | '/ess/profile'
     | '/ess/schedules'
     | '/hr/announcements'
     | '/hr/assets'
@@ -805,7 +806,6 @@ export interface FileRouteTypes {
     | '/ess/home/overtime'
     | '/ess/home/patrol'
     | '/ess/home/payslips'
-    | '/ess/home/profile'
     | '/ess/home/reimbursements'
     | '/ess/home/shift-swap'
     | '/ess/home/tax-documents'
@@ -872,6 +872,7 @@ export interface FileRouteTypes {
     | '/design-system/ui'
     | '/ess/attendance'
     | '/ess/notifications'
+    | '/ess/profile'
     | '/ess/schedules'
     | '/hr/announcements'
     | '/hr/assets'
@@ -889,7 +890,6 @@ export interface FileRouteTypes {
     | '/ess/home/overtime'
     | '/ess/home/patrol'
     | '/ess/home/payslips'
-    | '/ess/home/profile'
     | '/ess/home/reimbursements'
     | '/ess/home/shift-swap'
     | '/ess/home/tax-documents'
@@ -958,6 +958,7 @@ export interface FileRouteTypes {
     | '/design-system/ui'
     | '/ess/attendance'
     | '/ess/notifications'
+    | '/ess/profile'
     | '/ess/schedules'
     | '/hr/announcements'
     | '/hr/assets'
@@ -975,7 +976,6 @@ export interface FileRouteTypes {
     | '/ess/home/overtime'
     | '/ess/home/patrol'
     | '/ess/home/payslips'
-    | '/ess/home/profile'
     | '/ess/home/reimbursements'
     | '/ess/home/shift-swap'
     | '/ess/home/tax-documents'
@@ -1118,6 +1118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EssNotificationsRouteImport
       parentRoute: typeof EssRouteRoute
     }
+    '/ess/profile': {
+      id: '/ess/profile'
+      path: '/profile'
+      fullPath: '/ess/profile'
+      preLoaderRoute: typeof EssProfileRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
     '/ess/schedules': {
       id: '/ess/schedules'
       path: '/schedules'
@@ -1235,13 +1242,6 @@ declare module '@tanstack/react-router' {
       path: '/home/payslips'
       fullPath: '/ess/home/payslips'
       preLoaderRoute: typeof EssHomePayslipsRouteImport
-      parentRoute: typeof EssRouteRoute
-    }
-    '/ess/home/profile': {
-      id: '/ess/home/profile'
-      path: '/home/profile'
-      fullPath: '/ess/home/profile'
-      preLoaderRoute: typeof EssHomeProfileRouteImport
       parentRoute: typeof EssRouteRoute
     }
     '/ess/home/reimbursements': {
@@ -1642,6 +1642,7 @@ declare module '@tanstack/react-router' {
 interface EssRouteRouteChildren {
   EssAttendanceRoute: typeof EssAttendanceRoute
   EssNotificationsRoute: typeof EssNotificationsRoute
+  EssProfileRoute: typeof EssProfileRoute
   EssSchedulesRoute: typeof EssSchedulesRoute
   EssIndexRoute: typeof EssIndexRoute
   EssHomeAnnouncementsRoute: typeof EssHomeAnnouncementsRoute
@@ -1651,7 +1652,6 @@ interface EssRouteRouteChildren {
   EssHomeOvertimeRoute: typeof EssHomeOvertimeRoute
   EssHomePatrolRoute: typeof EssHomePatrolRoute
   EssHomePayslipsRoute: typeof EssHomePayslipsRoute
-  EssHomeProfileRoute: typeof EssHomeProfileRoute
   EssHomeReimbursementsRoute: typeof EssHomeReimbursementsRoute
   EssHomeShiftSwapRoute: typeof EssHomeShiftSwapRoute
   EssHomeTaxDocumentsRoute: typeof EssHomeTaxDocumentsRoute
@@ -1661,6 +1661,7 @@ interface EssRouteRouteChildren {
 const EssRouteRouteChildren: EssRouteRouteChildren = {
   EssAttendanceRoute: EssAttendanceRoute,
   EssNotificationsRoute: EssNotificationsRoute,
+  EssProfileRoute: EssProfileRoute,
   EssSchedulesRoute: EssSchedulesRoute,
   EssIndexRoute: EssIndexRoute,
   EssHomeAnnouncementsRoute: EssHomeAnnouncementsRoute,
@@ -1670,7 +1671,6 @@ const EssRouteRouteChildren: EssRouteRouteChildren = {
   EssHomeOvertimeRoute: EssHomeOvertimeRoute,
   EssHomePatrolRoute: EssHomePatrolRoute,
   EssHomePayslipsRoute: EssHomePayslipsRoute,
-  EssHomeProfileRoute: EssHomeProfileRoute,
   EssHomeReimbursementsRoute: EssHomeReimbursementsRoute,
   EssHomeShiftSwapRoute: EssHomeShiftSwapRoute,
   EssHomeTaxDocumentsRoute: EssHomeTaxDocumentsRoute,

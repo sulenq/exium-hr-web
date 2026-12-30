@@ -42,6 +42,11 @@ export const ESS_NAVS = {
     title: "Notifikasi",
     pathname: "/ess/notifications",
   },
+  ess_profile: {
+    icon: UserIcon,
+    title: "Profil Saya",
+    pathname: "/ess/profile",
+  },
 
   // Services hosted inside Beranda (/ess/home/*) — keeps `ess_home` active
   ess_payslips: {
@@ -98,10 +103,5 @@ export const ESS_NAVS = {
     icon: MegaphoneIcon,
     title: "Pengumuman",
     pathname: "/ess/home/announcements",
-  },
-  ess_profile: {
-    icon: UserIcon,
-    title: "Profil Saya",
-    pathname: "/ess/home/profile",
   },
 } as const satisfies Record<string, NavItem>;

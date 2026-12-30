@@ -14,7 +14,6 @@ import {
   OvertimeSpotIcon,
   PatrolSpotIcon,
   PayslipSpotIcon,
-  ProfileSpotIcon,
   ReimbursementSpotIcon,
   ShiftSwapSpotIcon,
   TaxDocumentsSpotIcon,
@@ -94,13 +93,6 @@ const ESS_SERVICES: readonly EssServiceItem[] = [
     subtitle: "Info perusahaan",
     to: "/ess/home/announcements",
   },
-  {
-    id: "profile",
-    icon: ProfileSpotIcon,
-    title: "Profil",
-    subtitle: "Data diri",
-    to: "/ess/home/profile",
-  },
 ];
 
 export function EssHomePage() {
@@ -131,10 +123,10 @@ export function EssHomePage() {
               px={3}
               py={4}
               rounded={radii.container}
-              bg={"bg.subtle"}
+              bg={"bg.body"}
               cursor={"pointer"}
               transition={"background-color 120ms ease, transform 120ms ease"}
-              _hover={{ bg: "bg.muted" }}
+              _hover={{ bg: "bg.subtle" }}
               _active={{ transform: "scale(0.98)" }}
               onClick={() => {
                 void navigate({ to: item.to });

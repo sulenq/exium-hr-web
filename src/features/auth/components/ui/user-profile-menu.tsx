@@ -34,6 +34,7 @@ import {
   MoonIcon,
   SignOutIcon,
   SunIcon,
+  UserIcon,
 } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -94,6 +95,22 @@ const UserProfileMenuContent = (props: {
       <Separator mx={3} />
 
       <VStack gap={1} p={2} w={"full"}>
+        <Button
+          size={"sm"}
+          w={"full"}
+          px={2}
+          clicky={false}
+          justifyContent={"start"}
+          onClick={() => {
+            onClose();
+            void navigate({ to: "/ess/profile", resetScroll: false });
+          }}
+        >
+          <AppIcon icon={UserIcon} color={"fg.muted"} />
+
+          {"Profil Saya"}
+        </Button>
+
         {switchApp && (
           <Button
             size={"sm"}

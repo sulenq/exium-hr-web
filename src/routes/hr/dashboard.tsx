@@ -10,3 +10,4 @@ export const Route = createFileRoute("/hr/dashboard")({
 function RouteComponent() {
   return <HrDashboardPage />;
 }
+

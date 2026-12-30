@@ -21,6 +21,5 @@ export type EssServiceItem = {
     | "/ess/home/payslips"
     | "/ess/home/tax-documents"
     | "/ess/home/documents"
-    | "/ess/home/announcements"
-    | "/ess/home/profile";
+    | "/ess/home/announcements";
 };
