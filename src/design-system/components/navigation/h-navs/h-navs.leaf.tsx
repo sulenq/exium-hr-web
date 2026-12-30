@@ -29,7 +29,6 @@ export const HNavLeaf = (props: HNavModeProps) => {
     <NavButton
       aria-label={label}
       variant={isActive ? ACTIVE_NAV_VARIANT : "ghost"}
-      colorPalette={isActive ? colorPalette : undefined}
       size={"sm"}
       h={showLabels ? "auto" : "44px"}
       p={2}
