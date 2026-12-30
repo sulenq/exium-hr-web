@@ -22,7 +22,6 @@ import {
   TaxDocumentsSpotIcon,
 } from "@/features/ess/components/ess-service-icons";
 import type { EssServiceItem } from "@/features/ess/types/ess-service.type";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
@@ -133,64 +132,58 @@ function RouteComponent() {
   const navigate = useNavigate();
 
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
-          description={"Akses cepat seluruh layanan mandiri karyawan."}
-        />
+    <AppContentContainer>
+      <PageTitle
+        title={user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
+        description={"Akses cepat seluruh layanan mandiri karyawan."}
+      />
 
-        <SimpleGrid
-          columns={{ base: 3, sm: 4, md: 5, lg: 6 }}
-          gap={3}
-          w={"full"}
-        >
-          {ESS_SERVICES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <VStack
-                key={item.id}
-                as={"button"}
-                align={"center"}
-                justify={"start"}
-                gap={2}
-                px={3}
-                py={4}
-                rounded={radii.container}
-                bg={"bg.subtle"}
-                cursor={"pointer"}
-                transition={"background-color 120ms ease, transform 120ms ease"}
-                _hover={{ bg: "bg.muted" }}
-                _active={{ transform: "scale(0.98)" }}
-                onClick={() => {
-                  void navigate({ to: item.to });
-                }}
-              >
-                <Icon size={48} />
+      <SimpleGrid columns={{ base: 3, sm: 4, md: 5, lg: 6 }} gap={3} w={"full"}>
+        {ESS_SERVICES.map((item) => {
+          const Icon = item.icon;
+          return (
+            <VStack
+              key={item.id}
+              as={"button"}
+              align={"center"}
+              justify={"start"}
+              gap={2}
+              px={3}
+              py={4}
+              rounded={radii.container}
+              bg={"bg.subtle"}
+              cursor={"pointer"}
+              transition={"background-color 120ms ease, transform 120ms ease"}
+              _hover={{ bg: "bg.muted" }}
+              _active={{ transform: "scale(0.98)" }}
+              onClick={() => {
+                void navigate({ to: item.to });
+              }}
+            >
+              <Icon size={48} />
 
-                <VStack align={"center"}>
-                  <P
-                    fontSize={"sm"}
-                    fontWeight={"semibold"}
-                    textAlign={"center"}
-                    lineClamp={1}
-                  >
-                    {item.title}
-                  </P>
-                  <P
-                    fontSize={"xs"}
-                    color={"fg.subtle"}
-                    textAlign={"center"}
-                    lineClamp={1}
-                  >
-                    {item.subtitle}
-                  </P>
-                </VStack>
+              <VStack align={"center"}>
+                <P
+                  fontSize={"sm"}
+                  fontWeight={"semibold"}
+                  textAlign={"center"}
+                  lineClamp={1}
+                >
+                  {item.title}
+                </P>
+                <P
+                  fontSize={"xs"}
+                  color={"fg.subtle"}
+                  textAlign={"center"}
+                  lineClamp={1}
+                >
+                  {item.subtitle}
+                </P>
               </VStack>
-            );
-          })}
-        </SimpleGrid>
-      </AppContentContainer>
-    </EssAppShell>
+            </VStack>
+          );
+        })}
+      </SimpleGrid>
+    </AppContentContainer>
   );
 }

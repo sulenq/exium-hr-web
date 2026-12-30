@@ -9,7 +9,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
@@ -86,31 +85,29 @@ function RouteComponent() {
   const radii = useThemeRadii();
 
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Slip Gaji"}
-          description={"Tinjau dan unduh riwayat slip gaji bulanan Anda."}
+    <AppContentContainer>
+      <PageTitle
+        title={"Slip Gaji"}
+        description={"Tinjau dan unduh riwayat slip gaji bulanan Anda."}
+      />
+
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_PAYSLIP_ITEMS}
+          columns={PAYSLIP_COLUMNS}
+          itemActions={PAYSLIP_ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_PAYSLIP_ITEMS.length}
+          totalData={DUMMY_PAYSLIP_ITEMS.length}
         />
-
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_PAYSLIP_ITEMS}
-            columns={PAYSLIP_COLUMNS}
-            itemActions={PAYSLIP_ACTIONS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_PAYSLIP_ITEMS.length}
-            totalData={DUMMY_PAYSLIP_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </EssAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

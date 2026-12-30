@@ -10,7 +10,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -62,29 +61,27 @@ export const Route = createFileRoute("/ess/tax-documents")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"BPJS & Pajak"}
-          description={"Akses bukti potong 1721-A1 dan kartu BPJS Anda."}
+    <AppContentContainer>
+      <PageTitle
+        title={"BPJS & Pajak"}
+        description={"Akses bukti potong 1721-A1 dan kartu BPJS Anda."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_ESS_TAX_DOCUMENTS_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
+          totalData={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_ESS_TAX_DOCUMENTS_ITEMS}
-            columns={COLUMNS}
-            itemActions={ACTIONS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
-            totalData={DUMMY_ESS_TAX_DOCUMENTS_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </EssAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

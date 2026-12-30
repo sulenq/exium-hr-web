@@ -20,7 +20,6 @@ import {
   useThemeRadii,
   useThemeStore,
 } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
@@ -141,63 +140,61 @@ function RouteComponent() {
   );
 
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Direktori Karyawan"}
-          description={
-            "Kelola data induk, jabatan, divisi, dan status kepegawaian."
-          }
-          actions={
-            <Button primary={true}>
-              <AppIcon icon={PlusIcon} />
+    <AppContentContainer>
+      <PageTitle
+        title={"Direktori Karyawan"}
+        description={
+          "Kelola data induk, jabatan, divisi, dan status kepegawaian."
+        }
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={PlusIcon} />
 
-              {"Tambah Karyawan"}
-            </Button>
-          }
-        />
+            {"Tambah Karyawan"}
+          </Button>
+        }
+      />
 
-        <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {DUMMY_EMPLOYEE_STATS.map((item) => (
-            <VStack
-              key={item.label}
-              gap={1}
-              p={5}
-              rounded={radii.container}
-              bg={"bg.body"}
-            >
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {item.label}
-              </P>
-
-              <Heading size={"lg"}>{item.value}</Heading>
-
-              <P fontSize={"xs"} color={"fg.subtle"}>
-                {item.helper}
-              </P>
-            </VStack>
-          ))}
-        </SimpleGrid>
-
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_EMPLOYEE_ITEMS}
-            columns={columns}
-            itemActions={itemActions}
-            withStickyMenu={true}
+      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
+        {DUMMY_EMPLOYEE_STATS.map((item) => (
+          <VStack
+            key={item.label}
+            gap={1}
+            p={5}
+            rounded={radii.container}
+            bg={"bg.body"}
           >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {item.label}
+            </P>
 
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_EMPLOYEE_ITEMS.length}
-            totalData={DUMMY_EMPLOYEE_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+            <Heading size={"lg"}>{item.value}</Heading>
+
+            <P fontSize={"xs"} color={"fg.subtle"}>
+              {item.helper}
+            </P>
+          </VStack>
+        ))}
+      </SimpleGrid>
+
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_EMPLOYEE_ITEMS}
+          columns={columns}
+          itemActions={itemActions}
+          withStickyMenu={true}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_EMPLOYEE_ITEMS.length}
+          totalData={DUMMY_EMPLOYEE_ITEMS.length}
+        />
+      </VStack>
+    </AppContentContainer>
   );
 }

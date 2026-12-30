@@ -10,7 +10,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -97,29 +96,27 @@ export const Route = createFileRoute("/hr/reimbursements")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Reimbursement"}
-          description={"Tinjau dan setujui pengajuan klaim biaya karyawan."}
+    <AppContentContainer>
+      <PageTitle
+        title={"Reimbursement"}
+        description={"Tinjau dan setujui pengajuan klaim biaya karyawan."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_REIMBURSEMENTS_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
+          totalData={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_HR_REIMBURSEMENTS_ITEMS}
-            columns={COLUMNS}
-            itemActions={ACTIONS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
-            totalData={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

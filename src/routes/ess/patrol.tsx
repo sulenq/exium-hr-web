@@ -10,7 +10,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -76,32 +75,30 @@ export const Route = createFileRoute("/ess/patrol")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Patroli / Checkpoint"}
-          description={
-            "Check-in sekuensial per pos patroli dengan dukungan antrean offline (draft UI)."
-          }
+    <AppContentContainer>
+      <PageTitle
+        title={"Patroli / Checkpoint"}
+        description={
+          "Check-in sekuensial per pos patroli dengan dukungan antrean offline (draft UI)."
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_ESS_PATROL_ITEMS}
+          columns={COLUMNS}
+          itemActions={ACTIONS}
+          withNumbering={false}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_ESS_PATROL_ITEMS.length}
+          totalData={DUMMY_ESS_PATROL_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_ESS_PATROL_ITEMS}
-            columns={COLUMNS}
-            itemActions={ACTIONS}
-            withNumbering={false}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_ESS_PATROL_ITEMS.length}
-            totalData={DUMMY_ESS_PATROL_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </EssAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

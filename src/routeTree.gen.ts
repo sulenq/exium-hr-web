@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as EssRouteRouteImport } from './routes/ess/route'
+import { Route as HrRouteRouteImport } from './routes/hr/route'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as DesignSystemUiRouteImport } from './routes/design-system/ui'
@@ -100,6 +102,16 @@ const DemoRoute = DemoRouteImport.update({
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EssRouteRoute = EssRouteRouteImport.update({
+  id: '/ess',
+  path: '/ess',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrRouteRoute = HrRouteRouteImport.update({
+  id: '/hr',
+  path: '/hr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -116,94 +128,94 @@ const DesignSystemUiRoute = DesignSystemUiRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EssIndexRoute = EssIndexRouteImport.update({
-  id: '/ess/',
-  path: '/ess/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssAnnouncementsRoute = EssAnnouncementsRouteImport.update({
-  id: '/ess/announcements',
-  path: '/ess/announcements',
-  getParentRoute: () => rootRouteImport,
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssAttendanceRoute = EssAttendanceRouteImport.update({
-  id: '/ess/attendance',
-  path: '/ess/attendance',
-  getParentRoute: () => rootRouteImport,
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssBusinessTripsRoute = EssBusinessTripsRouteImport.update({
-  id: '/ess/business-trips',
-  path: '/ess/business-trips',
-  getParentRoute: () => rootRouteImport,
+  id: '/business-trips',
+  path: '/business-trips',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssDocumentsRoute = EssDocumentsRouteImport.update({
-  id: '/ess/documents',
-  path: '/ess/documents',
-  getParentRoute: () => rootRouteImport,
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssNotificationsRoute = EssNotificationsRouteImport.update({
-  id: '/ess/notifications',
-  path: '/ess/notifications',
-  getParentRoute: () => rootRouteImport,
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssPatrolRoute = EssPatrolRouteImport.update({
-  id: '/ess/patrol',
-  path: '/ess/patrol',
-  getParentRoute: () => rootRouteImport,
+  id: '/patrol',
+  path: '/patrol',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssPayslipsRoute = EssPayslipsRouteImport.update({
-  id: '/ess/payslips',
-  path: '/ess/payslips',
-  getParentRoute: () => rootRouteImport,
+  id: '/payslips',
+  path: '/payslips',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssProfileRoute = EssProfileRouteImport.update({
-  id: '/ess/profile',
-  path: '/ess/profile',
-  getParentRoute: () => rootRouteImport,
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssReimbursementsRoute = EssReimbursementsRouteImport.update({
-  id: '/ess/reimbursements',
-  path: '/ess/reimbursements',
-  getParentRoute: () => rootRouteImport,
+  id: '/reimbursements',
+  path: '/reimbursements',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssSchedulesRoute = EssSchedulesRouteImport.update({
-  id: '/ess/schedules',
-  path: '/ess/schedules',
-  getParentRoute: () => rootRouteImport,
+  id: '/schedules',
+  path: '/schedules',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssTaxDocumentsRoute = EssTaxDocumentsRouteImport.update({
-  id: '/ess/tax-documents',
-  path: '/ess/tax-documents',
-  getParentRoute: () => rootRouteImport,
+  id: '/tax-documents',
+  path: '/tax-documents',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const HrIndexRoute = HrIndexRouteImport.update({
-  id: '/hr/',
-  path: '/hr/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrAnnouncementsRoute = HrAnnouncementsRouteImport.update({
-  id: '/hr/announcements',
-  path: '/hr/announcements',
-  getParentRoute: () => rootRouteImport,
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrAssetsRoute = HrAssetsRouteImport.update({
-  id: '/hr/assets',
-  path: '/hr/assets',
-  getParentRoute: () => rootRouteImport,
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrAuditLogsRoute = HrAuditLogsRouteImport.update({
-  id: '/hr/audit-logs',
-  path: '/hr/audit-logs',
-  getParentRoute: () => rootRouteImport,
+  id: '/audit-logs',
+  path: '/audit-logs',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrBusinessTripsRoute = HrBusinessTripsRouteImport.update({
-  id: '/hr/business-trips',
-  path: '/hr/business-trips',
-  getParentRoute: () => rootRouteImport,
+  id: '/business-trips',
+  path: '/business-trips',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrReimbursementsRoute = HrReimbursementsRouteImport.update({
-  id: '/hr/reimbursements',
-  path: '/hr/reimbursements',
-  getParentRoute: () => rootRouteImport,
+  id: '/reimbursements',
+  path: '/reimbursements',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
   id: '/auth/callback/keycloak',
@@ -211,292 +223,294 @@ const AuthCallbackKeycloakRoute = AuthCallbackKeycloakRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EssRequestsLeaveRoute = EssRequestsLeaveRouteImport.update({
-  id: '/ess/requests/leave',
-  path: '/ess/requests/leave',
-  getParentRoute: () => rootRouteImport,
+  id: '/requests/leave',
+  path: '/requests/leave',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssRequestsOvertimeRoute = EssRequestsOvertimeRouteImport.update({
-  id: '/ess/requests/overtime',
-  path: '/ess/requests/overtime',
-  getParentRoute: () => rootRouteImport,
+  id: '/requests/overtime',
+  path: '/requests/overtime',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const EssRequestsShiftSwapRoute = EssRequestsShiftSwapRouteImport.update({
-  id: '/ess/requests/shift-swap',
-  path: '/ess/requests/shift-swap',
-  getParentRoute: () => rootRouteImport,
+  id: '/requests/shift-swap',
+  path: '/requests/shift-swap',
+  getParentRoute: () => EssRouteRoute,
 } as any)
 const HrAttendanceIndexRoute = HrAttendanceIndexRouteImport.update({
-  id: '/hr/attendance/',
-  path: '/hr/attendance/',
-  getParentRoute: () => rootRouteImport,
+  id: '/attendance/',
+  path: '/attendance/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrAttendanceCorrectionsRoute = HrAttendanceCorrectionsRouteImport.update({
-  id: '/hr/attendance/corrections',
-  path: '/hr/attendance/corrections',
-  getParentRoute: () => rootRouteImport,
+  id: '/attendance/corrections',
+  path: '/attendance/corrections',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrAttendanceLogsRoute = HrAttendanceLogsRouteImport.update({
-  id: '/hr/attendance/logs',
-  path: '/hr/attendance/logs',
-  getParentRoute: () => rootRouteImport,
+  id: '/attendance/logs',
+  path: '/attendance/logs',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrAttendancePatrolRoute = HrAttendancePatrolRouteImport.update({
-  id: '/hr/attendance/patrol',
-  path: '/hr/attendance/patrol',
-  getParentRoute: () => rootRouteImport,
+  id: '/attendance/patrol',
+  path: '/attendance/patrol',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesIndexRoute = HrEmployeesIndexRouteImport.update({
-  id: '/hr/employees/',
-  path: '/hr/employees/',
-  getParentRoute: () => rootRouteImport,
+  id: '/employees/',
+  path: '/employees/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesEmployeeIdRoute = HrEmployeesEmployeeIdRouteImport.update({
-  id: '/hr/employees/$employeeId',
-  path: '/hr/employees/$employeeId',
-  getParentRoute: () => rootRouteImport,
+  id: '/employees/$employeeId',
+  path: '/employees/$employeeId',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesChangeRequestsRoute =
   HrEmployeesChangeRequestsRouteImport.update({
-    id: '/hr/employees/change-requests',
-    path: '/hr/employees/change-requests',
-    getParentRoute: () => rootRouteImport,
+    id: '/employees/change-requests',
+    path: '/employees/change-requests',
+    getParentRoute: () => HrRouteRoute,
   } as any)
 const HrEmployeesChangesRoute = HrEmployeesChangesRouteImport.update({
-  id: '/hr/employees/changes',
-  path: '/hr/employees/changes',
-  getParentRoute: () => rootRouteImport,
+  id: '/employees/changes',
+  path: '/employees/changes',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesDocumentsRoute = HrEmployeesDocumentsRouteImport.update({
-  id: '/hr/employees/documents',
-  path: '/hr/employees/documents',
-  getParentRoute: () => rootRouteImport,
+  id: '/employees/documents',
+  path: '/employees/documents',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesOffboardingRoute = HrEmployeesOffboardingRouteImport.update({
-  id: '/hr/employees/offboarding',
-  path: '/hr/employees/offboarding',
-  getParentRoute: () => rootRouteImport,
+  id: '/employees/offboarding',
+  path: '/employees/offboarding',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesTransfersRoute = HrEmployeesTransfersRouteImport.update({
-  id: '/hr/employees/transfers',
-  path: '/hr/employees/transfers',
-  getParentRoute: () => rootRouteImport,
+  id: '/employees/transfers',
+  path: '/employees/transfers',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrLeaveIndexRoute = HrLeaveIndexRouteImport.update({
-  id: '/hr/leave/',
-  path: '/hr/leave/',
-  getParentRoute: () => rootRouteImport,
+  id: '/leave/',
+  path: '/leave/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrLeaveQuotasRoute = HrLeaveQuotasRouteImport.update({
-  id: '/hr/leave/quotas',
-  path: '/hr/leave/quotas',
-  getParentRoute: () => rootRouteImport,
+  id: '/leave/quotas',
+  path: '/leave/quotas',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrLeaveRequestsRoute = HrLeaveRequestsRouteImport.update({
-  id: '/hr/leave/requests',
-  path: '/hr/leave/requests',
-  getParentRoute: () => rootRouteImport,
+  id: '/leave/requests',
+  path: '/leave/requests',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterApprovalsRoute = HrMasterApprovalsRouteImport.update({
-  id: '/hr/master/approvals',
-  path: '/hr/master/approvals',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/approvals',
+  path: '/master/approvals',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterBranchesRoute = HrMasterBranchesRouteImport.update({
-  id: '/hr/master/branches',
-  path: '/hr/master/branches',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/branches',
+  path: '/master/branches',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterDepartmentsRoute = HrMasterDepartmentsRouteImport.update({
-  id: '/hr/master/departments',
-  path: '/hr/master/departments',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/departments',
+  path: '/master/departments',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterEducationsRoute = HrMasterEducationsRouteImport.update({
-  id: '/hr/master/educations',
-  path: '/hr/master/educations',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/educations',
+  path: '/master/educations',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterEmploymentStatusesRoute =
   HrMasterEmploymentStatusesRouteImport.update({
-    id: '/hr/master/employment-statuses',
-    path: '/hr/master/employment-statuses',
-    getParentRoute: () => rootRouteImport,
+    id: '/master/employment-statuses',
+    path: '/master/employment-statuses',
+    getParentRoute: () => HrRouteRoute,
   } as any)
 const HrMasterHolidaysRoute = HrMasterHolidaysRouteImport.update({
-  id: '/hr/master/holidays',
-  path: '/hr/master/holidays',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/holidays',
+  path: '/master/holidays',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterLeaveTypesRoute = HrMasterLeaveTypesRouteImport.update({
-  id: '/hr/master/leave-types',
-  path: '/hr/master/leave-types',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/leave-types',
+  path: '/master/leave-types',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterLookupTablesRoute = HrMasterLookupTablesRouteImport.update({
-  id: '/hr/master/lookup-tables',
-  path: '/hr/master/lookup-tables',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/lookup-tables',
+  path: '/master/lookup-tables',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterNonShiftHoursRoute = HrMasterNonShiftHoursRouteImport.update({
-  id: '/hr/master/non-shift-hours',
-  path: '/hr/master/non-shift-hours',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/non-shift-hours',
+  path: '/master/non-shift-hours',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterOvertimePoliciesRoute =
   HrMasterOvertimePoliciesRouteImport.update({
-    id: '/hr/master/overtime-policies',
-    path: '/hr/master/overtime-policies',
-    getParentRoute: () => rootRouteImport,
+    id: '/master/overtime-policies',
+    path: '/master/overtime-policies',
+    getParentRoute: () => HrRouteRoute,
   } as any)
 const HrMasterPayrollSchedulesRoute =
   HrMasterPayrollSchedulesRouteImport.update({
-    id: '/hr/master/payroll-schedules',
-    path: '/hr/master/payroll-schedules',
-    getParentRoute: () => rootRouteImport,
+    id: '/master/payroll-schedules',
+    path: '/master/payroll-schedules',
+    getParentRoute: () => HrRouteRoute,
   } as any)
 const HrMasterPositionsRoute = HrMasterPositionsRouteImport.update({
-  id: '/hr/master/positions',
-  path: '/hr/master/positions',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/positions',
+  path: '/master/positions',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterPtkpRoute = HrMasterPtkpRouteImport.update({
-  id: '/hr/master/ptkp',
-  path: '/hr/master/ptkp',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/ptkp',
+  path: '/master/ptkp',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterRolesRoute = HrMasterRolesRouteImport.update({
-  id: '/hr/master/roles',
-  path: '/hr/master/roles',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/roles',
+  path: '/master/roles',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterShiftsRoute = HrMasterShiftsRouteImport.update({
-  id: '/hr/master/shifts',
-  path: '/hr/master/shifts',
-  getParentRoute: () => rootRouteImport,
+  id: '/master/shifts',
+  path: '/master/shifts',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrOvertimeIndexRoute = HrOvertimeIndexRouteImport.update({
-  id: '/hr/overtime/',
-  path: '/hr/overtime/',
-  getParentRoute: () => rootRouteImport,
+  id: '/overtime/',
+  path: '/overtime/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollIndexRoute = HrPayrollIndexRouteImport.update({
-  id: '/hr/payroll/',
-  path: '/hr/payroll/',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/',
+  path: '/payroll/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollComponentsRoute = HrPayrollComponentsRouteImport.update({
-  id: '/hr/payroll/components',
-  path: '/hr/payroll/components',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/components',
+  path: '/payroll/components',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollDeductionsRoute = HrPayrollDeductionsRouteImport.update({
-  id: '/hr/payroll/deductions',
-  path: '/hr/payroll/deductions',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/deductions',
+  path: '/payroll/deductions',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollHistoryRoute = HrPayrollHistoryRouteImport.update({
-  id: '/hr/payroll/history',
-  path: '/hr/payroll/history',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/history',
+  path: '/payroll/history',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollRunsRoute = HrPayrollRunsRouteImport.update({
-  id: '/hr/payroll/runs',
-  path: '/hr/payroll/runs',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/runs',
+  path: '/payroll/runs',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollStructuresRoute = HrPayrollStructuresRouteImport.update({
-  id: '/hr/payroll/structures',
-  path: '/hr/payroll/structures',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/structures',
+  path: '/payroll/structures',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollTaxBpjsRoute = HrPayrollTaxBpjsRouteImport.update({
-  id: '/hr/payroll/tax-bpjs',
-  path: '/hr/payroll/tax-bpjs',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/tax-bpjs',
+  path: '/payroll/tax-bpjs',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPayrollThrBonusRoute = HrPayrollThrBonusRouteImport.update({
-  id: '/hr/payroll/thr-bonus',
-  path: '/hr/payroll/thr-bonus',
-  getParentRoute: () => rootRouteImport,
+  id: '/payroll/thr-bonus',
+  path: '/payroll/thr-bonus',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrPerformanceIndexRoute = HrPerformanceIndexRouteImport.update({
-  id: '/hr/performance/',
-  path: '/hr/performance/',
-  getParentRoute: () => rootRouteImport,
+  id: '/performance/',
+  path: '/performance/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrRecruitmentIndexRoute = HrRecruitmentIndexRouteImport.update({
-  id: '/hr/recruitment/',
-  path: '/hr/recruitment/',
-  getParentRoute: () => rootRouteImport,
+  id: '/recruitment/',
+  path: '/recruitment/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrRecruitmentCandidatesRoute = HrRecruitmentCandidatesRouteImport.update({
-  id: '/hr/recruitment/candidates',
-  path: '/hr/recruitment/candidates',
-  getParentRoute: () => rootRouteImport,
+  id: '/recruitment/candidates',
+  path: '/recruitment/candidates',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrRecruitmentJobsRoute = HrRecruitmentJobsRouteImport.update({
-  id: '/hr/recruitment/jobs',
-  path: '/hr/recruitment/jobs',
-  getParentRoute: () => rootRouteImport,
+  id: '/recruitment/jobs',
+  path: '/recruitment/jobs',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrReportsIndexRoute = HrReportsIndexRouteImport.update({
-  id: '/hr/reports/',
-  path: '/hr/reports/',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrReportsAttendanceRoute = HrReportsAttendanceRouteImport.update({
-  id: '/hr/reports/attendance',
-  path: '/hr/reports/attendance',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports/attendance',
+  path: '/reports/attendance',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrReportsLeaveOvertimeRoute = HrReportsLeaveOvertimeRouteImport.update({
-  id: '/hr/reports/leave-overtime',
-  path: '/hr/reports/leave-overtime',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports/leave-overtime',
+  path: '/reports/leave-overtime',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrReportsPayrollTaxRoute = HrReportsPayrollTaxRouteImport.update({
-  id: '/hr/reports/payroll-tax',
-  path: '/hr/reports/payroll-tax',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports/payroll-tax',
+  path: '/reports/payroll-tax',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrSchedulesIndexRoute = HrSchedulesIndexRouteImport.update({
-  id: '/hr/schedules/',
-  path: '/hr/schedules/',
-  getParentRoute: () => rootRouteImport,
+  id: '/schedules/',
+  path: '/schedules/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrSchedulesRosterRoute = HrSchedulesRosterRouteImport.update({
-  id: '/hr/schedules/roster',
-  path: '/hr/schedules/roster',
-  getParentRoute: () => rootRouteImport,
+  id: '/schedules/roster',
+  path: '/schedules/roster',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrSchedulesSwapsRoute = HrSchedulesSwapsRouteImport.update({
-  id: '/hr/schedules/swaps',
-  path: '/hr/schedules/swaps',
-  getParentRoute: () => rootRouteImport,
+  id: '/schedules/swaps',
+  path: '/schedules/swaps',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrTrainingIndexRoute = HrTrainingIndexRouteImport.update({
-  id: '/hr/training/',
-  path: '/hr/training/',
-  getParentRoute: () => rootRouteImport,
+  id: '/training/',
+  path: '/training/',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrTrainingExternalRoute = HrTrainingExternalRouteImport.update({
-  id: '/hr/training/external',
-  path: '/hr/training/external',
-  getParentRoute: () => rootRouteImport,
+  id: '/training/external',
+  path: '/training/external',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrTrainingHistoryRoute = HrTrainingHistoryRouteImport.update({
-  id: '/hr/training/history',
-  path: '/hr/training/history',
-  getParentRoute: () => rootRouteImport,
+  id: '/training/history',
+  path: '/training/history',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const HrTrainingInternalRoute = HrTrainingInternalRouteImport.update({
-  id: '/hr/training/internal',
-  path: '/hr/training/internal',
-  getParentRoute: () => rootRouteImport,
+  id: '/training/internal',
+  path: '/training/internal',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ess': typeof EssRouteRouteWithChildren
+  '/hr': typeof HrRouteRouteWithChildren
   '/demo': typeof DemoRoute
   '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
@@ -662,6 +676,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ess': typeof EssRouteRouteWithChildren
+  '/hr': typeof HrRouteRouteWithChildren
   '/demo': typeof DemoRoute
   '/sign-in': typeof SignInRoute
   '/welcome': typeof WelcomeRoute
@@ -746,6 +762,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ess'
+    | '/hr'
     | '/demo'
     | '/sign-in'
     | '/welcome'
@@ -910,6 +928,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ess'
+    | '/hr'
     | '/demo'
     | '/sign-in'
     | '/welcome'
@@ -993,10 +1013,595 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EssRouteRoute: typeof EssRouteRouteWithChildren
+  HrRouteRoute: typeof HrRouteRouteWithChildren
   DemoRoute: typeof DemoRoute
   SignInRoute: typeof SignInRoute
   WelcomeRoute: typeof WelcomeRoute
   DesignSystemUiRoute: typeof DesignSystemUiRoute
+  AuthCallbackKeycloakRoute: typeof AuthCallbackKeycloakRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess': {
+      id: '/ess'
+      path: '/ess'
+      fullPath: '/ess'
+      preLoaderRoute: typeof EssRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr': {
+      id: '/hr'
+      path: '/hr'
+      fullPath: '/hr'
+      preLoaderRoute: typeof HrRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-system/ui': {
+      id: '/design-system/ui'
+      path: '/design-system/ui'
+      fullPath: '/design-system/ui'
+      preLoaderRoute: typeof DesignSystemUiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess/': {
+      id: '/ess/'
+      path: '/'
+      fullPath: '/ess/'
+      preLoaderRoute: typeof EssIndexRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/announcements': {
+      id: '/ess/announcements'
+      path: '/announcements'
+      fullPath: '/ess/announcements'
+      preLoaderRoute: typeof EssAnnouncementsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/attendance': {
+      id: '/ess/attendance'
+      path: '/attendance'
+      fullPath: '/ess/attendance'
+      preLoaderRoute: typeof EssAttendanceRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/business-trips': {
+      id: '/ess/business-trips'
+      path: '/business-trips'
+      fullPath: '/ess/business-trips'
+      preLoaderRoute: typeof EssBusinessTripsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/documents': {
+      id: '/ess/documents'
+      path: '/documents'
+      fullPath: '/ess/documents'
+      preLoaderRoute: typeof EssDocumentsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/notifications': {
+      id: '/ess/notifications'
+      path: '/notifications'
+      fullPath: '/ess/notifications'
+      preLoaderRoute: typeof EssNotificationsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/patrol': {
+      id: '/ess/patrol'
+      path: '/patrol'
+      fullPath: '/ess/patrol'
+      preLoaderRoute: typeof EssPatrolRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/payslips': {
+      id: '/ess/payslips'
+      path: '/payslips'
+      fullPath: '/ess/payslips'
+      preLoaderRoute: typeof EssPayslipsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/profile': {
+      id: '/ess/profile'
+      path: '/profile'
+      fullPath: '/ess/profile'
+      preLoaderRoute: typeof EssProfileRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/reimbursements': {
+      id: '/ess/reimbursements'
+      path: '/reimbursements'
+      fullPath: '/ess/reimbursements'
+      preLoaderRoute: typeof EssReimbursementsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/schedules': {
+      id: '/ess/schedules'
+      path: '/schedules'
+      fullPath: '/ess/schedules'
+      preLoaderRoute: typeof EssSchedulesRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/tax-documents': {
+      id: '/ess/tax-documents'
+      path: '/tax-documents'
+      fullPath: '/ess/tax-documents'
+      preLoaderRoute: typeof EssTaxDocumentsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/hr/': {
+      id: '/hr/'
+      path: '/'
+      fullPath: '/hr/'
+      preLoaderRoute: typeof HrIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/announcements': {
+      id: '/hr/announcements'
+      path: '/announcements'
+      fullPath: '/hr/announcements'
+      preLoaderRoute: typeof HrAnnouncementsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/assets': {
+      id: '/hr/assets'
+      path: '/assets'
+      fullPath: '/hr/assets'
+      preLoaderRoute: typeof HrAssetsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/audit-logs': {
+      id: '/hr/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/hr/audit-logs'
+      preLoaderRoute: typeof HrAuditLogsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/business-trips': {
+      id: '/hr/business-trips'
+      path: '/business-trips'
+      fullPath: '/hr/business-trips'
+      preLoaderRoute: typeof HrBusinessTripsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reimbursements': {
+      id: '/hr/reimbursements'
+      path: '/reimbursements'
+      fullPath: '/hr/reimbursements'
+      preLoaderRoute: typeof HrReimbursementsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/auth/callback/keycloak': {
+      id: '/auth/callback/keycloak'
+      path: '/auth/callback/keycloak'
+      fullPath: '/auth/callback/keycloak'
+      preLoaderRoute: typeof AuthCallbackKeycloakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ess/requests/leave': {
+      id: '/ess/requests/leave'
+      path: '/requests/leave'
+      fullPath: '/ess/requests/leave'
+      preLoaderRoute: typeof EssRequestsLeaveRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/requests/overtime': {
+      id: '/ess/requests/overtime'
+      path: '/requests/overtime'
+      fullPath: '/ess/requests/overtime'
+      preLoaderRoute: typeof EssRequestsOvertimeRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/requests/shift-swap': {
+      id: '/ess/requests/shift-swap'
+      path: '/requests/shift-swap'
+      fullPath: '/ess/requests/shift-swap'
+      preLoaderRoute: typeof EssRequestsShiftSwapRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/hr/attendance/': {
+      id: '/hr/attendance/'
+      path: '/attendance'
+      fullPath: '/hr/attendance/'
+      preLoaderRoute: typeof HrAttendanceIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/attendance/corrections': {
+      id: '/hr/attendance/corrections'
+      path: '/attendance/corrections'
+      fullPath: '/hr/attendance/corrections'
+      preLoaderRoute: typeof HrAttendanceCorrectionsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/attendance/logs': {
+      id: '/hr/attendance/logs'
+      path: '/attendance/logs'
+      fullPath: '/hr/attendance/logs'
+      preLoaderRoute: typeof HrAttendanceLogsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/attendance/patrol': {
+      id: '/hr/attendance/patrol'
+      path: '/attendance/patrol'
+      fullPath: '/hr/attendance/patrol'
+      preLoaderRoute: typeof HrAttendancePatrolRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/': {
+      id: '/hr/employees/'
+      path: '/employees'
+      fullPath: '/hr/employees/'
+      preLoaderRoute: typeof HrEmployeesIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/$employeeId': {
+      id: '/hr/employees/$employeeId'
+      path: '/employees/$employeeId'
+      fullPath: '/hr/employees/$employeeId'
+      preLoaderRoute: typeof HrEmployeesEmployeeIdRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/change-requests': {
+      id: '/hr/employees/change-requests'
+      path: '/employees/change-requests'
+      fullPath: '/hr/employees/change-requests'
+      preLoaderRoute: typeof HrEmployeesChangeRequestsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/changes': {
+      id: '/hr/employees/changes'
+      path: '/employees/changes'
+      fullPath: '/hr/employees/changes'
+      preLoaderRoute: typeof HrEmployeesChangesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/documents': {
+      id: '/hr/employees/documents'
+      path: '/employees/documents'
+      fullPath: '/hr/employees/documents'
+      preLoaderRoute: typeof HrEmployeesDocumentsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/offboarding': {
+      id: '/hr/employees/offboarding'
+      path: '/employees/offboarding'
+      fullPath: '/hr/employees/offboarding'
+      preLoaderRoute: typeof HrEmployeesOffboardingRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/employees/transfers': {
+      id: '/hr/employees/transfers'
+      path: '/employees/transfers'
+      fullPath: '/hr/employees/transfers'
+      preLoaderRoute: typeof HrEmployeesTransfersRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/leave/': {
+      id: '/hr/leave/'
+      path: '/leave'
+      fullPath: '/hr/leave/'
+      preLoaderRoute: typeof HrLeaveIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/leave/quotas': {
+      id: '/hr/leave/quotas'
+      path: '/leave/quotas'
+      fullPath: '/hr/leave/quotas'
+      preLoaderRoute: typeof HrLeaveQuotasRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/leave/requests': {
+      id: '/hr/leave/requests'
+      path: '/leave/requests'
+      fullPath: '/hr/leave/requests'
+      preLoaderRoute: typeof HrLeaveRequestsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/approvals': {
+      id: '/hr/master/approvals'
+      path: '/master/approvals'
+      fullPath: '/hr/master/approvals'
+      preLoaderRoute: typeof HrMasterApprovalsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/branches': {
+      id: '/hr/master/branches'
+      path: '/master/branches'
+      fullPath: '/hr/master/branches'
+      preLoaderRoute: typeof HrMasterBranchesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/departments': {
+      id: '/hr/master/departments'
+      path: '/master/departments'
+      fullPath: '/hr/master/departments'
+      preLoaderRoute: typeof HrMasterDepartmentsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/educations': {
+      id: '/hr/master/educations'
+      path: '/master/educations'
+      fullPath: '/hr/master/educations'
+      preLoaderRoute: typeof HrMasterEducationsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/employment-statuses': {
+      id: '/hr/master/employment-statuses'
+      path: '/master/employment-statuses'
+      fullPath: '/hr/master/employment-statuses'
+      preLoaderRoute: typeof HrMasterEmploymentStatusesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/holidays': {
+      id: '/hr/master/holidays'
+      path: '/master/holidays'
+      fullPath: '/hr/master/holidays'
+      preLoaderRoute: typeof HrMasterHolidaysRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/leave-types': {
+      id: '/hr/master/leave-types'
+      path: '/master/leave-types'
+      fullPath: '/hr/master/leave-types'
+      preLoaderRoute: typeof HrMasterLeaveTypesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/lookup-tables': {
+      id: '/hr/master/lookup-tables'
+      path: '/master/lookup-tables'
+      fullPath: '/hr/master/lookup-tables'
+      preLoaderRoute: typeof HrMasterLookupTablesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/non-shift-hours': {
+      id: '/hr/master/non-shift-hours'
+      path: '/master/non-shift-hours'
+      fullPath: '/hr/master/non-shift-hours'
+      preLoaderRoute: typeof HrMasterNonShiftHoursRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/overtime-policies': {
+      id: '/hr/master/overtime-policies'
+      path: '/master/overtime-policies'
+      fullPath: '/hr/master/overtime-policies'
+      preLoaderRoute: typeof HrMasterOvertimePoliciesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/payroll-schedules': {
+      id: '/hr/master/payroll-schedules'
+      path: '/master/payroll-schedules'
+      fullPath: '/hr/master/payroll-schedules'
+      preLoaderRoute: typeof HrMasterPayrollSchedulesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/positions': {
+      id: '/hr/master/positions'
+      path: '/master/positions'
+      fullPath: '/hr/master/positions'
+      preLoaderRoute: typeof HrMasterPositionsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/ptkp': {
+      id: '/hr/master/ptkp'
+      path: '/master/ptkp'
+      fullPath: '/hr/master/ptkp'
+      preLoaderRoute: typeof HrMasterPtkpRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/roles': {
+      id: '/hr/master/roles'
+      path: '/master/roles'
+      fullPath: '/hr/master/roles'
+      preLoaderRoute: typeof HrMasterRolesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/shifts': {
+      id: '/hr/master/shifts'
+      path: '/master/shifts'
+      fullPath: '/hr/master/shifts'
+      preLoaderRoute: typeof HrMasterShiftsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/overtime/': {
+      id: '/hr/overtime/'
+      path: '/overtime'
+      fullPath: '/hr/overtime/'
+      preLoaderRoute: typeof HrOvertimeIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/': {
+      id: '/hr/payroll/'
+      path: '/payroll'
+      fullPath: '/hr/payroll/'
+      preLoaderRoute: typeof HrPayrollIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/components': {
+      id: '/hr/payroll/components'
+      path: '/payroll/components'
+      fullPath: '/hr/payroll/components'
+      preLoaderRoute: typeof HrPayrollComponentsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/deductions': {
+      id: '/hr/payroll/deductions'
+      path: '/payroll/deductions'
+      fullPath: '/hr/payroll/deductions'
+      preLoaderRoute: typeof HrPayrollDeductionsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/history': {
+      id: '/hr/payroll/history'
+      path: '/payroll/history'
+      fullPath: '/hr/payroll/history'
+      preLoaderRoute: typeof HrPayrollHistoryRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/runs': {
+      id: '/hr/payroll/runs'
+      path: '/payroll/runs'
+      fullPath: '/hr/payroll/runs'
+      preLoaderRoute: typeof HrPayrollRunsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/structures': {
+      id: '/hr/payroll/structures'
+      path: '/payroll/structures'
+      fullPath: '/hr/payroll/structures'
+      preLoaderRoute: typeof HrPayrollStructuresRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/tax-bpjs': {
+      id: '/hr/payroll/tax-bpjs'
+      path: '/payroll/tax-bpjs'
+      fullPath: '/hr/payroll/tax-bpjs'
+      preLoaderRoute: typeof HrPayrollTaxBpjsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/thr-bonus': {
+      id: '/hr/payroll/thr-bonus'
+      path: '/payroll/thr-bonus'
+      fullPath: '/hr/payroll/thr-bonus'
+      preLoaderRoute: typeof HrPayrollThrBonusRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/performance/': {
+      id: '/hr/performance/'
+      path: '/performance'
+      fullPath: '/hr/performance/'
+      preLoaderRoute: typeof HrPerformanceIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/recruitment/': {
+      id: '/hr/recruitment/'
+      path: '/recruitment'
+      fullPath: '/hr/recruitment/'
+      preLoaderRoute: typeof HrRecruitmentIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/recruitment/candidates': {
+      id: '/hr/recruitment/candidates'
+      path: '/recruitment/candidates'
+      fullPath: '/hr/recruitment/candidates'
+      preLoaderRoute: typeof HrRecruitmentCandidatesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/recruitment/jobs': {
+      id: '/hr/recruitment/jobs'
+      path: '/recruitment/jobs'
+      fullPath: '/hr/recruitment/jobs'
+      preLoaderRoute: typeof HrRecruitmentJobsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reports/': {
+      id: '/hr/reports/'
+      path: '/reports'
+      fullPath: '/hr/reports/'
+      preLoaderRoute: typeof HrReportsIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reports/attendance': {
+      id: '/hr/reports/attendance'
+      path: '/reports/attendance'
+      fullPath: '/hr/reports/attendance'
+      preLoaderRoute: typeof HrReportsAttendanceRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reports/leave-overtime': {
+      id: '/hr/reports/leave-overtime'
+      path: '/reports/leave-overtime'
+      fullPath: '/hr/reports/leave-overtime'
+      preLoaderRoute: typeof HrReportsLeaveOvertimeRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reports/payroll-tax': {
+      id: '/hr/reports/payroll-tax'
+      path: '/reports/payroll-tax'
+      fullPath: '/hr/reports/payroll-tax'
+      preLoaderRoute: typeof HrReportsPayrollTaxRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/schedules/': {
+      id: '/hr/schedules/'
+      path: '/schedules'
+      fullPath: '/hr/schedules/'
+      preLoaderRoute: typeof HrSchedulesIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/schedules/roster': {
+      id: '/hr/schedules/roster'
+      path: '/schedules/roster'
+      fullPath: '/hr/schedules/roster'
+      preLoaderRoute: typeof HrSchedulesRosterRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/schedules/swaps': {
+      id: '/hr/schedules/swaps'
+      path: '/schedules/swaps'
+      fullPath: '/hr/schedules/swaps'
+      preLoaderRoute: typeof HrSchedulesSwapsRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/training/': {
+      id: '/hr/training/'
+      path: '/training'
+      fullPath: '/hr/training/'
+      preLoaderRoute: typeof HrTrainingIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/training/external': {
+      id: '/hr/training/external'
+      path: '/training/external'
+      fullPath: '/hr/training/external'
+      preLoaderRoute: typeof HrTrainingExternalRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/training/history': {
+      id: '/hr/training/history'
+      path: '/training/history'
+      fullPath: '/hr/training/history'
+      preLoaderRoute: typeof HrTrainingHistoryRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/training/internal': {
+      id: '/hr/training/internal'
+      path: '/training/internal'
+      fullPath: '/hr/training/internal'
+      preLoaderRoute: typeof HrTrainingInternalRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+  }
+}
+
+interface EssRouteRouteChildren {
   EssAnnouncementsRoute: typeof EssAnnouncementsRoute
   EssAttendanceRoute: typeof EssAttendanceRoute
   EssBusinessTripsRoute: typeof EssBusinessTripsRoute
@@ -1008,17 +1613,41 @@ export interface RootRouteChildren {
   EssReimbursementsRoute: typeof EssReimbursementsRoute
   EssSchedulesRoute: typeof EssSchedulesRoute
   EssTaxDocumentsRoute: typeof EssTaxDocumentsRoute
+  EssIndexRoute: typeof EssIndexRoute
+  EssRequestsLeaveRoute: typeof EssRequestsLeaveRoute
+  EssRequestsOvertimeRoute: typeof EssRequestsOvertimeRoute
+  EssRequestsShiftSwapRoute: typeof EssRequestsShiftSwapRoute
+}
+
+const EssRouteRouteChildren: EssRouteRouteChildren = {
+  EssAnnouncementsRoute: EssAnnouncementsRoute,
+  EssAttendanceRoute: EssAttendanceRoute,
+  EssBusinessTripsRoute: EssBusinessTripsRoute,
+  EssDocumentsRoute: EssDocumentsRoute,
+  EssNotificationsRoute: EssNotificationsRoute,
+  EssPatrolRoute: EssPatrolRoute,
+  EssPayslipsRoute: EssPayslipsRoute,
+  EssProfileRoute: EssProfileRoute,
+  EssReimbursementsRoute: EssReimbursementsRoute,
+  EssSchedulesRoute: EssSchedulesRoute,
+  EssTaxDocumentsRoute: EssTaxDocumentsRoute,
+  EssIndexRoute: EssIndexRoute,
+  EssRequestsLeaveRoute: EssRequestsLeaveRoute,
+  EssRequestsOvertimeRoute: EssRequestsOvertimeRoute,
+  EssRequestsShiftSwapRoute: EssRequestsShiftSwapRoute,
+}
+
+const EssRouteRouteWithChildren = EssRouteRoute._addFileChildren(
+  EssRouteRouteChildren,
+)
+
+interface HrRouteRouteChildren {
   HrAnnouncementsRoute: typeof HrAnnouncementsRoute
   HrAssetsRoute: typeof HrAssetsRoute
   HrAuditLogsRoute: typeof HrAuditLogsRoute
   HrBusinessTripsRoute: typeof HrBusinessTripsRoute
   HrReimbursementsRoute: typeof HrReimbursementsRoute
-  EssIndexRoute: typeof EssIndexRoute
   HrIndexRoute: typeof HrIndexRoute
-  AuthCallbackKeycloakRoute: typeof AuthCallbackKeycloakRoute
-  EssRequestsLeaveRoute: typeof EssRequestsLeaveRoute
-  EssRequestsOvertimeRoute: typeof EssRequestsOvertimeRoute
-  EssRequestsShiftSwapRoute: typeof EssRequestsShiftSwapRoute
   HrAttendanceCorrectionsRoute: typeof HrAttendanceCorrectionsRoute
   HrAttendanceLogsRoute: typeof HrAttendanceLogsRoute
   HrAttendancePatrolRoute: typeof HrAttendancePatrolRoute
@@ -1074,599 +1703,13 @@ export interface RootRouteChildren {
   HrTrainingIndexRoute: typeof HrTrainingIndexRoute
 }
 
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/welcome': {
-      id: '/welcome'
-      path: '/welcome'
-      fullPath: '/welcome'
-      preLoaderRoute: typeof WelcomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design-system/ui': {
-      id: '/design-system/ui'
-      path: '/design-system/ui'
-      fullPath: '/design-system/ui'
-      preLoaderRoute: typeof DesignSystemUiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/': {
-      id: '/ess/'
-      path: '/ess'
-      fullPath: '/ess/'
-      preLoaderRoute: typeof EssIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/announcements': {
-      id: '/ess/announcements'
-      path: '/ess/announcements'
-      fullPath: '/ess/announcements'
-      preLoaderRoute: typeof EssAnnouncementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/attendance': {
-      id: '/ess/attendance'
-      path: '/ess/attendance'
-      fullPath: '/ess/attendance'
-      preLoaderRoute: typeof EssAttendanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/business-trips': {
-      id: '/ess/business-trips'
-      path: '/ess/business-trips'
-      fullPath: '/ess/business-trips'
-      preLoaderRoute: typeof EssBusinessTripsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/documents': {
-      id: '/ess/documents'
-      path: '/ess/documents'
-      fullPath: '/ess/documents'
-      preLoaderRoute: typeof EssDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/notifications': {
-      id: '/ess/notifications'
-      path: '/ess/notifications'
-      fullPath: '/ess/notifications'
-      preLoaderRoute: typeof EssNotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/patrol': {
-      id: '/ess/patrol'
-      path: '/ess/patrol'
-      fullPath: '/ess/patrol'
-      preLoaderRoute: typeof EssPatrolRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/payslips': {
-      id: '/ess/payslips'
-      path: '/ess/payslips'
-      fullPath: '/ess/payslips'
-      preLoaderRoute: typeof EssPayslipsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/profile': {
-      id: '/ess/profile'
-      path: '/ess/profile'
-      fullPath: '/ess/profile'
-      preLoaderRoute: typeof EssProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/reimbursements': {
-      id: '/ess/reimbursements'
-      path: '/ess/reimbursements'
-      fullPath: '/ess/reimbursements'
-      preLoaderRoute: typeof EssReimbursementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/schedules': {
-      id: '/ess/schedules'
-      path: '/ess/schedules'
-      fullPath: '/ess/schedules'
-      preLoaderRoute: typeof EssSchedulesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/tax-documents': {
-      id: '/ess/tax-documents'
-      path: '/ess/tax-documents'
-      fullPath: '/ess/tax-documents'
-      preLoaderRoute: typeof EssTaxDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/': {
-      id: '/hr/'
-      path: '/hr'
-      fullPath: '/hr/'
-      preLoaderRoute: typeof HrIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/announcements': {
-      id: '/hr/announcements'
-      path: '/hr/announcements'
-      fullPath: '/hr/announcements'
-      preLoaderRoute: typeof HrAnnouncementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/assets': {
-      id: '/hr/assets'
-      path: '/hr/assets'
-      fullPath: '/hr/assets'
-      preLoaderRoute: typeof HrAssetsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/audit-logs': {
-      id: '/hr/audit-logs'
-      path: '/hr/audit-logs'
-      fullPath: '/hr/audit-logs'
-      preLoaderRoute: typeof HrAuditLogsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/business-trips': {
-      id: '/hr/business-trips'
-      path: '/hr/business-trips'
-      fullPath: '/hr/business-trips'
-      preLoaderRoute: typeof HrBusinessTripsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/reimbursements': {
-      id: '/hr/reimbursements'
-      path: '/hr/reimbursements'
-      fullPath: '/hr/reimbursements'
-      preLoaderRoute: typeof HrReimbursementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/callback/keycloak': {
-      id: '/auth/callback/keycloak'
-      path: '/auth/callback/keycloak'
-      fullPath: '/auth/callback/keycloak'
-      preLoaderRoute: typeof AuthCallbackKeycloakRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/requests/leave': {
-      id: '/ess/requests/leave'
-      path: '/ess/requests/leave'
-      fullPath: '/ess/requests/leave'
-      preLoaderRoute: typeof EssRequestsLeaveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/requests/overtime': {
-      id: '/ess/requests/overtime'
-      path: '/ess/requests/overtime'
-      fullPath: '/ess/requests/overtime'
-      preLoaderRoute: typeof EssRequestsOvertimeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ess/requests/shift-swap': {
-      id: '/ess/requests/shift-swap'
-      path: '/ess/requests/shift-swap'
-      fullPath: '/ess/requests/shift-swap'
-      preLoaderRoute: typeof EssRequestsShiftSwapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/attendance/': {
-      id: '/hr/attendance/'
-      path: '/hr/attendance'
-      fullPath: '/hr/attendance/'
-      preLoaderRoute: typeof HrAttendanceIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/attendance/corrections': {
-      id: '/hr/attendance/corrections'
-      path: '/hr/attendance/corrections'
-      fullPath: '/hr/attendance/corrections'
-      preLoaderRoute: typeof HrAttendanceCorrectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/attendance/logs': {
-      id: '/hr/attendance/logs'
-      path: '/hr/attendance/logs'
-      fullPath: '/hr/attendance/logs'
-      preLoaderRoute: typeof HrAttendanceLogsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/attendance/patrol': {
-      id: '/hr/attendance/patrol'
-      path: '/hr/attendance/patrol'
-      fullPath: '/hr/attendance/patrol'
-      preLoaderRoute: typeof HrAttendancePatrolRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/': {
-      id: '/hr/employees/'
-      path: '/hr/employees'
-      fullPath: '/hr/employees/'
-      preLoaderRoute: typeof HrEmployeesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/$employeeId': {
-      id: '/hr/employees/$employeeId'
-      path: '/hr/employees/$employeeId'
-      fullPath: '/hr/employees/$employeeId'
-      preLoaderRoute: typeof HrEmployeesEmployeeIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/change-requests': {
-      id: '/hr/employees/change-requests'
-      path: '/hr/employees/change-requests'
-      fullPath: '/hr/employees/change-requests'
-      preLoaderRoute: typeof HrEmployeesChangeRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/changes': {
-      id: '/hr/employees/changes'
-      path: '/hr/employees/changes'
-      fullPath: '/hr/employees/changes'
-      preLoaderRoute: typeof HrEmployeesChangesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/documents': {
-      id: '/hr/employees/documents'
-      path: '/hr/employees/documents'
-      fullPath: '/hr/employees/documents'
-      preLoaderRoute: typeof HrEmployeesDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/offboarding': {
-      id: '/hr/employees/offboarding'
-      path: '/hr/employees/offboarding'
-      fullPath: '/hr/employees/offboarding'
-      preLoaderRoute: typeof HrEmployeesOffboardingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/employees/transfers': {
-      id: '/hr/employees/transfers'
-      path: '/hr/employees/transfers'
-      fullPath: '/hr/employees/transfers'
-      preLoaderRoute: typeof HrEmployeesTransfersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/leave/': {
-      id: '/hr/leave/'
-      path: '/hr/leave'
-      fullPath: '/hr/leave/'
-      preLoaderRoute: typeof HrLeaveIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/leave/quotas': {
-      id: '/hr/leave/quotas'
-      path: '/hr/leave/quotas'
-      fullPath: '/hr/leave/quotas'
-      preLoaderRoute: typeof HrLeaveQuotasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/leave/requests': {
-      id: '/hr/leave/requests'
-      path: '/hr/leave/requests'
-      fullPath: '/hr/leave/requests'
-      preLoaderRoute: typeof HrLeaveRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/approvals': {
-      id: '/hr/master/approvals'
-      path: '/hr/master/approvals'
-      fullPath: '/hr/master/approvals'
-      preLoaderRoute: typeof HrMasterApprovalsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/branches': {
-      id: '/hr/master/branches'
-      path: '/hr/master/branches'
-      fullPath: '/hr/master/branches'
-      preLoaderRoute: typeof HrMasterBranchesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/departments': {
-      id: '/hr/master/departments'
-      path: '/hr/master/departments'
-      fullPath: '/hr/master/departments'
-      preLoaderRoute: typeof HrMasterDepartmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/educations': {
-      id: '/hr/master/educations'
-      path: '/hr/master/educations'
-      fullPath: '/hr/master/educations'
-      preLoaderRoute: typeof HrMasterEducationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/employment-statuses': {
-      id: '/hr/master/employment-statuses'
-      path: '/hr/master/employment-statuses'
-      fullPath: '/hr/master/employment-statuses'
-      preLoaderRoute: typeof HrMasterEmploymentStatusesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/holidays': {
-      id: '/hr/master/holidays'
-      path: '/hr/master/holidays'
-      fullPath: '/hr/master/holidays'
-      preLoaderRoute: typeof HrMasterHolidaysRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/leave-types': {
-      id: '/hr/master/leave-types'
-      path: '/hr/master/leave-types'
-      fullPath: '/hr/master/leave-types'
-      preLoaderRoute: typeof HrMasterLeaveTypesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/lookup-tables': {
-      id: '/hr/master/lookup-tables'
-      path: '/hr/master/lookup-tables'
-      fullPath: '/hr/master/lookup-tables'
-      preLoaderRoute: typeof HrMasterLookupTablesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/non-shift-hours': {
-      id: '/hr/master/non-shift-hours'
-      path: '/hr/master/non-shift-hours'
-      fullPath: '/hr/master/non-shift-hours'
-      preLoaderRoute: typeof HrMasterNonShiftHoursRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/overtime-policies': {
-      id: '/hr/master/overtime-policies'
-      path: '/hr/master/overtime-policies'
-      fullPath: '/hr/master/overtime-policies'
-      preLoaderRoute: typeof HrMasterOvertimePoliciesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/payroll-schedules': {
-      id: '/hr/master/payroll-schedules'
-      path: '/hr/master/payroll-schedules'
-      fullPath: '/hr/master/payroll-schedules'
-      preLoaderRoute: typeof HrMasterPayrollSchedulesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/positions': {
-      id: '/hr/master/positions'
-      path: '/hr/master/positions'
-      fullPath: '/hr/master/positions'
-      preLoaderRoute: typeof HrMasterPositionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/ptkp': {
-      id: '/hr/master/ptkp'
-      path: '/hr/master/ptkp'
-      fullPath: '/hr/master/ptkp'
-      preLoaderRoute: typeof HrMasterPtkpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/roles': {
-      id: '/hr/master/roles'
-      path: '/hr/master/roles'
-      fullPath: '/hr/master/roles'
-      preLoaderRoute: typeof HrMasterRolesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/master/shifts': {
-      id: '/hr/master/shifts'
-      path: '/hr/master/shifts'
-      fullPath: '/hr/master/shifts'
-      preLoaderRoute: typeof HrMasterShiftsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/overtime/': {
-      id: '/hr/overtime/'
-      path: '/hr/overtime'
-      fullPath: '/hr/overtime/'
-      preLoaderRoute: typeof HrOvertimeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/': {
-      id: '/hr/payroll/'
-      path: '/hr/payroll'
-      fullPath: '/hr/payroll/'
-      preLoaderRoute: typeof HrPayrollIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/components': {
-      id: '/hr/payroll/components'
-      path: '/hr/payroll/components'
-      fullPath: '/hr/payroll/components'
-      preLoaderRoute: typeof HrPayrollComponentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/deductions': {
-      id: '/hr/payroll/deductions'
-      path: '/hr/payroll/deductions'
-      fullPath: '/hr/payroll/deductions'
-      preLoaderRoute: typeof HrPayrollDeductionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/history': {
-      id: '/hr/payroll/history'
-      path: '/hr/payroll/history'
-      fullPath: '/hr/payroll/history'
-      preLoaderRoute: typeof HrPayrollHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/runs': {
-      id: '/hr/payroll/runs'
-      path: '/hr/payroll/runs'
-      fullPath: '/hr/payroll/runs'
-      preLoaderRoute: typeof HrPayrollRunsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/structures': {
-      id: '/hr/payroll/structures'
-      path: '/hr/payroll/structures'
-      fullPath: '/hr/payroll/structures'
-      preLoaderRoute: typeof HrPayrollStructuresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/tax-bpjs': {
-      id: '/hr/payroll/tax-bpjs'
-      path: '/hr/payroll/tax-bpjs'
-      fullPath: '/hr/payroll/tax-bpjs'
-      preLoaderRoute: typeof HrPayrollTaxBpjsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/payroll/thr-bonus': {
-      id: '/hr/payroll/thr-bonus'
-      path: '/hr/payroll/thr-bonus'
-      fullPath: '/hr/payroll/thr-bonus'
-      preLoaderRoute: typeof HrPayrollThrBonusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/performance/': {
-      id: '/hr/performance/'
-      path: '/hr/performance'
-      fullPath: '/hr/performance/'
-      preLoaderRoute: typeof HrPerformanceIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/recruitment/': {
-      id: '/hr/recruitment/'
-      path: '/hr/recruitment'
-      fullPath: '/hr/recruitment/'
-      preLoaderRoute: typeof HrRecruitmentIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/recruitment/candidates': {
-      id: '/hr/recruitment/candidates'
-      path: '/hr/recruitment/candidates'
-      fullPath: '/hr/recruitment/candidates'
-      preLoaderRoute: typeof HrRecruitmentCandidatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/recruitment/jobs': {
-      id: '/hr/recruitment/jobs'
-      path: '/hr/recruitment/jobs'
-      fullPath: '/hr/recruitment/jobs'
-      preLoaderRoute: typeof HrRecruitmentJobsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/reports/': {
-      id: '/hr/reports/'
-      path: '/hr/reports'
-      fullPath: '/hr/reports/'
-      preLoaderRoute: typeof HrReportsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/reports/attendance': {
-      id: '/hr/reports/attendance'
-      path: '/hr/reports/attendance'
-      fullPath: '/hr/reports/attendance'
-      preLoaderRoute: typeof HrReportsAttendanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/reports/leave-overtime': {
-      id: '/hr/reports/leave-overtime'
-      path: '/hr/reports/leave-overtime'
-      fullPath: '/hr/reports/leave-overtime'
-      preLoaderRoute: typeof HrReportsLeaveOvertimeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/reports/payroll-tax': {
-      id: '/hr/reports/payroll-tax'
-      path: '/hr/reports/payroll-tax'
-      fullPath: '/hr/reports/payroll-tax'
-      preLoaderRoute: typeof HrReportsPayrollTaxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/schedules/': {
-      id: '/hr/schedules/'
-      path: '/hr/schedules'
-      fullPath: '/hr/schedules/'
-      preLoaderRoute: typeof HrSchedulesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/schedules/roster': {
-      id: '/hr/schedules/roster'
-      path: '/hr/schedules/roster'
-      fullPath: '/hr/schedules/roster'
-      preLoaderRoute: typeof HrSchedulesRosterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/schedules/swaps': {
-      id: '/hr/schedules/swaps'
-      path: '/hr/schedules/swaps'
-      fullPath: '/hr/schedules/swaps'
-      preLoaderRoute: typeof HrSchedulesSwapsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/training/': {
-      id: '/hr/training/'
-      path: '/hr/training'
-      fullPath: '/hr/training/'
-      preLoaderRoute: typeof HrTrainingIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/training/external': {
-      id: '/hr/training/external'
-      path: '/hr/training/external'
-      fullPath: '/hr/training/external'
-      preLoaderRoute: typeof HrTrainingExternalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/training/history': {
-      id: '/hr/training/history'
-      path: '/hr/training/history'
-      fullPath: '/hr/training/history'
-      preLoaderRoute: typeof HrTrainingHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr/training/internal': {
-      id: '/hr/training/internal'
-      path: '/hr/training/internal'
-      fullPath: '/hr/training/internal'
-      preLoaderRoute: typeof HrTrainingInternalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-  }
-}
-
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DemoRoute: DemoRoute,
-  SignInRoute: SignInRoute,
-  WelcomeRoute: WelcomeRoute,
-  DesignSystemUiRoute: DesignSystemUiRoute,
-  EssAnnouncementsRoute: EssAnnouncementsRoute,
-  EssAttendanceRoute: EssAttendanceRoute,
-  EssBusinessTripsRoute: EssBusinessTripsRoute,
-  EssDocumentsRoute: EssDocumentsRoute,
-  EssNotificationsRoute: EssNotificationsRoute,
-  EssPatrolRoute: EssPatrolRoute,
-  EssPayslipsRoute: EssPayslipsRoute,
-  EssProfileRoute: EssProfileRoute,
-  EssReimbursementsRoute: EssReimbursementsRoute,
-  EssSchedulesRoute: EssSchedulesRoute,
-  EssTaxDocumentsRoute: EssTaxDocumentsRoute,
+const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrAnnouncementsRoute: HrAnnouncementsRoute,
   HrAssetsRoute: HrAssetsRoute,
   HrAuditLogsRoute: HrAuditLogsRoute,
   HrBusinessTripsRoute: HrBusinessTripsRoute,
   HrReimbursementsRoute: HrReimbursementsRoute,
-  EssIndexRoute: EssIndexRoute,
   HrIndexRoute: HrIndexRoute,
-  AuthCallbackKeycloakRoute: AuthCallbackKeycloakRoute,
-  EssRequestsLeaveRoute: EssRequestsLeaveRoute,
-  EssRequestsOvertimeRoute: EssRequestsOvertimeRoute,
-  EssRequestsShiftSwapRoute: EssRequestsShiftSwapRoute,
   HrAttendanceCorrectionsRoute: HrAttendanceCorrectionsRoute,
   HrAttendanceLogsRoute: HrAttendanceLogsRoute,
   HrAttendancePatrolRoute: HrAttendancePatrolRoute,
@@ -1720,6 +1763,20 @@ const rootRouteChildren: RootRouteChildren = {
   HrReportsIndexRoute: HrReportsIndexRoute,
   HrSchedulesIndexRoute: HrSchedulesIndexRoute,
   HrTrainingIndexRoute: HrTrainingIndexRoute,
+}
+
+const HrRouteRouteWithChildren =
+  HrRouteRoute._addFileChildren(HrRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  EssRouteRoute: EssRouteRouteWithChildren,
+  HrRouteRoute: HrRouteRouteWithChildren,
+  DemoRoute: DemoRoute,
+  SignInRoute: SignInRoute,
+  WelcomeRoute: WelcomeRoute,
+  DesignSystemUiRoute: DesignSystemUiRoute,
+  AuthCallbackKeycloakRoute: AuthCallbackKeycloakRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

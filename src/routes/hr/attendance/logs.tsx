@@ -7,7 +7,6 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
@@ -78,28 +77,26 @@ export const Route = createFileRoute("/hr/attendance/logs")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Log Presensi"}
-          description={"Catatan mentah clock-in dan clock-out karyawan."}
+    <AppContentContainer>
+      <PageTitle
+        title={"Log Presensi"}
+        description={"Catatan mentah clock-in dan clock-out karyawan."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_ATTENDANCE_LOGS_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_ATTENDANCE_LOGS_ITEMS.length}
+          totalData={DUMMY_HR_ATTENDANCE_LOGS_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_HR_ATTENDANCE_LOGS_ITEMS}
-            columns={COLUMNS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_HR_ATTENDANCE_LOGS_ITEMS.length}
-            totalData={DUMMY_HR_ATTENDANCE_LOGS_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

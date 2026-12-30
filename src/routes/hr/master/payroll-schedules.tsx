@@ -8,7 +8,6 @@ import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
@@ -37,36 +36,34 @@ export const Route = createFileRoute("/hr/master/payroll-schedules")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Jadwal Penggajian"}
-          description={
-            "Atur tanggal cut-off presensi dan jadwal pembayaran gaji."
-          }
-          actions={
-            <Button primary={true}>
-              <AppIcon icon={PlusIcon} />
-              {"Tambah Jadwal"}
-            </Button>
-          }
+    <AppContentContainer>
+      <PageTitle
+        title={"Jadwal Penggajian"}
+        description={
+          "Atur tanggal cut-off presensi dan jadwal pembayaran gaji."
+        }
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={PlusIcon} />
+            {"Tambah Jadwal"}
+          </Button>
+        }
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_HR_MASTER_PAYROLL_SCHEDULES_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_MASTER_PAYROLL_SCHEDULES_ITEMS.length}
+          totalData={DUMMY_HR_MASTER_PAYROLL_SCHEDULES_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_HR_MASTER_PAYROLL_SCHEDULES_ITEMS}
-            columns={COLUMNS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_HR_MASTER_PAYROLL_SCHEDULES_ITEMS.length}
-            totalData={DUMMY_HR_MASTER_PAYROLL_SCHEDULES_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

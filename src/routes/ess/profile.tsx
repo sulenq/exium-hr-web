@@ -16,7 +16,6 @@ import {
   useThemeStore,
 } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { UserIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
@@ -40,58 +39,56 @@ function RouteComponent() {
   const displayEmail = user?.email || "demo@exium.id";
 
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Profil Saya"}
-          description={"Informasi akun dan data kepegawaian Anda."}
-        />
+    <AppContentContainer>
+      <PageTitle
+        title={"Profil Saya"}
+        description={"Informasi akun dan data kepegawaian Anda."}
+      />
 
-        <VStack gap={5} p={5} rounded={radii.container} bg={"bg.body"}>
-          <HStack gap={4} align={"center"} flexWrap={"wrap"}>
-            <Avatar
-              name={displayName}
-              size={"xl"}
-              colorPalette={colorPalette}
-              flexShrink={0}
-            />
+      <VStack gap={5} p={5} rounded={radii.container} bg={"bg.body"}>
+        <HStack gap={4} align={"center"} flexWrap={"wrap"}>
+          <Avatar
+            name={displayName}
+            size={"xl"}
+            colorPalette={colorPalette}
+            flexShrink={0}
+          />
 
-            <VStack gap={1}>
-              <HStack gap={2} align={"center"} flexWrap={"wrap"}>
-                <Heading size={"md"}>{displayName}</Heading>
+          <VStack gap={1}>
+            <HStack gap={2} align={"center"} flexWrap={"wrap"}>
+              <Heading size={"md"}>{displayName}</Heading>
 
-                <Badge variant={"subtle"} colorPalette={"green"}>
-                  {"Aktif"}
-                </Badge>
-              </HStack>
+              <Badge variant={"subtle"} colorPalette={"green"}>
+                {"Aktif"}
+              </Badge>
+            </HStack>
 
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {displayEmail}
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {displayEmail}
+            </P>
+          </VStack>
+        </HStack>
+
+        <Separator />
+
+        <HStack gap={2} align={"center"}>
+          <AppIcon icon={UserIcon} color={"fg.muted"} />
+
+          <P fontWeight={"semibold"}>{"Data Kepegawaian (dummy)"}</P>
+        </HStack>
+
+        <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} w={"full"}>
+          {DUMMY_PROFILE_FIELDS.map((field) => (
+            <VStack key={field.label} gap={1}>
+              <P fontSize={"xs"} color={"fg.subtle"}>
+                {field.label}
               </P>
+
+              <P fontWeight={"medium"}>{field.value}</P>
             </VStack>
-          </HStack>
-
-          <Separator />
-
-          <HStack gap={2} align={"center"}>
-            <AppIcon icon={UserIcon} color={"fg.muted"} />
-
-            <P fontWeight={"semibold"}>{"Data Kepegawaian (dummy)"}</P>
-          </HStack>
-
-          <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} w={"full"}>
-            {DUMMY_PROFILE_FIELDS.map((field) => (
-              <VStack key={field.label} gap={1}>
-                <P fontSize={"xs"} color={"fg.subtle"}>
-                  {field.label}
-                </P>
-
-                <P fontWeight={"medium"}>{field.value}</P>
-              </VStack>
-            ))}
-          </SimpleGrid>
-        </VStack>
-      </AppContentContainer>
-    </EssAppShell>
+          ))}
+        </SimpleGrid>
+      </VStack>
+    </AppContentContainer>
   );
 }

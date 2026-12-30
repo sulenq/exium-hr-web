@@ -11,7 +11,6 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
@@ -78,61 +77,54 @@ function RouteComponent() {
   const radii = useThemeRadii();
 
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Cuti & Izin"}
-          description={
-            "Ajukan cuti atau izin dan pantau status persetujuannya."
-          }
-          actions={
-            <Button primary={true}>
-              <AppIcon icon={PlusIcon} />
+    <AppContentContainer>
+      <PageTitle
+        title={"Cuti & Izin"}
+        description={"Ajukan cuti atau izin dan pantau status persetujuannya."}
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={PlusIcon} />
 
-              {"Ajukan Cuti"}
-            </Button>
-          }
-        />
+            {"Ajukan Cuti"}
+          </Button>
+        }
+      />
 
-        <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {DUMMY_LEAVE_QUOTAS.map((item) => (
-            <VStack
-              key={item.label}
-              gap={1}
-              p={5}
-              rounded={radii.container}
-              bg={"bg.body"}
-            >
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {item.label}
-              </P>
-
-              <Heading size={"lg"}>{item.value}</Heading>
-
-              <P fontSize={"xs"} color={"fg.subtle"}>
-                {item.helper}
-              </P>
-            </VStack>
-          ))}
-        </SimpleGrid>
-
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_LEAVE_REQUESTS}
-            columns={LEAVE_COLUMNS}
+      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
+        {DUMMY_LEAVE_QUOTAS.map((item) => (
+          <VStack
+            key={item.label}
+            gap={1}
+            p={5}
+            rounded={radii.container}
+            bg={"bg.body"}
           >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {item.label}
+            </P>
 
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_LEAVE_REQUESTS.length}
-            totalData={DUMMY_LEAVE_REQUESTS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </EssAppShell>
+            <Heading size={"lg"}>{item.value}</Heading>
+
+            <P fontSize={"xs"} color={"fg.subtle"}>
+              {item.helper}
+            </P>
+          </VStack>
+        ))}
+      </SimpleGrid>
+
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root data={DUMMY_LEAVE_REQUESTS} columns={LEAVE_COLUMNS}>
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_LEAVE_REQUESTS.length}
+          totalData={DUMMY_LEAVE_REQUESTS.length}
+        />
+      </VStack>
+    </AppContentContainer>
   );
 }

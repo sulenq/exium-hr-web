@@ -9,7 +9,6 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
@@ -59,44 +58,42 @@ export const Route = createFileRoute("/hr/leave/")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Cuti & Izin"}
-          description={"Ringkasan pengajuan cuti dan izin karyawan."}
+    <AppContentContainer>
+      <PageTitle
+        title={"Cuti & Izin"}
+        description={"Ringkasan pengajuan cuti dan izin karyawan."}
+      />
+      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
+        {DUMMY_HR_LEAVE_STATS.map((s) => (
+          <VStack
+            key={s.label}
+            gap={1}
+            p={5}
+            rounded={radii.container}
+            bg={"bg.body"}
+          >
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {s.label}
+            </P>
+            <Heading size={"lg"}>{s.value}</Heading>
+            <P fontSize={"xs"} color={"fg.subtle"}>
+              {s.helper}
+            </P>
+          </VStack>
+        ))}
+      </SimpleGrid>
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root data={DUMMY_HR_LEAVE_ITEMS} columns={COLUMNS}>
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_LEAVE_ITEMS.length}
+          totalData={DUMMY_HR_LEAVE_ITEMS.length}
         />
-        <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {DUMMY_HR_LEAVE_STATS.map((s) => (
-            <VStack
-              key={s.label}
-              gap={1}
-              p={5}
-              rounded={radii.container}
-              bg={"bg.body"}
-            >
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {s.label}
-              </P>
-              <Heading size={"lg"}>{s.value}</Heading>
-              <P fontSize={"xs"} color={"fg.subtle"}>
-                {s.helper}
-              </P>
-            </VStack>
-          ))}
-        </SimpleGrid>
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root data={DUMMY_HR_LEAVE_ITEMS} columns={COLUMNS}>
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_HR_LEAVE_ITEMS.length}
-            totalData={DUMMY_HR_LEAVE_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

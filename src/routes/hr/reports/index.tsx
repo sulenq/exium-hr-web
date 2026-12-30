@@ -5,7 +5,6 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import {
   CalendarCheckIcon,
   FileTextIcon,
@@ -40,32 +39,28 @@ export const Route = createFileRoute("/hr/reports/")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Laporan"}
-          description={
-            "Pusat laporan operasional HR, kehadiran, dan penggajian."
-          }
-        />
-        <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
-          {REPORTS.map((r) => (
-            <VStack
-              key={r.title}
-              gap={2}
-              p={5}
-              rounded={radii.container}
-              bg={"bg.body"}
-            >
-              <AppIcon icon={r.icon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{r.title}</P>
-              <P fontSize={"sm"} color={"fg.subtle"}>
-                {r.description}
-              </P>
-            </VStack>
-          ))}
-        </SimpleGrid>
-      </AppContentContainer>
-    </HrAppShell>
+    <AppContentContainer>
+      <PageTitle
+        title={"Laporan"}
+        description={"Pusat laporan operasional HR, kehadiran, dan penggajian."}
+      />
+      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} w={"full"}>
+        {REPORTS.map((r) => (
+          <VStack
+            key={r.title}
+            gap={2}
+            p={5}
+            rounded={radii.container}
+            bg={"bg.body"}
+          >
+            <AppIcon icon={r.icon} color={"fg.muted"} />
+            <P fontWeight={"semibold"}>{r.title}</P>
+            <P fontSize={"sm"} color={"fg.subtle"}>
+              {r.description}
+            </P>
+          </VStack>
+        ))}
+      </SimpleGrid>
+    </AppContentContainer>
   );
 }

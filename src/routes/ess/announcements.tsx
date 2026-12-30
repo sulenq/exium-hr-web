@@ -8,7 +8,6 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { createFileRoute } from "@tanstack/react-router";
 import { DUMMY_ESS_ANNOUNCEMENTS_ITEMS } from "@/shared/constants/dummy-data/ess/announcements.dummy";
@@ -55,28 +54,26 @@ export const Route = createFileRoute("/ess/announcements")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <EssAppShell canAccessHr={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Pengumuman"}
-          description={"Informasi dan broadcast resmi dari perusahaan."}
+    <AppContentContainer>
+      <PageTitle
+        title={"Pengumuman"}
+        description={"Informasi dan broadcast resmi dari perusahaan."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_ESS_ANNOUNCEMENTS_ITEMS}
+          columns={COLUMNS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_ESS_ANNOUNCEMENTS_ITEMS.length}
+          totalData={DUMMY_ESS_ANNOUNCEMENTS_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_ESS_ANNOUNCEMENTS_ITEMS}
-            columns={COLUMNS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_ESS_ANNOUNCEMENTS_ITEMS.length}
-            totalData={DUMMY_ESS_ANNOUNCEMENTS_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </EssAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

@@ -11,7 +11,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { DownloadSimpleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
@@ -78,40 +77,36 @@ function RouteComponent() {
   const radii = useThemeRadii();
 
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Dokumen & Kontrak"}
-          description={
-            "Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."
-          }
-          actions={
-            <Button primary={true}>
-              <AppIcon icon={UploadSimpleIcon} />
+    <AppContentContainer>
+      <PageTitle
+        title={"Dokumen & Kontrak"}
+        description={"Arsip kontrak kerja, SK, dan dokumen kepatuhan karyawan."}
+        actions={
+          <Button primary={true}>
+            <AppIcon icon={UploadSimpleIcon} />
 
-              {"Unggah Dokumen"}
-            </Button>
-          }
+            {"Unggah Dokumen"}
+          </Button>
+        }
+      />
+
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root
+          data={DUMMY_DOCUMENT_RECORDS}
+          columns={DOCUMENT_COLUMNS}
+          itemActions={DOCUMENT_ACTIONS}
+        >
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_DOCUMENT_RECORDS.length}
+          totalData={DUMMY_DOCUMENT_RECORDS.length}
         />
-
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_DOCUMENT_RECORDS}
-            columns={DOCUMENT_COLUMNS}
-            itemActions={DOCUMENT_ACTIONS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_DOCUMENT_RECORDS.length}
-            totalData={DUMMY_DOCUMENT_RECORDS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }

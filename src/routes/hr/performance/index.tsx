@@ -7,7 +7,6 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
@@ -53,30 +52,23 @@ export const Route = createFileRoute("/hr/performance/")({
 function RouteComponent() {
   const radii = useThemeRadii();
   return (
-    <HrAppShell showSwitchToEss={true}>
-      <AppContentContainer>
-        <PageTitle
-          title={"Kinerja / KPI"}
-          description={
-            "Siklus penilaian kinerja dan pencapaian target karyawan."
-          }
+    <AppContentContainer>
+      <PageTitle
+        title={"Kinerja / KPI"}
+        description={"Siklus penilaian kinerja dan pencapaian target karyawan."}
+      />
+      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <DataViewTable.Root data={DUMMY_HR_PERFORMANCE_ITEMS} columns={COLUMNS}>
+          <DataViewTable.Header />
+          <DataViewTable.Body />
+        </DataViewTable.Root>
+        <DataViewFooter
+          page={1}
+          pageSize={20}
+          currentDataLength={DUMMY_HR_PERFORMANCE_ITEMS.length}
+          totalData={DUMMY_HR_PERFORMANCE_ITEMS.length}
         />
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-          <DataViewTable.Root
-            data={DUMMY_HR_PERFORMANCE_ITEMS}
-            columns={COLUMNS}
-          >
-            <DataViewTable.Header />
-            <DataViewTable.Body />
-          </DataViewTable.Root>
-          <DataViewFooter
-            page={1}
-            pageSize={20}
-            currentDataLength={DUMMY_HR_PERFORMANCE_ITEMS.length}
-            totalData={DUMMY_HR_PERFORMANCE_ITEMS.length}
-          />
-        </VStack>
-      </AppContentContainer>
-    </HrAppShell>
+      </VStack>
+    </AppContentContainer>
   );
 }
