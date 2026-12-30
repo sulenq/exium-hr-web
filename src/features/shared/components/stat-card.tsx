@@ -42,12 +42,7 @@ export const StatCard = (props: StatCardProps) => {
       {...restProps}
     >
       <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
-        <P
-          fontSize={"sm"}
-          fontWeight={"medium"}
-          color={"fg.muted"}
-          lineClamp={1}
-        >
+        <P fontWeight={"medium"} color={"fg.muted"} lineClamp={1}>
           {label}
         </P>
 
@@ -77,7 +72,7 @@ export const StatCard = (props: StatCardProps) => {
         </Heading>
 
         {helper && (
-          <P fontSize={"xs"} color={"fg.subtle"} lineClamp={1}>
+          <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
             {helper}
           </P>
         )}

@@ -135,6 +135,8 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
 
         <Box
           as={"main"}
+          pos={"relative"}
+          zIndex={1}
           flex={1}
           minW={0}
           overflowY={"auto"}

@@ -82,7 +82,14 @@ export const CommonAppShell = (props: CommonAppShellProps) => {
     >
       {!isSmallViewport && <CommonAppSidebar />}
 
-      <Box as={"main"} flex={1} minW={0} overflowY={"auto"}>
+      <Box
+        as={"main"}
+        pos={"relative"}
+        zIndex={1}
+        flex={1}
+        minW={0}
+        overflowY={"auto"}
+      >
         {content}
       </Box>
 

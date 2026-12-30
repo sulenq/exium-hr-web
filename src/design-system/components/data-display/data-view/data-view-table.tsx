@@ -402,6 +402,8 @@ const DataViewTableRootInternal = <T,>(
         <VStack
           className={"table-container"}
           ref={setTableContainerRef}
+          pos={"relative"}
+          zIndex={1}
           overflowX={"auto"}
           overflowY={"auto"}
           flex={1}
@@ -863,24 +865,30 @@ const DataViewTableRow = memo(
                 h={"full"}
                 px={4}
                 py={2}
-                opacity={isColDim ? 0.5 : 1}
                 whiteSpace={"nowrap"}
                 bg={cellBg}
                 _groupHover={cellHoverBg ? { bg: cellHoverBg } : undefined}
                 transition={"background-color 0.1s ease"}
                 {...col.cellProps}
               >
-                {col.cell && col.cell(item, index)}
+                <HStack
+                  align={"center"}
+                  justify={col.align ?? "start"}
+                  opacity={isColDim ? 0.5 : 1}
+                  w={"full"}
+                >
+                  {col.cell && col.cell(item, index)}
 
-                {!col.cell && (
-                  <P>
-                    {typeof rawVal === "string" || typeof rawVal === "number"
-                      ? rawVal
-                      : rawVal === undefined || rawVal === null
-                        ? "-"
-                        : String(rawVal)}
-                  </P>
-                )}
+                  {!col.cell && (
+                    <P>
+                      {typeof rawVal === "string" || typeof rawVal === "number"
+                        ? rawVal
+                        : rawVal === undefined || rawVal === null
+                          ? "-"
+                          : String(rawVal)}
+                    </P>
+                  )}
+                </HStack>
               </HStack>
             );
           })}
