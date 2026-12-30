@@ -14,6 +14,7 @@ import {
   ReceiptIcon,
 } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ESS_QUICK_ITEMS = [
@@ -52,7 +53,7 @@ function RouteComponent() {
 
   return (
     <EssAppShell canAccessHr={true}>
-      <VStack gap={4} px={{ base: 4, md: 6 }} py={4} w={"full"} minH={"full"}>
+      <AppContentContainer>
         <PageTitle
           title={user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
           description={
@@ -81,7 +82,7 @@ function RouteComponent() {
             </VStack>
           ))}
         </SimpleGrid>
-      </VStack>
+      </AppContentContainer>
     </EssAppShell>
   );
 }

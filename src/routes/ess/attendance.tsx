@@ -24,6 +24,7 @@ import {
   SignOutIcon,
 } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -177,7 +178,7 @@ function RouteComponent() {
 
   return (
     <EssAppShell canAccessHr={true}>
-      <VStack gap={4} px={{ base: 4, md: 6 }} py={4} w={"full"} minH={"full"}>
+      <AppContentContainer>
         <PageTitle
           title={"Presensi"}
           description={
@@ -304,7 +305,7 @@ function RouteComponent() {
             totalData={ATTENDANCE_LOGS.length}
           />
         </VStack>
-      </VStack>
+      </AppContentContainer>
     </EssAppShell>
   );
 }

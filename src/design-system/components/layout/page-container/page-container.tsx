@@ -19,9 +19,11 @@ export const AppContentContainer = (props: StackProps) => {
     <VStack
       flex={1}
       pos={"relative"}
-      h={`calc(100% - ${"headerH"})`}
-      p={3}
-      gap={3}
+      w={"full"}
+      minH={"full"}
+      px={{ base: 4, md: 6 }}
+      py={4}
+      gap={2}
       {...props}
     />
   );

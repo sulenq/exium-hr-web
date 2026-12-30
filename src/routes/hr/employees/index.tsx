@@ -23,6 +23,7 @@ import {
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 
@@ -176,7 +177,7 @@ function RouteComponent() {
 
   return (
     <HrAppShell showSwitchToEss={true}>
-      <VStack gap={4} px={{ base: 4, md: 6 }} py={4} w={"full"} minH={"full"}>
+      <AppContentContainer>
         <PageTitle
           title={"Direktori Karyawan"}
           description={
@@ -239,7 +240,7 @@ function RouteComponent() {
             totalData={EMPLOYEE_ITEMS.length}
           />
         </VStack>
-      </VStack>
+      </AppContentContainer>
     </HrAppShell>
   );
 }

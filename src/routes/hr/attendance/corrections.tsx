@@ -12,6 +12,7 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
@@ -107,7 +108,7 @@ function RouteComponent() {
   const radii = useThemeRadii();
   return (
     <HrAppShell showSwitchToEss={true}>
-      <VStack gap={4} px={{ base: 4, md: 6 }} py={4} w={"full"} minH={"full"}>
+      <AppContentContainer>
         <PageTitle
           title={"Koreksi / Anulir"}
           description={
@@ -136,7 +137,7 @@ function RouteComponent() {
             totalData={ITEMS.length}
           />
         </VStack>
-      </VStack>
+      </AppContentContainer>
     </HrAppShell>
   );
 }
