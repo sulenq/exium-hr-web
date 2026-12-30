@@ -10,7 +10,7 @@ import { persist } from "zustand/middleware";
 const STORAGE_KEY = "layout-config";
 
 export const DEFAULT_LAYOUT_CONFIG: LayoutConfig = {
-  maxW: "720px",
+  maxW: "1280px",
   showSnackbarLabels: true,
 };
 

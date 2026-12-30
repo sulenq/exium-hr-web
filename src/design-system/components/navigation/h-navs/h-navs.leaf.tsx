@@ -3,6 +3,7 @@
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import {
   ACTIVE_ICON_WEIGHT,
+  ACTIVE_NAV_VARIANT,
   ICON_WEIGHT,
 } from "@/design-system/components/navigation/h-navs/h-navs.constants";
 import { useHNavsContext } from "@/design-system/components/navigation/h-navs/h-navs.context";
@@ -27,8 +28,8 @@ export const HNavLeaf = (props: HNavModeProps) => {
   return (
     <NavButton
       aria-label={label}
+      variant={isActive ? ACTIVE_NAV_VARIANT : "ghost"}
       colorPalette={isActive ? colorPalette : undefined}
-      bg={isActive ? "bg.subtle" : undefined}
       size={"sm"}
       h={showLabels ? "auto" : "44px"}
       p={2}

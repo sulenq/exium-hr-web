@@ -4,6 +4,7 @@ import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import {
   ACTIVE_ICON_WEIGHT,
+  ACTIVE_NAV_VARIANT,
   ICON_WEIGHT,
 } from "@/design-system/components/navigation/h-navs/h-navs.constants";
 import { useHNavsContext } from "@/design-system/components/navigation/h-navs/h-navs.context";
@@ -44,6 +45,7 @@ export const HNavGroup = (props: HNavModeProps) => {
       <Modal.Trigger>
         <NavButton
           aria-label={label}
+          variant={isHighlighted ? ACTIVE_NAV_VARIANT : "ghost"}
           colorPalette={isHighlighted ? colorPalette : undefined}
           size={"sm"}
           h={showLabels ? "auto" : "44px"}
