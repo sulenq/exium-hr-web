@@ -143,7 +143,7 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
           overflowY={"auto"}
           pb={
             isSmallViewport
-              ? "calc(env(safe-area-inset-bottom) + 84px)"
+              ? "calc(env(safe-area-inset-bottom) + 62px)"
               : undefined
           }
         >
