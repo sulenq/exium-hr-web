@@ -61,8 +61,9 @@ import { tintLight } from "@/shared/utils/style/color";
 
 const SIDEBAR_KEY = "common-app2";
 const DEFAULT_SIDEBAR_EXPANDED = false;
-const CONTAINER_BG = "bg.bodyAlpha";
-const CONTAINER_LAYER_STYLE = "glass";
+const USE_GLASS = true;
+const CONTAINER_BG = USE_GLASS ? "bg.bodyAlpha" : "bg.body";
+const CONTAINER_LAYER_STYLE = USE_GLASS ? "glass" : "";
 
 export const CommonAppShell2 = (props: CommonAppShellProps) => {
   // Props
@@ -508,89 +509,93 @@ const MobileBottomNav = (props: {
   const activeKey = getActiveNavKeyFromGroups(navs, navGroups, pathname);
 
   return (
-    <SnackbarContainer
-      pointerEvents={"auto"}
+    <Box
       pos={"absolute"}
       bottom={0}
       left={0}
       right={0}
       zIndex={10}
-      overflow={"hidden"}
-      layerStyle={CONTAINER_LAYER_STYLE}
-      bg={CONTAINER_BG}
-      css={{ justifyContent: "safe center" }}
-      gap={2}
-      px={2}
+      pointerEvents={"none"}
     >
-      <Box pos={"relative"} zIndex={1} minW={0} overflow={"hidden"}>
-        <HNavs<string>
-          navs={navs}
-          items={allNavNodes}
-          activeKey={activeKey}
-          onNavClick={(key) => {
-            const target = navs[key];
-            if (target?.pathname) {
-              navigate({
-                to: target.pathname,
-                resetScroll: false,
-              });
-            }
-          }}
-          w={"auto"}
-          maxW={"full"}
-        />
-      </Box>
+      <SnackbarContainer
+        pointerEvents={"auto"}
+        overflow={"hidden"}
+        layerStyle={CONTAINER_LAYER_STYLE}
+        bg={CONTAINER_BG}
+        css={{ justifyContent: "safe center" }}
+        gap={2}
+        px={2}
+      >
+        <Box pos={"relative"} zIndex={1} minW={0} overflow={"hidden"}>
+          <HNavs<string>
+            navs={navs}
+            items={allNavNodes}
+            activeKey={activeKey}
+            onNavClick={(key) => {
+              const target = navs[key];
+              if (target?.pathname) {
+                navigate({
+                  to: target.pathname,
+                  resetScroll: false,
+                });
+              }
+            }}
+            w={"auto"}
+            maxW={"full"}
+          />
+        </Box>
 
-      <UserProfileMenuTrigger switchApp={switchApp}>
-        <NavButton
-          aria-label={displayName || t["app.navs.profile"]()}
-          pos={"relative"}
-          zIndex={1}
-          variant={"ghost"}
-          size={"sm"}
-          display={"inline-flex"}
-          alignItems={"center"}
-          justifyContent={"center"}
-          h={showSnackbarLabels ? "auto" : "44px"}
-          p={2}
-          minW={showSnackbarLabels ? "68px" : "48px"}
-          maxW={"110px"}
-          flexShrink={0}
-        >
-          <VStack
-            gap={1}
-            align={"center"}
-            justify={"center"}
-            w={"full"}
-            minW={0}
+        <UserProfileMenuTrigger switchApp={switchApp}>
+          <NavButton
+            aria-label={displayName || t["app.navs.profile"]()}
+            pos={"relative"}
+            zIndex={1}
+            variant={"ghost"}
+            size={"sm"}
+            display={"inline-flex"}
+            alignItems={"center"}
+            justifyContent={"center"}
+            h={showSnackbarLabels ? "auto" : "44px"}
+            p={2}
+            minW={showSnackbarLabels ? "68px" : "48px"}
+            maxW={"110px"}
+            flexShrink={0}
           >
-            <Avatar
-              name={displayName || "User"}
-              size={"2xs"}
-              boxSize={5}
-              css={{ "--avatar-size": "20px", "--avatar-font-size": "9px" }}
-              colorPalette={colorPalette}
-              flexShrink={0}
-            />
+            <VStack
+              gap={1}
+              align={"center"}
+              justify={"center"}
+              w={"full"}
+              minW={0}
+            >
+              <Avatar
+                name={displayName || "User"}
+                size={"2xs"}
+                boxSize={5}
+                css={{ "--avatar-size": "20px", "--avatar-font-size": "9px" }}
+                colorPalette={colorPalette}
+                flexShrink={0}
+              />
 
-            {showSnackbarLabels && (
-              <P
-                lineClamp={1}
-                fontSize={"2xs"}
-                fontWeight={"medium"}
-                color={"fg.muted"}
-                textAlign={"center"}
-                lineHeight={"normal"}
-                pb={"1px"}
-                w={"full"}
-                maxW={"full"}
-              >
-                {t["app.navs.profile"]()}
-              </P>
-            )}
-          </VStack>
-        </NavButton>
-      </UserProfileMenuTrigger>
-    </SnackbarContainer>
+              {showSnackbarLabels && (
+                <P
+                  lineClamp={1}
+                  fontSize={"2xs"}
+                  fontWeight={"medium"}
+                  color={"fg.muted"}
+                  textAlign={"center"}
+                  lineHeight={"normal"}
+                  pb={"1px"}
+                  w={"full"}
+                  maxW={"full"}
+                >
+                  {t["app.navs.profile"]()}
+                </P>
+              )}
+            </VStack>
+          </NavButton>
+        </UserProfileMenuTrigger>
+      </SnackbarContainer>
+    </Box>
   );
 };
