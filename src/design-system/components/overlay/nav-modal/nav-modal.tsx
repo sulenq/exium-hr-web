@@ -176,6 +176,9 @@ const NavModalContent = (props: NavModalContentProps) => {
       flexDir={"column"}
       overflow={"clip"}
       h={!isSmallViewport ? "600px" : "full"}
+      bg={isSmallViewport ? "bg.canvas" : undefined}
+      border={isSmallViewport ? "none" : undefined}
+      pb={isSmallViewport ? 0 : undefined}
       {...restProps}
     >
       <Modal.Body display={"flex"} flexDir={"column"} overflow={"hidden"} p={0}>

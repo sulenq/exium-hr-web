@@ -79,7 +79,7 @@ export const SettingsSidebarBody = () => {
   const { activeKey, setActiveKey, isSmallViewport } = useNavModalContext();
 
   return (
-    <VScrollContainer>
+    <VScrollContainer overflowX={"hidden"}>
       <VNavs<SettingNavKey>
         groups={SETTINGS_NAV_GROUPS_LIST}
         navs={SETTINGS_NAVS_SSOT}
