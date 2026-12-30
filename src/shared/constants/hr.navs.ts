@@ -30,7 +30,6 @@ import {
   DatabaseIcon,
   FileTextIcon,
   FilesIcon,
-  FingerprintIcon,
   FolderSimpleUserIcon,
   GiftIcon,
   GitBranchIcon,
@@ -38,6 +37,7 @@ import {
   GraduationCapIcon,
   HourglassIcon,
   IdentificationBadgeIcon,
+  IdentificationCardIcon,
   LaptopIcon,
   ListChecksIcon,
   LockKeyIcon,
@@ -116,7 +116,7 @@ export const HR_NAVS = {
 
   // Waktu & Kehadiran
   hr_attendance: {
-    icon: FingerprintIcon,
+    icon: IdentificationBadgeIcon,
     title: "Presensi",
     pathname: "/hr/attendance",
     permission: "hr.attendance.view",
@@ -346,7 +346,7 @@ export const HR_NAVS = {
     permission: "hr.master.org.view",
   },
   hr_master_positions: {
-    icon: IdentificationBadgeIcon,
+    icon: IdentificationCardIcon,
     title: "Jabatan & Grade",
     pathname: "/hr/master/positions",
     permission: "hr.master.org.view",

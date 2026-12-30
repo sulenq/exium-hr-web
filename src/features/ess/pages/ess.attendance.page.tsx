@@ -16,7 +16,7 @@ import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import {
   ClockIcon,
-  FingerprintIcon,
+  IdentificationBadgeIcon,
   MapPinIcon,
   SignInIcon,
   SignOutIcon,
@@ -112,7 +112,7 @@ export function EssAttendancePage() {
 
       <VStack gap={4} p={5} rounded={radii.container} bg={"bg.body"}>
         <HStack align={"start"} gap={3}>
-          <AppIcon icon={FingerprintIcon} color={"fg.muted"} mt={2} />
+          <AppIcon icon={IdentificationBadgeIcon} color={"fg.muted"} mt={2} />
 
           <HStack
             flex={1}
