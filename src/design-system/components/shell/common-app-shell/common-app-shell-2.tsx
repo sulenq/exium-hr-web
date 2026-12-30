@@ -299,7 +299,9 @@ const AppSidebarBody = (props: {
 
   // Stores
   const radii = useThemeRadii();
-  const isExpanded = useSidebarStore((s) => s.expandedByKey[sidebarKey]);
+  const isExpanded = useSidebarStore(
+    (s) => s.expandedByKey[sidebarKey] ?? DEFAULT_SIDEBAR_EXPANDED,
+  );
 
   // Hooks
   const currentPathname = useLocation().pathname;
