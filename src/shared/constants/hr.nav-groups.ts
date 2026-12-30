@@ -150,6 +150,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
           { key: "hr_master_ptkp" },
           { key: "hr_master_payroll_schedules" },
           { key: "hr_master_lookup_tables" },
+          { key: "hr_master_bonus_rules" },
         ],
       },
     ],

@@ -1,0 +1,53 @@
+// src/shared/constants/dummy-data/hr/master/bonus-rules.dummy.ts
+
+export const DUMMY_HR_MASTER_BONUS_RULES_ITEMS = [
+  {
+    id: "br-1",
+    name: "Bonus Presensi On-Time Bulanan",
+    trigger: "Presensi",
+    condition: "late_count == 0 && absent_count == 0",
+    rewardLabel: "Rp 200.000",
+    rewardValue: 200000,
+    scope: "Semua Karyawan",
+    period: "Bulanan",
+    status: "Aktif",
+    colorPalette: "green",
+  },
+  {
+    id: "br-2",
+    name: "Insentif Shift Malam Penuh",
+    trigger: "Jadwal & Shift",
+    condition: "night_shift_days >= 12",
+    rewardLabel: "Rp 350.000",
+    rewardValue: 350000,
+    scope: "Client Site A & B",
+    period: "Bulanan",
+    status: "Aktif",
+    colorPalette: "green",
+  },
+  {
+    id: "br-3",
+    name: "Bonus Kinerja KPI Kuartal",
+    trigger: "KPI",
+    condition: "kpi_score >= 90",
+    rewardLabel: "10% Gaji Pokok",
+    rewardValue: 0,
+    scope: "Kantor Pusat",
+    period: "Kuartalan",
+    status: "Aktif",
+    colorPalette: "blue",
+  },
+  {
+    id: "br-4",
+    name: "Insentif Tanpa Izin Kuartal",
+    trigger: "Presensi",
+    condition: "unpaid_leave_days == 0 && sick_days == 0",
+    rewardLabel: "Rp 500.000",
+    rewardValue: 500000,
+    scope: "Divisi Operasional",
+    period: "Kuartalan",
+    status: "Nonaktif",
+    colorPalette: "neutral",
+  },
+];
+

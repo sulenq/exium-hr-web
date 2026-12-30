@@ -56,6 +56,7 @@ import { Route as HrLeaveIndexRouteImport } from './routes/hr/leave/index'
 import { Route as HrLeaveQuotasRouteImport } from './routes/hr/leave/quotas'
 import { Route as HrLeaveRequestsRouteImport } from './routes/hr/leave/requests'
 import { Route as HrMasterApprovalsRouteImport } from './routes/hr/master/approvals'
+import { Route as HrMasterBonusRulesRouteImport } from './routes/hr/master/bonus-rules'
 import { Route as HrMasterBranchesRouteImport } from './routes/hr/master/branches'
 import { Route as HrMasterDepartmentsRouteImport } from './routes/hr/master/departments'
 import { Route as HrMasterEducationsRouteImport } from './routes/hr/master/educations'
@@ -331,6 +332,11 @@ const HrMasterApprovalsRoute = HrMasterApprovalsRouteImport.update({
   path: '/master/approvals',
   getParentRoute: () => HrRouteRoute,
 } as any)
+const HrMasterBonusRulesRoute = HrMasterBonusRulesRouteImport.update({
+  id: '/master/bonus-rules',
+  path: '/master/bonus-rules',
+  getParentRoute: () => HrRouteRoute,
+} as any)
 const HrMasterBranchesRoute = HrMasterBranchesRouteImport.update({
   id: '/master/branches',
   path: '/master/branches',
@@ -569,6 +575,7 @@ export interface FileRoutesByFullPath {
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
   '/hr/master/approvals': typeof HrMasterApprovalsRoute
+  '/hr/master/bonus-rules': typeof HrMasterBonusRulesRoute
   '/hr/master/branches': typeof HrMasterBranchesRoute
   '/hr/master/departments': typeof HrMasterDepartmentsRoute
   '/hr/master/educations': typeof HrMasterEducationsRoute
@@ -654,6 +661,7 @@ export interface FileRoutesByTo {
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
   '/hr/master/approvals': typeof HrMasterApprovalsRoute
+  '/hr/master/bonus-rules': typeof HrMasterBonusRulesRoute
   '/hr/master/branches': typeof HrMasterBranchesRoute
   '/hr/master/departments': typeof HrMasterDepartmentsRoute
   '/hr/master/educations': typeof HrMasterEducationsRoute
@@ -742,6 +750,7 @@ export interface FileRoutesById {
   '/hr/leave/quotas': typeof HrLeaveQuotasRoute
   '/hr/leave/requests': typeof HrLeaveRequestsRoute
   '/hr/master/approvals': typeof HrMasterApprovalsRoute
+  '/hr/master/bonus-rules': typeof HrMasterBonusRulesRoute
   '/hr/master/branches': typeof HrMasterBranchesRoute
   '/hr/master/departments': typeof HrMasterDepartmentsRoute
   '/hr/master/educations': typeof HrMasterEducationsRoute
@@ -831,6 +840,7 @@ export interface FileRouteTypes {
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
     | '/hr/master/approvals'
+    | '/hr/master/bonus-rules'
     | '/hr/master/branches'
     | '/hr/master/departments'
     | '/hr/master/educations'
@@ -916,6 +926,7 @@ export interface FileRouteTypes {
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
     | '/hr/master/approvals'
+    | '/hr/master/bonus-rules'
     | '/hr/master/branches'
     | '/hr/master/departments'
     | '/hr/master/educations'
@@ -1003,6 +1014,7 @@ export interface FileRouteTypes {
     | '/hr/leave/quotas'
     | '/hr/leave/requests'
     | '/hr/master/approvals'
+    | '/hr/master/bonus-rules'
     | '/hr/master/branches'
     | '/hr/master/departments'
     | '/hr/master/educations'
@@ -1389,6 +1401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrMasterApprovalsRouteImport
       parentRoute: typeof HrRouteRoute
     }
+    '/hr/master/bonus-rules': {
+      id: '/hr/master/bonus-rules'
+      path: '/master/bonus-rules'
+      fullPath: '/hr/master/bonus-rules'
+      preLoaderRoute: typeof HrMasterBonusRulesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
     '/hr/master/branches': {
       id: '/hr/master/branches'
       path: '/master/branches'
@@ -1722,6 +1741,7 @@ interface HrRouteRouteChildren {
   HrLeaveQuotasRoute: typeof HrLeaveQuotasRoute
   HrLeaveRequestsRoute: typeof HrLeaveRequestsRoute
   HrMasterApprovalsRoute: typeof HrMasterApprovalsRoute
+  HrMasterBonusRulesRoute: typeof HrMasterBonusRulesRoute
   HrMasterBranchesRoute: typeof HrMasterBranchesRoute
   HrMasterDepartmentsRoute: typeof HrMasterDepartmentsRoute
   HrMasterEducationsRoute: typeof HrMasterEducationsRoute
@@ -1785,6 +1805,7 @@ const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrLeaveQuotasRoute: HrLeaveQuotasRoute,
   HrLeaveRequestsRoute: HrLeaveRequestsRoute,
   HrMasterApprovalsRoute: HrMasterApprovalsRoute,
+  HrMasterBonusRulesRoute: HrMasterBonusRulesRoute,
   HrMasterBranchesRoute: HrMasterBranchesRoute,
   HrMasterDepartmentsRoute: HrMasterDepartmentsRoute,
   HrMasterEducationsRoute: HrMasterEducationsRoute,

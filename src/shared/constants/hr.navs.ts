@@ -51,6 +51,7 @@ import {
   ScalesIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
+  SparkleIcon,
   SquaresFourIcon,
   StackIcon,
   SunHorizonIcon,
@@ -440,6 +441,12 @@ export const HR_NAVS = {
     title: "Tabel Referensi",
     pathname: "/hr/master/lookup-tables",
     permission: "hr.master.lookup.view",
+  },
+  hr_master_bonus_rules: {
+    icon: SparkleIcon,
+    title: "Aturan Bonus & Insentif",
+    pathname: "/hr/master/bonus-rules",
+    permission: "hr.master.payroll.view",
   },
 
   // Operasional & Sistem
