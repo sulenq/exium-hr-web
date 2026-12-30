@@ -23,7 +23,7 @@ export const UserSessionActions = (props: UserSessionActionsProps) => {
       onEnterDashboard();
       return;
     }
-    void navigate({ to: "/design-system/ui" });
+    void navigate({ to: "/welcome" });
   };
 
   return (

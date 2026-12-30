@@ -34,7 +34,7 @@ export const useSsoCallbackMutation = () => {
       queryClient.removeQueries({
         predicate: (query) => query.queryKey[0] !== "auth",
       });
-      void navigate({ to: "/design-system/ui" });
+      void navigate({ to: "/welcome" });
     },
     onError: (error) => {
       toastHandlers.onError(error);
