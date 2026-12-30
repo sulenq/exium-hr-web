@@ -91,6 +91,7 @@ function RouteComponent() {
           <NavLink to={"/ess/home"} asChild={true}>
             <Button
               variant={"outline"}
+              borderColor={"an0"}
               _hover={{
                 bg: "bg.subtle",
               }}
@@ -104,6 +105,7 @@ function RouteComponent() {
           <NavLink to={"/hr/dashboard"} asChild={true}>
             <Button
               variant={"outline"}
+              borderColor={"an0"}
               _hover={{
                 bg: "bg.subtle",
               }}
@@ -128,6 +130,7 @@ function RouteComponent() {
                 <Button
                   key={nav.pathname}
                   variant={"outline"}
+                  borderColor={"an0"}
                   w={"full"}
                   h={"auto"}
                   py={2}

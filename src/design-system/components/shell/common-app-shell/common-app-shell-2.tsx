@@ -263,11 +263,7 @@ const AppSidebarHeader = (props: { sidebarKey: string; homePath: string }) => {
             bg={`radial-gradient(ellipse at 50% 100%, ${tintLight(`var(--chakra-colors-${themeColorPalette}-solid)`, 15)}, var(--chakra-colors-${themeColorPalette}-solid) 75%)`}
             rounded={radii.container}
           >
-            <Logo
-              flexShrink={0}
-              boxSize={20}
-              color={`${themeColorPalette}.contrast`}
-            />
+            <Logo flexShrink={0} boxSize={20} color={"white"} />
 
             {/* {isExpanded && (
               <P
