@@ -1,5 +1,7 @@
 /* src/app.css */
 
+
+
 .debug {
   outline: 2px solid red !important;
 }
@@ -73,7 +75,7 @@ html[data-blur-effects="off"] *::after {
 .scrollX::-webkit-scrollbar-thumb,
 .scrollY::-webkit-scrollbar-thumb,
 .scrollYAlt::-webkit-scrollbar-thumb {
-  background-color: var(--d3);
+  background-color: var(--an3);
   /* background-color: transparent; */
   transition: background-color 0.3s;
   border-radius: 3px;
@@ -81,12 +83,12 @@ html[data-blur-effects="off"] *::after {
 .scrollX.scrolling::-webkit-scrollbar-thumb,
 .scrollY.scrolling::-webkit-scrollbar-thumb,
 .scrollYAlt.scrolling::-webkit-scrollbar-thumb {
-  background-color: var(--d2);
+  background-color: var(--an2);
 }
 .scrollX::-webkit-scrollbar-thumb:hover,
 .scrollY::-webkit-scrollbar-thumb:hover,
 .scrollYAlt::-webkit-scrollbar-thumb:hover {
-  background-color: var(--d3);
+  background-color: var(--an3);
 }
 .scrollX::-webkit-scrollbar-track,
 .scrollY::-webkit-scrollbar-track,
