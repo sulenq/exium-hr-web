@@ -1,7 +1,4 @@
-import type {
-  FormattedListItem,
-  FormattedTableHeader,
-} from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type {
   DataViewBatchActionsGenerator,
   DataViewItemActionsGenerator,
@@ -50,16 +47,16 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
     },
     propsSpec: [
       {
-        name: "headers",
-        type: "FormattedTableHeader[]",
+        name: "columns",
+        type: "DataViewTableColumn<T>[]",
         defaultValue: "[]",
-        description: "Daftar definisi kolom header tabel (wajib).",
+        description: "Definisi kolom & renderer cell lazy (wajib).",
       },
       {
-        name: "items",
-        type: "FormattedListItem[]",
+        name: "data",
+        type: "T[]",
         defaultValue: "[]",
-        description: "Daftar data baris tabel (wajib).",
+        description: "Array data mentah baris tabel (wajib).",
       },
       {
         name: "itemActions",
@@ -134,8 +131,8 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
       },
     ],
     generateCode: () => `<DataViewTable.Root
-  headers={dataList.headers}
-  items={dataList.items}
+  data={rows}
+  columns={columns}
   batchActions={dataList.batchActions}
   itemActions={dataList.itemActions}
 >
@@ -144,770 +141,301 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
 </DataViewTable.Root>`,
     renderPlayground: (props, onPropChange) =>
       (() => {
-        const ALL_DEMO_ITEMS: FormattedListItem<TableDemoItem>[] = [
-          {
-            id: "1",
-            data: { name: "Ahmad Dahlan", role: "Surveyor", status: "Aktif" },
-            columns: [
-              { value: "Ahmad Dahlan", td: "Ahmad Dahlan" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
-          },
+        const ALL_DEMO_ITEMS: (TableDemoItem & { id: string })[] = [
+          { id: "1", name: "Ahmad Dahlan", role: "Surveyor", status: "Aktif" },
           {
             id: "2",
-            data: {
-              name: "Budi Santoso",
-              role: "Verifikator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Budi Santoso", td: "Budi Santoso" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Budi Santoso",
+            role: "Verifikator",
+            status: "Pending",
           },
           {
             id: "3",
-            data: {
-              name: "Citra Lestari",
-              role: "Administrator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Citra Lestari", td: "Citra Lestari" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Citra Lestari",
+            role: "Administrator",
+            status: "Nonaktif",
           },
           {
             id: "4",
-            data: {
-              name: "Dedi Supriadi",
-              role: "Petugas Ukur",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Dedi Supriadi", td: "Dedi Supriadi" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Dedi Supriadi",
+            role: "Petugas Ukur",
+            status: "Aktif",
           },
           {
             id: "5",
-            data: {
-              name: "Eka Wulandari",
-              role: "Validator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Eka Wulandari", td: "Eka Wulandari" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Eka Wulandari",
+            role: "Validator",
+            status: "Pending",
           },
           {
             id: "6",
-            data: {
-              name: "Fajar Pratama",
-              role: "Surveyor",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Fajar Pratama", td: "Fajar Pratama" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Fajar Pratama",
+            role: "Surveyor",
+            status: "Nonaktif",
           },
           {
             id: "7",
-            data: {
-              name: "Gita Permata",
-              role: "Verifikator",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Gita Permata", td: "Gita Permata" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Gita Permata",
+            role: "Verifikator",
+            status: "Aktif",
           },
           {
             id: "8",
-            data: {
-              name: "Hadi Kusuma",
-              role: "Administrator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Hadi Kusuma", td: "Hadi Kusuma" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Hadi Kusuma",
+            role: "Administrator",
+            status: "Pending",
           },
           {
             id: "9",
-            data: {
-              name: "Indra Wijaya",
-              role: "Petugas Ukur",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Indra Wijaya", td: "Indra Wijaya" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Indra Wijaya",
+            role: "Petugas Ukur",
+            status: "Nonaktif",
           },
-          {
-            id: "10",
-            data: { name: "Joko Susilo", role: "Validator", status: "Aktif" },
-            columns: [
-              { value: "Joko Susilo", td: "Joko Susilo" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
-          },
+          { id: "10", name: "Joko Susilo", role: "Validator", status: "Aktif" },
           {
             id: "11",
-            data: { name: "Kartika Sari", role: "Surveyor", status: "Pending" },
-            columns: [
-              { value: "Kartika Sari", td: "Kartika Sari" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Kartika Sari",
+            role: "Surveyor",
+            status: "Pending",
           },
           {
             id: "12",
-            data: {
-              name: "Lukman Hakim",
-              role: "Verifikator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Lukman Hakim", td: "Lukman Hakim" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Lukman Hakim",
+            role: "Verifikator",
+            status: "Nonaktif",
           },
           {
             id: "13",
-            data: {
-              name: "Maya Anggraini",
-              role: "Administrator",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Maya Anggraini", td: "Maya Anggraini" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Maya Anggraini",
+            role: "Administrator",
+            status: "Aktif",
           },
           {
             id: "14",
-            data: {
-              name: "Nanda Pratama",
-              role: "Petugas Ukur",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Nanda Pratama", td: "Nanda Pratama" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Nanda Pratama",
+            role: "Petugas Ukur",
+            status: "Pending",
           },
           {
             id: "15",
-            data: {
-              name: "Oki Setiawan",
-              role: "Validator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Oki Setiawan", td: "Oki Setiawan" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Oki Setiawan",
+            role: "Validator",
+            status: "Nonaktif",
           },
-          {
-            id: "16",
-            data: { name: "Putri Rahayu", role: "Surveyor", status: "Aktif" },
-            columns: [
-              { value: "Putri Rahayu", td: "Putri Rahayu" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
-          },
+          { id: "16", name: "Putri Rahayu", role: "Surveyor", status: "Aktif" },
           {
             id: "17",
-            data: {
-              name: "Qori Fadilah",
-              role: "Verifikator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Qori Fadilah", td: "Qori Fadilah" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Qori Fadilah",
+            role: "Verifikator",
+            status: "Pending",
           },
           {
             id: "18",
-            data: {
-              name: "Rian Hidayat",
-              role: "Administrator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Rian Hidayat", td: "Rian Hidayat" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Rian Hidayat",
+            role: "Administrator",
+            status: "Nonaktif",
           },
           {
             id: "19",
-            data: {
-              name: "Siti Nurhaliza",
-              role: "Petugas Ukur",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Siti Nurhaliza", td: "Siti Nurhaliza" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Siti Nurhaliza",
+            role: "Petugas Ukur",
+            status: "Aktif",
           },
           {
             id: "20",
-            data: {
-              name: "Teguh Wibowo",
-              role: "Validator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Teguh Wibowo", td: "Teguh Wibowo" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Teguh Wibowo",
+            role: "Validator",
+            status: "Pending",
           },
-          {
-            id: "21",
-            data: { name: "Umar Said", role: "Surveyor", status: "Nonaktif" },
-            columns: [
-              { value: "Umar Said", td: "Umar Said" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
-          },
+          { id: "21", name: "Umar Said", role: "Surveyor", status: "Nonaktif" },
           {
             id: "22",
-            data: {
-              name: "Vina Panduwinata",
-              role: "Verifikator",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Vina Panduwinata", td: "Vina Panduwinata" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Vina Panduwinata",
+            role: "Verifikator",
+            status: "Aktif",
           },
           {
             id: "23",
-            data: {
-              name: "Wahyu Nugroho",
-              role: "Administrator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Wahyu Nugroho", td: "Wahyu Nugroho" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Wahyu Nugroho",
+            role: "Administrator",
+            status: "Pending",
           },
           {
             id: "24",
-            data: {
-              name: "Xavier Pratama",
-              role: "Petugas Ukur",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Xavier Pratama", td: "Xavier Pratama" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Xavier Pratama",
+            role: "Petugas Ukur",
+            status: "Nonaktif",
           },
           {
             id: "25",
-            data: { name: "Yusuf Mansur", role: "Validator", status: "Aktif" },
-            columns: [
-              { value: "Yusuf Mansur", td: "Yusuf Mansur" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Yusuf Mansur",
+            role: "Validator",
+            status: "Aktif",
           },
           {
             id: "26",
-            data: {
-              name: "Zainal Arifin",
-              role: "Surveyor",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Zainal Arifin", td: "Zainal Arifin" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Zainal Arifin",
+            role: "Surveyor",
+            status: "Pending",
           },
           {
             id: "27",
-            data: {
-              name: "Agus Setiawan",
-              role: "Verifikator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Agus Setiawan", td: "Agus Setiawan" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Agus Setiawan",
+            role: "Verifikator",
+            status: "Nonaktif",
           },
           {
             id: "28",
-            data: {
-              name: "Bayu Wicaksono",
-              role: "Administrator",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Bayu Wicaksono", td: "Bayu Wicaksono" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Bayu Wicaksono",
+            role: "Administrator",
+            status: "Aktif",
           },
           {
             id: "29",
-            data: {
-              name: "Cindy Claudia",
-              role: "Petugas Ukur",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Cindy Claudia", td: "Cindy Claudia" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Cindy Claudia",
+            role: "Petugas Ukur",
+            status: "Pending",
           },
           {
             id: "30",
-            data: {
-              name: "Doni Salmanan",
-              role: "Validator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Doni Salmanan", td: "Doni Salmanan" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Doni Salmanan",
+            role: "Validator",
+            status: "Nonaktif",
           },
           {
             id: "31",
-            data: {
-              name: "Endang Suherman",
-              role: "Surveyor",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Endang Suherman", td: "Endang Suherman" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Endang Suherman",
+            role: "Surveyor",
+            status: "Aktif",
           },
           {
             id: "32",
-            data: {
-              name: "Firman Utina",
-              role: "Verifikator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Firman Utina", td: "Firman Utina" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Firman Utina",
+            role: "Verifikator",
+            status: "Pending",
           },
           {
             id: "33",
-            data: {
-              name: "Guntur Triyoga",
-              role: "Administrator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Guntur Triyoga", td: "Guntur Triyoga" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Guntur Triyoga",
+            role: "Administrator",
+            status: "Nonaktif",
           },
           {
             id: "34",
-            data: {
-              name: "Hesti Purwadinata",
-              role: "Petugas Ukur",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Hesti Purwadinata", td: "Hesti Purwadinata" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Hesti Purwadinata",
+            role: "Petugas Ukur",
+            status: "Aktif",
           },
           {
             id: "35",
-            data: {
-              name: "Iman Santoso",
-              role: "Validator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Iman Santoso", td: "Iman Santoso" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Iman Santoso",
+            role: "Validator",
+            status: "Pending",
           },
           {
             id: "36",
-            data: { name: "Julia Perez", role: "Surveyor", status: "Nonaktif" },
-            columns: [
-              { value: "Julia Perez", td: "Julia Perez" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Julia Perez",
+            role: "Surveyor",
+            status: "Nonaktif",
           },
           {
             id: "37",
-            data: {
-              name: "Kevin Sanjaya",
-              role: "Verifikator",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Kevin Sanjaya", td: "Kevin Sanjaya" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Kevin Sanjaya",
+            role: "Verifikator",
+            status: "Aktif",
           },
           {
             id: "38",
-            data: {
-              name: "Lilis Karlina",
-              role: "Administrator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Lilis Karlina", td: "Lilis Karlina" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Lilis Karlina",
+            role: "Administrator",
+            status: "Pending",
           },
           {
             id: "39",
-            data: {
-              name: "Mirza Ghulam",
-              role: "Petugas Ukur",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Mirza Ghulam", td: "Mirza Ghulam" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Mirza Ghulam",
+            role: "Petugas Ukur",
+            status: "Nonaktif",
           },
-          {
-            id: "40",
-            data: { name: "Nadia Vega", role: "Validator", status: "Aktif" },
-            columns: [
-              { value: "Nadia Vega", td: "Nadia Vega" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
-          },
+          { id: "40", name: "Nadia Vega", role: "Validator", status: "Aktif" },
           {
             id: "41",
-            data: {
-              name: "Onky Alexander",
-              role: "Surveyor",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Onky Alexander", td: "Onky Alexander" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Onky Alexander",
+            role: "Surveyor",
+            status: "Pending",
           },
           {
             id: "42",
-            data: {
-              name: "Panji Trihatmodjo",
-              role: "Verifikator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Panji Trihatmodjo", td: "Panji Trihatmodjo" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Panji Trihatmodjo",
+            role: "Verifikator",
+            status: "Nonaktif",
           },
           {
             id: "43",
-            data: {
-              name: "Queen Latifah",
-              role: "Administrator",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Queen Latifah", td: "Queen Latifah" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Queen Latifah",
+            role: "Administrator",
+            status: "Aktif",
           },
           {
             id: "44",
-            data: {
-              name: "Raffi Ahmad",
-              role: "Petugas Ukur",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Raffi Ahmad", td: "Raffi Ahmad" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Raffi Ahmad",
+            role: "Petugas Ukur",
+            status: "Pending",
           },
           {
             id: "45",
-            data: {
-              name: "Sule Prikitiew",
-              role: "Validator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Sule Prikitiew", td: "Sule Prikitiew" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Sule Prikitiew",
+            role: "Validator",
+            status: "Nonaktif",
           },
           {
             id: "46",
-            data: { name: "Taufik Hidayat", role: "Surveyor", status: "Aktif" },
-            columns: [
-              { value: "Taufik Hidayat", td: "Taufik Hidayat" },
-              { value: "Surveyor", td: "Surveyor" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Taufik Hidayat",
+            role: "Surveyor",
+            status: "Aktif",
           },
           {
             id: "47",
-            data: {
-              name: "Uut Permatasari",
-              role: "Verifikator",
-              status: "Pending",
-            },
-            columns: [
-              { value: "Uut Permatasari", td: "Uut Permatasari" },
-              { value: "Verifikator", td: "Verifikator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
+            name: "Uut Permatasari",
+            role: "Verifikator",
+            status: "Pending",
           },
           {
             id: "48",
-            data: {
-              name: "Vicky Prasetyo",
-              role: "Administrator",
-              status: "Nonaktif",
-            },
-            columns: [
-              { value: "Vicky Prasetyo", td: "Vicky Prasetyo" },
-              { value: "Administrator", td: "Administrator" },
-              {
-                value: "Nonaktif",
-                td: <Badge colorPalette={"neutral"}>Nonaktif</Badge>,
-              },
-            ],
+            name: "Vicky Prasetyo",
+            role: "Administrator",
+            status: "Nonaktif",
           },
           {
             id: "49",
-            data: {
-              name: "Wulan Guritno",
-              role: "Petugas Ukur",
-              status: "Aktif",
-            },
-            columns: [
-              { value: "Wulan Guritno", td: "Wulan Guritno" },
-              { value: "Petugas Ukur", td: "Petugas Ukur" },
-              {
-                value: "Aktif",
-                td: <Badge colorPalette={"green"}>Aktif</Badge>,
-              },
-            ],
+            name: "Wulan Guritno",
+            role: "Petugas Ukur",
+            status: "Aktif",
           },
           {
             id: "50",
-            data: {
-              name: "Yayan Ruhian",
-              role: "Validator",
-              status: "Pending",
+            name: "Yayan Ruhian",
+            role: "Validator",
+            status: "Pending",
+          },
+        ];
+        const DEMO_COLUMNS: DataViewTableColumn<
+          TableDemoItem & { id: string }
+        >[] = [
+          { key: "name", th: "Nama", accessor: "name", sortable: true },
+          { key: "role", th: "Peran", accessor: "role", sortable: true },
+          {
+            key: "status",
+            th: "Status",
+            accessor: "status",
+            cell: (row) => {
+              const palette =
+                row.status === "Aktif"
+                  ? "green"
+                  : row.status === "Pending"
+                    ? "orange"
+                    : "neutral";
+              return <Badge colorPalette={palette}>{row.status}</Badge>;
             },
-            columns: [
-              { value: "Yayan Ruhian", td: "Yayan Ruhian" },
-              { value: "Validator", td: "Validator" },
-              {
-                value: "Pending",
-                td: <Badge colorPalette={"orange"}>Pending</Badge>,
-              },
-            ],
           },
         ];
 
@@ -961,12 +489,8 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
           // Derived Values — Single useMemo for DataList Table Pattern
           const dataList = useMemo(
             () => ({
-              headers: [
-                { th: "Nama", sortable: true },
-                { th: "Peran", sortable: true },
-                { th: "Status", sortable: false },
-              ] as FormattedTableHeader[],
-              items: paginatedItems,
+              columns: DEMO_COLUMNS,
+              data: paginatedItems,
               batchActions:
                 [] as DataViewBatchActionsGenerator<TableDemoItem>[],
               itemActions: [
@@ -1014,8 +538,8 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
           return (
             <VStack w={"full"} maxW={"650px"} gap={0} align={"stretch"}>
               <DataViewTable.Root
-                headers={dataList.headers}
-                items={dataList.items}
+                data={dataList.data}
+                columns={dataList.columns}
                 itemActions={dataList.itemActions}
                 batchActions={dataList.batchActions}
                 withNumbering={withNumbering}
@@ -1030,7 +554,7 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
               </DataViewTable.Root>
 
               <DataViewFooter
-                currentDataLength={dataList.items.length}
+                currentDataLength={dataList.data.length}
                 totalData={ALL_DEMO_ITEMS.length}
                 totalPage={totalPage}
                 page={page}

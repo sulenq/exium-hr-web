@@ -2,10 +2,7 @@
 
 import { ClipboardButton } from "@/design-system/components/data-display/clipboard/clipboard-button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
-import type {
-  FormattedListItem,
-  FormattedTableHeader,
-} from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { FormulaLookupRow } from "@/design-system/components/formula-builder/types/formula.type";
 import type { FormulaLookupTableReadOnlyProps } from "@/design-system/components/formula-builder/types/formula-ui.type";
 import {
@@ -22,7 +19,7 @@ import { useAppConfigStore } from "@/design-system/stores/app-config-store";
 import { t } from "@/shared/libs/i18n";
 import { isEmptyArray } from "@/shared/utils/data/array";
 import { formatNumber } from "@/shared/utils/formatter/number.formatter";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 export const FormulaLookupTableReadOnly = (
   props: FormulaLookupTableReadOnlyProps,
@@ -33,11 +30,16 @@ export const FormulaLookupTableReadOnly = (
   // Stores
   const numberFormat = useAppConfigStore((s) => s.numberFormat);
 
-  // Derived Values (1 useMemo implicit return per DataViewTable pattern)
+  // Derived Values
   const matchMode = inferMatchMode(table);
   const isRangeMode = matchMode === "range";
 
-  const dataList = useMemo(() => {
+  const getRowId = useCallback(
+    (_row: FormulaLookupRow, idx: number) => `${table.id}-row-${idx}`,
+    [table.id],
+  );
+
+  const columns = useMemo<DataViewTableColumn<FormulaLookupRow>[]>(() => {
     const isNumericKeys =
       !isEmptyArray(table.rows) &&
       table.rows.every((row) => typeof row.key === "number");
@@ -45,9 +47,14 @@ export const FormulaLookupTableReadOnly = (
     const rangeSuffixes = isRangeMode
       ? getRangeSuffixByRow(table.rows, numberFormat)
       : [];
-    const columns = table.valueColumns;
-    const headers: FormattedTableHeader[] = [
+
+    return [
       {
+        key: "key",
+        align: keyAlign,
+        dataType: isNumericKeys ? "number" : "string",
+        accessor: (row) =>
+          typeof row.key === "number" ? row.key : String(row.key),
         th: (
           <HStack
             align={"center"}
@@ -87,119 +94,100 @@ export const FormulaLookupTableReadOnly = (
             />
           </HStack>
         ),
-        align: keyAlign,
-      },
-      ...columns.map((col) => ({
-        th: (
-          <HStack align={"center"} gap={2} justify={"end"} minW={0}>
-            <VStack align={"end"} minW={0} gap={0.5}>
-              <P
-                fontSize={"sm"}
-                fontWeight={"medium"}
-                color={"fg"}
-                lineClamp={1}
+        cell: (row, idx) => {
+          const rangeSuffix = rangeSuffixes[idx];
+          if (typeof row.key === "number") {
+            return (
+              <HStack
+                align={"baseline"}
+                gap={2}
+                justify={keyAlign === "end" ? "end" : "start"}
               >
-                {col.label || col.key}
-              </P>
+                <P fontFamily={"number"} fontVariantNumeric={"tabular-nums"}>
+                  {formatNumber(row.key, {
+                    locale: numberFormat,
+                    maximumFractionDigits: 4,
+                  })}
+                </P>
 
-              {col.label && col.label !== col.key && (
+                {isRangeMode && rangeSuffix && (
+                  <P
+                    fontSize={"xs"}
+                    color={"fg.subtle"}
+                    whiteSpace={"nowrap"}
+                    fontVariantNumeric={"tabular-nums"}
+                  >
+                    {rangeSuffix}
+                  </P>
+                )}
+              </HStack>
+            );
+          }
+
+          return (
+            <P fontFamily={"mono"} fontWeight={"medium"}>
+              {String(row.key)}
+            </P>
+          );
+        },
+      },
+      ...table.valueColumns.map<DataViewTableColumn<FormulaLookupRow>>(
+        (col) => ({
+          key: col.key,
+          align: "end",
+          dataType: "number",
+          accessor: (row) => row.values[col.key] ?? 0,
+          th: (
+            <HStack align={"center"} gap={2} justify={"end"} minW={0}>
+              <VStack align={"end"} minW={0} gap={0.5}>
                 <P
-                  fontSize={"xs"}
-                  fontFamily={"mono"}
-                  fontWeight={"normal"}
-                  color={"fg.subtle"}
+                  fontSize={"sm"}
+                  fontWeight={"medium"}
+                  color={"fg"}
                   lineClamp={1}
                 >
-                  {col.key}
+                  {col.label || col.key}
                 </P>
-              )}
-            </VStack>
 
-            <ClipboardButton
-              value={col.key}
-              size={"2xs"}
-              aria-label={col.key}
-              flexShrink={0}
-            />
-          </HStack>
-        ),
-        align: "end" as const,
-      })),
-    ];
-
-    const items: FormattedListItem<FormulaLookupRow>[] = table.rows.map(
-      (row, idx) => {
-        const rangeSuffix = rangeSuffixes[idx];
-        return {
-          id: `${table.id}-row-${idx}`,
-          data: row,
-          columns: [
-            {
-              key: "key",
-              value: typeof row.key === "number" ? row.key : String(row.key),
-              align: keyAlign,
-              dataType: isNumericKeys ? "number" : undefined,
-              td:
-                typeof row.key === "number" ? (
-                  <HStack
-                    align={"baseline"}
-                    gap={2}
-                    justify={keyAlign === "end" ? "end" : "start"}
-                  >
-                    <P
-                      fontFamily={"number"}
-                      fontVariantNumeric={"tabular-nums"}
-                    >
-                      {formatNumber(row.key, {
-                        locale: numberFormat,
-                        maximumFractionDigits: 4,
-                      })}
-                    </P>
-
-                    {isRangeMode && rangeSuffix && (
-                      <P
-                        fontSize={"xs"}
-                        color={"fg.subtle"}
-                        whiteSpace={"nowrap"}
-                        fontVariantNumeric={"tabular-nums"}
-                      >
-                        {rangeSuffix}
-                      </P>
-                    )}
-                  </HStack>
-                ) : (
-                  <P fontFamily={"mono"} fontWeight={"medium"}>
-                    {String(row.key)}
-                  </P>
-                ),
-            },
-            ...columns.map((col) => {
-              const cellVal = row.values[col.key] ?? 0;
-              return {
-                key: col.key,
-                value: cellVal,
-                align: "end" as const,
-                dataType: "number" as const,
-                td: (
+                {col.label && col.label !== col.key && (
                   <P
-                    fontFamily={"number"}
-                    fontVariantNumeric={"tabular-nums"}
-                    fontWeight={"medium"}
+                    fontSize={"xs"}
+                    fontFamily={"mono"}
+                    fontWeight={"normal"}
+                    color={"fg.subtle"}
+                    lineClamp={1}
                   >
-                    {`${formatNumber(cellVal, {
-                      locale: numberFormat,
-                      maximumFractionDigits: 6,
-                    })}${col.suffix ? ` ${col.suffix}` : ""}`}
+                    {col.key}
                   </P>
-                ),
-              };
-            }),
-          ],
-        };
-      },
-    );
+                )}
+              </VStack>
 
-    return { headers, items };
+              <ClipboardButton
+                value={col.key}
+                size={"2xs"}
+                aria-label={col.key}
+                flexShrink={0}
+              />
+            </HStack>
+          ),
+          cell: (row) => {
+            const cellVal = row.values[col.key] ?? 0;
+            return (
+              <P
+                fontFamily={"number"}
+                fontVariantNumeric={"tabular-nums"}
+                fontWeight={"medium"}
+              >
+                {`${formatNumber(cellVal, {
+                  locale: numberFormat,
+                  maximumFractionDigits: 6,
+                })}${col.suffix ? ` ${col.suffix}` : ""}`}
+              </P>
+            );
+          },
+        }),
+      ),
+    ];
   }, [isRangeMode, numberFormat, table]);
 
   return (
@@ -259,8 +247,9 @@ export const FormulaLookupTableReadOnly = (
       </VStack>
 
       <DataViewTable.Root
-        headers={dataList.headers}
-        items={dataList.items}
+        data={table.rows}
+        columns={columns}
+        getRowId={getRowId}
         w={"full"}
       >
         <DataViewTable.Header />
