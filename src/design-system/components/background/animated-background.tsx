@@ -132,9 +132,9 @@ export const AnimatedGlassPillarsBackground = (
             key={i}
             flex={1}
             h={"full"}
-            bg={tintDark(`{colors.${colorPalette}.emphasized}`, tintPercent)}
+            bg={tintDark(`{colors.${colorPalette}.solid}`, tintPercent)}
             _dark={{
-              bg: tintLight(`{colors.${colorPalette}.950}`, tintPercent),
+              bg: tintLight(`{colors.${colorPalette}.solid}`, tintPercent),
               borderColor: "whiteAlpha.100",
             }}
             backdropFilter={"blur(18px)"}
