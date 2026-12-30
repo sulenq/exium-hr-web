@@ -119,7 +119,7 @@ function RouteComponent() {
 
   return (
     <HrAppShell showSwitchToEss={true}>
-      <VStack gap={4} p={{ base: 4, md: 6 }} w={"full"} minH={"full"}>
+      <VStack gap={4} px={{ base: 4, md: 6 }} py={4} w={"full"} minH={"full"}>
         <PageTitle
           title={"Permintaan Ubah Data"}
           description={"Tinjau pengajuan perubahan data pribadi dari karyawan."}
