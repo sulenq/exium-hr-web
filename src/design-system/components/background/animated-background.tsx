@@ -140,7 +140,7 @@ export const AnimatedGlassPillarsBackground = (
             borderColor={"whiteAlpha.200"}
             shadow={"sm"}
             transition={"opacity 100ms ease-out"}
-            style={{ opacity }}
+            opacity={opacity}
           />
         );
       })}
