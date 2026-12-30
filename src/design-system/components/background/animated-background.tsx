@@ -127,16 +127,17 @@ export const AnimatedGlassPillarsBackground = (
         const distance = Math.abs(pillarX - activeCursorX);
         const lightTintPercent = Math.round(distance * 35);
         const darkTintPercent = Math.round(distance * 25);
+        const solidColor = `var(--chakra-colors-${colorPalette}-solid)`;
 
         return (
           <Box
             key={i}
             flex={1}
             h={"full"}
-            bg={tintDark(`{colors.${colorPalette}.solid}`, lightTintPercent)}
+            bg={tintDark(solidColor, lightTintPercent)}
             _dark={{
-              bg: tintLight(`{colors.${colorPalette}.solid}`, darkTintPercent),
-              borderColor: "whiteAlpha.100",
+              bg: tintLight(solidColor, darkTintPercent),
+              // borderColor: "whiteAlpha.100",
             }}
             backdropFilter={"blur(18px)"}
             borderX={"1px solid"}
