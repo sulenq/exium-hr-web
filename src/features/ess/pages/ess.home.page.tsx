@@ -121,7 +121,7 @@ export function EssHomePage() {
 
       <AttendanceQuickActionCard />
 
-      <AnimatedGrid minChildWidth={140} gap={2} w={"full"}>
+      <AnimatedGrid minChildWidth={104} gap={2} w={"full"}>
         {ESS_SERVICES.map((item) => {
           const Icon = item.icon;
           return (
@@ -132,8 +132,8 @@ export function EssHomePage() {
               align={"center"}
               justify={"start"}
               gap={2}
-              px={3}
-              py={4}
+              px={2}
+              py={3}
               rounded={radii.container}
               bg={"bg.body"}
               cursor={"pointer"}
