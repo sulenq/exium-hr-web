@@ -32,11 +32,6 @@ export const HrAppShell = (props: HrAppShellProps) => {
       switchApp={
         showSwitchToEss ? { label: "Portal Karyawan", to: "/ess" } : undefined
       }
-      switchApp={
-        showSwitchToEss
-          ? { label: "Portal Karyawan", to: "/ess" }
-          : undefined
-      }
       sidebarFooterExtra={
         showSwitchToEss
           ? (isExpanded) => (
