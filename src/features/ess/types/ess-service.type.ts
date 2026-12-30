@@ -12,18 +12,14 @@ export type EssServiceItem = {
   title: string;
   subtitle: string;
   to:
-    | "/ess/attendance"
-    | "/ess/patrol"
-    | "/ess/schedules"
-    | "/ess/requests/leave"
-    | "/ess/requests/overtime"
-    | "/ess/requests/shift-swap"
-    | "/ess/reimbursements"
-    | "/ess/business-trips"
-    | "/ess/payslips"
-    | "/ess/tax-documents"
-    | "/ess/documents"
-    | "/ess/announcements"
-    | "/ess/profile";
+    | "/ess/home/patrol"
+    | "/ess/home/leave"
+    | "/ess/home/overtime"
+    | "/ess/home/shift-swap"
+    | "/ess/home/reimbursements"
+    | "/ess/home/business-trips"
+    | "/ess/home/tax-documents"
+    | "/ess/home/documents"
+    | "/ess/home/announcements"
+    | "/ess/home/profile";
 };
-

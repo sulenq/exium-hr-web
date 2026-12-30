@@ -1,9 +1,9 @@
-// src/routes/ess/requests/overtime.tsx
+// src/routes/ess/home/overtime.tsx
 
 import { EssRequestsOvertimePage } from "@/features/ess/pages/ess.requests-overtime.page";
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/ess/requests/overtime")({
+export const Route = createFileRoute("/ess/home/overtime")({
   component: RouteComponent,
 });
 

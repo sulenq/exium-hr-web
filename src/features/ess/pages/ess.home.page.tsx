@@ -8,16 +8,13 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import {
   AnnouncementsSpotIcon,
-  AttendanceSpotIcon,
   BusinessTripSpotIcon,
   DocumentsSpotIcon,
   LeaveSpotIcon,
   OvertimeSpotIcon,
   PatrolSpotIcon,
-  PayslipSpotIcon,
   ProfileSpotIcon,
   ReimbursementSpotIcon,
-  ScheduleSpotIcon,
   ShiftSwapSpotIcon,
   TaxDocumentsSpotIcon,
 } from "@/features/ess/components/ess-service-icons";
@@ -27,95 +24,74 @@ import { useNavigate } from "@tanstack/react-router";
 
 const ESS_SERVICES: readonly EssServiceItem[] = [
   {
-    id: "attendance",
-    icon: AttendanceSpotIcon,
-    title: "Presensi",
-    subtitle: "Clock-in harian",
-    to: "/ess/attendance",
-  },
-  {
     id: "patrol",
     icon: PatrolSpotIcon,
     title: "Patroli",
     subtitle: "Scan checkpoint",
-    to: "/ess/patrol",
-  },
-  {
-    id: "schedules",
-    icon: ScheduleSpotIcon,
-    title: "Jadwal",
-    subtitle: "Shift & kalender",
-    to: "/ess/schedules",
+    to: "/ess/home/patrol",
   },
   {
     id: "leave",
     icon: LeaveSpotIcon,
     title: "Cuti & Izin",
     subtitle: "Ajukan libur",
-    to: "/ess/requests/leave",
+    to: "/ess/home/leave",
   },
   {
     id: "overtime",
     icon: OvertimeSpotIcon,
     title: "Lembur",
     subtitle: "Jam tambahan",
-    to: "/ess/requests/overtime",
+    to: "/ess/home/overtime",
   },
   {
     id: "shift-swap",
     icon: ShiftSwapSpotIcon,
     title: "Tukar Shift",
     subtitle: "Ganti jadwal",
-    to: "/ess/requests/shift-swap",
+    to: "/ess/home/shift-swap",
   },
   {
     id: "reimbursements",
     icon: ReimbursementSpotIcon,
     title: "Reimbursement",
     subtitle: "Klaim biaya",
-    to: "/ess/reimbursements",
+    to: "/ess/home/reimbursements",
   },
   {
     id: "business-trips",
     icon: BusinessTripSpotIcon,
     title: "Dinas",
     subtitle: "Perjalanan kerja",
-    to: "/ess/business-trips",
-  },
-  {
-    id: "payslips",
-    icon: PayslipSpotIcon,
-    title: "Slip Gaji",
-    subtitle: "Rincian payroll",
-    to: "/ess/payslips",
+    to: "/ess/home/business-trips",
   },
   {
     id: "tax-documents",
     icon: TaxDocumentsSpotIcon,
     title: "BPJS & Pajak",
     subtitle: "Iuran & 1721-A1",
-    to: "/ess/tax-documents",
+    to: "/ess/home/tax-documents",
   },
   {
     id: "documents",
     icon: DocumentsSpotIcon,
     title: "Dokumen",
     subtitle: "Arsip pribadi",
-    to: "/ess/documents",
+    to: "/ess/home/documents",
   },
   {
     id: "announcements",
     icon: AnnouncementsSpotIcon,
     title: "Pengumuman",
     subtitle: "Info perusahaan",
-    to: "/ess/announcements",
+    to: "/ess/home/announcements",
   },
   {
     id: "profile",
     icon: ProfileSpotIcon,
     title: "Profil",
     subtitle: "Data diri",
-    to: "/ess/profile",
+    to: "/ess/home/profile",
   },
 ];
 
@@ -131,10 +107,10 @@ export function EssHomePage() {
     <AppContentContainer>
       <PageTitle
         title={user?.name ? `Halo, ${user.name}` : "Portal Karyawan"}
-        description={"Akses cepat seluruh layanan mandiri karyawan."}
+        description={"Akses cepat layanan mandiri lainnya di luar menu utama."}
       />
 
-      <SimpleGrid columns={{ base: 3, sm: 4, md: 5, lg: 6 }} gap={3} w={"full"}>
+      <SimpleGrid columns={{ base: 3, sm: 4, md: 5, lg: 5 }} gap={3} w={"full"}>
         {ESS_SERVICES.map((item) => {
           const Icon = item.icon;
           return (

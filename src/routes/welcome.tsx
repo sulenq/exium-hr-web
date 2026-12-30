@@ -88,7 +88,7 @@ function RouteComponent() {
         </VStack>
 
         <HStack gap={3} flexWrap={"wrap"} justify={"center"}>
-          <NavLink to={"/ess"} asChild={true}>
+          <NavLink to={"/ess/home"} asChild={true}>
             <Button
               variant={"outline"}
               _hover={{
@@ -101,7 +101,7 @@ function RouteComponent() {
             </Button>
           </NavLink>
 
-          <NavLink to={"/hr"} asChild={true}>
+          <NavLink to={"/hr/dashboard"} asChild={true}>
             <Button
               variant={"outline"}
               _hover={{

@@ -1,12 +1,9 @@
 // src/routes/ess/index.tsx
 
-import { EssHomePage } from "@/features/ess/pages/ess.home.page";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/ess/")({
-  component: RouteComponent,
+  beforeLoad: () => {
+    throw redirect({ to: "/ess/home" });
+  },
 });
-
-function RouteComponent() {
-  return <EssHomePage />;
-}

@@ -26,11 +26,13 @@ export const HrAppShell = (props: HrAppShellProps) => {
       navs={HR_NAVS as Record<string, NavItem>}
       navGroups={HR_NAV_GROUPS as NavGroup<string>[]}
       sidebarKey={HR_SHELL_SIDEBAR_KEY}
-      homePath={"/hr"}
+      homePath={"/hr/dashboard"}
       searchModalKey={"hrNavsSearch"}
       searchQueryKey={"hr_navs_search"}
       switchApp={
-        showSwitchToEss ? { label: "Portal Karyawan", to: "/ess" } : undefined
+        showSwitchToEss
+          ? { label: "Portal Karyawan", to: "/ess/home" }
+          : undefined
       }
       sidebarFooterExtra={
         showSwitchToEss
@@ -45,7 +47,7 @@ export const HrAppShell = (props: HrAppShellProps) => {
                   openDelay: 0,
                 }}
                 onClick={() => {
-                  void navigate({ to: "/ess", resetScroll: false });
+                  void navigate({ to: "/ess/home", resetScroll: false });
                 }}
               >
                 <AppIcon icon={ArrowsClockwiseIcon} />

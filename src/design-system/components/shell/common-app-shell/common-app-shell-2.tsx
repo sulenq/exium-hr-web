@@ -15,7 +15,10 @@ import { NavLink } from "@/design-system/components/navigation/link/link";
 import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { Sidebar } from "@/design-system/components/navigation/sidebar/sidebar";
 import { SnackbarContainer } from "@/design-system/components/navigation/snackbar/snackbar";
-import { getNavKeyFromPathname } from "@/design-system/components/navigation/utils/navs.utils";
+import {
+  getActiveNavKeyFromGroups,
+  getNavKeyFromPathname,
+} from "@/design-system/components/navigation/utils/navs.utils";
 import {
   ContextPanel,
   useContextPanel,
@@ -312,7 +315,7 @@ const AppSidebarBody = (props: {
   const navigate = useNavigate();
 
   // Derived Values
-  const activeKey = getNavKeyFromPathname(navs, currentPathname);
+  const activeKey = getActiveNavKeyFromGroups(navs, navGroups, currentPathname);
 
   const searchIndex: SearchIndex = Object.entries(navs)
     .filter(([key]) => !key.startsWith("cat_"))
@@ -476,7 +479,7 @@ const MobileBottomNav = (props: {
     return navGroups.flatMap((g) => g.items);
   }, [navGroups]);
 
-  const activeKey = getNavKeyFromPathname(navs, pathname);
+  const activeKey = getActiveNavKeyFromGroups(navs, navGroups, pathname);
 
   return (
     <SnackbarContainer pointerEvents={"auto"}>

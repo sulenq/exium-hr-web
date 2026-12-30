@@ -21,10 +21,11 @@ import {
 } from "@phosphor-icons/react";
 
 export const ESS_NAVS = {
+  // Primary Snackbar / Rail items
   ess_home: {
     icon: HouseIcon,
     title: "Beranda",
-    pathname: "/ess",
+    pathname: "/ess/home",
   },
   ess_attendance: {
     icon: FingerprintIcon,
@@ -36,69 +37,71 @@ export const ESS_NAVS = {
     title: "Jadwal Saya",
     pathname: "/ess/schedules",
   },
-  ess_requests: {
-    icon: NotebookIcon,
-    title: "Pengajuan",
-    pathname: "/ess/requests/leave",
-  },
-  ess_request_leave: {
-    icon: CalendarCheckIcon,
-    title: "Cuti & Izin",
-    pathname: "/ess/requests/leave",
-  },
-  ess_request_overtime: {
-    icon: ClockCountdownIcon,
-    title: "Lembur",
-    pathname: "/ess/requests/overtime",
-  },
-  ess_request_shift_swap: {
-    icon: ArrowsLeftRightIcon,
-    title: "Tukar Shift",
-    pathname: "/ess/requests/shift-swap",
-  },
   ess_payslips: {
     icon: ReceiptIcon,
     title: "Slip Gaji",
     pathname: "/ess/payslips",
-  },
-  ess_documents: {
-    icon: FilesIcon,
-    title: "Dokumen",
-    pathname: "/ess/documents",
   },
   ess_notifications: {
     icon: BellIcon,
     title: "Notifikasi",
     pathname: "/ess/notifications",
   },
-  ess_profile: {
-    icon: UserIcon,
-    title: "Profil Saya",
-    pathname: "/ess/profile",
+
+  // Services hosted inside Beranda (/ess/home/*) — keeps `ess_home` active
+  ess_requests: {
+    icon: NotebookIcon,
+    title: "Pengajuan",
+    pathname: "/ess/home/leave",
+  },
+  ess_request_leave: {
+    icon: CalendarCheckIcon,
+    title: "Cuti & Izin",
+    pathname: "/ess/home/leave",
+  },
+  ess_request_overtime: {
+    icon: ClockCountdownIcon,
+    title: "Lembur",
+    pathname: "/ess/home/overtime",
+  },
+  ess_request_shift_swap: {
+    icon: ArrowsLeftRightIcon,
+    title: "Tukar Shift",
+    pathname: "/ess/home/shift-swap",
   },
   ess_reimbursements: {
     icon: WalletIcon,
     title: "Reimbursement",
-    pathname: "/ess/reimbursements",
+    pathname: "/ess/home/reimbursements",
   },
   ess_business_trips: {
     icon: AirplaneTakeoffIcon,
     title: "Perjalanan Dinas",
-    pathname: "/ess/business-trips",
+    pathname: "/ess/home/business-trips",
   },
   ess_patrol: {
     icon: ShieldCheckIcon,
     title: "Patroli / Checkpoint",
-    pathname: "/ess/patrol",
+    pathname: "/ess/home/patrol",
   },
   ess_tax_documents: {
     icon: FileTextIcon,
     title: "BPJS & Pajak",
-    pathname: "/ess/tax-documents",
+    pathname: "/ess/home/tax-documents",
+  },
+  ess_documents: {
+    icon: FilesIcon,
+    title: "Dokumen",
+    pathname: "/ess/home/documents",
   },
   ess_announcements: {
     icon: MegaphoneIcon,
     title: "Pengumuman",
-    pathname: "/ess/announcements",
+    pathname: "/ess/home/announcements",
+  },
+  ess_profile: {
+    icon: UserIcon,
+    title: "Profil Saya",
+    pathname: "/ess/home/profile",
   },
 } as const satisfies Record<string, NavItem>;

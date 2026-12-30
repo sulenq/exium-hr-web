@@ -72,7 +72,7 @@ export const HR_NAVS = {
   hr_dashboard: {
     icon: ChartPieIcon,
     title: "Dashboard",
-    pathname: "/hr",
+    pathname: "/hr/dashboard",
     permission: "hr.dashboard.view",
   },
 

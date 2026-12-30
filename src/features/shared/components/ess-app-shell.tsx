@@ -26,10 +26,12 @@ export const EssAppShell = (props: EssAppShellProps) => {
       navs={ESS_NAVS as Record<string, NavItem>}
       navGroups={ESS_NAV_GROUPS as NavGroup<string>[]}
       sidebarKey={ESS_SHELL_SIDEBAR_KEY}
-      homePath={"/ess"}
+      homePath={"/ess/home"}
       searchModalKey={"essNavsSearch"}
       searchQueryKey={"ess_navs_search"}
-      switchApp={canAccessHr ? { label: "HR Admin", to: "/hr" } : undefined}
+      switchApp={
+        canAccessHr ? { label: "HR Admin", to: "/hr/dashboard" } : undefined
+      }
       sidebarFooterExtra={
         canAccessHr
           ? (isExpanded) => (
@@ -43,7 +45,7 @@ export const EssAppShell = (props: EssAppShellProps) => {
                   openDelay: 0,
                 }}
                 onClick={() => {
-                  void navigate({ to: "/hr", resetScroll: false });
+                  void navigate({ to: "/hr/dashboard", resetScroll: false });
                 }}
               >
                 <AppIcon icon={ArrowsClockwiseIcon} />
