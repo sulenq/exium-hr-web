@@ -10,8 +10,8 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
-import { AttendanceQuickActionCard } from "@/features/ess/components/attendance-quick-action-card";
-import { EssAnnouncementsWidget } from "@/features/ess/components/ess-announcements-widget";
+import { EssAttendanceCard } from "@/features/ess/components/ess-attendance-card";
+import { EssAnnouncementsCard } from "@/features/ess/components/ess-announcements-card";
 import { ESS_SERVICES } from "@/features/ess/constants/ess-services.constant";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
@@ -33,7 +33,7 @@ export function EssHomePage() {
         description={"Akses cepat presensi dan layanan mandiri karyawan."}
       />
 
-      <AttendanceQuickActionCard />
+      <EssAttendanceCard />
 
       <SimpleGrid minChildWidth={"200px"} gap={2} w={"full"}>
         {DUMMY_ESS_HOME_STATS.map((item) => (
@@ -53,7 +53,7 @@ export function EssHomePage() {
         w={"full"}
       >
         <VStack flex={1} minW={0} w={"full"} gap={2}>
-          <AnimatedGrid minChildWidth={104} gap={2} w={"full"}>
+          <AnimatedGrid minChildWidth={110} gap={2} w={"full"}>
             {ESS_SERVICES.map((item) => {
               const Icon = item.icon;
               return (
@@ -105,7 +105,7 @@ export function EssHomePage() {
         </VStack>
 
         <VStack w={{ base: "full", lg: "340px" }} flexShrink={0}>
-          <EssAnnouncementsWidget />
+          <EssAnnouncementsCard />
         </VStack>
       </HStack>
     </AppContentContainer>

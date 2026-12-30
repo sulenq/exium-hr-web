@@ -1,4 +1,4 @@
-// src/features/ess/components/attendance-quick-action-card.tsx
+// src/features/ess/components/ess-attendance-card.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
@@ -14,10 +14,10 @@ import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import type {
-  AttendanceQuickActionCardProps,
+  EssAttendanceCardProps,
   AttendanceTodayState,
   AttendanceTodayStatus,
-} from "@/features/ess/types/attendance-quick-action.type";
+} from "@/features/ess/types/ess-attendance-card.type";
 import { DUMMY_ATTENDANCE_TODAY } from "@/shared/constants/dummy-data/ess/attendance-today.dummy";
 import {
   ArrowRightIcon,
@@ -84,8 +84,8 @@ function getProgressPercent(status: AttendanceTodayStatus): number {
   return 0;
 }
 
-export const AttendanceQuickActionCard = (
-  props: AttendanceQuickActionCardProps,
+export const EssAttendanceCard = (
+  props: EssAttendanceCardProps,
 ) => {
   // Props
   const { initialState = DUMMY_ATTENDANCE_TODAY } = props;

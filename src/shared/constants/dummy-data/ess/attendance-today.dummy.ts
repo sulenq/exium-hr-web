@@ -1,6 +1,6 @@
 // src/shared/constants/dummy-data/ess/attendance-today.dummy.ts
 
-import type { AttendanceTodayState } from "@/features/ess/types/attendance-quick-action.type";
+import type { AttendanceTodayState } from "@/features/ess/types/ess-attendance-card.type";
 
 export const DUMMY_ATTENDANCE_TODAY: AttendanceTodayState = {
   status: "not_clocked_in",

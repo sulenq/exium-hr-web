@@ -1,4 +1,4 @@
-// src/features/ess/components/ess-announcements-widget.tsx
+// src/features/ess/components/ess-announcements-card.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
@@ -15,7 +15,7 @@ import { ArrowRightIcon, MegaphoneIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 import { Fragment } from "react";
 
-export const EssAnnouncementsWidget = () => {
+export const EssAnnouncementsCard = () => {
   // Stores
   const radii = useThemeRadii();
 

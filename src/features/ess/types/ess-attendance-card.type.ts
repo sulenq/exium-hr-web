@@ -1,4 +1,4 @@
-// src/features/ess/types/attendance-quick-action.type.ts
+// src/features/ess/types/ess-attendance-card.type.ts
 
 export type AttendanceTodayStatus =
   "not_clocked_in" | "clocked_in" | "completed" | "day_off";
@@ -15,6 +15,6 @@ export type AttendanceTodayState = {
   clockOutTime: string | null;
 };
 
-export type AttendanceQuickActionCardProps = {
+export type EssAttendanceCardProps = {
   initialState?: AttendanceTodayState;
 };
