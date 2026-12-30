@@ -32,6 +32,9 @@ describe("getActiveNavKeyFromGroups", () => {
     expect(
       getActiveNavKeyFromGroups(ESS_NAVS, ESS_NAV_GROUPS, "/ess/home/leave"),
     ).toBe("ess_home");
+    expect(
+      getActiveNavKeyFromGroups(ESS_NAVS, ESS_NAV_GROUPS, "/ess/home/payslips"),
+    ).toBe("ess_home");
   });
 
   it("does not falsely match sibling prefixes", () => {

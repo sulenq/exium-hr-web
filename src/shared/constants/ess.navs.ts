@@ -37,11 +37,6 @@ export const ESS_NAVS = {
     title: "Jadwal Saya",
     pathname: "/ess/schedules",
   },
-  ess_payslips: {
-    icon: ReceiptIcon,
-    title: "Slip Gaji",
-    pathname: "/ess/payslips",
-  },
   ess_notifications: {
     icon: BellIcon,
     title: "Notifikasi",
@@ -49,6 +44,11 @@ export const ESS_NAVS = {
   },
 
   // Services hosted inside Beranda (/ess/home/*) — keeps `ess_home` active
+  ess_payslips: {
+    icon: ReceiptIcon,
+    title: "Slip Gaji",
+    pathname: "/ess/home/payslips",
+  },
   ess_requests: {
     icon: NotebookIcon,
     title: "Pengajuan",

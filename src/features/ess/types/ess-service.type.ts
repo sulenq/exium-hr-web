@@ -18,6 +18,7 @@ export type EssServiceItem = {
     | "/ess/home/shift-swap"
     | "/ess/home/reimbursements"
     | "/ess/home/business-trips"
+    | "/ess/home/payslips"
     | "/ess/home/tax-documents"
     | "/ess/home/documents"
     | "/ess/home/announcements"

@@ -13,6 +13,7 @@ import {
   LeaveSpotIcon,
   OvertimeSpotIcon,
   PatrolSpotIcon,
+  PayslipSpotIcon,
   ProfileSpotIcon,
   ReimbursementSpotIcon,
   ShiftSwapSpotIcon,
@@ -64,6 +65,13 @@ const ESS_SERVICES: readonly EssServiceItem[] = [
     title: "Dinas",
     subtitle: "Perjalanan kerja",
     to: "/ess/home/business-trips",
+  },
+  {
+    id: "payslips",
+    icon: PayslipSpotIcon,
+    title: "Slip Gaji",
+    subtitle: "Rincian payroll",
+    to: "/ess/home/payslips",
   },
   {
     id: "tax-documents",
