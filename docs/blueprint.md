@@ -13,6 +13,25 @@ Dokumen ringkas untuk pegangan perencanaan produk, skema DB/API, dan eksekusi pe
 5. **Single Source of Truth:** Setiap perubahan data karyawan (promosi/mutasi/resign) ber-`effective_from` dan langsung memengaruhi modul terkait (payroll, cuti, shift, akses) tanpa input ulang.
 6. **Zero Silent Errors & Auditability:** Setiap kalkulasi kritis (payroll, pajak, lembur) punya live preview/breakdown, lock hasil otomatis, _delta comparison_ vs periode sebelumnya, dan snapshot immutable saat periode ditutup.
 
+### 1.1 Model Mental 4 Lapis & Strategi _Vertical Slice_
+
+HRMS terasa berat bukan karena kerumitan teknis, melainkan karena relasi antar-data dan regulasi. Untuk menjaga fokus, seluruh menu dibagi ke **4 lapis mental**:
+
+```mermaid
+flowchart LR
+  L1["Lapis 1: Master & Kebijakan (Aturan Main)"] --> L2["Lapis 2: Transaksi & Approval (Input Harian)"]
+  L1 --> L3["Lapis 3: Engine & Output (Payroll, Pajak, Laporan)"]
+  L2 --> L3
+  L4["Lapis 4: Modul Opsional (Feature Flag)"]
+```
+
+1. **Lapis 1 — Master Data & Kebijakan (Aturan Main):** jarang berubah, diset sekali di awal (cabang, divisi, jabatan, status, shift, tipe cuti, lembur, PTKP, jadwal payroll, tabel referensi, kebijakan insentif).
+2. **Lapis 2 — Transaksi & Approval (Input Harian):** pola seragam `submit → approve/reject` (presensi, koreksi, jadwal/tukar shift, cuti, lembur, perubahan data, reimbursement, dinas, kas bon).
+3. **Lapis 3 — Engine & Output (Kalkulasi & Arsip):** membaca Lapis 1 + Lapis 2 menjadi hasil yang dikunci/diarsipkan (`Run Payroll`, `Pencairan THR & Bonus`, `BPJS & Pajak`, `Riwayat & Slip`, `Laporan`, `Audit Log`).
+4. **Lapis 4 — Modul Opsional (Feature Flag):** dapat dimatikan sampai klien membutuhkan (`Diklat`, `Kinerja / KPI`, `Rekrutmen`, `Patroli & Checkpoint`, `Aset Perusahaan`).
+
+**Prinsip eksekusi — _Vertical Slice_:** jangan mengerjakan 30 menu sekaligus secara horizontal. Selesaikan satu alur utuh dari atas ke bawah (mis. _Master Shift → Presensi → Koreksi → Lembur → Run Payroll → Slip Gaji_), verifikasi relasi dan _edge case_ tanggal efektif (`effective_from`), baru pindah ke alur berikutnya.
+
 ---
 
 ## 2. Mindmap Modul

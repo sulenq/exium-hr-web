@@ -16,11 +16,33 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
    - `Master Data` berisi referensi & kebijakan bisnis HR.
    - `Settings` khusus akun & preferensi aplikasi (`Profil`, `Sesi Aktif`, `Privasi`, `Notifikasi`, `Tampilan`, `Bahasa`, `Regional & Format`, `Integrasi`, `Lanjutan`, `Dukungan`, `Tentang`).
 
+### Peta 4 Lapis & Fase Implementasi
+
+| Lapis                              | Peran                                                         | Contoh Menu                                                                                                                                  | Strategi Eksekusi                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Lapis 1 — Master & Kebijakan**   | Aturan main (jarang berubah, diset di awal).                  | Cabang, Divisi, Jabatan, Status, Role, Approval, Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi, Kebijakan Insentif. | **Fase 1 (MVP)** kecuali `Kebijakan Insentif` (**Fase 2**).                                                 |
+| **Lapis 2 — Transaksi & Approval** | Input harian dengan pola seragam `submit → approve/reject`.   | Presensi, Koreksi, Jadwal, Tukar Shift, Cuti, Lembur, Mutasi, Permintaan Ubah Data, Dokumen, Offboarding, Reimbursement, Dinas, Kas Bon.     | **Fase 1 (MVP)** untuk inti kehadiran/cuti/lembur; Reimbursement, Dinas, Kas Bon, Offboarding (**Fase 2**). |
+| **Lapis 3 — Engine & Output**      | Membaca Lapis 1 + 2 menjadi hasil final, snapshot, & laporan. | Run Payroll, Riwayat & Slip, Pencairan THR & Bonus, BPJS & Pajak, Laporan, Audit Log.                                                        | **Fase 1 (MVP)** untuk inti payroll & slip; THR/Bonus, Pajak 1721-A1, Laporan lanjutan (**Fase 2**).        |
+| **Lapis 4 — Opsional**             | Bisa dimatikan lewat _module flag_ per tenant.                | Diklat, Kinerja / KPI, Rekrutmen, Patroli & Checkpoint, Aset Perusahaan.                                                                     | **Opsional** (aktif saat klien membutuhkan).                                                                |
+
+> Kerjakan per **vertical slice** (contoh: _Master Shift → Presensi → Koreksi → Lembur → Run Payroll → Slip Gaji_), bukan paralel semua menu sekaligus. Lihat prinsip lengkap di [blueprint.md](./blueprint.md#11-model-mental-4-lapis--strategi-vertical-slice).
+
+### Peta 4 Lapis & Fase Implementasi
+
+| Lapis | Peran | Contoh Menu | Strategi Eksekusi |
+| --- | --- | --- | --- |
+| **Lapis 1 — Master & Kebijakan** | Aturan main (jarang berubah, diset di awal). | Cabang, Divisi, Jabatan, Status, Role, Approval, Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi, Kebijakan Insentif. | **Fase 1 (MVP)** kecuali `Kebijakan Insentif` (**Fase 2**). |
+| **Lapis 2 — Transaksi & Approval** | Input harian dengan pola seragam `submit → approve/reject`. | Presensi, Koreksi, Jadwal, Tukar Shift, Cuti, Lembur, Mutasi, Permintaan Ubah Data, Dokumen, Offboarding, Reimbursement, Dinas, Kas Bon. | **Fase 1 (MVP)** untuk inti kehadiran/cuti/lembur; Reimbursement, Dinas, Kas Bon, Offboarding (**Fase 2**). |
+| **Lapis 3 — Engine & Output** | Membaca Lapis 1 + 2 menjadi hasil final, snapshot, & laporan. | Run Payroll, Riwayat & Slip, Pencairan THR & Bonus, BPJS & Pajak, Laporan, Audit Log. | **Fase 1 (MVP)** untuk inti payroll & slip; THR/Bonus, Pajak 1721-A1, Laporan lanjutan (**Fase 2**). |
+| **Lapis 4 — Opsional** | Bisa dimatikan lewat _module flag_ per tenant. | Diklat, Kinerja / KPI, Rekrutmen, Patroli & Checkpoint, Aset Perusahaan. | **Opsional** (aktif saat klien membutuhkan). |
+
+> Kerjakan per **vertical slice** (contoh: _Master Shift → Presensi → Koreksi → Lembur → Run Payroll → Slip Gaji_), bukan paralel semua menu sekaligus. Lihat prinsip lengkap di [blueprint.md](./blueprint.md#11-model-mental-4-lapis--strategi-vertical-slice).
+
 ---
 
 ## 1. HR Admin (`/hr/*`)
 
-### 1.1 Dashboard
+### 1.1 Dashboard _(Lapis 3 — Ringkasan · Fase 1 / MVP)_
 
 | Menu          | Route           | Permission          | Konten Saat Ini                                                                                         | Action Saat Ini          |
 | ------------- | --------------- | ------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------ |
@@ -28,7 +50,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.2 Karyawan
+### 1.2 Karyawan _(Lapis 2 — Data Induk & Transaksi · Fase 1 inti / Fase 2 lanjutan)_
 
 | Menu                                | Route                           | Permission                        | Konten Saat Ini                                                                                                                             | Action Saat Ini                                                                       |
 | ----------------------------------- | ------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -42,7 +64,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.3 Waktu & Kehadiran
+### 1.3 Waktu & Kehadiran _(Lapis 2 — Transaksi & Approval · Fase 1 / MVP; Patroli = Lapis 4 Opsional)_
 
 | Menu                       | Route                        | Permission                      | Konten Saat Ini                                                                                                                                               | Action Saat Ini                  |
 | -------------------------- | ---------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -60,7 +82,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.4 Penggajian
+### 1.4 Penggajian _(Lapis 3 — Engine & Output + Lapis 2 Klaim · Fase 1 inti / Fase 2 lanjutan)_
 
 | Menu                            | Route                    | Permission                  | Konten Saat Ini                                                                                                                           | Action Saat Ini                                                                                                                                                                                                      |
 | ------------------------------- | ------------------------ | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -78,7 +100,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.5 Operasional & Sistem
+### 1.5 Operasional & Sistem _(Campuran: Pengumuman Fase 1 · Audit Log Lapis 3 Fase 1 · Aset Lapis 4 Opsional)_
 
 | Menu                       | Route               | Permission             | Konten Saat Ini                                                                                                                         | Action Saat Ini                     |
 | -------------------------- | ------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
@@ -88,7 +110,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.6 Laporan
+### 1.6 Laporan _(Lapis 3 — Output · Fase 2)_
 
 | Menu                     | Route                        | Permission                  | Konten Saat Ini                                                                                               | Action Saat Ini                                   |
 | ------------------------ | ---------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -99,7 +121,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.7 Pengembangan _(Modul Opsional)_
+### 1.7 Pengembangan _(Lapis 4 — Modul Opsional / Feature Flag)_
 
 | Menu                    | Route                        | Permission            | Konten Saat Ini                                                                                                    | Action Saat Ini                      |
 | ----------------------- | ---------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
@@ -114,7 +136,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ---
 
-### 1.8 Master Data
+### 1.8 Master Data _(Lapis 1 — Aturan Main & Kebijakan · Fase 1 inti; Kebijakan Insentif = Fase 2)_
 
 #### Organisasi
 
@@ -156,7 +178,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 
 ## 2. ESS Karyawan (`/ess/*`)
 
-### 2.1 Navigasi Inti (Snackbar Mobile / Rail Desktop)
+### 2.1 Navigasi Inti _(Snackbar Mobile / Rail Desktop · Lapis 2 — Fase 1 / MVP)_
 
 | Menu                                  | Route                | Konten Saat Ini                                                                                                                                                                                                         | Action Saat Ini                                                                                                          |
 | ------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -166,7 +188,7 @@ Referensi terperinci seluruh menu pada aplikasi `exium-hr-web`: **route**, **per
 | **Notifikasi**                        | `/ess/notifications` | Daftar pembaruan terkait presensi, jadwal, pengajuan, dan penggajian.                                                                                                                                                   | —                                                                                                                        |
 | **Profil Saya** _(dari Profile Menu)_ | `/ess/profile`       | Informasi akun dan data kepegawaian karyawan.                                                                                                                                                                           | — _(pengaturan akun/tampilan di overlay `Settings`)_                                                                     |
 
-### 2.2 Layanan Mandiri di Bawah Beranda (`/ess/home/*`)
+### 2.2 Layanan Mandiri di Bawah Beranda (`/ess/home/*` · _Fase 1 inti / Fase 2 klaim & kas bon / Patroli = Opsional_)
 
 | Menu                     | Route                                     | Konten Saat Ini                                                                                                                                                     | Action Saat Ini                                         |
 | ------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
