@@ -32,6 +32,7 @@ import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback
 import { Route as EssHomeIndexRouteImport } from './routes/ess/home/index'
 import { Route as EssHomeAnnouncementsRouteImport } from './routes/ess/home/announcements'
 import { Route as EssHomeBusinessTripsRouteImport } from './routes/ess/home/business-trips'
+import { Route as EssHomeCashAdvanceRouteImport } from './routes/ess/home/cash-advance'
 import { Route as EssHomeDocumentsRouteImport } from './routes/ess/home/documents'
 import { Route as EssHomeLeaveRouteImport } from './routes/ess/home/leave'
 import { Route as EssHomeOvertimeRouteImport } from './routes/ess/home/overtime'
@@ -207,6 +208,11 @@ const EssHomeAnnouncementsRoute = EssHomeAnnouncementsRouteImport.update({
 const EssHomeBusinessTripsRoute = EssHomeBusinessTripsRouteImport.update({
   id: '/home/business-trips',
   path: '/home/business-trips',
+  getParentRoute: () => EssRouteRoute,
+} as any)
+const EssHomeCashAdvanceRoute = EssHomeCashAdvanceRouteImport.update({
+  id: '/home/cash-advance',
+  path: '/home/cash-advance',
   getParentRoute: () => EssRouteRoute,
 } as any)
 const EssHomeDocumentsRoute = EssHomeDocumentsRouteImport.update({
@@ -542,6 +548,7 @@ export interface FileRoutesByFullPath {
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
   '/ess/home/announcements': typeof EssHomeAnnouncementsRoute
   '/ess/home/business-trips': typeof EssHomeBusinessTripsRoute
+  '/ess/home/cash-advance': typeof EssHomeCashAdvanceRoute
   '/ess/home/documents': typeof EssHomeDocumentsRoute
   '/ess/home/leave': typeof EssHomeLeaveRoute
   '/ess/home/overtime': typeof EssHomeOvertimeRoute
@@ -626,6 +633,7 @@ export interface FileRoutesByTo {
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
   '/ess/home/announcements': typeof EssHomeAnnouncementsRoute
   '/ess/home/business-trips': typeof EssHomeBusinessTripsRoute
+  '/ess/home/cash-advance': typeof EssHomeCashAdvanceRoute
   '/ess/home/documents': typeof EssHomeDocumentsRoute
   '/ess/home/leave': typeof EssHomeLeaveRoute
   '/ess/home/overtime': typeof EssHomeOvertimeRoute
@@ -713,6 +721,7 @@ export interface FileRoutesById {
   '/auth/callback/keycloak': typeof AuthCallbackKeycloakRoute
   '/ess/home/announcements': typeof EssHomeAnnouncementsRoute
   '/ess/home/business-trips': typeof EssHomeBusinessTripsRoute
+  '/ess/home/cash-advance': typeof EssHomeCashAdvanceRoute
   '/ess/home/documents': typeof EssHomeDocumentsRoute
   '/ess/home/leave': typeof EssHomeLeaveRoute
   '/ess/home/overtime': typeof EssHomeOvertimeRoute
@@ -801,6 +810,7 @@ export interface FileRouteTypes {
     | '/auth/callback/keycloak'
     | '/ess/home/announcements'
     | '/ess/home/business-trips'
+    | '/ess/home/cash-advance'
     | '/ess/home/documents'
     | '/ess/home/leave'
     | '/ess/home/overtime'
@@ -885,6 +895,7 @@ export interface FileRouteTypes {
     | '/auth/callback/keycloak'
     | '/ess/home/announcements'
     | '/ess/home/business-trips'
+    | '/ess/home/cash-advance'
     | '/ess/home/documents'
     | '/ess/home/leave'
     | '/ess/home/overtime'
@@ -971,6 +982,7 @@ export interface FileRouteTypes {
     | '/auth/callback/keycloak'
     | '/ess/home/announcements'
     | '/ess/home/business-trips'
+    | '/ess/home/cash-advance'
     | '/ess/home/documents'
     | '/ess/home/leave'
     | '/ess/home/overtime'
@@ -1207,6 +1219,13 @@ declare module '@tanstack/react-router' {
       path: '/home/business-trips'
       fullPath: '/ess/home/business-trips'
       preLoaderRoute: typeof EssHomeBusinessTripsRouteImport
+      parentRoute: typeof EssRouteRoute
+    }
+    '/ess/home/cash-advance': {
+      id: '/ess/home/cash-advance'
+      path: '/home/cash-advance'
+      fullPath: '/ess/home/cash-advance'
+      preLoaderRoute: typeof EssHomeCashAdvanceRouteImport
       parentRoute: typeof EssRouteRoute
     }
     '/ess/home/documents': {
@@ -1647,6 +1666,7 @@ interface EssRouteRouteChildren {
   EssIndexRoute: typeof EssIndexRoute
   EssHomeAnnouncementsRoute: typeof EssHomeAnnouncementsRoute
   EssHomeBusinessTripsRoute: typeof EssHomeBusinessTripsRoute
+  EssHomeCashAdvanceRoute: typeof EssHomeCashAdvanceRoute
   EssHomeDocumentsRoute: typeof EssHomeDocumentsRoute
   EssHomeLeaveRoute: typeof EssHomeLeaveRoute
   EssHomeOvertimeRoute: typeof EssHomeOvertimeRoute
@@ -1666,6 +1686,7 @@ const EssRouteRouteChildren: EssRouteRouteChildren = {
   EssIndexRoute: EssIndexRoute,
   EssHomeAnnouncementsRoute: EssHomeAnnouncementsRoute,
   EssHomeBusinessTripsRoute: EssHomeBusinessTripsRoute,
+  EssHomeCashAdvanceRoute: EssHomeCashAdvanceRoute,
   EssHomeDocumentsRoute: EssHomeDocumentsRoute,
   EssHomeLeaveRoute: EssHomeLeaveRoute,
   EssHomeOvertimeRoute: EssHomeOvertimeRoute,

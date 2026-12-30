@@ -9,6 +9,7 @@ import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import {
   AnnouncementsSpotIcon,
   BusinessTripSpotIcon,
+  CashAdvanceSpotIcon,
   DocumentsSpotIcon,
   LeaveSpotIcon,
   OvertimeSpotIcon,
@@ -57,6 +58,13 @@ const ESS_SERVICES: readonly EssServiceItem[] = [
     title: "Reimbursement",
     subtitle: "Klaim biaya",
     to: "/ess/home/reimbursements",
+  },
+  {
+    id: "cash-advance",
+    icon: CashAdvanceSpotIcon,
+    title: "Kas Bon",
+    subtitle: "Cicilan potong gaji",
+    to: "/ess/home/cash-advance",
   },
   {
     id: "business-trips",
@@ -110,7 +118,7 @@ export function EssHomePage() {
         description={"Akses cepat layanan mandiri lainnya di luar menu utama."}
       />
 
-      <SimpleGrid columns={{ base: 3, sm: 4, md: 5, lg: 5 }} gap={3} w={"full"}>
+      <SimpleGrid columns={{ base: 3, md: 5 }} gap={3} w={"full"}>
         {ESS_SERVICES.map((item) => {
           const Icon = item.icon;
           return (

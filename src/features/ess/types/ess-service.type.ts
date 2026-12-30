@@ -17,6 +17,7 @@ export type EssServiceItem = {
     | "/ess/home/overtime"
     | "/ess/home/shift-swap"
     | "/ess/home/reimbursements"
+    | "/ess/home/cash-advance"
     | "/ess/home/business-trips"
     | "/ess/home/payslips"
     | "/ess/home/tax-documents"

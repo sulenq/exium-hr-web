@@ -407,10 +407,10 @@ export function PayslipSpotIcon(props: EssServiceIconProps) {
       />
       <text
         x={"34"}
-        y={"36.3"}
+        y={"35.8"}
         textAnchor={"middle"}
         fill={"#FFFFFF"}
-        fontSize={"9"}
+        fontSize={"7.5"}
         fontWeight={"800"}
         fontFamily={"system-ui, sans-serif"}
       >
@@ -607,6 +607,42 @@ export function ProfileSpotIcon(props: EssServiceIconProps) {
         stroke={"#FFFFFF"}
         strokeWidth={"2.4"}
       />
+    </svg>
+  );
+}
+
+export function CashAdvanceSpotIcon(props: EssServiceIconProps) {
+  const { size = 48 } = props;
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox={"0 0 48 48"}
+      fill={"none"}
+      aria-hidden={true}
+    >
+      <rect
+        x={"5"}
+        y={"12"}
+        width={"34"}
+        height={"22"}
+        rx={"6"}
+        fill={"#10B981"}
+      />
+      <circle cx={"22"} cy={"23"} r={"5.5"} fill={"#FFFFFF"} />
+      <circle cx={"35"} cy={"31"} r={"8.5"} fill={"#F59E0B"} />
+      <text
+        x={"35"}
+        y={"33.8"}
+        textAnchor={"middle"}
+        fill={"#FFFFFF"}
+        fontSize={"7.5"}
+        fontWeight={"800"}
+        fontFamily={"system-ui, sans-serif"}
+      >
+        {"Rp"}
+      </text>
     </svg>
   );
 }

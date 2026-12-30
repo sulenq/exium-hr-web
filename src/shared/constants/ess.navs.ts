@@ -11,6 +11,7 @@ import {
   FileTextIcon,
   FilesIcon,
   FingerprintIcon,
+  HandCoinsIcon,
   HouseIcon,
   MegaphoneIcon,
   NotebookIcon,
@@ -78,6 +79,11 @@ export const ESS_NAVS = {
     icon: WalletIcon,
     title: "Reimbursement",
     pathname: "/ess/home/reimbursements",
+  },
+  ess_cash_advance: {
+    icon: HandCoinsIcon,
+    title: "Kas Bon",
+    pathname: "/ess/home/cash-advance",
   },
   ess_business_trips: {
     icon: AirplaneTakeoffIcon,
