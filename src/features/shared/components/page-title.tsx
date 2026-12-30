@@ -26,3 +26,4 @@ export const PageTitle = (props: PageTitleProps) => {
     </HStack>
   );
 };
+

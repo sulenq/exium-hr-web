@@ -7,3 +7,4 @@ export type PageTitleProps = Omit<StackProps, "title"> & {
   title: ReactNode;
   description?: ReactNode;
 };
+
