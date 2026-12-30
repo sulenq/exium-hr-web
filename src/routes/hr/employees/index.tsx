@@ -1,24 +1,26 @@
 // src/routes/hr/employees/index.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Avatar } from "@/design-system/components/media/avatar/avatar";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
-import {
-  useThemeRadii,
-  useThemeStore,
-} from "@/design-system/stores/theme-store";
+import { useThemeRadii, useThemeStore } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { PlusIcon, UsersIcon } from "@phosphor-icons/react";
+import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo } from "react";
 
 const EMPLOYEE_STATS = [
   { label: "Total Karyawan", value: "128", helper: "Aktif di seluruh cabang" },
@@ -33,6 +35,7 @@ const EMPLOYEE_ITEMS = [
     name: "Alya Putri Rahma",
     role: "HR Manager",
     department: "People Operations",
+    branch: "Kantor Pusat",
     status: "Aktif",
     colorPalette: "green",
   },
@@ -42,6 +45,7 @@ const EMPLOYEE_ITEMS = [
     name: "Budi Santoso",
     role: "Payroll Specialist",
     department: "Finance & Payroll",
+    branch: "Kantor Pusat",
     status: "Aktif",
     colorPalette: "green",
   },
@@ -51,6 +55,7 @@ const EMPLOYEE_ITEMS = [
     name: "Citra Lestari",
     role: "Operations Supervisor",
     department: "Operasional",
+    branch: "Cabang Bandung",
     status: "Cuti",
     colorPalette: "orange",
   },
@@ -60,10 +65,33 @@ const EMPLOYEE_ITEMS = [
     name: "Dimas Saputra",
     role: "Software Engineer",
     department: "Teknologi",
+    branch: "Kantor Pusat",
     status: "Masa Percobaan",
     colorPalette: "blue",
   },
-] as const;
+];
+
+const EMPLOYEE_ACTIONS: DataViewItemActionsGenerator<
+  (typeof EMPLOYEE_ITEMS)[number]
+>[] = [
+  {
+    key: "view",
+    label: "Detail",
+    icon: EyeIcon,
+    onClick: (row) => {
+      toast.info(`Membuka profil ${row.name} (demo)`);
+    },
+  },
+  {
+    key: "edit",
+    label: "Edit",
+    icon: PencilSimpleIcon,
+    showInRow: false,
+    onClick: (row) => {
+      toast.info(`Mengedit ${row.name} (demo)`);
+    },
+  },
+];
 
 export const Route = createFileRoute("/hr/employees/")({
   component: RouteComponent,
@@ -73,6 +101,74 @@ function RouteComponent() {
   // Stores
   const radii = useThemeRadii();
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+
+  // Derived Values
+  const columns = useMemo<
+    DataViewTableColumn<(typeof EMPLOYEE_ITEMS)[number]>[]
+  >(
+    () => [
+      {
+        key: "employee",
+        th: "Karyawan",
+        accessor: "name",
+        sortable: true,
+        width: "minmax(240px, 1fr)",
+        cell: (row) => (
+          <HStack gap={3} align={"center"}>
+            <Avatar
+              name={row.name}
+              size={"sm"}
+              colorPalette={colorPalette}
+              flexShrink={0}
+            />
+
+            <VStack>
+              <P fontWeight={"medium"}>{row.name}</P>
+
+              <P fontSize={"xs"} color={"fg.subtle"}>
+                {row.nip}
+              </P>
+            </VStack>
+          </HStack>
+        ),
+      },
+      {
+        key: "role",
+        th: "Jabatan",
+        accessor: "role",
+        sortable: true,
+        width: "190px",
+      },
+      {
+        key: "department",
+        th: "Divisi / Unit",
+        accessor: "department",
+        sortable: true,
+        width: "170px",
+      },
+      {
+        key: "branch",
+        th: "Cabang",
+        accessor: "branch",
+        sortable: true,
+        width: "150px",
+      },
+      {
+        key: "status",
+        th: "Status",
+        accessor: "status",
+        sortable: true,
+        align: "start",
+        width: "150px",
+        cell: (row) => (
+          <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+            {row.status}
+          </Badge>
+        ),
+      },
+    ],
+    [colorPalette],
+  );
 
   return (
     <HrAppShell showSwitchToEss={true}>
@@ -129,65 +225,22 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={UsersIcon} color={"fg.muted"} />
+          <DataViewTable.Root
+            data={EMPLOYEE_ITEMS}
+            columns={columns}
+            itemActions={EMPLOYEE_ACTIONS}
+            withStickyMenu={true}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-              <P fontWeight={"semibold"}>{"Daftar Karyawan"}</P>
-            </HStack>
-
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-
-          <Separator />
-
-          <VStack>
-            {EMPLOYEE_ITEMS.map((item, index) => (
-              <VStack key={item.id}>
-                {index > 0 && <Separator />}
-
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <HStack gap={3} align={"center"} minW={"220px"}>
-                    <Avatar
-                      name={item.name}
-                      size={"sm"}
-                      colorPalette={colorPalette}
-                      flexShrink={0}
-                    />
-
-                    <VStack>
-                      <P fontWeight={"medium"}>{item.name}</P>
-
-                      <P fontSize={"xs"} color={"fg.subtle"}>
-                        {item.nip}
-                      </P>
-                    </VStack>
-                  </HStack>
-
-                  <VStack minW={"180px"}>
-                    <P fontSize={"sm"}>{item.role}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.department}
-                    </P>
-                  </VStack>
-
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={EMPLOYEE_ITEMS.length}
+            totalData={EMPLOYEE_ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

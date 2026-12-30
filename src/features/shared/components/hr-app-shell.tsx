@@ -9,7 +9,7 @@ import type { HrAppShellProps } from "@/features/shared/types/app-shell.type";
 import { HR_NAV_GROUPS } from "@/shared/constants/hr.nav-groups";
 import { HR_NAVS } from "@/shared/constants/hr.navs";
 import type { NavGroup, NavItem } from "@/shared/types/nav.type";
-import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
 const HR_SHELL_SIDEBAR_KEY = "hr-shell";
@@ -48,7 +48,7 @@ export const HrAppShell = (props: HrAppShellProps) => {
                   void navigate({ to: "/ess", resetScroll: false });
                 }}
               >
-                <AppIcon icon={ArrowsLeftRightIcon} />
+                <AppIcon icon={ArrowsClockwiseIcon} />
 
                 {isExpanded && "Portal Karyawan"}
               </NavButton>

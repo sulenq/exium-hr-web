@@ -1,17 +1,14 @@
 // src/routes/hr/employees/changes.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const CHANGE_ITEMS = [
@@ -20,7 +17,8 @@ const CHANGE_ITEMS = [
     employee: "Budi Santoso",
     type: "Promosi Jabatan",
     detail: "Payroll Officer → Payroll Specialist",
-    effectiveDate: "1 Jan 2027",
+    effectiveDate: "2027-01-01",
+    effectiveDateLabel: "1 Jan 2027",
     status: "Terjadwal",
     colorPalette: "blue",
   },
@@ -29,11 +27,57 @@ const CHANGE_ITEMS = [
     employee: "Rina Pratama",
     type: "Perubahan Status",
     detail: "PKWT → PKWTT",
-    effectiveDate: "1 Des 2026",
+    effectiveDate: "2026-12-01",
+    effectiveDateLabel: "1 Des 2026",
     status: "Selesai",
     colorPalette: "green",
   },
-] as const;
+];
+
+const CHANGE_COLUMNS: DataViewTableColumn<(typeof CHANGE_ITEMS)[number]>[] = [
+  {
+    key: "employee",
+    th: "Karyawan",
+    accessor: "employee",
+    sortable: true,
+    width: "180px",
+    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+  },
+  {
+    key: "type",
+    th: "Jenis Perubahan",
+    accessor: "type",
+    sortable: true,
+    width: "170px",
+  },
+  {
+    key: "detail",
+    th: "Perubahan",
+    accessor: "detail",
+    width: "minmax(240px, 1fr)",
+  },
+  {
+    key: "effectiveDate",
+    th: "Tanggal Efektif",
+    accessor: "effectiveDate",
+    dataType: "date",
+    sortable: true,
+    width: "150px",
+    cell: (row) => <P>{row.effectiveDateLabel}</P>,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/employees/changes")({
   component: RouteComponent,
@@ -63,56 +107,17 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ArrowsLeftRightIcon} color={"fg.muted"} />
+          <DataViewTable.Root data={CHANGE_ITEMS} columns={CHANGE_COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-              <P fontWeight={"semibold"}>{"Riwayat Perubahan"}</P>
-            </HStack>
-
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-
-          <Separator />
-
-          <VStack>
-            {CHANGE_ITEMS.map((item, index) => (
-              <VStack key={item.id}>
-                {index > 0 && <Separator />}
-
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"180px"}>
-                    <P fontWeight={"medium"}>{item.employee}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.type}
-                    </P>
-                  </VStack>
-
-                  <VStack minW={"220px"}>
-                    <P fontSize={"sm"}>{item.detail}</P>
-
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {`Efektif: ${item.effectiveDate}`}
-                    </P>
-                  </VStack>
-
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={CHANGE_ITEMS.length}
+            totalData={CHANGE_ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

@@ -9,7 +9,7 @@ import type { EssAppShellProps } from "@/features/shared/types/app-shell.type";
 import { ESS_NAV_GROUPS } from "@/shared/constants/ess.nav-groups";
 import { ESS_NAVS } from "@/shared/constants/ess.navs";
 import type { NavGroup, NavItem } from "@/shared/types/nav.type";
-import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
 const ESS_SHELL_SIDEBAR_KEY = "ess-shell";
@@ -46,7 +46,7 @@ export const EssAppShell = (props: EssAppShellProps) => {
                   void navigate({ to: "/hr", resetScroll: false });
                 }}
               >
-                <AppIcon icon={ArrowsLeftRightIcon} />
+                <AppIcon icon={ArrowsClockwiseIcon} />
 
                 {isExpanded && "HR Admin"}
               </NavButton>
