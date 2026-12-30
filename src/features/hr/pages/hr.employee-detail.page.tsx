@@ -1,6 +1,5 @@
 // src/features/hr/pages/hr.employee-detail.page.tsx
 
-import type { HrEmployeeDetailPageProps } from "@/features/hr/types/hr-employee-detail.type";
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
@@ -17,68 +16,17 @@ import {
   useThemeRadii,
   useThemeStore,
 } from "@/design-system/stores/theme-store";
+import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
+import type { HrEmployeeDetailPageProps } from "@/features/hr/types/hr-employee-detail.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import {
-  ArrowLeftIcon,
-  CalendarCheckIcon,
-  ClockUserIcon,
-  CurrencyCircleDollarIcon,
-  FilesIcon,
-  FingerprintIcon,
-  LaptopIcon,
-  UserIcon,
-} from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
-const EMPLOYEE_SUBMENUS = [
-  {
-    key: "profile",
-    icon: UserIcon,
-    title: "Profil & Biodata",
-    description: "Data diri, kontak darurat, pendidikan, dan rekening bank.",
-  },
-  {
-    key: "documents",
-    icon: FilesIcon,
-    title: "Kontrak & Dokumen",
-    description: "PKWT/PKWTT, SK mutasi, KTP, NPWP, dan sertifikat.",
-  },
-  {
-    key: "attendance",
-    icon: FingerprintIcon,
-    title: "Presensi & Jadwal",
-    description: "Riwayat hadir, jadwal shift, dan penempatan client site.",
-  },
-  {
-    key: "leave",
-    icon: CalendarCheckIcon,
-    title: "Cuti & Lembur",
-    description: "Kuota cuti, riwayat pengajuan, dan rekap jam lembur.",
-  },
-  {
-    key: "payroll",
-    icon: CurrencyCircleDollarIcon,
-    title: "Gaji, Slip & Pajak",
-    description: "Komponen gaji, riwayat slip, BPJS, dan 1721-A1.",
-  },
-  {
-    key: "assets",
-    icon: LaptopIcon,
-    title: "Aset Dipegang",
-    description: "Perangkat, seragam, HT, atau kartu akses yang dipinjam.",
-  },
-  {
-    key: "activity",
-    icon: ClockUserIcon,
-    title: "Log Aktivitas Karyawan",
-    description: "Riwayat perubahan data, mutasi, login, dan audit tindakan.",
-  },
-] as const;
-
 export function HrEmployeeDetailPage(props: HrEmployeeDetailPageProps) {
-  // Hooks
   // Props
   const { employeeId } = props;
+
+  // Hooks
   const navigate = useNavigate();
 
   // Stores

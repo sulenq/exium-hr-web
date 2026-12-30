@@ -3,39 +3,11 @@
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import {
-  CalendarDotsIcon,
-  CurrencyCircleDollarIcon,
-  DatabaseIcon,
-  UsersIcon,
-} from "@phosphor-icons/react";
+import { HR_OVERVIEW_ITEMS } from "@/features/hr/constants/hr-overview.constant";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-const HR_OVERVIEW_ITEMS = [
-  {
-    icon: UsersIcon,
-    title: "Karyawan",
-    description: "Direktori, mutasi, permintaan ubah data, dan dokumen.",
-  },
-  {
-    icon: CalendarDotsIcon,
-    title: "Waktu & Kehadiran",
-    description: "Presensi, jadwal shift, cuti, izin, dan lembur.",
-  },
-  {
-    icon: CurrencyCircleDollarIcon,
-    title: "Penggajian",
-    description: "Run payroll, THR & bonus, komponen gaji, dan potongan.",
-  },
-  {
-    icon: DatabaseIcon,
-    title: "Master Data",
-    description:
-      "Organisasi, role & approval, kebijakan waktu, dan tabel lookup.",
-  },
-] as const;
 
 export function HrDashboardPage() {
   // Stores

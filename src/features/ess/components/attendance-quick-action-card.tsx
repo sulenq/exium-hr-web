@@ -168,6 +168,7 @@ export const AttendanceQuickActionCard = (
                 boxSize={"6px"}
                 bg={attendance.withinGeofence ? "green.solid" : "orange.solid"}
               />
+
               <P fontSize={"xs"} color={"fg.subtle"}>
                 {attendance.withinGeofence ? "Dalam radius" : "Di luar radius"}
               </P>
@@ -214,6 +215,7 @@ export const AttendanceQuickActionCard = (
                 <P fontSize={"xs"} color={"fg.subtle"}>
                   {"Masuk"}
                 </P>
+
                 <P
                   fontSize={"sm"}
                   fontWeight={"semibold"}
@@ -247,6 +249,7 @@ export const AttendanceQuickActionCard = (
                 <P fontSize={"xs"} color={"fg.subtle"}>
                   {"Pulang"}
                 </P>
+
                 <P
                   fontSize={"sm"}
                   fontWeight={"semibold"}
@@ -261,13 +264,13 @@ export const AttendanceQuickActionCard = (
 
         <VStack
           gap={2}
-          align={{ base: "stretch", md: "end" }}
+          align={{ base: "center", md: "end" }}
           w={{ base: "full", md: "auto" }}
           flexShrink={0}
         >
           <Button
             size={"lg"}
-            w={{ base: "full", md: "200px" }}
+            w={{ base: "90%", md: "200px" }}
             primary={attendance.status === "not_clocked_in"}
             colorPalette={
               attendance.status === "clocked_in"
@@ -302,8 +305,7 @@ export const AttendanceQuickActionCard = (
 
           <Button
             variant={"ghost"}
-            size={"xs"}
-            w={{ base: "full", md: "fit-content" }}
+            w={{ base: "90%", md: "fit-content" }}
             color={"fg.muted"}
             onClick={() => {
               void navigate({

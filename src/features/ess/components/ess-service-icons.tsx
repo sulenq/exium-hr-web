@@ -346,11 +346,12 @@ export function BusinessTripSpotIcon(props: EssServiceIconProps) {
       />
       <path
         d={
-          "M43.2 7.8C43.9 7.1 44.9 8.1 44.2 8.8L40.4 12.6L42 19.6L39.6 21.8L36.7 15.6L33.4 18.6L34.1 21.3L32.2 23L30.5 19L26.5 17.3L28.2 15.4L30.9 16.1L33.9 12.8L27.7 9.9L29.9 7.5L36.9 9.1L43.2 7.8Z"
+          "M0 -10.5C1.1 -10.5 1.8 -9.3 1.8 -7.8V-2.4L9.2 2.4V4.4L1.8 2V6.6L4.2 8.4V10L0 8.8L-4.2 10V8.4L-1.8 6.6V2L-9.2 4.4V2.4L-1.8 -2.4V-7.8C-1.8 -9.3 -1.1 -10.5 0 -10.5Z"
         }
+        transform={"translate(35 15) rotate(45)"}
         fill={"#F43F5E"}
         stroke={"#FFFFFF"}
-        strokeWidth={"1.8"}
+        strokeWidth={"1.6"}
         strokeLinejoin={"round"}
       />
     </svg>
@@ -400,19 +401,19 @@ export function PayslipSpotIcon(props: EssServiceIconProps) {
       <circle
         cx={"34"}
         cy={"33"}
-        r={"8.8"}
+        r={"9.2"}
         fill={"#F59E0B"}
         stroke={"#FFFFFF"}
         strokeWidth={"2.4"}
       />
       <text
         x={"34"}
-        y={"35.8"}
+        y={"33"}
+        dominantBaseline={"central"}
         textAnchor={"middle"}
         fill={"#FFFFFF"}
-        fontSize={"7.5"}
-        fontWeight={"800"}
         fontFamily={"system-ui, sans-serif"}
+        style={{ fontSize: "8px", fontWeight: 800, lineHeight: 1 }}
       >
         {"Rp"}
       </text>
@@ -631,15 +632,15 @@ export function CashAdvanceSpotIcon(props: EssServiceIconProps) {
         fill={"#10B981"}
       />
       <circle cx={"22"} cy={"23"} r={"5.5"} fill={"#FFFFFF"} />
-      <circle cx={"35"} cy={"31"} r={"8.5"} fill={"#F59E0B"} />
+      <circle cx={"35"} cy={"31"} r={"9.2"} fill={"#F59E0B"} />
       <text
         x={"35"}
-        y={"33.8"}
+        y={"31"}
+        dominantBaseline={"central"}
         textAnchor={"middle"}
         fill={"#FFFFFF"}
-        fontSize={"7.5"}
-        fontWeight={"800"}
         fontFamily={"system-ui, sans-serif"}
+        style={{ fontSize: "8px", fontWeight: 800, lineHeight: 1 }}
       >
         {"Rp"}
       </text>
