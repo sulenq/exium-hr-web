@@ -12,7 +12,7 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { useThemeColorPalette } from "@/design-system/stores/theme-store";
-import { tintLight } from "@/shared/utils/style/color";
+import { resolveColorToken, tintLight } from "@/shared/utils/style/color";
 import { useRef, useState } from "react";
 
 export const AnimatedBlobBackground = (props: AnimatedBlobBackgroundProps) => {
@@ -127,7 +127,7 @@ export const AnimatedGlassPillarsBackground = (
         const distance = Math.abs(pillarX - activeCursorX);
         const lightTintPercent = Math.round(distance * 55);
         const darkTintPercent = Math.round(distance * 30);
-        const solidColor = `var(--chakra-colors-${colorPalette}-solid)`;
+        const solidColor = resolveColorToken(`${colorPalette}.solid`);
 
         return (
           <Box

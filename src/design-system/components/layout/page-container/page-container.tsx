@@ -27,7 +27,7 @@ export const AppContentContainer = (props: ConstrainedContainerProps) => {
       minH={"full"}
       px={{ base: 4, md: 6 }}
       py={4}
-      gap={2}
+      gap={4}
       {...restProps}
     >
       {children}
