@@ -31,6 +31,7 @@ import type {
 import { ThemeAmbienceOverlay } from "@/design-system/components/shell/theme-ambience-overlay/theme-ambience-overlay";
 import { P } from "@/design-system/components/typography/p/p";
 import { useIsSmallViewport } from "@/design-system/hooks/use-is-small-viewport";
+import { useShowSnackbarLabels } from "@/design-system/stores/layout-store";
 import { useSidebarStore } from "@/design-system/stores/sidebar-store";
 import {
   useThemeColorPalette,
@@ -471,6 +472,7 @@ const MobileBottomNav = (props: {
 
   // Stores
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+  const showSnackbarLabels = useShowSnackbarLabels();
 
   // Hooks
   const { user } = useAuthSession();
@@ -519,9 +521,9 @@ const MobileBottomNav = (props: {
           display={"inline-flex"}
           alignItems={"center"}
           justifyContent={"center"}
-          h={"auto"}
+          h={showSnackbarLabels ? "auto" : "44px"}
           p={2}
-          minW={"68px"}
+          minW={showSnackbarLabels ? "68px" : "48px"}
           maxW={"110px"}
           flexShrink={0}
         >
@@ -541,19 +543,21 @@ const MobileBottomNav = (props: {
               flexShrink={0}
             />
 
-            <P
-              lineClamp={1}
-              fontSize={"2xs"}
-              fontWeight={"medium"}
-              color={"fg.muted"}
-              textAlign={"center"}
-              lineHeight={"normal"}
-              pb={"1px"}
-              w={"full"}
-              maxW={"full"}
-            >
-              {t["app.navs.profile"]()}
-            </P>
+            {showSnackbarLabels && (
+              <P
+                lineClamp={1}
+                fontSize={"2xs"}
+                fontWeight={"medium"}
+                color={"fg.muted"}
+                textAlign={"center"}
+                lineHeight={"normal"}
+                pb={"1px"}
+                w={"full"}
+                maxW={"full"}
+              >
+                {t["app.navs.profile"]()}
+              </P>
+            )}
           </VStack>
         </NavButton>
       </UserProfileMenuTrigger>

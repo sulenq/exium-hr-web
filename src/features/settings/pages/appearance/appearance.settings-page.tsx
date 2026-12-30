@@ -53,6 +53,7 @@ export const AppearanceSettingsPage = (props: AppearanceSettingsPageProps) => {
       <ThemePaletteSection />
       <RoundedSection />
       <EffectsSection />
+      <NavigationSection />
       <ConstrainedContainerSection />
       <P fontSize={"xs"} color={"fg.subtle"} mx={4}>
         {t["settings.local_storage_hint"]()}
@@ -520,6 +521,50 @@ const EffectsSection = () => {
 
             <P fontSize={"sm"} color={"fg.subtle"}>
               {t["settings.appearance.effects.blur_description"]()}
+            </P>
+          </VStack>
+
+          <Switch.Control />
+        </Switch.Root>
+      </Container.Body>
+    </Container.Root>
+  );
+};
+
+const NavigationSection = () => {
+  // Stores
+  const showSnackbarLabels = useLayoutStore(
+    (s) => s.layout.showSnackbarLabels ?? true,
+  );
+  const setShowSnackbarLabels = useLayoutStore((s) => s.setShowSnackbarLabels);
+
+  return (
+    <Container.Root w={"full"} gap={2}>
+      <P fontSize={"sm"} fontWeight={"semibold"} color={"fg.muted"} mx={4}>
+        {t["settings.appearance.navigation.title"]()}
+      </P>
+
+      <Container.Body p={0}>
+        <Switch.Root
+          w={"full"}
+          justifyContent={"space-between"}
+          gap={4}
+          p={4}
+          cursor={"pointer"}
+          checked={showSnackbarLabels}
+          onCheckedChange={(e) => {
+            setShowSnackbarLabels(e.checked);
+          }}
+        >
+          <VStack gap={1}>
+            <P fontWeight={"medium"}>
+              {t["settings.appearance.navigation.snackbar_labels_title"]()}
+            </P>
+
+            <P fontSize={"sm"} color={"fg.subtle"}>
+              {t[
+                "settings.appearance.navigation.snackbar_labels_description"
+              ]()}
             </P>
           </VStack>
 

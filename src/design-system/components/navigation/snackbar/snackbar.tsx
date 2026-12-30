@@ -16,6 +16,7 @@ import { Menu } from "@/design-system/components/overlay/menu/menu";
 import { CountBadge } from "@/design-system/components/typography/count-badge/count-badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useVirtualKeyboardOpen } from "@/design-system/hooks/use-virtual-keyboard-open";
+import { useShowSnackbarLabels } from "@/design-system/stores/layout-store";
 import { useThemeStore } from "@/design-system/stores/theme-store";
 import { t } from "@/shared/libs/i18n";
 import { DotsThreeIcon as EllipsisIcon } from "@phosphor-icons/react";
@@ -64,6 +65,9 @@ export const Snackbar = (props: SnackbarProps) => {
   // Props
   const { items, activeKey, onSelect, endSlot, ...restProps } = props;
 
+  // Stores
+  const showLabels = useShowSnackbarLabels();
+
   // Derived Values
   const hasOverflow = items.length > MAX_INLINE_ITEMS;
   const inlineItems = hasOverflow
@@ -87,20 +91,23 @@ export const Snackbar = (props: SnackbarProps) => {
         <Menu.Root>
           <Menu.Trigger>
             <Button
+              aria-label={t["common.more"]()}
               variant={"ghost"}
               flex={1}
               minW={0}
-              h={"auto"}
-              minH={12}
+              h={showLabels ? "auto" : "44px"}
+              minH={showLabels ? 12 : undefined}
               px={1}
               py={2}
               aria-current={isOverflowActive ? "page" : undefined}
             >
               <VStack align={"center"} gap={1}>
                 <AppIcon icon={EllipsisIcon} color={"fg.muted"} />
-                <P fontSize={"2xs"} fontWeight={"medium"} color={"fg.muted"}>
-                  {t["common.more"]()}
-                </P>
+                {showLabels && (
+                  <P fontSize={"2xs"} fontWeight={"medium"} color={"fg.muted"}>
+                    {t["common.more"]()}
+                  </P>
+                )}
               </VStack>
             </Button>
           </Menu.Trigger>
@@ -135,17 +142,19 @@ const SnackbarButton = (props: {
 
   // Stores
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+  const showLabels = useShowSnackbarLabels();
 
   // Derived Values
   const color = isActive ? `${colorPalette}.fg` : "fg.muted";
 
   return (
     <Button
+      aria-label={item.label}
       variant={"ghost"}
       flex={1}
       minW={0}
-      h={"auto"}
-      minH={12}
+      h={showLabels ? "auto" : "44px"}
+      minH={showLabels ? 12 : undefined}
       px={1}
       py={2}
       aria-current={isActive ? "page" : undefined}
@@ -159,16 +168,18 @@ const SnackbarButton = (props: {
           )}
         </Box>
 
-        <P
-          lineClamp={1}
-          fontSize={"2xs"}
-          fontWeight={isActive ? "semibold" : "medium"}
-          color={color}
-          textAlign={"center"}
-          lineHeight={"normal"}
-        >
-          {item.label}
-        </P>
+        {showLabels && (
+          <P
+            lineClamp={1}
+            fontSize={"2xs"}
+            fontWeight={isActive ? "semibold" : "medium"}
+            color={color}
+            textAlign={"center"}
+            lineHeight={"normal"}
+          >
+            {item.label}
+          </P>
+        )}
       </VStack>
     </Button>
   );

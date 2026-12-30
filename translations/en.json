@@ -317,6 +317,11 @@
       "rounded": {
         "title": "Rounded Corners (Border Radius)"
       },
+      "navigation": {
+        "title": "Navigation",
+        "snackbar_labels_title": "Bottom Navigation Labels (Mobile)",
+        "snackbar_labels_description": "Show text labels beneath icons in the bottom navigation bar on mobile view."
+      },
       "constrained_container": {
         "title": "Constrained Container",
         "max_w_title": "Container Max Width (px)",

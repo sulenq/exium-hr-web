@@ -15,6 +15,7 @@ import { NavButton } from "@/design-system/components/navigation/nav/nav.button"
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { Modal } from "@/design-system/components/overlay/modal/modal";
 import { P } from "@/design-system/components/typography/p/p";
+import { useShowSnackbarLabels } from "@/design-system/stores/layout-store";
 import { useThemeStore } from "@/design-system/stores/theme-store";
 import { t } from "@/shared/libs/i18n";
 import { CaretRightIcon as ChevronRightIcon } from "@phosphor-icons/react";
@@ -25,6 +26,7 @@ export const HNavGroup = (props: HNavModeProps) => {
 
   // Stores
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+  const showLabels = useShowSnackbarLabels();
 
   // Hooks
   const modalKey = `h-nav-${node.key}`;
@@ -40,12 +42,13 @@ export const HNavGroup = (props: HNavModeProps) => {
     >
       <Modal.Trigger>
         <NavButton
+          aria-label={label}
           colorPalette={isHighlighted ? colorPalette : undefined}
           size={"sm"}
-          h={"auto"}
+          h={showLabels ? "auto" : "44px"}
           p={2}
           flex={1}
-          minW={"68px"}
+          minW={showLabels ? "68px" : "48px"}
           maxW={"110px"}
           flexShrink={0}
           justifyContent={"center"}
@@ -65,19 +68,21 @@ export const HNavGroup = (props: HNavModeProps) => {
               />
             )}
 
-            <P
-              lineClamp={1}
-              fontSize={"2xs"}
-              fontWeight={isHighlighted ? "semibold" : "medium"}
-              color={isHighlighted ? `${colorPalette}.fg` : "fg.muted"}
-              textAlign={"center"}
-              lineHeight={"normal"}
-              pb={"1px"}
-              w={"full"}
-              maxW={"full"}
-            >
-              {label}
-            </P>
+            {showLabels && (
+              <P
+                lineClamp={1}
+                fontSize={"2xs"}
+                fontWeight={isHighlighted ? "semibold" : "medium"}
+                color={isHighlighted ? `${colorPalette}.fg` : "fg.muted"}
+                textAlign={"center"}
+                lineHeight={"normal"}
+                pb={"1px"}
+                w={"full"}
+                maxW={"full"}
+              >
+                {label}
+              </P>
+            )}
           </VStack>
         </NavButton>
       </Modal.Trigger>

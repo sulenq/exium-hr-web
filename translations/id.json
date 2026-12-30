@@ -317,6 +317,11 @@
       "rounded": {
         "title": "Sudut Membulat (Border Radius)"
       },
+      "navigation": {
+        "title": "Navigasi",
+        "snackbar_labels_title": "Label Navigasi Bawah (Mobile)",
+        "snackbar_labels_description": "Tampilkan teks label di bawah ikon pada bar navigasi bawah khusus tampilan mobile."
+      },
       "constrained_container": {
         "title": "Kontainer Terbatas",
         "max_w_title": "Lebar Maksimum Kontainer (px)",

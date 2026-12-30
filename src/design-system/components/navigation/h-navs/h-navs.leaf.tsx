@@ -10,6 +10,7 @@ import { useHNavsContext } from "@/design-system/components/navigation/h-navs/h-
 import type { HNavModeProps } from "@/design-system/components/navigation/h-navs/h-navs.type";
 import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { P } from "@/design-system/components/typography/p/p";
+import { useShowSnackbarLabels } from "@/design-system/stores/layout-store";
 import { useThemeStore } from "@/design-system/stores/theme-store";
 
 export const HNavLeaf = (props: HNavModeProps) => {
@@ -21,16 +22,18 @@ export const HNavLeaf = (props: HNavModeProps) => {
 
   // Stores
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+  const showLabels = useShowSnackbarLabels();
 
   return (
     <NavButton
+      aria-label={label}
       colorPalette={isActive ? colorPalette : undefined}
       bg={isActive ? "bg.subtle" : undefined}
       size={"sm"}
-      h={"auto"}
+      h={showLabels ? "auto" : "44px"}
       p={2}
       flex={1}
-      minW={"68px"}
+      minW={showLabels ? "68px" : "48px"}
       maxW={"110px"}
       flexShrink={0}
       justifyContent={"center"}
@@ -45,19 +48,21 @@ export const HNavLeaf = (props: HNavModeProps) => {
           />
         )}
 
-        <P
-          lineClamp={1}
-          fontSize={"2xs"}
-          fontWeight={isActive ? "semibold" : "medium"}
-          color={isActive ? `${colorPalette}.fg` : "fg.muted"}
-          textAlign={"center"}
-          lineHeight={"normal"}
-          pb={"1px"}
-          w={"full"}
-          maxW={"full"}
-        >
-          {label}
-        </P>
+        {showLabels && (
+          <P
+            lineClamp={1}
+            fontSize={"2xs"}
+            fontWeight={isActive ? "semibold" : "medium"}
+            color={isActive ? `${colorPalette}.fg` : "fg.muted"}
+            textAlign={"center"}
+            lineHeight={"normal"}
+            pb={"1px"}
+            w={"full"}
+            maxW={"full"}
+          >
+            {label}
+          </P>
+        )}
       </VStack>
     </NavButton>
   );
