@@ -15,10 +15,12 @@ import type {
   ContextPanelHeaderProps,
   ContextPanelHookValue,
   ContextPanelOpenOptions,
+  ContextPanelRestoreEntry,
   ContextPanelRootProps,
   ContextPanelStackEntry,
   ContextPanelStateValue,
   ContextPanelTriggerProps,
+  ContextPanelUrlParams,
 } from "@/design-system/components/overlay/context-panel/context-panel.type";
 import { HeaderContainer } from "@/design-system/components/shell/header-container/header-container";
 import { useIsSmallViewport } from "@/design-system/hooks/use-is-small-viewport";
@@ -64,13 +66,14 @@ function useContextPanelActions(): ContextPanelActionsValue {
 export function useContextPanel(): ContextPanelHookValue {
   // Contexts
   const { isOpen, canGoBack } = useContextPanelState();
-  const { open, push, back, close, toggle } = useContextPanelActions();
+  const { open, push, restore, back, close, toggle } = useContextPanelActions();
 
   return {
     isOpen,
     canGoBack,
     open,
     push,
+    restore,
     back,
     close,
     toggle,
@@ -89,10 +92,26 @@ export function useOptionalContextPanel(): ContextPanelHookValue | null {
     canGoBack: state.canGoBack,
     open: actions.open,
     push: actions.push,
+    restore: actions.restore,
     back: actions.back,
     close: actions.close,
     toggle: actions.toggle,
   };
+}
+
+function buildUrlWithParams(
+  urlParams?: ContextPanelUrlParams | null,
+): string | undefined {
+  if (typeof window === "undefined" || !urlParams) return undefined;
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(urlParams)) {
+    if (value === null || value === undefined || value === "") {
+      url.searchParams.delete(key);
+    } else {
+      url.searchParams.set(key, value);
+    }
+  }
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function hasOverlaySearchParam(): boolean {
@@ -122,7 +141,15 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
   // Keep last rendered entry across close animations so the panel never flashes or jumps.
   const [stack, setStack] = useState<ContextPanelStackEntry[]>(() =>
     defaultContent !== null
-      ? [{ id: 0, content: defaultContent, maxW: null, variant: null }]
+      ? [
+          {
+            id: 0,
+            content: defaultContent,
+            maxW: null,
+            variant: null,
+            urlParams: null,
+          },
+        ]
       : [],
   );
 
@@ -132,6 +159,7 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
   const nextIdRef = useRef(1);
   const historyDepthRef = useRef(0);
   const hadOverlayParamRef = useRef(false);
+  const managedUrlKeysRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     isOpenRef.current = isOpen;
@@ -142,13 +170,44 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
   }, [stack]);
 
   // Handlers
+  const registerUrlKeys = useCallback(
+    (urlParams?: ContextPanelUrlParams | null) => {
+      if (!urlParams) return;
+      for (const key of Object.keys(urlParams)) {
+        managedUrlKeysRef.current.add(key);
+      }
+    },
+    [],
+  );
+
+  const clearManagedUrlParams = useCallback(() => {
+    if (!syncHistory || typeof window === "undefined") return;
+    if (managedUrlKeysRef.current.size === 0) return;
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of managedUrlKeysRef.current) {
+      if (url.searchParams.has(key)) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+  }, [syncHistory]);
+
   const pushHistoryEntry = useCallback(
-    (depth: number) => {
+    (depth: number, urlParams?: ContextPanelUrlParams | null) => {
       if (!syncHistory || typeof window === "undefined") return;
+      registerUrlKeys(urlParams);
       const currentState =
         window.history.state && typeof window.history.state === "object"
           ? window.history.state
           : {};
+      const nextUrl = buildUrlWithParams(urlParams);
       window.history.pushState(
         {
           ...currentState,
@@ -156,10 +215,34 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
           __contextPanelDepth: depth,
         },
         "",
+        nextUrl,
       );
       historyDepthRef.current = depth;
     },
-    [syncHistory, instanceId],
+    [syncHistory, instanceId, registerUrlKeys],
+  );
+
+  const replaceHistoryEntry = useCallback(
+    (depth: number, urlParams?: ContextPanelUrlParams | null) => {
+      if (!syncHistory || typeof window === "undefined") return;
+      registerUrlKeys(urlParams);
+      const currentState =
+        window.history.state && typeof window.history.state === "object"
+          ? window.history.state
+          : {};
+      const nextUrl = buildUrlWithParams(urlParams);
+      window.history.replaceState(
+        {
+          ...currentState,
+          __contextPanelId: instanceId,
+          __contextPanelDepth: depth,
+        },
+        "",
+        nextUrl,
+      );
+      historyDepthRef.current = depth;
+    },
+    [syncHistory, instanceId, registerUrlKeys],
   );
 
   const open = useCallback(
@@ -169,6 +252,7 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
         content: nextContent,
         maxW: options?.maxW ?? null,
         variant: options?.variant ?? null,
+        urlParams: options?.urlParams ?? null,
       };
       setStack([entry]);
       const wasOpen = isOpenRef.current;
@@ -176,25 +260,13 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
       hadOverlayParamRef.current = hasOverlaySearchParam();
 
       if (!wasOpen) {
-        pushHistoryEntry(1);
-      } else if (syncHistory && typeof window !== "undefined") {
+        pushHistoryEntry(1, options?.urlParams);
+      } else {
         // Keep history synchronized when replacing root content while already open
-        const currentState =
-          window.history.state && typeof window.history.state === "object"
-            ? window.history.state
-            : {};
-        window.history.replaceState(
-          {
-            ...currentState,
-            __contextPanelId: instanceId,
-            __contextPanelDepth: 1,
-          },
-          "",
-        );
-        historyDepthRef.current = 1;
+        replaceHistoryEntry(1, options?.urlParams);
       }
     },
-    [pushHistoryEntry, syncHistory, instanceId],
+    [pushHistoryEntry, replaceHistoryEntry],
   );
 
   const push = useCallback(
@@ -209,12 +281,40 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
         content: nextContent,
         maxW: options?.maxW ?? currentEntry?.maxW ?? null,
         variant: options?.variant ?? currentEntry?.variant ?? null,
+        urlParams: options?.urlParams ?? null,
       };
       const nextDepth = stackRef.current.length + 1;
       setStack((prev) => [...prev, entry]);
-      pushHistoryEntry(nextDepth);
+      pushHistoryEntry(nextDepth, options?.urlParams);
     },
     [open, pushHistoryEntry],
+  );
+
+  const restore = useCallback(
+    (entries: ContextPanelRestoreEntry[]) => {
+      if (entries.length === 0) return;
+      let prevMaxW: string | null = null;
+      let prevVariant: ContextPanelStackEntry["variant"] = null;
+      const nextStack: ContextPanelStackEntry[] = entries.map((item) => {
+        const resolvedMaxW = item.options?.maxW ?? prevMaxW;
+        const resolvedVariant = item.options?.variant ?? prevVariant;
+        prevMaxW = resolvedMaxW;
+        prevVariant = resolvedVariant;
+        registerUrlKeys(item.options?.urlParams);
+        return {
+          id: nextIdRef.current++,
+          content: item.content,
+          maxW: resolvedMaxW,
+          variant: resolvedVariant,
+          urlParams: item.options?.urlParams ?? null,
+        };
+      });
+      setStack(nextStack);
+      setIsOpen(true);
+      historyDepthRef.current = 0;
+      hadOverlayParamRef.current = hasOverlaySearchParam();
+    },
+    [registerUrlKeys],
   );
 
   const back = useCallback(() => {
@@ -230,6 +330,7 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
         return;
       }
       historyDepthRef.current = 0;
+      clearManagedUrlParams();
       setIsOpen(false);
       return;
     }
@@ -243,8 +344,15 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
       return;
     }
 
+    const prevEntry = stackRef.current[stackRef.current.length - 2];
     setStack((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev));
-  }, [syncHistory]);
+    if (prevEntry?.urlParams && syncHistory && typeof window !== "undefined") {
+      const nextUrl = buildUrlWithParams(prevEntry.urlParams);
+      if (nextUrl) {
+        window.history.replaceState(window.history.state, "", nextUrl);
+      }
+    }
+  }, [syncHistory, clearManagedUrlParams]);
 
   const close = useCallback(() => {
     if (
@@ -258,8 +366,9 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
       return;
     }
     historyDepthRef.current = 0;
+    clearManagedUrlParams();
     setIsOpen(false);
-  }, [syncHistory]);
+  }, [syncHistory, clearManagedUrlParams]);
 
   const toggle = useCallback(
     (nextContent: ReactNode, options?: ContextPanelOpenOptions) => {
@@ -366,8 +475,8 @@ const ContextPanelRoot = (props: ContextPanelRootProps) => {
   );
 
   const actionsValue = useMemo<ContextPanelActionsValue>(
-    () => ({ open, push, back, close, toggle }),
-    [open, push, back, close, toggle],
+    () => ({ open, push, restore, back, close, toggle }),
+    [open, push, restore, back, close, toggle],
   );
 
   return (
@@ -522,6 +631,8 @@ const ContextPanelContent = forwardRef<
       aria-label={ariaLabel}
       aria-hidden={!isOpen}
       inert={!isOpen || undefined}
+      pos={"relative"}
+      zIndex={1}
       flexShrink={0}
       w={isOpen ? "full" : "0px"}
       maxW={isOpen ? maxW : "0px"}

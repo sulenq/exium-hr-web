@@ -45,7 +45,6 @@ import { Route as HrAttendanceCorrectionsRouteImport } from './routes/hr/attenda
 import { Route as HrAttendanceLogsRouteImport } from './routes/hr/attendance/logs'
 import { Route as HrAttendancePatrolRouteImport } from './routes/hr/attendance/patrol'
 import { Route as HrEmployeesIndexRouteImport } from './routes/hr/employees/index'
-import { Route as HrEmployeesEmployeeIdRouteImport } from './routes/hr/employees/$employeeId'
 import { Route as HrEmployeesChangeRequestsRouteImport } from './routes/hr/employees/change-requests'
 import { Route as HrEmployeesChangesRouteImport } from './routes/hr/employees/changes'
 import { Route as HrEmployeesDocumentsRouteImport } from './routes/hr/employees/documents'
@@ -275,11 +274,6 @@ const HrAttendancePatrolRoute = HrAttendancePatrolRouteImport.update({
 const HrEmployeesIndexRoute = HrEmployeesIndexRouteImport.update({
   id: '/employees/',
   path: '/employees/',
-  getParentRoute: () => HrRouteRoute,
-} as any)
-const HrEmployeesEmployeeIdRoute = HrEmployeesEmployeeIdRouteImport.update({
-  id: '/employees/$employeeId',
-  path: '/employees/$employeeId',
   getParentRoute: () => HrRouteRoute,
 } as any)
 const HrEmployeesChangeRequestsRoute =
@@ -573,7 +567,6 @@ export interface FileRoutesByFullPath {
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
-  '/hr/employees/$employeeId': typeof HrEmployeesEmployeeIdRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
@@ -660,7 +653,6 @@ export interface FileRoutesByTo {
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
-  '/hr/employees/$employeeId': typeof HrEmployeesEmployeeIdRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
@@ -750,7 +742,6 @@ export interface FileRoutesById {
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
-  '/hr/employees/$employeeId': typeof HrEmployeesEmployeeIdRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
@@ -841,7 +832,6 @@ export interface FileRouteTypes {
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
     | '/hr/attendance/patrol'
-    | '/hr/employees/$employeeId'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
@@ -928,7 +918,6 @@ export interface FileRouteTypes {
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
     | '/hr/attendance/patrol'
-    | '/hr/employees/$employeeId'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
@@ -1017,7 +1006,6 @@ export interface FileRouteTypes {
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
     | '/hr/attendance/patrol'
-    | '/hr/employees/$employeeId'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
@@ -1336,13 +1324,6 @@ declare module '@tanstack/react-router' {
       path: '/employees'
       fullPath: '/hr/employees/'
       preLoaderRoute: typeof HrEmployeesIndexRouteImport
-      parentRoute: typeof HrRouteRoute
-    }
-    '/hr/employees/$employeeId': {
-      id: '/hr/employees/$employeeId'
-      path: '/employees/$employeeId'
-      fullPath: '/hr/employees/$employeeId'
-      preLoaderRoute: typeof HrEmployeesEmployeeIdRouteImport
       parentRoute: typeof HrRouteRoute
     }
     '/hr/employees/change-requests': {
@@ -1756,7 +1737,6 @@ interface HrRouteRouteChildren {
   HrAttendanceCorrectionsRoute: typeof HrAttendanceCorrectionsRoute
   HrAttendanceLogsRoute: typeof HrAttendanceLogsRoute
   HrAttendancePatrolRoute: typeof HrAttendancePatrolRoute
-  HrEmployeesEmployeeIdRoute: typeof HrEmployeesEmployeeIdRoute
   HrEmployeesChangeRequestsRoute: typeof HrEmployeesChangeRequestsRoute
   HrEmployeesChangesRoute: typeof HrEmployeesChangesRoute
   HrEmployeesDocumentsRoute: typeof HrEmployeesDocumentsRoute
@@ -1820,7 +1800,6 @@ const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrAttendanceCorrectionsRoute: HrAttendanceCorrectionsRoute,
   HrAttendanceLogsRoute: HrAttendanceLogsRoute,
   HrAttendancePatrolRoute: HrAttendancePatrolRoute,
-  HrEmployeesEmployeeIdRoute: HrEmployeesEmployeeIdRoute,
   HrEmployeesChangeRequestsRoute: HrEmployeesChangeRequestsRoute,
   HrEmployeesChangesRoute: HrEmployeesChangesRoute,
   HrEmployeesDocumentsRoute: HrEmployeesDocumentsRoute,

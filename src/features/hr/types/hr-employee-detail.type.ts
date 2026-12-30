@@ -3,10 +3,6 @@
 import type { DetailSectionField } from "@/features/shared/types/detail-section-card.type";
 import type { Icon } from "@phosphor-icons/react";
 
-export type HrEmployeeDetailPageProps = {
-  employeeId: string;
-};
-
 export type HrEmployeeSummary = {
   id: string;
   nip: string;

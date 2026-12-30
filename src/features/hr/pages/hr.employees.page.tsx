@@ -13,6 +13,7 @@ import {
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Avatar } from "@/design-system/components/media/avatar/avatar";
 import { useContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
+import type { ContextPanelRestoreEntry } from "@/design-system/components/overlay/context-panel/context-panel.type";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
@@ -20,12 +21,17 @@ import {
   useThemeRadii,
   useThemeStore,
 } from "@/design-system/stores/theme-store";
-import { HrEmployeeDetailPanel } from "@/features/hr/components/hr-employee-detail-panel";
+import {
+  HrEmployeeDetailPanel,
+  HrEmployeeSubmenuView,
+} from "@/features/hr/components/hr-employee-detail-panel";
+import { HrEmployeeProfileView } from "@/features/hr/components/hr-employee-profile-view";
+import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   DUMMY_EMPLOYEE_STATS,
   DUMMY_EMPLOYEE_ITEMS,
@@ -33,11 +39,55 @@ import {
 
 export function HrEmployeesPage() {
   // Contexts
-  const { open } = useContextPanel();
+  const { open, restore } = useContextPanel();
+
+  // Refs
+  const hydratedRef = useRef(false);
 
   // Stores
   const radii = useThemeRadii();
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+
+  // Effects — hydrate ContextPanel stack from URL params on refresh / deep-link
+  useEffect(() => {
+    if (hydratedRef.current || typeof window === "undefined") return;
+    hydratedRef.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const employeeId = params.get("employee");
+    if (!employeeId) return;
+    const employee = DUMMY_EMPLOYEE_ITEMS.find(
+      (item) => item.id === employeeId,
+    );
+    if (!employee) return;
+    const sectionKey = params.get("section");
+    const entries: ContextPanelRestoreEntry[] = [
+      {
+        content: <HrEmployeeDetailPanel employee={employee} />,
+        options: {
+          maxW: "440px",
+          urlParams: { employee: employee.id, section: null },
+        },
+      },
+    ];
+    if (sectionKey) {
+      const menu = EMPLOYEE_SUBMENUS.find((item) => item.key === sectionKey);
+      if (menu) {
+        entries.push({
+          content:
+            menu.key === "profile" ? (
+              <HrEmployeeProfileView employee={employee} />
+            ) : (
+              <HrEmployeeSubmenuView employee={employee} menu={menu} />
+            ),
+          options: {
+            maxW: "440px",
+            urlParams: { employee: employee.id, section: menu.key },
+          },
+        });
+      }
+    }
+    restore(entries);
+  }, [restore]);
 
   // Derived Values
   const itemActions = useMemo<
@@ -49,7 +99,10 @@ export function HrEmployeesPage() {
         label: "Detail",
         icon: EyeIcon,
         onClick: (row) => {
-          open(<HrEmployeeDetailPanel employee={row} />, { maxW: "440px" });
+          open(<HrEmployeeDetailPanel employee={row} />, {
+            maxW: "440px",
+            urlParams: { employee: row.id, section: null },
+          });
         },
       },
       {

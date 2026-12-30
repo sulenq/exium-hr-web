@@ -6,9 +6,18 @@ import type { ReactElement, ReactNode } from "react";
 
 export type ContextPanelVariant = "push" | "overlay";
 
+export type ContextPanelUrlParams = Record<string, string | null | undefined>;
+
 export type ContextPanelOpenOptions = {
   maxW?: string;
   variant?: ContextPanelVariant;
+  /** URL search param updates pushed with this history entry for refresh & deep-link support. */
+  urlParams?: ContextPanelUrlParams;
+};
+
+export type ContextPanelRestoreEntry = {
+  content: ReactNode;
+  options?: ContextPanelOpenOptions;
 };
 
 export type ContextPanelStackEntry = {
@@ -16,6 +25,7 @@ export type ContextPanelStackEntry = {
   content: ReactNode;
   maxW: string | null;
   variant: ContextPanelVariant | null;
+  urlParams: ContextPanelUrlParams | null;
 };
 
 export type ContextPanelStateValue = {
@@ -30,6 +40,7 @@ export type ContextPanelStateValue = {
 export type ContextPanelActionsValue = {
   open: (content: ReactNode, options?: ContextPanelOpenOptions) => void;
   push: (content: ReactNode, options?: ContextPanelOpenOptions) => void;
+  restore: (entries: ContextPanelRestoreEntry[]) => void;
   back: () => void;
   close: () => void;
   toggle: (content: ReactNode, options?: ContextPanelOpenOptions) => void;
@@ -40,6 +51,7 @@ export type ContextPanelHookValue = {
   canGoBack: boolean;
   open: (content: ReactNode, options?: ContextPanelOpenOptions) => void;
   push: (content: ReactNode, options?: ContextPanelOpenOptions) => void;
+  restore: (entries: ContextPanelRestoreEntry[]) => void;
   back: () => void;
   close: () => void;
   toggle: (content: ReactNode, options?: ContextPanelOpenOptions) => void;
