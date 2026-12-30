@@ -1,46 +1,86 @@
 // src/routes/hr/schedules/index.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { CalendarDotsIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Shift Pagi",
-    subtitle: "08:00 – 16:00 • 42 karyawan",
-    meta: "Sen – Jum",
+    name: "Shift Pagi",
+    hours: "08:00 – 16:00",
+    days: "Sen – Jum",
+    employees: 42,
     status: "Aktif",
     colorPalette: "blue",
   },
   {
     id: "2",
-    title: "Shift Siang",
-    subtitle: "13:00 – 21:00 • 28 karyawan",
-    meta: "Sen – Sab",
+    name: "Shift Siang",
+    hours: "13:00 – 21:00",
+    days: "Sen – Sab",
+    employees: 28,
     status: "Aktif",
     colorPalette: "orange",
   },
   {
     id: "3",
-    title: "Non-Shift (Reguler)",
-    subtitle: "08:30 – 17:00 • 58 karyawan",
-    meta: "Sen – Jum",
+    name: "Non-Shift (Reguler)",
+    hours: "08:30 – 17:00",
+    days: "Sen – Jum",
+    employees: 58,
     status: "Aktif",
     colorPalette: "green",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "name",
+    th: "Nama Jadwal",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  { key: "hours", th: "Jam Kerja", accessor: "hours", width: "160px" },
+  { key: "days", th: "Hari Kerja", accessor: "days", width: "140px" },
+  {
+    key: "employees",
+    th: "Karyawan",
+    accessor: "employees",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "120px",
+    cell: (row) => <P>{`${row.employees} org`}</P>,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "120px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/schedules/")({
   component: RouteComponent,
@@ -75,44 +115,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={CalendarDotsIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Ringkasan Jadwal"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"200px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {item.meta}
-                  </P>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

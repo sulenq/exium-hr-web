@@ -1,38 +1,88 @@
 // src/routes/hr/leave/quotas.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { StackIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Alya Putri Rahma",
-    subtitle: "People Operations",
-    meta: "Sisa 8 / 12 hari",
+    employee: "Alya Putri Rahma",
+    department: "People Operations",
+    used: 4,
+    remaining: 8,
+    total: 12,
   },
   {
     id: "2",
-    title: "Budi Santoso",
-    subtitle: "Finance & Payroll",
-    meta: "Sisa 10 / 12 hari",
+    employee: "Budi Santoso",
+    department: "Finance & Payroll",
+    used: 2,
+    remaining: 10,
+    total: 12,
   },
   {
     id: "3",
-    title: "Citra Lestari",
-    subtitle: "Operasional",
-    meta: "Sisa 5 / 12 hari",
+    employee: "Citra Lestari",
+    department: "Operasional",
+    used: 7,
+    remaining: 5,
+    total: 12,
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "employee",
+    th: "Karyawan",
+    accessor: "employee",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+  },
+  {
+    key: "department",
+    th: "Divisi",
+    accessor: "department",
+    sortable: true,
+    width: "180px",
+  },
+  {
+    key: "used",
+    th: "Terpakai",
+    accessor: "used",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "110px",
+    cell: (row) => <P>{`${row.used} hari`}</P>,
+  },
+  {
+    key: "remaining",
+    th: "Sisa",
+    accessor: "remaining",
+    dataType: "number",
+    sortable: true,
+    align: "end",
+    width: "110px",
+    cell: (row) => <P fontWeight={"semibold"}>{`${row.remaining} hari`}</P>,
+  },
+  {
+    key: "total",
+    th: "Kuota",
+    accessor: "total",
+    dataType: "number",
+    align: "end",
+    width: "110px",
+    cell: (row) => <P>{`${row.total} hari`}</P>,
+  },
+];
 
 export const Route = createFileRoute("/hr/leave/quotas")({
   component: RouteComponent,
@@ -56,39 +106,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={StackIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Saldo Cuti"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"200px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <P fontWeight={"semibold"}>{item.meta}</P>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

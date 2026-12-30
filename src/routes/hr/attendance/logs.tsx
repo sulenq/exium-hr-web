@@ -1,45 +1,107 @@
 // src/routes/hr/attendance/logs.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { ClockIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Alya Putri Rahma",
-    subtitle: "29 Des 2026 • 07:54 – 16:12",
-    meta: "8j 18m",
+    employee: "Alya Putri Rahma",
+    date: "2026-12-29",
+    dateLabel: "29 Des 2026",
+    clockIn: "07:54",
+    clockOut: "16:12",
+    duration: "8j 18m",
     status: "Valid",
     colorPalette: "green",
   },
   {
     id: "2",
-    title: "Budi Santoso",
-    subtitle: "29 Des 2026 • 08:11 – 16:25",
-    meta: "8j 14m",
+    employee: "Budi Santoso",
+    date: "2026-12-29",
+    dateLabel: "29 Des 2026",
+    clockIn: "08:11",
+    clockOut: "16:25",
+    duration: "8j 14m",
     status: "Terlambat",
     colorPalette: "orange",
   },
   {
     id: "3",
-    title: "Dimas Saputra",
-    subtitle: "29 Des 2026 • 07:59 – 16:04",
-    meta: "8j 05m",
+    employee: "Dimas Saputra",
+    date: "2026-12-29",
+    dateLabel: "29 Des 2026",
+    clockIn: "07:59",
+    clockOut: "16:04",
+    duration: "8j 05m",
     status: "Valid",
     colorPalette: "green",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "employee",
+    th: "Karyawan",
+    accessor: "employee",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+  },
+  {
+    key: "date",
+    th: "Tanggal",
+    accessor: "date",
+    dataType: "date",
+    sortable: true,
+    width: "140px",
+    cell: (row) => <P>{row.dateLabel}</P>,
+  },
+  {
+    key: "clockIn",
+    th: "Masuk",
+    accessor: "clockIn",
+    dataType: "time",
+    align: "center",
+    width: "100px",
+  },
+  {
+    key: "clockOut",
+    th: "Pulang",
+    accessor: "clockOut",
+    dataType: "time",
+    align: "center",
+    width: "100px",
+  },
+  {
+    key: "duration",
+    th: "Durasi",
+    accessor: "duration",
+    align: "end",
+    width: "110px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    sortable: true,
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/attendance/logs")({
   component: RouteComponent,
@@ -63,44 +125,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ClockIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Riwayat Log"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"220px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {item.meta}
-                  </P>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

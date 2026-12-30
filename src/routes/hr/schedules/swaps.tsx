@@ -1,36 +1,100 @@
 // src/routes/hr/schedules/swaps.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const ITEMS = [
   {
     id: "1",
-    title: "Citra Lestari ↔ Rina Pratama",
-    subtitle: "Rab, 31 Des 2026 • Siang ↔ Pagi",
+    requester: "Citra Lestari",
+    partner: "Rina Pratama",
+    date: "2026-12-31",
+    dateLabel: "Rab, 31 Des 2026",
+    detail: "Siang ↔ Pagi",
     status: "Menunggu",
     colorPalette: "orange",
   },
   {
     id: "2",
-    title: "Budi Santoso ↔ Dimas Saputra",
-    subtitle: "Jum, 12 Des 2026 • Pagi ↔ Siang",
+    requester: "Budi Santoso",
+    partner: "Dimas Saputra",
+    date: "2026-12-12",
+    dateLabel: "Jum, 12 Des 2026",
+    detail: "Pagi ↔ Siang",
     status: "Disetujui",
     colorPalette: "green",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "requester",
+    th: "Pengaju",
+    accessor: "requester",
+    sortable: true,
+    width: "170px",
+    cell: (row) => <P fontWeight={"medium"}>{row.requester}</P>,
+  },
+  { key: "partner", th: "Pengganti", accessor: "partner", width: "170px" },
+  {
+    key: "date",
+    th: "Tanggal",
+    accessor: "date",
+    dataType: "date",
+    sortable: true,
+    width: "160px",
+    cell: (row) => <P>{row.dateLabel}</P>,
+  },
+  {
+    key: "detail",
+    th: "Perubahan",
+    accessor: "detail",
+    width: "minmax(140px, 1fr)",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
+
+const ACTIONS: DataViewItemActionsGenerator<(typeof ITEMS)[number]>[] = [
+  {
+    key: "approve",
+    label: "Setujui",
+    icon: CheckIcon,
+    colorPalette: "green",
+    hidden: (row) => row.status !== "Menunggu",
+    onClick: (row) =>
+      toast.success(`Menyetujui tukar shift ${row.requester} (demo)`),
+  },
+  {
+    key: "reject",
+    label: "Tolak",
+    icon: XIcon,
+    colorPalette: "red",
+    hidden: (row) => row.status !== "Menunggu",
+    onClick: (row) => toast.info(`Menolak tukar shift ${row.requester} (demo)`),
+  },
+];
 
 export const Route = createFileRoute("/hr/schedules/swaps")({
   component: RouteComponent,
@@ -54,51 +118,20 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ArrowsLeftRightIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Daftar Permintaan"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"220px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                  {item.status === "Menunggu" && (
-                    <HStack gap={2}>
-                      <Button variant={"outline"} size={"sm"}>
-                        {"Tolak"}
-                      </Button>
-                      <Button primary={true} size={"sm"}>
-                        {"Setujui"}
-                      </Button>
-                    </HStack>
-                  )}
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root
+            data={ITEMS}
+            columns={COLUMNS}
+            itemActions={ACTIONS}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>

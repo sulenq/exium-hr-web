@@ -1,18 +1,15 @@
 // src/routes/hr/attendance/index.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrAppShell } from "@/features/shared/components/hr-app-shell";
-import { FingerprintIcon } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const STATS = [
@@ -24,29 +21,84 @@ const STATS = [
 const ITEMS = [
   {
     id: "1",
-    title: "Alya Putri Rahma",
-    subtitle: "Shift Pagi • 07:55 – --:--",
-    meta: "Kantor Pusat",
+    employee: "Alya Putri Rahma",
+    shift: "Shift Pagi",
+    clockIn: "07:55",
+    clockOut: "-",
+    branch: "Kantor Pusat",
     status: "Hadir",
     colorPalette: "green",
   },
   {
     id: "2",
-    title: "Budi Santoso",
-    subtitle: "Shift Pagi • 08:11 – --:--",
-    meta: "Kantor Pusat",
+    employee: "Budi Santoso",
+    shift: "Shift Pagi",
+    clockIn: "08:11",
+    clockOut: "-",
+    branch: "Kantor Pusat",
     status: "Terlambat",
     colorPalette: "orange",
   },
   {
     id: "3",
-    title: "Citra Lestari",
-    subtitle: "Cuti Tahunan",
-    meta: "Cabang Bandung",
+    employee: "Citra Lestari",
+    shift: "Cuti Tahunan",
+    clockIn: "-",
+    clockOut: "-",
+    branch: "Cabang Bandung",
     status: "Cuti",
     colorPalette: "blue",
   },
-] as const;
+];
+
+const COLUMNS: DataViewTableColumn<(typeof ITEMS)[number]>[] = [
+  {
+    key: "employee",
+    th: "Karyawan",
+    accessor: "employee",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+  },
+  { key: "shift", th: "Shift", accessor: "shift", width: "140px" },
+  {
+    key: "clockIn",
+    th: "Masuk",
+    accessor: "clockIn",
+    dataType: "time",
+    sortable: true,
+    align: "center",
+    width: "100px",
+  },
+  {
+    key: "clockOut",
+    th: "Pulang",
+    accessor: "clockOut",
+    dataType: "time",
+    align: "center",
+    width: "100px",
+  },
+  {
+    key: "branch",
+    th: "Cabang",
+    accessor: "branch",
+    sortable: true,
+    width: "160px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    sortable: true,
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/hr/attendance/")({
   component: RouteComponent,
@@ -91,44 +143,16 @@ function RouteComponent() {
           borderColor={"border.subtle"}
           overflow={"hidden"}
         >
-          <HStack px={5} py={4} justify={"space-between"} align={"center"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={FingerprintIcon} color={"fg.muted"} />
-              <P fontWeight={"semibold"}>{"Presensi Hari Ini"}</P>
-            </HStack>
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Dummy data"}
-            </P>
-          </HStack>
-          <Separator />
-          <VStack>
-            {ITEMS.map((item, idx) => (
-              <VStack key={item.id}>
-                {idx > 0 && <Separator />}
-                <HStack
-                  px={5}
-                  py={3}
-                  justify={"space-between"}
-                  align={"center"}
-                  flexWrap={"wrap"}
-                  gap={3}
-                >
-                  <VStack minW={"200px"}>
-                    <P fontWeight={"medium"}>{item.title}</P>
-                    <P fontSize={"xs"} color={"fg.subtle"}>
-                      {item.subtitle}
-                    </P>
-                  </VStack>
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {item.meta}
-                  </P>
-                  <Badge variant={"subtle"} colorPalette={item.colorPalette}>
-                    {item.status}
-                  </Badge>
-                </HStack>
-              </VStack>
-            ))}
-          </VStack>
+          <DataViewTable.Root data={ITEMS} columns={COLUMNS}>
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={ITEMS.length}
+            totalData={ITEMS.length}
+          />
         </VStack>
       </VStack>
     </HrAppShell>
