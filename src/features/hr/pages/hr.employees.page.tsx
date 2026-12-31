@@ -14,6 +14,7 @@ import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Avatar } from "@/design-system/components/media/avatar/avatar";
 import { useContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import type { ContextPanelRestoreEntry } from "@/design-system/components/overlay/context-panel/context-panel.type";
+import { useContextPanelDisclosure } from "@/design-system/components/overlay/hooks/use-context-panel-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
@@ -39,40 +40,67 @@ import {
 
 export function HrEmployeesPage() {
   // Contexts
-  const { open, restore } = useContextPanel();
+  const { restore } = useContextPanel();
+
+  // Hooks — URL-driven side panel (`?panel=employee.<id>` / `?panel=employee.<id>.<section>`)
+  const {
+    segments: panelSegments,
+    open: openPanel,
+    push: pushPanel,
+    back: backPanel,
+    close: closePanel,
+  } = useContextPanelDisclosure({ panelKey: "employee" });
+  const employeeId = panelSegments[0];
+  const sectionKey = panelSegments[1];
 
   // Refs
-  const hydratedRef = useRef(false);
+  const wasSyncedRef = useRef(false);
 
   // Stores
   const radii = useThemeRadii();
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
 
-  // Effects — hydrate ContextPanel stack from URL params on refresh / deep-link
+  // Effects — keep ContextPanel stack synced with `?panel` URL state (preserves scrollTop via entry keys)
   useEffect(() => {
-    if (hydratedRef.current || typeof window === "undefined") return;
-    hydratedRef.current = true;
-    const params = new URLSearchParams(window.location.search);
-    const employeeId = params.get("employee");
-    if (!employeeId) return;
+    if (!employeeId) {
+      if (wasSyncedRef.current) {
+        wasSyncedRef.current = false;
+        restore([]);
+      }
+      return;
+    }
+
     const employee = DUMMY_EMPLOYEE_ITEMS.find(
       (item) => item.id === employeeId,
     );
-    if (!employee) return;
-    const sectionKey = params.get("section");
+    if (!employee) {
+      if (wasSyncedRef.current) {
+        wasSyncedRef.current = false;
+        restore([]);
+      }
+      return;
+    }
+
     const entries: ContextPanelRestoreEntry[] = [
       {
-        content: <HrEmployeeDetailContextPanel employee={employee} />,
-        options: {
-          maxW: "440px",
-          urlParams: { employee: employee.id, section: null },
-        },
+        key: employee.id,
+        content: (
+          <HrEmployeeDetailContextPanel
+            employee={employee}
+            onSelectMenu={(menuKey) => {
+              pushPanel(menuKey);
+            }}
+          />
+        ),
+        options: { maxW: "440px" },
       },
     ];
+
     if (sectionKey) {
       const menu = EMPLOYEE_SUBMENUS.find((item) => item.key === sectionKey);
       if (menu) {
         entries.push({
+          key: `${employee.id}.${menu.key}`,
           content:
             menu.key === "profile" ? (
               <HrEmployeeDetailProfileContextPanel employee={employee} />
@@ -82,15 +110,14 @@ export function HrEmployeesPage() {
                 menu={menu}
               />
             ),
-          options: {
-            maxW: "440px",
-            urlParams: { employee: employee.id, section: menu.key },
-          },
+          options: { maxW: "440px" },
         });
       }
     }
-    restore(entries);
-  }, [restore]);
+
+    wasSyncedRef.current = true;
+    restore(entries, { onBack: backPanel, onClose: closePanel });
+  }, [employeeId, sectionKey, restore, pushPanel, backPanel, closePanel]);
 
   // Derived Values
   const itemActions = useMemo<
@@ -102,23 +129,19 @@ export function HrEmployeesPage() {
         label: "Detail",
         icon: EyeIcon,
         onClick: (row) => {
-          open(<HrEmployeeDetailContextPanel employee={row} />, {
-            maxW: "440px",
-            urlParams: { employee: row.id, section: null },
-          });
+          openPanel(row.id);
         },
       },
       {
         key: "edit",
         label: "Edit",
         icon: PencilSimpleIcon,
-        showInRow: false,
         onClick: (row) => {
           toast.info(`Mengedit ${row.name} (demo)`);
         },
       },
     ],
-    [open],
+    [openPanel],
   );
 
   // Derived Values

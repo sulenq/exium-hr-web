@@ -28,7 +28,7 @@ export const HrEmployeeDetailContextPanel = (
   props: HrEmployeeDetailContextPanelProps,
 ) => {
   // Props
-  const { employee } = props;
+  const { employee, onSelectMenu } = props;
 
   // Contexts
   const { push } = useContextPanel();
@@ -94,6 +94,10 @@ export const HrEmployeeDetailContextPanel = (
                   transition={"background-color 120ms ease"}
                   _hover={{ bg: "bg.subtle" }}
                   onClick={() => {
+                    if (onSelectMenu) {
+                      onSelectMenu(menu.key);
+                      return;
+                    }
                     const urlParams = {
                       employee: employee.id,
                       section: menu.key,
