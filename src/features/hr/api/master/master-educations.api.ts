@@ -49,4 +49,3 @@ export const masterEducationsApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

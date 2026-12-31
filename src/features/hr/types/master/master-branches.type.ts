@@ -35,4 +35,3 @@ export type CreateMasterBranchPayload = {
 };
 
 export type UpdateMasterBranchPayload = Partial<CreateMasterBranchPayload>;
-

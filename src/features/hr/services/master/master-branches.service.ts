@@ -33,4 +33,3 @@ export const masterBranchesService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterBranchesApi.remove(id, signal),
 };
-

@@ -47,4 +47,3 @@ export type MasterTableShellProps = {
   onPageSizeChange: (size: number) => void;
   children: ReactNode;
 };
-

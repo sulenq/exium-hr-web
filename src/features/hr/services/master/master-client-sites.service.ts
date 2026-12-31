@@ -48,4 +48,3 @@ export const masterClientSitesService = {
   ): Promise<ClientSiteCheckpoint[]> =>
     masterClientSitesApi.updateCheckpoints(siteId, checkpoints, signal),
 };
-

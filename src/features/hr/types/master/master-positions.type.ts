@@ -32,4 +32,3 @@ export type CreateMasterPositionPayload = {
 };
 
 export type UpdateMasterPositionPayload = Partial<CreateMasterPositionPayload>;
-

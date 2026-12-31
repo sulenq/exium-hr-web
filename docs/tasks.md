@@ -11,7 +11,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 
 - [x] **Batch 0 — Fondasi Data Layer & Kontrak Bersama** (`audit`, `approval`, `queryKeys`, helper pagination/response, reusable components)
 - [x] **Batch 1 — Lapis 1A: Master Organisasi, Kepegawaian & Akses** (8 modul: Cabang, Klien/Site, Divisi, Jabatan, Status, Pendidikan, Role, Alur Persetujuan)
-- [ ] **Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi** (8 modul: Shift, Non-Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi)
+- [x] **Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi** (8 modul: Shift, Non-Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi)
 - [ ] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
 - [ ] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
 - [ ] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
@@ -130,35 +130,35 @@ src/features/<domain>/
 
 ## Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi
 
-- [ ] **2.1 Shift (`/hr/master/shifts`)**
+- [x] **2.1 Shift (`/hr/master/shifts`)**
   - Files: `master-shifts.{type,api,service}.ts`, `use-master-shifts.query.ts`, `hr.master-shifts.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/shifts`, `GET|PATCH|DELETE /api/v1/hr/master/shifts/:id`.
   - Field penting: `code`, `name`, `startTime`, `endTime`, `crossDay` (shift malam), `breakMinutes`, `lateToleranceMinutes`, `earlyLeaveToleranceMinutes`, `colorPalette`, `isActive`.
-- [ ] **2.2 Jam Kerja Non-Shift (`/hr/master/non-shift-hours`)**
+- [x] **2.2 Jam Kerja Non-Shift (`/hr/master/non-shift-hours`)**
   - Files: `master-non-shift-hours.{type,api,service}.ts`, `use-master-non-shift-hours.query.ts`, `hr.master-non-shift-hours.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/non-shift-hours`, `GET|PATCH|DELETE /api/v1/hr/master/non-shift-hours/:id`.
   - Field penting: `name`, `branchId?`, `days[]` (`dayOfWeek`, `isWorkday`, `startTime`, `endTime`, `breakStart`, `breakEnd`), `lateToleranceMinutes`, `isActive`.
-- [ ] **2.3 Hari Libur (`/hr/master/holidays`)**
+- [x] **2.3 Hari Libur (`/hr/master/holidays`)**
   - Files: `master-holidays.{type,api,service}.ts`, `use-master-holidays.query.ts`, `hr.master-holidays.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/holidays`, `GET|PATCH|DELETE /api/v1/hr/master/holidays/:id` (filter `year`, `type`).
   - Field penting: `name`, `date`, `type` (`national` | `joint_leave` | `company`), `deductsAnnualLeave`, `notes`.
-- [ ] **2.4 Tipe Cuti (`/hr/master/leave-types`)**
+- [x] **2.4 Tipe Cuti (`/hr/master/leave-types`)**
   - Files: `master-leave-types.{type,api,service}.ts`, `use-master-leave-types.query.ts`, `hr.master-leave-types.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/leave-types`, `GET|PATCH|DELETE /api/v1/hr/master/leave-types/:id`.
   - Field penting: `code`, `name`, `defaultQuotaDays`, `isPaid`, `deductsAnnualQuota`, `requiresAttachment`, `maxCarryForwardDays`, `minNoticeDays`, `isActive`.
-- [ ] **2.5 Kebijakan Lembur (`/hr/master/overtime-policies`)**
+- [x] **2.5 Kebijakan Lembur (`/hr/master/overtime-policies`)**
   - Files: `master-overtime-policies.{type,api,service}.ts`, `use-master-overtime-policies.query.ts`, `hr.master-overtime-policies.page.tsx`, modal form + bulk assign ke karyawan.
   - Endpoints: `GET|POST /api/v1/hr/master/overtime-policies`, `GET|PATCH|DELETE /api/v1/hr/master/overtime-policies/:id`, `POST /api/v1/hr/master/overtime-policies/:id/bulk-assign`.
   - Field penting: `code`, `name`, `calculationMethod` (`multiplier` | `flat_rate` | `formula`), `tiers[]` (`dayType`: `workday` | `weekend` | `holiday`, `fromHour`, `toHour`, `multiplier`), `formula?`, `roundingMinutes`, `maxDailyHours`, `effectiveFrom`, `effectiveTo?`.
-- [ ] **2.6 PTKP (`/hr/master/ptkp`)**
+- [x] **2.6 PTKP (`/hr/master/ptkp`)**
   - Files: `master-ptkp.{type,api,service}.ts`, `use-master-ptkp.query.ts`, `hr.master-ptkp.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/ptkp`, `GET|PATCH|DELETE /api/v1/hr/master/ptkp/:id`.
   - Field penting: `code` (`TK/0`, `K/0`, ..., `K/3`), `label`, `annualAmount`, `terCategory` (`A` | `B` | `C`), `effectiveFrom`, `effectiveTo?`. (1 tabel SSOT sesuai blueprint §5.3).
-- [ ] **2.7 Jadwal Penggajian (`/hr/master/payroll-schedules`)**
+- [x] **2.7 Jadwal Penggajian (`/hr/master/payroll-schedules`)**
   - Files: `master-payroll-schedules.{type,api,service}.ts`, `use-master-payroll-schedules.query.ts`, `hr.master-payroll-schedules.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/payroll-schedules`, `GET|PATCH|DELETE /api/v1/hr/master/payroll-schedules/:id`.
   - Field penting: `code`, `name`, `cutoffStartDay`, `cutoffEndDay`, `payDay`, `prorateMethod` (`calendar_days` | `working_days` | `fixed_30`), `isDefault`, `isActive`.
-- [ ] **2.8 Tabel Referensi (`/hr/master/lookup-tables`)**
+- [x] **2.8 Tabel Referensi (`/hr/master/lookup-tables`)**
   - Files: `master-lookup-tables.{type,api,service}.ts`, `use-master-lookup-tables.query.ts`, `hr.master-lookup-tables.page.tsx`, integrasi `FormulaLookupTableEditor`.
   - Endpoints: `GET|POST /api/v1/hr/master/lookup-tables`, `GET|PATCH|DELETE /api/v1/hr/master/lookup-tables/:id`.
   - Field penting: `code` (wajib prefix `lookup_table_`), `label`, `description`, `matchMode` (`range` | `exact`), `keyColumn`, `valueColumns[]`, `rows[]`, `effectiveFrom`, `effectiveTo?`.

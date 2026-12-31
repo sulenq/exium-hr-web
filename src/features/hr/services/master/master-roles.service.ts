@@ -37,4 +37,3 @@ export const masterRolesService = {
   getPermissions: (signal?: AbortSignal): Promise<HrPermissionDefinition[]> =>
     masterRolesApi.getPermissions(signal),
 };
-

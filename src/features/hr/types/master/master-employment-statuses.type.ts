@@ -31,4 +31,3 @@ export type CreateMasterEmploymentStatusPayload = {
 
 export type UpdateMasterEmploymentStatusPayload =
   Partial<CreateMasterEmploymentStatusPayload>;
-

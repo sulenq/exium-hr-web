@@ -54,4 +54,3 @@ export const masterEmploymentStatusesApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

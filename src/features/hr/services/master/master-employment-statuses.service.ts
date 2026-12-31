@@ -35,4 +35,3 @@ export const masterEmploymentStatusesService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterEmploymentStatusesApi.remove(id, signal),
 };
-

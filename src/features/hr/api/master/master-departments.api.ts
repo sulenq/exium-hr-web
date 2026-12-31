@@ -51,4 +51,3 @@ export const masterDepartmentsApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

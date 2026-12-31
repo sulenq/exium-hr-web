@@ -31,4 +31,3 @@ export type CreateMasterRolePayload = {
 };
 
 export type UpdateMasterRolePayload = Partial<CreateMasterRolePayload>;
-

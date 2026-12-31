@@ -34,4 +34,3 @@ export const masterDepartmentsService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterDepartmentsApi.remove(id, signal),
 };
-

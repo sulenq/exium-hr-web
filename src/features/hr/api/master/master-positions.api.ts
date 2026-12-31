@@ -60,4 +60,3 @@ export const masterPositionsApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

@@ -32,4 +32,3 @@ export type CreateMasterApprovalWorkflowPayload = {
 
 export type UpdateMasterApprovalWorkflowPayload =
   Partial<CreateMasterApprovalWorkflowPayload>;
-
