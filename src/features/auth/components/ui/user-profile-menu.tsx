@@ -40,12 +40,13 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
 const UserProfileMenuContent = (props: {
+  profilePath?: string;
   switchApp?: UserProfileSwitchAppConfig;
   parentModalKey?: string;
   onClose: () => void;
 }) => {
   // Props
-  const { switchApp, parentModalKey, onClose } = props;
+  const { profilePath, switchApp, parentModalKey, onClose } = props;
 
   // Stores
   const colorPalette = useThemeStore((s) => s.theme.colorPalette);
@@ -95,20 +96,22 @@ const UserProfileMenuContent = (props: {
       <Separator mx={3} />
 
       <VStack gap={1} p={2} w={"full"}>
-        <Button
-          w={"full"}
-          px={2}
-          clicky={false}
-          justifyContent={"start"}
-          onClick={() => {
-            onClose();
-            void navigate({ to: "/ess/profile", resetScroll: false });
-          }}
-        >
-          <AppIcon icon={UserIcon} color={"fg.muted"} />
+        {profilePath && (
+          <Button
+            w={"full"}
+            px={2}
+            clicky={false}
+            justifyContent={"start"}
+            onClick={() => {
+              onClose();
+              void navigate({ to: profilePath, resetScroll: false });
+            }}
+          >
+            <AppIcon icon={UserIcon} color={"fg.muted"} />
 
-          {"Profil Saya"}
-        </Button>
+            {"Profil Saya"}
+          </Button>
+        )}
 
         {switchApp && (
           <Button
@@ -188,7 +191,7 @@ const UserProfileMenuContent = (props: {
 
 export const UserProfileMenuTrigger = (props: UserProfileMenuTriggerProps) => {
   // Props
-  const { children, switchApp } = props;
+  const { children, profilePath, switchApp } = props;
 
   // Hooks
   const isSmallViewport = useIsSmallViewport();
@@ -226,6 +229,7 @@ export const UserProfileMenuTrigger = (props: UserProfileMenuTriggerProps) => {
 
           <Modal.Body p={0}>
             <UserProfileMenuContent
+              profilePath={profilePath}
               switchApp={switchApp}
               parentModalKey={disclosure.modalKey}
               onClose={disclosure.close}
@@ -250,6 +254,7 @@ export const UserProfileMenuTrigger = (props: UserProfileMenuTriggerProps) => {
       <Popover.Content minW={"240px"} zIndex={"dropdown"}>
         <Popover.Body p={0}>
           <UserProfileMenuContent
+            profilePath={profilePath}
             switchApp={switchApp}
             onClose={() => setOpen(false)}
           />

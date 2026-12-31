@@ -110,99 +110,101 @@ export function EssAttendancePage() {
         }
       />
 
-      <VStack gap={4} p={5} rounded={radii.container} bg={"bg.body"}>
-        <HStack align={"start"} gap={3}>
-          <AppIcon icon={IdentificationBadgeIcon} color={"fg.muted"} mt={2} />
+      <VStack gap={4}>
+        <VStack gap={4} p={5} rounded={radii.container} bg={"bg.body"}>
+          <HStack align={"start"} gap={3}>
+            <AppIcon icon={IdentificationBadgeIcon} color={"fg.muted"} mt={2} />
+
+            <HStack
+              flex={1}
+              wrap={"wrap"}
+              align={"center"}
+              justify={"space-between"}
+              gap={3}
+            >
+              <VStack gap={1}>
+                <P fontWeight={"semibold"}>{"Hari Ini • Shift Pagi"}</P>
+
+                <P fontSize={"sm"} color={"fg.subtle"}>
+                  {"08:00 – 16:00 • Kantor Pusat"}
+                </P>
+              </VStack>
+
+              <Badge
+                variant={"subtle"}
+                colorPalette={clockedIn ? "green" : "neutral"}
+              >
+                {clockedIn ? "Sedang Bekerja" : "Belum Clock In"}
+              </Badge>
+            </HStack>
+          </HStack>
+
+          <Separator />
 
           <HStack
-            flex={1}
-            wrap={"wrap"}
-            align={"center"}
             justify={"space-between"}
-            gap={3}
+            align={"center"}
+            flexWrap={"wrap"}
+            gap={4}
           >
-            <VStack gap={1}>
-              <P fontWeight={"semibold"}>{"Hari Ini • Shift Pagi"}</P>
+            <HStack gap={4} flexWrap={"wrap"}>
+              <HStack gap={2} align={"center"}>
+                <AppIcon icon={ClockIcon} color={"fg.subtle"} />
 
-              <P fontSize={"sm"} color={"fg.subtle"}>
-                {"08:00 – 16:00 • Kantor Pusat"}
-              </P>
-            </VStack>
+                <P fontSize={"sm"} color={"fg.muted"}>
+                  {clockedIn ? "Masuk: 08:00 WIB" : "Masuk: --:-- WIB"}
+                </P>
+              </HStack>
 
-            <Badge
-              variant={"subtle"}
-              colorPalette={clockedIn ? "green" : "neutral"}
+              <HStack gap={2} align={"center"}>
+                <AppIcon icon={MapPinIcon} color={"fg.subtle"} />
+
+                <P fontSize={"sm"} color={"fg.muted"}>
+                  {"Dalam radius kantor (demo)"}
+                </P>
+              </HStack>
+            </HStack>
+
+            <Button
+              primary={!clockedIn}
+              variant={clockedIn ? "outline" : "solid"}
+              onClick={() => setClockedIn((prev) => !prev)}
             >
-              {clockedIn ? "Sedang Bekerja" : "Belum Clock In"}
-            </Badge>
+              <AppIcon icon={clockedIn ? SignOutIcon : SignInIcon} />
+
+              {clockedIn ? "Clock Out" : "Clock In"}
+            </Button>
           </HStack>
-        </HStack>
+        </VStack>
 
-        <Separator />
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          {DUMMY_ATTENDANCE_SUMMARY.map((item) => (
+            <StatCard
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              helper={item.helper}
+            />
+          ))}
+        </SimpleGrid>
 
-        <HStack
-          justify={"space-between"}
-          align={"center"}
-          flexWrap={"wrap"}
-          gap={4}
-        >
-          <HStack gap={4} flexWrap={"wrap"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ClockIcon} color={"fg.subtle"} />
-
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {clockedIn ? "Masuk: 08:00 WIB" : "Masuk: --:-- WIB"}
-              </P>
-            </HStack>
-
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={MapPinIcon} color={"fg.subtle"} />
-
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {"Dalam radius kantor (demo)"}
-              </P>
-            </HStack>
-          </HStack>
-
-          <Button
-            primary={!clockedIn}
-            variant={clockedIn ? "outline" : "solid"}
-            onClick={() => setClockedIn((prev) => !prev)}
+        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+          <DataViewTable.Root
+            data={DUMMY_ATTENDANCE_LOGS}
+            columns={ATTENDANCE_COLUMNS}
+            getRowDim={(row) => row.status === "Libur"}
           >
-            <AppIcon icon={clockedIn ? SignOutIcon : SignInIcon} />
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-            {clockedIn ? "Clock Out" : "Clock In"}
-          </Button>
-        </HStack>
-      </VStack>
-
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_ATTENDANCE_SUMMARY.map((item) => (
-          <StatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            helper={item.helper}
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={DUMMY_ATTENDANCE_LOGS.length}
+            totalData={DUMMY_ATTENDANCE_LOGS.length}
           />
-        ))}
-      </SimpleGrid>
-
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_ATTENDANCE_LOGS}
-          columns={ATTENDANCE_COLUMNS}
-          getRowDim={(row) => row.status === "Libur"}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_ATTENDANCE_LOGS.length}
-          totalData={DUMMY_ATTENDANCE_LOGS.length}
-        />
+        </VStack>
       </VStack>
     </AppContentContainer>
   );

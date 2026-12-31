@@ -1,6 +1,6 @@
 // src/routes/ess/route.tsx
 
-import { EssAppShell } from "@/features/shared/components/ess-app-shell";
+import { EssAppShell } from "@/features/ess/components/ess.app-shell";
 import { FlaggedRouteGuard } from "@/features/shared/components/flagged-route-guard";
 import { ESS_NAVS } from "@/shared/constants/ess.navs";
 import type { NavItem } from "@/shared/types/nav.type";

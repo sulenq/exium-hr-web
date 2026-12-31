@@ -9,5 +9,6 @@ export type UserProfileSwitchAppConfig = {
 
 export type UserProfileMenuTriggerProps = {
   children?: ReactNode;
+  profilePath?: string;
   switchApp?: UserProfileSwitchAppConfig;
 };

@@ -22,6 +22,8 @@ export type CommonAppShellProps = StackProps & {
   searchQueryKey?: string;
   /** Optional extra slot rendered inside the sidebar footer above Settings (e.g. Switch App). */
   sidebarFooterExtra?: (isExpanded: boolean) => ReactNode;
+  /** Optional profile route passed into `UserProfileMenuTrigger`. */
+  profilePath?: string;
   /** Optional app-switch action passed into `UserProfileMenuTrigger` (visible on desktop & mobile). */
   switchApp?: UserProfileSwitchAppConfig;
 };
@@ -34,5 +36,6 @@ export type CommonAppShellSidebarConfig = {
   searchModalKey: string;
   searchQueryKey: string;
   sidebarFooterExtra?: (isExpanded: boolean) => ReactNode;
+  profilePath?: string;
   switchApp?: UserProfileSwitchAppConfig;
 };

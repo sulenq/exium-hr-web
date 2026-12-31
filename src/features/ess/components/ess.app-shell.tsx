@@ -1,62 +1,61 @@
-// src/features/shared/components/hr-app-shell.tsx
+// src/features/ess/components/ess.app-shell.tsx
 
 "use client";
 
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { CommonAppShell2 } from "@/design-system/components/shell/common-app-shell/common-app-shell-2";
-import type { HrAppShellProps } from "@/features/shared/types/app-shell.type";
-import { HR_NAV_GROUPS } from "@/shared/constants/hr.nav-groups";
-import { HR_NAVS } from "@/shared/constants/hr.navs";
+import type { EssAppShellProps } from "@/features/ess/types/ess-app-shell.type";
+import { ESS_NAV_GROUPS } from "@/shared/constants/ess.nav-groups";
+import { ESS_NAVS } from "@/shared/constants/ess.navs";
 import type { NavGroup, NavItem } from "@/shared/types/nav.type";
 import { applyDevModeNavFlags } from "@/shared/utils/navigation/nav-flag.utils";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
-const HR_SHELL_SIDEBAR_KEY = "hr-shell";
-const RESOLVED_HR_NAVS = applyDevModeNavFlags(
-  HR_NAVS as Record<string, NavItem>,
+const ESS_SHELL_SIDEBAR_KEY = "ess-shell";
+const RESOLVED_ESS_NAVS = applyDevModeNavFlags(
+  ESS_NAVS as Record<string, NavItem>,
 );
 
-export const HrAppShell = (props: HrAppShellProps) => {
+export const EssAppShell = (props: EssAppShellProps) => {
   // Props
-  const { children, showSwitchToEss = true, ...restProps } = props;
+  const { children, canAccessHr = false, ...restProps } = props;
 
   // Hooks
   const navigate = useNavigate();
 
   return (
     <CommonAppShell2
-      navs={RESOLVED_HR_NAVS}
-      navGroups={HR_NAV_GROUPS as NavGroup<string>[]}
-      sidebarKey={HR_SHELL_SIDEBAR_KEY}
-      homePath={"/hr/dashboard"}
-      searchModalKey={"hrNavsSearch"}
-      searchQueryKey={"hr_navs_search"}
+      navs={RESOLVED_ESS_NAVS}
+      navGroups={ESS_NAV_GROUPS as NavGroup<string>[]}
+      sidebarKey={ESS_SHELL_SIDEBAR_KEY}
+      homePath={"/ess/home"}
+      searchModalKey={"essNavsSearch"}
+      searchQueryKey={"ess_navs_search"}
+      profilePath={"/ess/profile"}
       switchApp={
-        showSwitchToEss
-          ? { label: "Portal Karyawan", to: "/ess/home" }
-          : undefined
+        canAccessHr ? { label: "HR Admin", to: "/hr/dashboard" } : undefined
       }
       sidebarFooterExtra={
-        showSwitchToEss
+        canAccessHr
           ? (isExpanded) => (
               <NavButton
-                aria-label={"Portal Karyawan"}
+                aria-label={"HR Admin"}
                 w={isExpanded ? "full" : undefined}
                 h={"40px"}
-                tooltip={!isExpanded ? "Portal Karyawan" : undefined}
+                tooltip={!isExpanded ? "HR Admin" : undefined}
                 tooltipProps={{
                   positioning: { placement: "right" },
                   openDelay: 0,
                 }}
                 onClick={() => {
-                  void navigate({ to: "/ess/home", resetScroll: false });
+                  void navigate({ to: "/hr/dashboard", resetScroll: false });
                 }}
               >
                 <AppIcon icon={ArrowsClockwiseIcon} />
 
-                {isExpanded && "Portal Karyawan"}
+                {isExpanded && "HR Admin"}
               </NavButton>
             )
           : undefined
@@ -67,3 +66,4 @@ export const HrAppShell = (props: HrAppShellProps) => {
     </CommonAppShell2>
   );
 };
+
