@@ -21,6 +21,7 @@ import {
 } from "@phosphor-icons/react";
 
 export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
+  // Daily / most frequently accessed
   {
     key: "profile",
     icon: UserIcon,
@@ -34,41 +35,6 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
     colorPalette: "indigo",
     title: "Kepegawaian & Jabatan",
     description: "NIP, status kerja, jabatan, divisi, cabang, dan atasan.",
-  },
-  {
-    key: "family",
-    icon: HeartIcon,
-    colorPalette: "pink",
-    title: "Keluarga & Kontak Darurat",
-    description: "Pasangan/anak, tanggungan PTKP, dan kontak darurat.",
-  },
-  {
-    key: "education",
-    icon: GraduationCapIcon,
-    colorPalette: "cyan",
-    title: "Pendidikan & Kompetensi",
-    description: "Riwayat pendidikan formal, keahlian, dan bahasa.",
-  },
-  {
-    key: "career",
-    icon: ArrowsLeftRightIcon,
-    colorPalette: "teal",
-    title: "Riwayat Karir & Mutasi",
-    description: "Promosi, rotasi, mutasi unit, dan penyesuaian grade.",
-  },
-  {
-    key: "documents",
-    icon: FilesIcon,
-    colorPalette: "orange",
-    title: "Kontrak & Dokumen",
-    description: "PKWT/PKWTT, SK, KTP, NPWP, dan dokumen ber-masa berlaku.",
-  },
-  {
-    key: "licenses",
-    icon: CertificateIcon,
-    colorPalette: "purple",
-    title: "Sertifikasi & Lisensi",
-    description: "Diklat, sertifikat profesi, STR/SIP, dan pengingat expired.",
   },
   {
     key: "attendance",
@@ -91,6 +57,7 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
     title: "Lembur",
     description: "Rekap jam lembur, SPL, dan status persetujuan.",
   },
+  // Monthly / periodic operations
   {
     key: "payroll",
     icon: CurrencyCircleDollarIcon,
@@ -99,11 +66,11 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
     description: "Struktur gaji, komponen, riwayat slip, BPJS, dan 1721-A1.",
   },
   {
-    key: "loans",
-    icon: HandCoinsIcon,
-    colorPalette: "red",
-    title: "Kas Bon & Potongan",
-    description: "Pinjaman aktif, tenor cicilan, dan potongan payroll.",
+    key: "documents",
+    icon: FilesIcon,
+    colorPalette: "orange",
+    title: "Kontrak & Dokumen",
+    description: "PKWT/PKWTT, SK, KTP, NPWP, dan dokumen ber-masa berlaku.",
   },
   {
     key: "reimbursements",
@@ -113,11 +80,48 @@ export const EMPLOYEE_SUBMENUS: readonly HrEmployeeSubmenuItem[] = [
     description: "Riwayat reimbursement medis/operasional dan SPPD.",
   },
   {
+    key: "loans",
+    icon: HandCoinsIcon,
+    colorPalette: "red",
+    title: "Kas Bon & Potongan",
+    description: "Pinjaman aktif, tenor cicilan, dan potongan payroll.",
+  },
+  // Event-driven / evaluation & qualifications
+  {
     key: "performance",
     icon: TargetIcon,
     colorPalette: "lavender",
     title: "Kinerja & Disiplin",
     description: "Evaluasi KPI, penghargaan, teguran, dan surat peringatan.",
+  },
+  {
+    key: "career",
+    icon: ArrowsLeftRightIcon,
+    colorPalette: "teal",
+    title: "Riwayat Karir & Mutasi",
+    description: "Promosi, rotasi, mutasi unit, dan penyesuaian grade.",
+  },
+  {
+    key: "licenses",
+    icon: CertificateIcon,
+    colorPalette: "purple",
+    title: "Sertifikasi & Lisensi",
+    description: "Diklat, sertifikat profesi, STR/SIP, dan pengingat expired.",
+  },
+  // Static / infrequent & audit
+  {
+    key: "family",
+    icon: HeartIcon,
+    colorPalette: "pink",
+    title: "Keluarga & Kontak Darurat",
+    description: "Pasangan/anak, tanggungan PTKP, dan kontak darurat.",
+  },
+  {
+    key: "education",
+    icon: GraduationCapIcon,
+    colorPalette: "cyan",
+    title: "Pendidikan & Kompetensi",
+    description: "Riwayat pendidikan formal, keahlian, dan bahasa.",
   },
   {
     key: "assets",

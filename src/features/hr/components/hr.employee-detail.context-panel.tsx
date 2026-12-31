@@ -1,5 +1,6 @@
 // src/features/hr/components/hr.employee-detail.context-panel.tsx
 
+import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Center } from "@/design-system/components/layout/center/center";
 import {
@@ -11,6 +12,7 @@ import {
   useContextPanel,
 } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
+import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
@@ -20,7 +22,7 @@ import type {
   HrEmployeeDetailContextPanelProps,
   HrEmployeeDetailSubmenuContextPanelProps,
 } from "@/features/hr/types/hr-employee-detail.type";
-import { CaretRightIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, PencilSimpleIcon } from "@phosphor-icons/react";
 
 export const HrEmployeeDetailContextPanel = (
   props: HrEmployeeDetailContextPanelProps,
@@ -48,9 +50,7 @@ export const HrEmployeeDetailContextPanel = (
   return (
     <>
       <ContextPanel.Header>
-        <P fontWeight={"semibold"} lineClamp={1}>
-          {"Detail Karyawan"}
-        </P>
+        <Heading lineClamp={1}>{"Detail Karyawan"}</Heading>
       </ContextPanel.Header>
 
       <ContextPanel.Body p={0}>
@@ -70,6 +70,11 @@ export const HrEmployeeDetailContextPanel = (
             <P fontSize={"xs"} color={"fg.subtle"} textAlign={"center"}>
               {`${employee.nip} • ${employee.branch}`}
             </P>
+
+            <Button primary variant={"ghost"}>
+              <AppIcon icon={PencilSimpleIcon} />
+              Edit
+            </Button>
           </VStack>
 
           <VStack gap={1} w={"full"} p={2}>
