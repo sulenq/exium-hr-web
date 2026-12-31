@@ -2,34 +2,68 @@
 
 import { Button } from "@/design-system/components/button/button/button";
 import { Steps } from "@/design-system/components/disclosure/steps/steps";
+import { Progress } from "@/design-system/components/feedback/progress/progress";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { DateInput } from "@/design-system/components/input/date-input/date-input";
 import { Field } from "@/design-system/components/input/field/field";
 import { FocusSelectInput } from "@/design-system/components/input/focus-select/focus-select";
 import { Input } from "@/design-system/components/input/input/input";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
+import { Container } from "@/design-system/components/layout/container/container";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { VScrollContainer } from "@/design-system/components/layout/scroll-container/scroll-container";
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { Modal } from "@/design-system/components/overlay/modal/modal";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { useIsSmallViewport } from "@/design-system/hooks/use-is-small-viewport";
 import type {
   EmployeeOnboardingFormValues,
   EmployeeOnboardingModalProps,
 } from "@/features/hr/types/employee-submenus.type";
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  CaretLeftIcon,
+  CaretRightIcon,
+  CheckIcon,
+} from "@phosphor-icons/react";
 import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 
 const ONBOARDING_STEPS = [
-  { title: "Identitas & Kerja", badge: "Wajib" },
-  { title: "Payroll & BPJS", badge: "Opsional" },
-  { title: "Domisili & Darurat", badge: "Opsional" },
-  { title: "Pendidikan", badge: "Opsional" },
+  {
+    title: "Identitas & Kerja",
+    shortDesc: "Wajib • Hari pertama",
+    badge: "Wajib",
+    helper:
+      "Isi data minimum hari pertama agar karyawan langsung terdaftar di direktori, absensi, dan kontrak.",
+  },
+  {
+    title: "Payroll & BPJS",
+    shortDesc: "Opsional • Pajak & bank",
+    badge: "Opsional",
+    helper:
+      "Seluruh data payroll, pajak (PPh 21 TER), dan BPJS dapat dilengkapi sebelum tutup buku payroll.",
+  },
+  {
+    title: "Domisili & Darurat",
+    shortDesc: "Opsional • Alamat & kontak",
+    badge: "Opsional",
+    helper:
+      "Lengkapi alamat domisili serta kontak darurat yang dapat dihubungi dalam keadaan mendesak.",
+  },
+  {
+    title: "Pendidikan",
+    shortDesc: "Opsional • Latar belakang",
+    badge: "Opsional",
+    helper:
+      "Riwayat pendidikan terakhir serta catatan tambahan penempatan atau sertifikasi.",
+  },
 ] as const;
 
 const STEP_1_FIELDS: (keyof EmployeeOnboardingFormValues)[] = [
@@ -172,6 +206,7 @@ export const EmployeeOnboardingModal = (
   const { modalKey, isSubmitting = false, onSubmitOnboarding } = props;
 
   // Hooks
+  const isSmallViewport = useIsSmallViewport();
   const { isOpen, open, close } = usePopDisclosure({ modalKey });
   const {
     control,
@@ -190,7 +225,10 @@ export const EmployeeOnboardingModal = (
 
   // Derived Values
   const selectedStatus = useWatch({ control, name: "employmentStatus" });
+  const activeStep = ONBOARDING_STEPS[step];
+  const isFirstStep = step === 0;
   const isLastStep = step === ONBOARDING_STEPS.length - 1;
+  const progressValue = ((step + 1) / ONBOARDING_STEPS.length) * 100;
 
   // Handlers
   const handleClose = () => {
@@ -199,12 +237,13 @@ export const EmployeeOnboardingModal = (
     close();
   };
 
-  const handleNextStep = async () => {
-    if (step === 0) {
+  const handleGoToStep = async (nextStep: number) => {
+    if (nextStep === step) return;
+    if (nextStep > 0 && step === 0) {
       const valid = await trigger(STEP_1_FIELDS);
       if (!valid) return;
     }
-    setStep((prev) => Math.min(ONBOARDING_STEPS.length - 1, prev + 1));
+    setStep(Math.max(0, Math.min(ONBOARDING_STEPS.length - 1, nextStep)));
   };
 
   const submitForm = handleSubmit(async (values) => {
@@ -229,524 +268,986 @@ export const EmployeeOnboardingModal = (
       opened={isOpen}
       open={open}
       close={handleClose}
-      size={"lg"}
+      size={isSmallViewport ? "full" : "4xl"}
+      dialogClickOriginAnimation={true}
+      drawerPlacement={"end"}
+      drawerSwipeToDismiss={false}
     >
-      <Modal.Content>
-        <Modal.Header>
-          <Modal.Title>{"Tambah Karyawan Baru"}</Modal.Title>
-
-          <Modal.CloseButton />
-        </Modal.Header>
-
-        <Modal.Body>
-          <VStack gap={5} w={"full"}>
-            <Steps.Root
-              step={step}
-              count={ONBOARDING_STEPS.length}
-              onStepChange={async (e) => {
-                if (e.step > 0 && step === 0) {
-                  const valid = await trigger(STEP_1_FIELDS);
-                  if (!valid) return;
-                }
-                setStep(e.step);
-              }}
-              w={"full"}
+      <Modal.Content
+        display={"flex"}
+        flexDir={"column"}
+        overflow={"clip"}
+        h={isSmallViewport ? "full" : "min(680px, 85vh)"}
+        bg={isSmallViewport ? "bg.canvas" : undefined}
+        border={isSmallViewport ? "none" : undefined}
+        pb={isSmallViewport ? 0 : undefined}
+      >
+        <Modal.Body
+          display={"flex"}
+          flexDir={"column"}
+          overflow={"hidden"}
+          p={0}
+        >
+          <HStack flex={1} h={"full"} minH={0} overflow={"clip"}>
+            {/* Desktop Split Rail — Vertical Stepper (Rippling / Deel pattern) */}
+            <VStack
+              display={{ base: "none", lg: "flex" }}
+              w={"264px"}
+              h={"full"}
+              flexShrink={0}
+              bg={"bg.body"}
+              p={6}
+              justify={"space-between"}
+              gap={6}
+              overflow={"hidden"}
             >
-              <Steps.List gap={2}>
-                {ONBOARDING_STEPS.map((item, idx) => (
-                  <Steps.Item key={item.title} index={idx}>
-                    <Steps.Trigger>
-                      <Steps.Indicator />
+              <VStack gap={6} w={"full"} minH={0} overflow={"hidden"}>
+                <VStack gap={1} w={"full"}>
+                  <P fontSize={"lg"} fontWeight={"semibold"} lineClamp={1}>
+                    {"Tambah Karyawan"}
+                  </P>
 
-                      <VStack align={"start"} gap={1}>
-                        <Steps.Title>{item.title}</Steps.Title>
+                  <P fontSize={"sm"} color={"fg.subtle"}>
+                    {"Hanya Langkah 1 yang wajib diisi saat onboarding awal."}
+                  </P>
+                </VStack>
 
-                        <Badge
-                          variant={"subtle"}
-                          colorPalette={idx === 0 ? "blue" : "neutral"}
+                <Steps.Root
+                  orientation={"vertical"}
+                  step={step}
+                  count={ONBOARDING_STEPS.length}
+                  onStepChange={(e) => {
+                    void handleGoToStep(e.step);
+                  }}
+                  w={"full"}
+                >
+                  <Steps.List w={"full"}>
+                    {ONBOARDING_STEPS.map((item, idx) => (
+                      <Steps.Item key={item.title} index={idx} w={"full"}>
+                        <Steps.Trigger
+                          w={"full"}
+                          cursor={"pointer"}
+                          textAlign={"left"}
+                          alignItems={"flex-start"}
+                          gap={3}
                         >
-                          {item.badge}
-                        </Badge>
-                      </VStack>
-                    </Steps.Trigger>
+                          <Steps.Indicator flexShrink={0} />
 
-                    <Steps.Separator />
-                  </Steps.Item>
-                ))}
-              </Steps.List>
+                          <VStack flex={1} minW={0} gap={1}>
+                            <Steps.Title fontWeight={"medium"} lineClamp={1}>
+                              {item.title}
+                            </Steps.Title>
 
-              <Steps.Content index={0} pt={5}>
-                <VStack gap={4} w={"full"}>
+                            <Steps.Description
+                              fontSize={"sm"}
+                              color={"fg.subtle"}
+                              lineClamp={1}
+                            >
+                              {item.shortDesc}
+                            </Steps.Description>
+                          </VStack>
+                        </Steps.Trigger>
+
+                        {idx < ONBOARDING_STEPS.length - 1 && (
+                          <Steps.Separator />
+                        )}
+                      </Steps.Item>
+                    ))}
+                  </Steps.List>
+                </Steps.Root>
+              </VStack>
+
+              <VStack gap={2} w={"full"} flexShrink={0}>
+                <HStack justify={"space-between"} align={"center"} w={"full"}>
                   <P fontSize={"sm"} color={"fg.muted"}>
-                    {
-                      "Isi data minimum hari pertama agar karyawan langsung terdaftar di direktori, absensi, dan kontrak."
-                    }
+                    {`Langkah ${step + 1} dari ${ONBOARDING_STEPS.length}`}
                   </P>
 
-                  <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-                    <Field
-                      label={"NIP"}
-                      invalid={Boolean(errors.nip)}
-                      errorText={errors.nip?.message}
-                      w={"full"}
-                    >
-                      <Input
-                        {...register("nip")}
-                        placeholder={"EXM-2026-0401"}
-                        w={"full"}
-                      />
-                    </Field>
+                  <P
+                    fontSize={"sm"}
+                    color={"fg.subtle"}
+                    fontVariantNumeric={"tabular-nums"}
+                  >
+                    {`${Math.round(progressValue)}%`}
+                  </P>
+                </HStack>
 
-                    <Field
-                      label={"NIK KTP (16 Digit)"}
-                      invalid={Boolean(errors.nik)}
-                      errorText={errors.nik?.message}
-                      w={"full"}
-                    >
-                      <Input
-                        {...register("nik")}
-                        inputMode={"numeric"}
-                        maxLength={16}
-                        placeholder={"3171041208930001"}
-                        w={"full"}
-                      />
-                    </Field>
+                <Progress.Root value={progressValue}>
+                  <Progress.Track>
+                    <Progress.Range />
+                  </Progress.Track>
+                </Progress.Root>
+              </VStack>
+            </VStack>
 
-                    <Field
-                      label={"Nama Lengkap (Sesuai KTP)"}
-                      invalid={Boolean(errors.name)}
-                      errorText={errors.name?.message}
-                      w={"full"}
-                    >
-                      <Input {...register("name")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"Nomor Telepon / WhatsApp"}
-                      invalid={Boolean(errors.phone)}
-                      errorText={errors.phone?.message}
-                      w={"full"}
-                    >
-                      <Input
-                        {...register("phone")}
-                        placeholder={"081234567890"}
-                        w={"full"}
-                      />
-                    </Field>
-
-                    <Field
-                      label={"Email"}
-                      optional={true}
-                      invalid={Boolean(errors.email)}
-                      errorText={errors.email?.message}
-                      w={"full"}
-                    >
-                      <Input
-                        {...register("email")}
-                        type={"email"}
-                        placeholder={"nama@perusahaan.co.id"}
-                        w={"full"}
-                      />
-                    </Field>
-
-                    <Field
-                      label={"Status Kerja"}
-                      invalid={Boolean(errors.employmentStatus)}
-                      errorText={errors.employmentStatus?.message}
-                      w={"full"}
-                    >
-                      <Controller
-                        name={"employmentStatus"}
-                        control={control}
-                        render={({ field }) => (
-                          <FocusSelectInput
-                            modalKey={`${modalKey}.employmentStatus`}
-                            options={EMPLOYMENT_OPTIONS}
-                            value={field.value}
-                            clearable={false}
-                            onValueChange={(val) =>
-                              field.onChange(val ?? "probation")
-                            }
-                          />
-                        )}
-                      />
-                    </Field>
-
-                    <Field
-                      label={"Jabatan"}
-                      invalid={Boolean(errors.role)}
-                      errorText={errors.role?.message}
-                      w={"full"}
-                    >
-                      <Input {...register("role")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"Divisi / Unit"}
-                      invalid={Boolean(errors.department)}
-                      errorText={errors.department?.message}
-                      w={"full"}
-                    >
-                      <Input {...register("department")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"Cabang / Client Site"}
-                      invalid={Boolean(errors.branch)}
-                      errorText={errors.branch?.message}
-                      w={"full"}
-                    >
-                      <Input {...register("branch")} w={"full"} />
-                    </Field>
-
-                    <Field label={"Atasan Langsung"} optional={true} w={"full"}>
-                      <Input {...register("supervisorName")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"Tanggal Bergabung"}
-                      invalid={Boolean(errors.joinDate)}
-                      errorText={errors.joinDate?.message}
-                      w={"full"}
-                    >
-                      <Controller
-                        name={"joinDate"}
-                        control={control}
-                        render={({ field }) => (
-                          <DateInput
-                            modalKey={`${modalKey}.joinDate`}
-                            value={field.value || null}
-                            onValueChange={(val) => field.onChange(val ?? "")}
-                          />
-                        )}
-                      />
-                    </Field>
-
-                    <Field
-                      label={"Tanggal Akhir Kontrak"}
-                      optional={selectedStatus !== "probation"}
-                      invalid={Boolean(errors.contractEndDate)}
-                      errorText={errors.contractEndDate?.message}
-                      w={"full"}
-                    >
-                      <Controller
-                        name={"contractEndDate"}
-                        control={control}
-                        render={({ field }) => (
-                          <DateInput
-                            modalKey={`${modalKey}.contractEndDate`}
-                            value={field.value || null}
-                            onValueChange={(val) => field.onChange(val ?? "")}
-                          />
-                        )}
-                      />
-                    </Field>
-                  </SimpleGrid>
-                </VStack>
-              </Steps.Content>
-
-              <Steps.Content index={1} pt={5}>
-                <VStack gap={4} w={"full"}>
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {
-                      "Seluruh data payroll, pajak (PPh 21 TER), dan BPJS bersifat opsional saat onboarding — dapat dilengkapi sebelum tutup buku payroll."
-                    }
+            {/* Main Content Panel */}
+            <VStack
+              flex={1}
+              minW={0}
+              h={"full"}
+              overflow={"hidden"}
+              bg={"bg.canvas"}
+            >
+              {/* Top Header */}
+              <HStack
+                w={"full"}
+                minH={"headerH"}
+                px={{ base: 4, lg: 6 }}
+                pr={"56px"}
+                py={4}
+                align={"center"}
+                justify={"space-between"}
+                gap={3}
+                flexShrink={0}
+                pos={"relative"}
+              >
+                <HStack
+                  gap={2}
+                  align={"center"}
+                  minW={0}
+                  display={{ base: "none", lg: "flex" }}
+                >
+                  <P fontSize={"lg"} fontWeight={"semibold"} lineClamp={1}>
+                    {activeStep.title}
                   </P>
 
-                  <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-                    <Field label={"Status PTKP"} optional={true} w={"full"}>
-                      <Controller
-                        name={"ptkpCode"}
-                        control={control}
-                        render={({ field }) => (
-                          <FocusSelectInput
-                            modalKey={`${modalKey}.ptkpCode`}
-                            options={PTKP_OPTIONS}
-                            value={field.value}
-                            onValueChange={(val) => field.onChange(val ?? "")}
-                          />
-                        )}
-                      />
-                    </Field>
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={isFirstStep ? "blue" : "neutral"}
+                    flexShrink={0}
+                  >
+                    {activeStep.badge}
+                  </Badge>
+                </HStack>
 
-                    <Field
-                      label={"NPWP (atau padanan NIK)"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input {...register("npwp")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"Jadwal Penggajian"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Controller
-                        name={"payrollSchedule"}
-                        control={control}
-                        render={({ field }) => (
-                          <FocusSelectInput
-                            modalKey={`${modalKey}.payrollSchedule`}
-                            options={PAYROLL_SCHEDULE_OPTIONS}
-                            value={field.value}
-                            onValueChange={(val) => field.onChange(val ?? "")}
-                          />
-                        )}
-                      />
-                    </Field>
-
-                    <Field label={"Nama Bank"} optional={true} w={"full"}>
-                      <Input
-                        {...register("bankName")}
-                        placeholder={"BCA / Mandiri / BRI"}
-                        w={"full"}
-                      />
-                    </Field>
-
-                    <Field label={"Nomor Rekening"} optional={true} w={"full"}>
-                      <Input
-                        {...register("bankAccountNumber")}
-                        inputMode={"numeric"}
-                        w={"full"}
-                      />
-                    </Field>
-
-                    <Field
-                      label={"Nama Pemilik Rekening"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input {...register("bankAccountHolder")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"No. BPJS Kesehatan"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input {...register("bpjsKesehatan")} w={"full"} />
-                    </Field>
-
-                    <Field
-                      label={"No. BPJS Ketenagakerjaan"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input {...register("bpjsKetenagakerjaan")} w={"full"} />
-                    </Field>
-                  </SimpleGrid>
+                <VStack gap={1} minW={0} display={{ base: "flex", lg: "none" }}>
+                  <P fontSize={"lg"} fontWeight={"semibold"} lineClamp={1}>
+                    {"Tambah Karyawan"}
+                  </P>
                 </VStack>
-              </Steps.Content>
 
-              <Steps.Content index={2} pt={5}>
-                <VStack gap={4} w={"full"}>
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {
-                      "Lengkapi alamat domisili dan kontak darurat yang dapat dihubungi dalam keadaan mendesak."
-                    }
+                <Modal.CloseButton />
+              </HStack>
+
+              {/* Compact Mobile & Tablet Progress Bar */}
+              <VStack
+                display={{ base: "flex", lg: "none" }}
+                gap={2}
+                px={{ base: 4, lg: 6 }}
+                pb={3}
+                w={"full"}
+                flexShrink={0}
+              >
+                <HStack justify={"space-between"} align={"center"} gap={2}>
+                  <HStack gap={2} align={"center"} minW={0}>
+                    <P fontSize={"sm"} color={"fg.muted"} flexShrink={0}>
+                      {`${step + 1}/${ONBOARDING_STEPS.length}`}
+                    </P>
+
+                    <P fontWeight={"semibold"} lineClamp={1}>
+                      {activeStep.title}
+                    </P>
+                  </HStack>
+
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={isFirstStep ? "blue" : "neutral"}
+                    flexShrink={0}
+                  >
+                    {activeStep.badge}
+                  </Badge>
+                </HStack>
+
+                <Progress.Root value={progressValue}>
+                  <Progress.Track>
+                    <Progress.Range />
+                  </Progress.Track>
+                </Progress.Root>
+              </VStack>
+
+              {/* Scrollable Step Form Body */}
+              <VScrollContainer
+                flex={1}
+                minH={0}
+                w={"full"}
+                px={{ base: 4, lg: 6 }}
+                pt={1}
+                pb={6}
+              >
+                <VStack gap={6} w={"full"}>
+                  <P fontSize={"sm"} color={"fg.muted"} mx={4}>
+                    {activeStep.helper}
                   </P>
 
-                  <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-                    <Field
-                      label={"Kota / Kabupaten"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input {...register("city")} w={"full"} />
-                    </Field>
+                  {step === 0 && (
+                    <VStack gap={6} w={"full"}>
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Identitas Pribadi & Kontak"}
+                        </P>
 
-                    <Field label={"Kode Pos"} optional={true} w={"full"}>
-                      <Input
-                        {...register("postalCode")}
-                        inputMode={"numeric"}
-                        w={"full"}
-                      />
-                    </Field>
-                  </SimpleGrid>
+                        <Container.Body p={4}>
+                          <SimpleGrid
+                            columns={{ base: 1, md: 2 }}
+                            gap={4}
+                            w={"full"}
+                          >
+                            <Field
+                              label={"NIP"}
+                              invalid={Boolean(errors.nip)}
+                              errorText={errors.nip?.message}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("nip")}
+                                placeholder={"EXM-2026-0401"}
+                                w={"full"}
+                              />
+                            </Field>
 
-                  <Field label={"Alamat Domisili"} optional={true} w={"full"}>
-                    <Textarea {...register("domicileAddress")} w={"full"} />
-                  </Field>
+                            <Field
+                              label={"NIK KTP (16 Digit)"}
+                              invalid={Boolean(errors.nik)}
+                              errorText={errors.nik?.message}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("nik")}
+                                inputMode={"numeric"}
+                                maxLength={16}
+                                placeholder={"3171041208930001"}
+                                w={"full"}
+                              />
+                            </Field>
 
-                  <SimpleGrid columns={{ base: 1, md: 3 }} gap={4} w={"full"}>
-                    <Field
-                      label={"Nama Kontak Darurat"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input {...register("emergencyContactName")} w={"full"} />
-                    </Field>
+                            <Field
+                              label={"Nama Lengkap (Sesuai KTP)"}
+                              invalid={Boolean(errors.name)}
+                              errorText={errors.name?.message}
+                              w={"full"}
+                            >
+                              <Input {...register("name")} w={"full"} />
+                            </Field>
 
-                    <Field label={"Hubungan"} optional={true} w={"full"}>
-                      <Controller
-                        name={"emergencyContactRelation"}
-                        control={control}
-                        render={({ field }) => (
-                          <FocusSelectInput
-                            modalKey={`${modalKey}.emergencyContactRelation`}
-                            options={RELATION_OPTIONS}
-                            value={field.value}
-                            onValueChange={(val) => field.onChange(val ?? "")}
-                          />
-                        )}
-                      />
-                    </Field>
+                            <Field
+                              label={"Nomor Telepon / WhatsApp"}
+                              invalid={Boolean(errors.phone)}
+                              errorText={errors.phone?.message}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("phone")}
+                                placeholder={"081234567890"}
+                                w={"full"}
+                              />
+                            </Field>
 
-                    <Field label={"Telepon Darurat"} optional={true} w={"full"}>
-                      <Input
-                        {...register("emergencyContactPhone")}
-                        w={"full"}
-                      />
-                    </Field>
-                  </SimpleGrid>
+                            <Field
+                              label={"Email"}
+                              optional={true}
+                              invalid={Boolean(errors.email)}
+                              errorText={errors.email?.message}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("email")}
+                                type={"email"}
+                                placeholder={"nama@perusahaan.co.id"}
+                                w={"full"}
+                              />
+                            </Field>
+                          </SimpleGrid>
+                        </Container.Body>
+                      </Container.Root>
+
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Penempatan & Status Kerja"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <SimpleGrid
+                            columns={{ base: 1, md: 2 }}
+                            gap={4}
+                            w={"full"}
+                          >
+                            <Field
+                              label={"Status Kerja"}
+                              invalid={Boolean(errors.employmentStatus)}
+                              errorText={errors.employmentStatus?.message}
+                              w={"full"}
+                            >
+                              <Controller
+                                name={"employmentStatus"}
+                                control={control}
+                                render={({ field }) => (
+                                  <FocusSelectInput
+                                    modalKey={`${modalKey}.employmentStatus`}
+                                    options={EMPLOYMENT_OPTIONS}
+                                    value={field.value}
+                                    clearable={false}
+                                    onValueChange={(val) =>
+                                      field.onChange(val ?? "probation")
+                                    }
+                                  />
+                                )}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Jabatan"}
+                              invalid={Boolean(errors.role)}
+                              errorText={errors.role?.message}
+                              w={"full"}
+                            >
+                              <Input {...register("role")} w={"full"} />
+                            </Field>
+
+                            <Field
+                              label={"Divisi / Unit"}
+                              invalid={Boolean(errors.department)}
+                              errorText={errors.department?.message}
+                              w={"full"}
+                            >
+                              <Input {...register("department")} w={"full"} />
+                            </Field>
+
+                            <Field
+                              label={"Cabang / Client Site"}
+                              invalid={Boolean(errors.branch)}
+                              errorText={errors.branch?.message}
+                              w={"full"}
+                            >
+                              <Input {...register("branch")} w={"full"} />
+                            </Field>
+
+                            <Field
+                              label={"Atasan Langsung"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("supervisorName")}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Tanggal Bergabung"}
+                              invalid={Boolean(errors.joinDate)}
+                              errorText={errors.joinDate?.message}
+                              w={"full"}
+                            >
+                              <Controller
+                                name={"joinDate"}
+                                control={control}
+                                render={({ field }) => (
+                                  <DateInput
+                                    modalKey={`${modalKey}.joinDate`}
+                                    value={field.value || null}
+                                    onValueChange={(val) =>
+                                      field.onChange(val ?? "")
+                                    }
+                                  />
+                                )}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Tanggal Akhir Kontrak"}
+                              optional={selectedStatus !== "probation"}
+                              invalid={Boolean(errors.contractEndDate)}
+                              errorText={errors.contractEndDate?.message}
+                              w={"full"}
+                            >
+                              <Controller
+                                name={"contractEndDate"}
+                                control={control}
+                                render={({ field }) => (
+                                  <DateInput
+                                    modalKey={`${modalKey}.contractEndDate`}
+                                    value={field.value || null}
+                                    onValueChange={(val) =>
+                                      field.onChange(val ?? "")
+                                    }
+                                  />
+                                )}
+                              />
+                            </Field>
+                          </SimpleGrid>
+                        </Container.Body>
+                      </Container.Root>
+                    </VStack>
+                  )}
+
+                  {step === 1 && (
+                    <VStack gap={6} w={"full"}>
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Pajak & Jadwal Gaji"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <SimpleGrid
+                            columns={{ base: 1, md: 2 }}
+                            gap={4}
+                            w={"full"}
+                          >
+                            <Field
+                              label={"Status PTKP"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Controller
+                                name={"ptkpCode"}
+                                control={control}
+                                render={({ field }) => (
+                                  <FocusSelectInput
+                                    modalKey={`${modalKey}.ptkpCode`}
+                                    options={PTKP_OPTIONS}
+                                    value={field.value}
+                                    onValueChange={(val) =>
+                                      field.onChange(val ?? "")
+                                    }
+                                  />
+                                )}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"NPWP (atau padanan NIK)"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input {...register("npwp")} w={"full"} />
+                            </Field>
+
+                            <Field
+                              label={"Jadwal Penggajian"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Controller
+                                name={"payrollSchedule"}
+                                control={control}
+                                render={({ field }) => (
+                                  <FocusSelectInput
+                                    modalKey={`${modalKey}.payrollSchedule`}
+                                    options={PAYROLL_SCHEDULE_OPTIONS}
+                                    value={field.value}
+                                    onValueChange={(val) =>
+                                      field.onChange(val ?? "")
+                                    }
+                                  />
+                                )}
+                              />
+                            </Field>
+                          </SimpleGrid>
+                        </Container.Body>
+                      </Container.Root>
+
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Rekening Bank"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <SimpleGrid
+                            columns={{ base: 1, md: 2 }}
+                            gap={4}
+                            w={"full"}
+                          >
+                            <Field
+                              label={"Nama Bank"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("bankName")}
+                                placeholder={"BCA / Mandiri / BRI"}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Nomor Rekening"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("bankAccountNumber")}
+                                inputMode={"numeric"}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Nama Pemilik Rekening"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("bankAccountHolder")}
+                                w={"full"}
+                              />
+                            </Field>
+                          </SimpleGrid>
+                        </Container.Body>
+                      </Container.Root>
+
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"BPJS"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <SimpleGrid
+                            columns={{ base: 1, md: 2 }}
+                            gap={4}
+                            w={"full"}
+                          >
+                            <Field
+                              label={"No. BPJS Kesehatan"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("bpjsKesehatan")}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"No. BPJS Ketenagakerjaan"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("bpjsKetenagakerjaan")}
+                                w={"full"}
+                              />
+                            </Field>
+                          </SimpleGrid>
+                        </Container.Body>
+                      </Container.Root>
+                    </VStack>
+                  )}
+
+                  {step === 2 && (
+                    <VStack gap={6} w={"full"}>
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Alamat Domisili"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <VStack gap={4} w={"full"}>
+                            <SimpleGrid
+                              columns={{ base: 1, md: 2 }}
+                              gap={4}
+                              w={"full"}
+                            >
+                              <Field
+                                label={"Kota / Kabupaten"}
+                                optional={true}
+                                w={"full"}
+                              >
+                                <Input {...register("city")} w={"full"} />
+                              </Field>
+
+                              <Field
+                                label={"Kode Pos"}
+                                optional={true}
+                                w={"full"}
+                              >
+                                <Input
+                                  {...register("postalCode")}
+                                  inputMode={"numeric"}
+                                  w={"full"}
+                                />
+                              </Field>
+                            </SimpleGrid>
+
+                            <Field
+                              label={"Alamat Lengkap"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Textarea
+                                {...register("domicileAddress")}
+                                w={"full"}
+                              />
+                            </Field>
+                          </VStack>
+                        </Container.Body>
+                      </Container.Root>
+
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Kontak Darurat"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <VStack gap={4} w={"full"}>
+                            <Field
+                              label={"Nama Kontak Darurat"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("emergencyContactName")}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <SimpleGrid
+                              columns={{ base: 1, md: 2 }}
+                              gap={4}
+                              w={"full"}
+                            >
+                              <Field
+                                label={"Hubungan"}
+                                optional={true}
+                                w={"full"}
+                              >
+                                <Controller
+                                  name={"emergencyContactRelation"}
+                                  control={control}
+                                  render={({ field }) => (
+                                    <FocusSelectInput
+                                      modalKey={`${modalKey}.emergencyContactRelation`}
+                                      options={RELATION_OPTIONS}
+                                      value={field.value}
+                                      onValueChange={(val) =>
+                                        field.onChange(val ?? "")
+                                      }
+                                    />
+                                  )}
+                                />
+                              </Field>
+
+                              <Field
+                                label={"Telepon Darurat"}
+                                optional={true}
+                                w={"full"}
+                              >
+                                <Input
+                                  {...register("emergencyContactPhone")}
+                                  w={"full"}
+                                />
+                              </Field>
+                            </SimpleGrid>
+                          </VStack>
+                        </Container.Body>
+                      </Container.Root>
+                    </VStack>
+                  )}
+
+                  {step === 3 && (
+                    <VStack gap={6} w={"full"}>
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Pendidikan Terakhir"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <SimpleGrid
+                            columns={{ base: 1, md: 2 }}
+                            gap={4}
+                            w={"full"}
+                          >
+                            <Field
+                              label={"Jenjang Pendidikan"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Controller
+                                name={"lastEducationLevel"}
+                                control={control}
+                                render={({ field }) => (
+                                  <FocusSelectInput
+                                    modalKey={`${modalKey}.lastEducationLevel`}
+                                    options={EDUCATION_OPTIONS}
+                                    value={field.value}
+                                    onValueChange={(val) =>
+                                      field.onChange(val ?? "")
+                                    }
+                                  />
+                                )}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Tahun Lulus"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("graduationYear")}
+                                inputMode={"numeric"}
+                                maxLength={4}
+                                placeholder={"2020"}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Institusi / Universitas"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("lastEducationInstitution")}
+                                placeholder={"Universitas Dian Nuswantoro"}
+                                w={"full"}
+                              />
+                            </Field>
+
+                            <Field
+                              label={"Jurusan / Program Studi"}
+                              optional={true}
+                              w={"full"}
+                            >
+                              <Input
+                                {...register("lastEducationMajor")}
+                                placeholder={"Teknik Informatika"}
+                                w={"full"}
+                              />
+                            </Field>
+                          </SimpleGrid>
+                        </Container.Body>
+                      </Container.Root>
+
+                      <Container.Root gap={2}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"fg.muted"}
+                          mx={4}
+                        >
+                          {"Catatan Tambahan"}
+                        </P>
+
+                        <Container.Body p={4}>
+                          <Field
+                            label={"Catatan Penempatan / Sertifikasi"}
+                            optional={true}
+                            w={"full"}
+                          >
+                            <Textarea {...register("notes")} w={"full"} />
+                          </Field>
+                        </Container.Body>
+                      </Container.Root>
+                    </VStack>
+                  )}
                 </VStack>
-              </Steps.Content>
+              </VScrollContainer>
 
-              <Steps.Content index={3} pt={5}>
-                <VStack gap={4} w={"full"}>
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {
-                      "Riwayat pendidikan terakhir serta catatan tambahan penempatan atau sertifikasi."
-                    }
-                  </P>
-
-                  <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-                    <Field
-                      label={"Jenjang Pendidikan"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Controller
-                        name={"lastEducationLevel"}
-                        control={control}
-                        render={({ field }) => (
-                          <FocusSelectInput
-                            modalKey={`${modalKey}.lastEducationLevel`}
-                            options={EDUCATION_OPTIONS}
-                            value={field.value}
-                            onValueChange={(val) => field.onChange(val ?? "")}
-                          />
-                        )}
-                      />
-                    </Field>
-
-                    <Field label={"Tahun Lulus"} optional={true} w={"full"}>
-                      <Input
-                        {...register("graduationYear")}
-                        inputMode={"numeric"}
-                        maxLength={4}
-                        placeholder={"2020"}
+              {/* Responsive Pinned Footer Actions (transparent on bg.canvas) */}
+              <VStack
+                w={"full"}
+                px={{ base: 4, lg: 6 }}
+                py={4}
+                flexShrink={0}
+                gap={2}
+              >
+                {/* Mobile stacked thumb-friendly footer */}
+                {isSmallViewport && (
+                  <>
+                    {!isLastStep && (
+                      <Button
+                        type={"button"}
+                        primary={true}
                         w={"full"}
-                      />
-                    </Field>
+                        onClick={() => {
+                          void handleGoToStep(step + 1);
+                        }}
+                      >
+                        {"Lanjut"}
+                        <AppIcon icon={CaretRightIcon} />
+                      </Button>
+                    )}
 
-                    <Field
-                      label={"Institusi / Universitas"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input
-                        {...register("lastEducationInstitution")}
-                        placeholder={"Universitas Dian Nuswantoro"}
+                    {isLastStep && (
+                      <Button
+                        type={"button"}
+                        primary={true}
                         w={"full"}
-                      />
-                    </Field>
+                        loading={isSubmitting}
+                        onClick={() => {
+                          void submitForm();
+                        }}
+                      >
+                        <AppIcon icon={CheckIcon} />
+                        {"Simpan Karyawan"}
+                      </Button>
+                    )}
 
-                    <Field
-                      label={"Jurusan / Program Studi"}
-                      optional={true}
-                      w={"full"}
-                    >
-                      <Input
-                        {...register("lastEducationMajor")}
-                        placeholder={"Teknik Informatika"}
-                        w={"full"}
-                      />
-                    </Field>
-                  </SimpleGrid>
+                    <HStack gap={2} w={"full"}>
+                      {isFirstStep && (
+                        <Button
+                          type={"button"}
+                          variant={"outline"}
+                          flex={1}
+                          disabled={isSubmitting}
+                          onClick={handleClose}
+                        >
+                          {"Batal"}
+                        </Button>
+                      )}
 
-                  <Field label={"Catatan Tambahan"} optional={true} w={"full"}>
-                    <Textarea {...register("notes")} w={"full"} />
-                  </Field>
-                </VStack>
-              </Steps.Content>
-            </Steps.Root>
-          </VStack>
-        </Modal.Body>
+                      {!isFirstStep && (
+                        <Button
+                          type={"button"}
+                          variant={"outline"}
+                          flex={1}
+                          disabled={isSubmitting}
+                          onClick={() => {
+                            void handleGoToStep(step - 1);
+                          }}
+                        >
+                          <AppIcon icon={CaretLeftIcon} />
+                          {"Kembali"}
+                        </Button>
+                      )}
 
-        <Modal.Footer>
-          <HStack
-            justify={"space-between"}
-            w={"full"}
-            gap={2}
-            flexWrap={"wrap"}
-          >
-            <HStack gap={2}>
-              {step > 0 && (
-                <Button
-                  type={"button"}
-                  variant={"outline"}
-                  onClick={() => setStep((prev) => Math.max(0, prev - 1))}
-                  disabled={isSubmitting}
-                >
-                  {"Kembali"}
-                </Button>
-              )}
+                      {!isLastStep && (
+                        <Button
+                          type={"button"}
+                          variant={"ghost"}
+                          flex={1}
+                          loading={isSubmitting}
+                          onClick={() => {
+                            void handleQuickSave();
+                          }}
+                        >
+                          {"Lengkapi Nanti"}
+                        </Button>
+                      )}
+                    </HStack>
+                  </>
+                )}
 
-              {step === 0 && (
-                <Button
-                  type={"button"}
-                  variant={"outline"}
-                  onClick={handleClose}
-                  disabled={isSubmitting}
-                >
-                  {"Batal"}
-                </Button>
-              )}
-            </HStack>
+                {/* Desktop & tablet single-row balanced footer */}
+                {!isSmallViewport && (
+                  <HStack
+                    justify={"space-between"}
+                    align={"center"}
+                    w={"full"}
+                    gap={3}
+                  >
+                    {isFirstStep && (
+                      <Button
+                        type={"button"}
+                        variant={"ghost"}
+                        disabled={isSubmitting}
+                        onClick={handleClose}
+                      >
+                        {"Batal"}
+                      </Button>
+                    )}
 
-            <HStack gap={2}>
-              {!isLastStep && (
-                <Button
-                  type={"button"}
-                  variant={"outline"}
-                  loading={isSubmitting}
-                  onClick={() => {
-                    void handleQuickSave();
-                  }}
-                >
-                  {"Simpan & Lengkapi Nanti"}
-                </Button>
-              )}
+                    {!isFirstStep && (
+                      <Button
+                        type={"button"}
+                        variant={"ghost"}
+                        disabled={isSubmitting}
+                        onClick={() => {
+                          void handleGoToStep(step - 1);
+                        }}
+                      >
+                        <AppIcon icon={CaretLeftIcon} />
+                        {"Kembali"}
+                      </Button>
+                    )}
 
-              {!isLastStep && (
-                <Button
-                  type={"button"}
-                  primary={true}
-                  onClick={() => {
-                    void handleNextStep();
-                  }}
-                >
-                  {"Lanjut"}
-                </Button>
-              )}
+                    <HStack gap={2} flexShrink={0}>
+                      {!isLastStep && (
+                        <Button
+                          type={"button"}
+                          variant={"outline"}
+                          loading={isSubmitting}
+                          onClick={() => {
+                            void handleQuickSave();
+                          }}
+                        >
+                          {"Lengkapi Nanti"}
+                        </Button>
+                      )}
 
-              {isLastStep && (
-                <Button
-                  type={"button"}
-                  primary={true}
-                  loading={isSubmitting}
-                  onClick={() => {
-                    void submitForm();
-                  }}
-                >
-                  {"Simpan Karyawan"}
-                </Button>
-              )}
-            </HStack>
+                      {!isLastStep && (
+                        <Button
+                          type={"button"}
+                          primary={true}
+                          onClick={() => {
+                            void handleGoToStep(step + 1);
+                          }}
+                        >
+                          {"Lanjut"}
+                          <AppIcon icon={CaretRightIcon} />
+                        </Button>
+                      )}
+
+                      {isLastStep && (
+                        <Button
+                          type={"button"}
+                          primary={true}
+                          loading={isSubmitting}
+                          onClick={() => {
+                            void submitForm();
+                          }}
+                        >
+                          <AppIcon icon={CheckIcon} />
+                          {"Simpan Karyawan"}
+                        </Button>
+                      )}
+                    </HStack>
+                  </HStack>
+                )}
+              </VStack>
+            </VStack>
           </HStack>
-        </Modal.Footer>
+        </Modal.Body>
       </Modal.Content>
     </Modal.Root>
   );
