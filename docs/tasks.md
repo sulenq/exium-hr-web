@@ -17,13 +17,14 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 - [x] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
 - [x] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
 - [x] **Batch 7 — ESS P0 (Portal Karyawan Mobile-First)** (`Beranda`, `Presensi`, `Jadwal`, `Patroli`, `Dokumen 2 Tab`, `Slip Gaji`, `Pengumuman`, `Notifikasi`, `Profil`)
-- [ ] **Batch 8 — Audit Kontrak BE, Hardening & Verifikasi Akhir** (Zero TS/ESLint/Prettier error, dummy fallback audit, ringkasan OpenAPI/endpoint map untuk BE)
+- [x] **Batch 8 — Audit Kontrak BE, Hardening & Verifikasi Akhir** (Zero TS/ESLint/Prettier error, dummy fallback audit, ringkasan OpenAPI/endpoint map untuk BE)
 
 ---
 
 ## Standar Arsitektur FE → BE (Wajib di Semua Task)
 
 ### 1. Pemisahan File per Sub-modul
+
 Mengikuti pola [notification.inbox.api.ts](../src/features/notification/api/notification.inbox.api.ts) dan [notification.inbox.service.ts](../src/features/notification/services/notification.inbox.service.ts):
 
 ```text
@@ -37,6 +38,7 @@ src/features/<domain>/
 ```
 
 ### 2. Kontrak Envelope & Query Standar (Pegangan BE)
+
 - **Single response:** `ApiResponse<T>` → `{ success, message, data: T, timestamp }` (`src/shared/types/common-response.type.ts`).
 - **List response:** `ApiResponse<PaginatedResponse<T>>` → `{ items: T[], pagination: { totalItems, totalPages, currentPage, itemsPerPage, hasNextPage, hasPrevPage } }`.
 - **Error response:** `ApiErrorResponse` → `{ success: false, message, code, errors?: Record<string, string[]>, timestamp }`.
@@ -45,11 +47,13 @@ src/features/<domain>/
 - **Prefix endpoint REST:** `/api/v1/hr/...` (HR Admin), `/api/v1/ess/...` (Employee Self-Service), `/api/v1/shared/...` (audit/approval/upload generik).
 
 ### 3. Base Columns Audit & Approval (Wajib di Payload Type)
+
 - **Semua entitas:** `id`, `createdBy`, `createdAt`, `updatedBy`, `updatedAt`.
 - **Entitas ber-workflow (approval/verifikasi):** + `status`, `reviewedBy`, `reviewedAt`, `reviewNote`, `approvalSummary` (`{ approvedCount, totalSteps, currentStepOrder, steps: ApprovalStep[] }`).
 - **Tabel UX:** 1 kolom `Status` saja (badge), klik membuka `Popover` daftar jenjang & approver (`approvalSummary.steps`).
 
 ### 4. Konvensi UI Wajib
+
 - `DataViewTable`: 1 `useMemo` implicit return `{ columns, data, batchActions, itemActions }`.
 - `isLoading`: `<Skeleton />` full width. `isFetching`: tabel tetap tampil + `<Loader size={"md"} />` overlay `bg={"bg.canvas/50"}`.
 - Create button di header: `<Button primary={true} variant={"ghost"}>`. CTA footer form/modal: `<Button primary={true}>`.
@@ -58,6 +62,7 @@ src/features/<domain>/
 - Tidak ada border pada container halaman; `colorPalette={"neutral"}` (bukan `"gray"`).
 
 ### 5. Checklist Definition of Done (Per Task / Per Batch)
+
 - [ ] `*.type.ts`, `*.api.ts`, `*.service.ts`, dan `hooks/*.query.ts` lengkap & terdaftar di `query.keys.ts`.
 - [ ] Dummy data fallback hanya aktif jika `isDummyDataEnabled()` `true` (memakai `src/shared/constants/dummy-data/hr/...` atau `ess/...`).
 - [ ] Form CRUD memakai React Hook Form + Zod dengan validasi inline & error server (`errors` field map).
@@ -354,17 +359,16 @@ src/features/<domain>/
 
 ## Batch 8 — Audit Kontrak BE, Hardening & Verifikasi Akhir
 
-- [ ] **8.1 Audit seluruh `*.api.ts` P0**
+- [x] **8.1 Audit seluruh `*.api.ts` P0**
   - Pastikan semua endpoint konsisten prefix `/api/v1/{hr,ess,shared}/...`, memakai `ApiResponse<T>` / `PaginatedResponse<T>`, dan selalu mendukung `AbortSignal`.
   - Pastikan tidak ada silent fallback ketika `isDummyDataEnabled()` `false`.
-- [ ] **8.2 Buat ringkasan kontrak endpoint (`docs/api-contract-p0.md`)**
+- [x] **8.2 Buat ringkasan kontrak endpoint (`docs/api-contract-p0.md`)**
   - Ekstrak daftar tabel endpoint, method, query params, request body, response body, dan error code `400/401/403/404/409/422` dari file `*.api.ts` untuk diserahkan langsung ke tim BE.
-- [ ] **8.3 Unit tests & smoke checks**
+- [x] **8.3 Unit tests & smoke checks**
   - Minimal test untuk: formatter/helper `data-transfer`, offline patrol queue idempotency, payroll formula/override guard, `useContextPanelDisclosure`, dan validasi form Zod kritis.
-- [ ] **8.4 Verifikasi build penuh**
+- [x] **8.4 Verifikasi build penuh**
   - `pnpm run format:check`
   - `pnpm run lint`
   - `pnpm run typecheck`
   - `pnpm run test`
   - `pnpm run build`
-
