@@ -1,4 +1,4 @@
-// src/features/hr/components/hr-employee-profile-view.tsx
+// src/features/hr/components/hr.employee-detail.profile.context-panel.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
@@ -12,8 +12,8 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import type {
+  HrEmployeeDetailProfileContextPanelProps,
   HrEmployeeProfileSection,
-  HrEmployeeProfileViewProps,
 } from "@/features/hr/types/hr-employee-detail.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { DUMMY_EMPLOYEE_PROFILES } from "@/shared/constants/dummy-data/hr/employees/profiles.dummy";
@@ -28,7 +28,9 @@ import {
   UserIcon,
 } from "@phosphor-icons/react";
 
-export const HrEmployeeProfileView = (props: HrEmployeeProfileViewProps) => {
+export const HrEmployeeDetailProfileContextPanel = (
+  props: HrEmployeeDetailProfileContextPanelProps,
+) => {
   // Props
   const { employee } = props;
 

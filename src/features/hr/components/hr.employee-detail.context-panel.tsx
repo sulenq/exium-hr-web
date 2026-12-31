@@ -1,4 +1,4 @@
-// src/features/hr/components/hr-employee-detail-panel.tsx
+// src/features/hr/components/hr.employee-detail.context-panel.tsx
 
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Center } from "@/design-system/components/layout/center/center";
@@ -14,15 +14,17 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
-import { HrEmployeeProfileView } from "@/features/hr/components/hr-employee-profile-view";
+import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
 import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
 import type {
-  HrEmployeeDetailPanelProps,
-  HrEmployeeSubmenuViewProps,
+  HrEmployeeDetailContextPanelProps,
+  HrEmployeeDetailSubmenuContextPanelProps,
 } from "@/features/hr/types/hr-employee-detail.type";
 import { CaretRightIcon } from "@phosphor-icons/react";
 
-export const HrEmployeeDetailPanel = (props: HrEmployeeDetailPanelProps) => {
+export const HrEmployeeDetailContextPanel = (
+  props: HrEmployeeDetailContextPanelProps,
+) => {
   // Props
   const { employee } = props;
 
@@ -92,13 +94,19 @@ export const HrEmployeeDetailPanel = (props: HrEmployeeDetailPanelProps) => {
                       section: menu.key,
                     };
                     if (menu.key === "profile") {
-                      push(<HrEmployeeProfileView employee={employee} />, {
-                        urlParams,
-                      });
+                      push(
+                        <HrEmployeeDetailProfileContextPanel
+                          employee={employee}
+                        />,
+                        { urlParams },
+                      );
                       return;
                     }
                     push(
-                      <HrEmployeeSubmenuView employee={employee} menu={menu} />,
+                      <HrEmployeeDetailSubmenuContextPanel
+                        employee={employee}
+                        menu={menu}
+                      />,
                       { urlParams },
                     );
                   }}
@@ -138,7 +146,9 @@ export const HrEmployeeDetailPanel = (props: HrEmployeeDetailPanelProps) => {
   );
 };
 
-export const HrEmployeeSubmenuView = (props: HrEmployeeSubmenuViewProps) => {
+export const HrEmployeeDetailSubmenuContextPanel = (
+  props: HrEmployeeDetailSubmenuContextPanelProps,
+) => {
   // Props
   const { employee, menu } = props;
 

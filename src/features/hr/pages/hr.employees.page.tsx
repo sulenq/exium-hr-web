@@ -22,10 +22,10 @@ import {
   useThemeStore,
 } from "@/design-system/stores/theme-store";
 import {
-  HrEmployeeDetailPanel,
-  HrEmployeeSubmenuView,
-} from "@/features/hr/components/hr-employee-detail-panel";
-import { HrEmployeeProfileView } from "@/features/hr/components/hr-employee-profile-view";
+  HrEmployeeDetailContextPanel,
+  HrEmployeeDetailSubmenuContextPanel,
+} from "@/features/hr/components/hr.employee-detail.context-panel";
+import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
 import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
@@ -62,7 +62,7 @@ export function HrEmployeesPage() {
     const sectionKey = params.get("section");
     const entries: ContextPanelRestoreEntry[] = [
       {
-        content: <HrEmployeeDetailPanel employee={employee} />,
+        content: <HrEmployeeDetailContextPanel employee={employee} />,
         options: {
           maxW: "440px",
           urlParams: { employee: employee.id, section: null },
@@ -75,9 +75,12 @@ export function HrEmployeesPage() {
         entries.push({
           content:
             menu.key === "profile" ? (
-              <HrEmployeeProfileView employee={employee} />
+              <HrEmployeeDetailProfileContextPanel employee={employee} />
             ) : (
-              <HrEmployeeSubmenuView employee={employee} menu={menu} />
+              <HrEmployeeDetailSubmenuContextPanel
+                employee={employee}
+                menu={menu}
+              />
             ),
           options: {
             maxW: "440px",
@@ -99,7 +102,7 @@ export function HrEmployeesPage() {
         label: "Detail",
         icon: EyeIcon,
         onClick: (row) => {
-          open(<HrEmployeeDetailPanel employee={row} />, {
+          open(<HrEmployeeDetailContextPanel employee={row} />, {
             maxW: "440px",
             urlParams: { employee: row.id, section: null },
           });

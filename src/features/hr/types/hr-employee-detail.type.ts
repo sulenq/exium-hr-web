@@ -22,11 +22,11 @@ export type HrEmployeeSubmenuItem = {
   description: string;
 };
 
-export type HrEmployeeDetailPanelProps = {
+export type HrEmployeeDetailContextPanelProps = {
   employee: HrEmployeeSummary;
 };
 
-export type HrEmployeeSubmenuViewProps = {
+export type HrEmployeeDetailSubmenuContextPanelProps = {
   employee: HrEmployeeSummary;
   menu: HrEmployeeSubmenuItem;
 };
@@ -50,6 +50,6 @@ export type HrEmployeeProfileData = {
   metadata: readonly HrEmployeeProfileField[];
 };
 
-export type HrEmployeeProfileViewProps = {
+export type HrEmployeeDetailProfileContextPanelProps = {
   employee: HrEmployeeSummary;
 };
