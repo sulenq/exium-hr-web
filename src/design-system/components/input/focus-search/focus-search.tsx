@@ -62,6 +62,7 @@ export const FocusSearchTrigger = <T,>(props: FocusSearchTriggerProps<T>) => {
     searchIndex,
     hasPermission,
     onResultSelect,
+    enableShortcut = false,
   } = props;
 
   // Hooks
@@ -73,6 +74,29 @@ export const FocusSearchTrigger = <T,>(props: FocusSearchTriggerProps<T>) => {
   } = usePopDisclosure({
     modalKey,
   });
+
+  // Effects — global Ctrl/Cmd + K shortcut when enabled
+  useEffect(() => {
+    if (!enableShortcut || typeof window === "undefined") return;
+
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.altKey || event.shiftKey) return;
+      if (!(event.ctrlKey || event.metaKey)) return;
+      if (event.key.toLowerCase() !== "k") return;
+
+      event.preventDefault();
+      if (isOpen) {
+        close();
+      } else {
+        open();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [enableShortcut, isOpen, open, close]);
 
   return (
     <FocusTriggerContext.Provider

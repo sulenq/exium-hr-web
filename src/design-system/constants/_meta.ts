@@ -1,7 +1,7 @@
 // src/design-system/constants/_meta.ts
 
 export const APP_CONFIG = {
-  title: "Karya",
+  title: "Karya by Exium",
   description: "",
   poweredBy: "Exium",
   link: "https://karya.exium.id",
