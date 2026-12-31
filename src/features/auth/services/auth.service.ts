@@ -93,7 +93,7 @@ export const authService = {
         const dummyInternalUser: InternalUser = {
           id: "2",
           email: payload.email,
-          name: "Design System Admin",
+          name: "Demo User",
           role: "internal",
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
@@ -153,7 +153,7 @@ export const authService = {
         const dummyInternalUser: InternalUser = {
           id: "3",
           email: payload.email,
-          name: "Design System Admin",
+          name: "Demo User",
           role: "internal",
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
@@ -214,7 +214,7 @@ export const authService = {
       const dummyInternalUser: InternalUser = {
         id: "1",
         email: "internal@demo.com",
-        name: "Design System Admin",
+        name: "Demo User",
         role: "internal",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -284,7 +284,7 @@ export const authService = {
       const dummyInternalUser: InternalUser = {
         id: "1",
         email: "admin@exium.design",
-        name: "Design System Admin",
+        name: "Demo User",
         role: "internal",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),

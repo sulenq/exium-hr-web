@@ -37,7 +37,11 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
       },
       {
         key: "hr_schedules",
-        children: [{ key: "hr_schedule_roster" }, { key: "hr_shift_swaps" }],
+        children: [
+          { key: "hr_schedule_roster" },
+          { key: "hr_schedule_relievers" },
+          { key: "hr_shift_swaps" },
+        ],
       },
       {
         key: "hr_leave",
@@ -73,6 +77,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
     title: "Operasional & Sistem",
     items: [
       { key: "hr_announcements" },
+      { key: "hr_data_transfer" },
       { key: "hr_assets" },
       { key: "hr_audit_logs" },
     ],
@@ -87,6 +92,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
           { key: "hr_report_attendance" },
           { key: "hr_report_leave_overtime" },
           { key: "hr_report_payroll_tax" },
+          { key: "hr_report_client_billing" },
         ],
       },
     ],
@@ -121,6 +127,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
         key: "hr_master_organization",
         children: [
           { key: "hr_master_branches" },
+          { key: "hr_master_client_sites" },
           { key: "hr_master_departments" },
           { key: "hr_master_positions" },
         ],

@@ -75,9 +75,16 @@ export function EssRequestsLeavePage() {
     <AppContentContainer>
       <PageTitle
         title={"Cuti & Izin"}
-        description={"Ajukan cuti atau izin dan pantau status persetujuannya."}
+        description={
+          "Pantau riwayat cuti dan izin Anda. Pengajuan mandiri aktif di P1 (sementara diinput manual oleh HR)."
+        }
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            disabled={true}
+            tooltip={"Sementara diinput manual oleh HR (aktif di P1)"}
+          >
             <AppIcon icon={PlusIcon} />
 
             {"Ajukan Cuti"}

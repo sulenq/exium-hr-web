@@ -21,6 +21,9 @@ import {
   WalletIcon,
 } from "@phosphor-icons/react";
 
+const P1_FLAG = { label: "P1", colorPalette: "orange" } as const;
+const P2_FLAG = { label: "P2", colorPalette: "neutral" } as const;
+
 export const ESS_NAVS = {
   // Primary Snackbar / Rail items
   ess_home: {
@@ -59,36 +62,43 @@ export const ESS_NAVS = {
     icon: NotebookIcon,
     title: "Pengajuan",
     pathname: "/ess/home/leave",
+    flag: P1_FLAG,
   },
   ess_request_leave: {
     icon: CalendarCheckIcon,
     title: "Cuti & Izin",
     pathname: "/ess/home/leave",
+    flag: P1_FLAG,
   },
   ess_request_overtime: {
     icon: ClockCountdownIcon,
     title: "Lembur",
     pathname: "/ess/home/overtime",
+    flag: P1_FLAG,
   },
   ess_request_shift_swap: {
     icon: ArrowsLeftRightIcon,
     title: "Tukar Shift",
     pathname: "/ess/home/shift-swap",
+    flag: P1_FLAG,
   },
   ess_reimbursements: {
     icon: WalletIcon,
     title: "Reimbursement",
     pathname: "/ess/home/reimbursements",
+    flag: P1_FLAG,
   },
   ess_cash_advance: {
     icon: HandCoinsIcon,
     title: "Kas Bon",
     pathname: "/ess/home/cash-advance",
+    flag: P1_FLAG,
   },
   ess_business_trips: {
     icon: AirplaneTakeoffIcon,
     title: "Perjalanan Dinas",
     pathname: "/ess/home/business-trips",
+    flag: P2_FLAG,
   },
   ess_patrol: {
     icon: ShieldCheckIcon,
@@ -99,6 +109,7 @@ export const ESS_NAVS = {
     icon: FileTextIcon,
     title: "BPJS & Pajak",
     pathname: "/ess/home/tax-documents",
+    flag: P1_FLAG,
   },
   ess_documents: {
     icon: FilesIcon,

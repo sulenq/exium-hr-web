@@ -9,10 +9,14 @@ import type { HrAppShellProps } from "@/features/shared/types/app-shell.type";
 import { HR_NAV_GROUPS } from "@/shared/constants/hr.nav-groups";
 import { HR_NAVS } from "@/shared/constants/hr.navs";
 import type { NavGroup, NavItem } from "@/shared/types/nav.type";
+import { applyDevModeNavFlags } from "@/shared/utils/navigation/nav-flag.utils";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
 const HR_SHELL_SIDEBAR_KEY = "hr-shell";
+const RESOLVED_HR_NAVS = applyDevModeNavFlags(
+  HR_NAVS as Record<string, NavItem>,
+);
 
 export const HrAppShell = (props: HrAppShellProps) => {
   // Props
@@ -23,7 +27,7 @@ export const HrAppShell = (props: HrAppShellProps) => {
 
   return (
     <CommonAppShell2
-      navs={HR_NAVS as Record<string, NavItem>}
+      navs={RESOLVED_HR_NAVS}
       navGroups={HR_NAV_GROUPS as NavGroup<string>[]}
       sidebarKey={HR_SHELL_SIDEBAR_KEY}
       homePath={"/hr/dashboard"}

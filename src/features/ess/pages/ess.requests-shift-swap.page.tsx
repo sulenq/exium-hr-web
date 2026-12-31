@@ -68,9 +68,16 @@ export function EssRequestsShiftSwapPage() {
     <AppContentContainer>
       <PageTitle
         title={"Tukar Shift"}
-        description={"Ajukan pertukaran jadwal shift dengan rekan kerja Anda."}
+        description={
+          "Pantau riwayat tukar shift Anda. Pengajuan mandiri aktif di P1 (sementara diinput manual oleh HR)."
+        }
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            disabled={true}
+            tooltip={"Sementara diinput manual oleh HR (aktif di P1)"}
+          >
             <AppIcon icon={PlusIcon} />
 
             {"Ajukan Tukar Shift"}

@@ -173,6 +173,28 @@ flowchart LR
 - Key generik wajib di `action.*` / `common.*` (mis. `action.fullscreen`, `action.exit_fullscreen`, `action.undo`, `action.redo`, `action.sign_out`, `action.select`, `action.close`, `action.search`, `action.clear`, `action.retry`, `action.reset`, `common.settings`, `common.system`, `common.more_count`) — jangan diduplikasi di namespace fitur.
 - Prettier terinstall di `devDependencies` dan masuk ke `pnpm verify` (`format:check && lint && typecheck && test`).
 
+### 5.7 Audit Trail, Approval Berjenjang Modular & Concurrency
+
+1. **Base Columns Seragam di Semua Tabel (Hybrid Ramping):**
+   - `created_by` / `created_at` (pembuat/pengunggah awal — immutable)
+   - `updated_by` / `updated_at` (pengubah terakhir)
+   - Khusus tabel ber-workflow: + `reviewed_by` / `reviewed_at` / `review_note` (ringkasan keputusan akhir)
+   - Seluruh histori multi-aksi (upload, revisi, verify, reject, import, export, override payroll) masuk ke 1 tabel polimorfik **`audit_logs`** (`entity_type`, `entity_id`, `action`, `actor_id`, `note`, `before`, `after`, `created_at`).
+2. **Modular Approval + `supervisor_id` (Mekari-Compatible):**
+   - Setiap karyawan memiliki 1 kolom **`supervisor_id`** (`Atasan Langsung`).
+   - **SSOT konfigurasi step:** `approval_workflows` + `approval_workflow_steps` di `/hr/master/approvals` (jumlah jenjang bebas `1..N`, `approver_type`: `direct_manager` | `department_head` | `user` | `position` | `role`, `mode`: `any` | `all`, `fallback_role_id`).
+   - **Tidak ada silent fallback:** tenant baru di-_auto-seed_ workflow default di DB (`leave`/`overtime`/`shift_swap` → `direct_manager` fallback `hr_admin`; `employee_document`/`reimbursement`/`cash_advance` → `hr_admin`). Jika alur belum disetup/dinonaktifkan, submit ditolak secara eksplisit.
+   - **SSOT runtime per transaksi:** saat submit, template di-_snapshot_ ke **`approval_steps`** agar perubahan master tidak merusak transaksi berjalan.
+3. **Concurrency / Race Condition (Level DB):**
+   - Semua approval, lock payroll, dan aksi rebutan (mis. banyak pengaju tukar shift ke slot yang sama) wajib memakai **DB transaction + row lock (`SELECT ... FOR UPDATE`) + partial unique index** (`409 Conflict` untuk aksi yang kalah).
+4. **UX 1 Kolom `Status` + `Popover`:**
+   - Tabel tetap **1 kolom `Status`** (`Menunggu (0/2)`, `Diproses (1/2)`, `Disetujui`, `Ditolak`), tidak pernah `status_1` / `status_2`.
+   - Daftar step & approver ditampilkan lewat **`Popover`** ringkas saat badge/status diklik.
+5. **Interoperabilitas & Feature Flags (`P0 / P1 / P2`):**
+   - Data wajib terbuka lewat **`Pusat Impor & Ekspor`** (`/hr/data-transfer`) + tombol ekspor/impor kontekstual, seluruhnya tercatat di `audit_logs`.
+   - **`NavItem.flag`** ditampilkan kecil absolut di kiri atas `NavNode` (terlihat di mode rail & expanded), mendukung `"themeColorPalette"` (di-resolve dari `useThemeStore`). `P0` tanpa badge; `P1` (`orange`) tetap dirender penuh dengan tombol aksi `disabled` + tooltip bila belum aktif; `P2` (`neutral`) tampil dummy.
+   - **Update Dokumen Wajib ESS (Non-Destructive):** perubahan KTP/KK/NPWP/Rekening/dll disimpan sebagai versi pending berstatus **`Perlu Verifikasi`** sementara versi aktif yang sudah terverifikasi tetap dipakai payroll/pajak sampai ditinjau HR.
+
 ---
 
 ## 6. Kesiapan Repo `hrms-frontend` Saat Ini
@@ -205,7 +227,7 @@ flowchart LR
 ## 8. Poin untuk Dirancang Lanjut (Diskusi Produk / BE)
 
 - **Multi-tenancy:** strategi isolasi tenant (schema/DB/row-level) dan bentuk response _module flags_.
-- **Approval Workflow Engine:** apakah linear tetap (atasan → HR) atau dynamic multi-step builder per modul.
-- **Kontrak API / Swagger:** skema final `employees`, `policies`, `payroll_components`, `payroll_structures`, `formula_lookup_tables`, `payroll_runs`, dan `payroll_snapshots`.
+- **Approval Workflow Engine:** _(terkunci — lihat bagian 5.7 di bawah)_
+- **Kontrak API / Swagger:** skema final `employees`, `policies`, `payroll_components`, `payroll_structures`, `formula_lookup_tables`, `payroll_runs`, `payroll_snapshots`, `client_sites`, `approval_workflows`, `approval_steps`, dan `audit_logs`.
 - **Kebijakan Override & Retroactive Payroll:** cara menangani koreksi absensi/promosi mundur (_rapel_) setelah payroll bulan sebelumnya di-close.
 - **Compliance Tambahan:** aturan pembulatan BPJS/PPh 21, cetak bukti potong tahunan (1721-A1), dan export format bank.

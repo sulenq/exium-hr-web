@@ -1,20 +1,104 @@
 // src/features/ess/pages/ess.documents.page.tsx
 
+import { Button } from "@/design-system/components/button/button/button";
 import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Tabs } from "@/design-system/components/disclosure/tabs/tabs";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import {
+  HStack,
+  VStack,
+} from "@/design-system/components/layout/flex-box/flex-box";
+import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_DOCUMENT_ITEMS } from "@/shared/constants/dummy-data/ess/documents.dummy";
+import { StatCard } from "@/features/shared/components/stat-card";
+import {
+  DUMMY_DOCUMENT_ITEMS,
+  DUMMY_MANDATORY_DOCUMENT_ITEMS,
+} from "@/shared/constants/dummy-data/ess/documents.dummy";
+import {
+  ClockCounterClockwiseIcon,
+  DownloadSimpleIcon,
+  HardDriveIcon,
+  ShieldCheckIcon,
+  UploadSimpleIcon,
+} from "@phosphor-icons/react";
+import { useMemo } from "react";
 
-const DOCUMENT_COLUMNS: DataViewTableColumn<
+const MANDATORY_COLUMNS: DataViewTableColumn<
+  (typeof DUMMY_MANDATORY_DOCUMENT_ITEMS)[number]
+>[] = [
+  {
+    key: "slot",
+    th: "Dokumen Wajib",
+    accessor: "slot",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => (
+      <VStack gap={1}>
+        <P fontWeight={"medium"}>{row.slot}</P>
+
+        <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+          {row.fileName === "-"
+            ? "Belum ada file"
+            : `${row.fileName} • ${row.size}`}
+        </P>
+      </VStack>
+    ),
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    sortable: true,
+    align: "start",
+    width: "160px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+  {
+    key: "updatedBy",
+    th: "Diperbarui oleh",
+    accessor: "updatedBy",
+    width: "200px",
+    cell: (row) => (
+      <VStack gap={1}>
+        <P>{row.updatedBy}</P>
+
+        <P fontSize={"sm"} color={"fg.subtle"}>
+          {row.updatedAtLabel}
+        </P>
+      </VStack>
+    ),
+  },
+  {
+    key: "reviewedBy",
+    th: "Ditinjau oleh",
+    accessor: "reviewedBy",
+    width: "210px",
+    cell: (row) => (
+      <VStack gap={1}>
+        <P>{row.reviewedBy}</P>
+
+        <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+          {row.reviewNote}
+        </P>
+      </VStack>
+    ),
+  },
+];
+
+const OTHER_DOCUMENT_COLUMNS: DataViewTableColumn<
   (typeof DUMMY_DOCUMENT_ITEMS)[number]
 >[] = [
   {
@@ -33,6 +117,12 @@ const DOCUMENT_COLUMNS: DataViewTableColumn<
     width: "140px",
   },
   {
+    key: "updatedBy",
+    th: "Diperbarui oleh",
+    accessor: "updatedBy",
+    width: "180px",
+  },
+  {
     key: "size",
     th: "Ukuran",
     accessor: "size",
@@ -41,7 +131,7 @@ const DOCUMENT_COLUMNS: DataViewTableColumn<
   },
   {
     key: "updatedAt",
-    th: "Diperbarui",
+    th: "Tanggal",
     accessor: "updatedAt",
     dataType: "date",
     sortable: true,
@@ -62,49 +152,186 @@ const DOCUMENT_COLUMNS: DataViewTableColumn<
   },
 ];
 
-const DOCUMENT_ACTIONS: DataViewItemActionsGenerator<
-  (typeof DUMMY_DOCUMENT_ITEMS)[number]
->[] = [
-  {
-    key: "download",
-    label: "Unduh",
-    icon: DownloadSimpleIcon,
-    onClick: (row) => {
-      toast.info(`Mengunduh ${row.name} (demo)`);
-    },
-  },
-];
-
 export function EssDocumentsPage() {
   // Stores
   const radii = useThemeRadii();
+
+  // Derived Values
+  const mandatoryActions = useMemo<
+    DataViewItemActionsGenerator<
+      (typeof DUMMY_MANDATORY_DOCUMENT_ITEMS)[number]
+    >[]
+  >(
+    () => [
+      {
+        key: "upload",
+        label: "Unggah / Perbarui",
+        icon: UploadSimpleIcon,
+        onClick: (row) => {
+          toast.info(
+            `Pembaruan ${row.slot} masuk status Perlu Verifikasi HR — demo`,
+          );
+        },
+      },
+      {
+        key: "download",
+        label: "Unduh",
+        icon: DownloadSimpleIcon,
+        disabled: (row) => row.fileName === "-",
+        onClick: (row) => {
+          toast.info(`Mengunduh ${row.fileName} (demo)`);
+        },
+      },
+      {
+        key: "history",
+        label: "Riwayat",
+        icon: ClockCounterClockwiseIcon,
+        onClick: (row) => {
+          toast.info(`Riwayat audit ${row.slot} dari audit_logs — demo`);
+        },
+      },
+    ],
+    [],
+  );
+
+  const otherActions = useMemo<
+    DataViewItemActionsGenerator<(typeof DUMMY_DOCUMENT_ITEMS)[number]>[]
+  >(
+    () => [
+      {
+        key: "download",
+        label: "Unduh",
+        icon: DownloadSimpleIcon,
+        onClick: (row) => {
+          toast.info(`Mengunduh ${row.name} (demo)`);
+        },
+      },
+    ],
+    [],
+  );
 
   return (
     <AppContentContainer>
       <PageTitle
         title={"Dokumen"}
         description={
-          "Akses kontrak kerja, surat keterangan, dan sertifikat pribadi Anda."
+          "Kelola slot dokumen wajib (verifikasi HR saat diubah) serta arsip penyimpanan pribadi Anda."
+        }
+        actions={
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => {
+              toast.info(
+                "Unggah dokumen (maks. 5 MB • PDF/JPG/PNG/DOCX) — demo",
+              );
+            }}
+          >
+            <AppIcon icon={UploadSimpleIcon} />
+            {"Unggah Dokumen"}
+          </Button>
         }
       />
 
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_DOCUMENT_ITEMS}
-          columns={DOCUMENT_COLUMNS}
-          itemActions={DOCUMENT_ACTIONS}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_DOCUMENT_ITEMS.length}
-          totalData={DUMMY_DOCUMENT_ITEMS.length}
+      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+        <StatCard
+          label={"Dokumen Wajib"}
+          value={"6 / 9"}
+          helper={"1 perlu verifikasi • 1 ditolak • 1 kosong"}
         />
-      </VStack>
+
+        <StatCard
+          label={"Penyimpanan Pribadi"}
+          value={"1,8 / 50 MB"}
+          helper={"Maks. 5 MB/file • PDF, JPG, PNG, DOCX"}
+        />
+      </SimpleGrid>
+
+      <Tabs.Root defaultValue={"mandatory"} variant={"line"} w={"full"}>
+        <Tabs.List gap={2}>
+          <Tabs.Trigger value={"mandatory"}>
+            <HStack gap={2} align={"center"}>
+              <AppIcon icon={ShieldCheckIcon} />
+              {"Dokumen Wajib"}
+            </HStack>
+          </Tabs.Trigger>
+
+          <Tabs.Trigger value={"others"}>
+            <HStack gap={2} align={"center"}>
+              <AppIcon icon={HardDriveIcon} />
+              {"Dokumen Lainnya"}
+            </HStack>
+          </Tabs.Trigger>
+        </Tabs.List>
+
+        <Tabs.Content value={"mandatory"} pt={4}>
+          <VStack gap={3} w={"full"}>
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {
+                "Pembaruan dokumen wajib disimpan sebagai pengajuan berstatus Perlu Verifikasi; versi aktif lama tetap berlaku sampai diverifikasi HR."
+              }
+            </P>
+
+            <VStack
+              rounded={radii.container}
+              bg={"bg.body"}
+              overflow={"hidden"}
+              w={"full"}
+            >
+              <DataViewTable.Root
+                data={DUMMY_MANDATORY_DOCUMENT_ITEMS}
+                columns={MANDATORY_COLUMNS}
+                itemActions={mandatoryActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              <DataViewFooter
+                page={1}
+                pageSize={20}
+                currentDataLength={DUMMY_MANDATORY_DOCUMENT_ITEMS.length}
+                totalData={DUMMY_MANDATORY_DOCUMENT_ITEMS.length}
+              />
+            </VStack>
+          </VStack>
+        </Tabs.Content>
+
+        <Tabs.Content value={"others"} pt={4}>
+          <VStack gap={3} w={"full"}>
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {
+                "Ruang arsip pribadi untuk menyimpan sertifikat tambahan, surat keterangan, atau berkas pendukung (maks. 5 MB per file, kuota 50 MB)."
+              }
+            </P>
+
+            <VStack
+              rounded={radii.container}
+              bg={"bg.body"}
+              overflow={"hidden"}
+              w={"full"}
+            >
+              <DataViewTable.Root
+                data={DUMMY_DOCUMENT_ITEMS}
+                columns={OTHER_DOCUMENT_COLUMNS}
+                itemActions={otherActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              <DataViewFooter
+                page={1}
+                pageSize={20}
+                currentDataLength={DUMMY_DOCUMENT_ITEMS.length}
+                totalData={DUMMY_DOCUMENT_ITEMS.length}
+              />
+            </VStack>
+          </VStack>
+        </Tabs.Content>
+      </Tabs.Root>
     </AppContentContainer>
   );
 }

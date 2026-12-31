@@ -37,8 +37,10 @@ export function HrMasterEducationsPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"Pendidikan"}
-        description={"Master jenjang pendidikan terakhir karyawan."}
+        title={"Jenjang Pendidikan"}
+        description={
+          "Master tingkatan pendidikan yang dipakai pada kolom Pendidikan Terakhir karyawan."
+        }
         actions={
           <Button primary={true} variant={"ghost"}>
             <AppIcon icon={PlusIcon} />

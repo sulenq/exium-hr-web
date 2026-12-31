@@ -15,6 +15,9 @@ import {
 } from "@/features/ess/components/ess-service-icons";
 import type { EssServiceItem } from "@/features/ess/types/ess-service.type";
 
+const P1_FLAG = { label: "P1", colorPalette: "orange" } as const;
+const P2_FLAG = { label: "P2", colorPalette: "neutral" } as const;
+
 export const ESS_SERVICES: readonly EssServiceItem[] = [
   {
     id: "patrol",
@@ -27,21 +30,24 @@ export const ESS_SERVICES: readonly EssServiceItem[] = [
     id: "leave",
     icon: LeaveSpotIcon,
     title: "Cuti & Izin",
-    subtitle: "Ajukan libur",
+    subtitle: "Read-only (HR)",
+    flag: P1_FLAG,
     to: "/ess/home/leave",
   },
   {
     id: "overtime",
     icon: OvertimeSpotIcon,
     title: "Lembur",
-    subtitle: "Jam tambahan",
+    subtitle: "Read-only (HR)",
+    flag: P1_FLAG,
     to: "/ess/home/overtime",
   },
   {
     id: "shift-swap",
     icon: ShiftSwapSpotIcon,
     title: "Tukar Shift",
-    subtitle: "Ganti jadwal",
+    subtitle: "Read-only (HR)",
+    flag: P1_FLAG,
     to: "/ess/home/shift-swap",
   },
   {
@@ -49,6 +55,7 @@ export const ESS_SERVICES: readonly EssServiceItem[] = [
     icon: ReimbursementSpotIcon,
     title: "Reimbursement",
     subtitle: "Klaim biaya",
+    flag: P1_FLAG,
     to: "/ess/home/reimbursements",
   },
   {
@@ -56,6 +63,7 @@ export const ESS_SERVICES: readonly EssServiceItem[] = [
     icon: CashAdvanceSpotIcon,
     title: "Kas Bon",
     subtitle: "Cicilan potong gaji",
+    flag: P1_FLAG,
     to: "/ess/home/cash-advance",
   },
   {
@@ -63,6 +71,7 @@ export const ESS_SERVICES: readonly EssServiceItem[] = [
     icon: BusinessTripSpotIcon,
     title: "Dinas",
     subtitle: "Perjalanan kerja",
+    flag: P2_FLAG,
     to: "/ess/home/business-trips",
   },
   {
@@ -77,6 +86,7 @@ export const ESS_SERVICES: readonly EssServiceItem[] = [
     icon: TaxDocumentsSpotIcon,
     title: "BPJS & Pajak",
     subtitle: "Iuran & 1721-A1",
+    flag: P1_FLAG,
     to: "/ess/home/tax-documents",
   },
   {
@@ -94,4 +104,3 @@ export const ESS_SERVICES: readonly EssServiceItem[] = [
     to: "/ess/home/announcements",
   },
 ];
-

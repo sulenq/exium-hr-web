@@ -66,8 +66,10 @@ export function HrSchedulesRosterPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"Roster / Kalender"}
-        description={"Distribusi jadwal shift harian lintas unit."}
+        title={"Roster Matrix (1–31)"}
+        description={
+          "Matriks distribusi jadwal shift harian per client site (tanggal 1–31) untuk deteksi pos kosong secara cepat."
+        }
       />
       <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
         <DataViewTable.Root

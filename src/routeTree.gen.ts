@@ -44,6 +44,7 @@ import { Route as HrAttendanceIndexRouteImport } from './routes/hr/attendance/in
 import { Route as HrAttendanceCorrectionsRouteImport } from './routes/hr/attendance/corrections'
 import { Route as HrAttendanceLogsRouteImport } from './routes/hr/attendance/logs'
 import { Route as HrAttendancePatrolRouteImport } from './routes/hr/attendance/patrol'
+import { Route as HrDataTransferIndexRouteImport } from './routes/hr/data-transfer/index'
 import { Route as HrEmployeesIndexRouteImport } from './routes/hr/employees/index'
 import { Route as HrEmployeesChangeRequestsRouteImport } from './routes/hr/employees/change-requests'
 import { Route as HrEmployeesChangesRouteImport } from './routes/hr/employees/changes'
@@ -56,6 +57,7 @@ import { Route as HrLeaveRequestsRouteImport } from './routes/hr/leave/requests'
 import { Route as HrMasterApprovalsRouteImport } from './routes/hr/master/approvals'
 import { Route as HrMasterBonusRulesRouteImport } from './routes/hr/master/bonus-rules'
 import { Route as HrMasterBranchesRouteImport } from './routes/hr/master/branches'
+import { Route as HrMasterClientSitesRouteImport } from './routes/hr/master/client-sites'
 import { Route as HrMasterDepartmentsRouteImport } from './routes/hr/master/departments'
 import { Route as HrMasterEducationsRouteImport } from './routes/hr/master/educations'
 import { Route as HrMasterEmploymentStatusesRouteImport } from './routes/hr/master/employment-statuses'
@@ -84,9 +86,11 @@ import { Route as HrRecruitmentCandidatesRouteImport } from './routes/hr/recruit
 import { Route as HrRecruitmentJobsRouteImport } from './routes/hr/recruitment/jobs'
 import { Route as HrReportsIndexRouteImport } from './routes/hr/reports/index'
 import { Route as HrReportsAttendanceRouteImport } from './routes/hr/reports/attendance'
+import { Route as HrReportsClientBillingRouteImport } from './routes/hr/reports/client-billing'
 import { Route as HrReportsLeaveOvertimeRouteImport } from './routes/hr/reports/leave-overtime'
 import { Route as HrReportsPayrollTaxRouteImport } from './routes/hr/reports/payroll-tax'
 import { Route as HrSchedulesIndexRouteImport } from './routes/hr/schedules/index'
+import { Route as HrSchedulesRelieversRouteImport } from './routes/hr/schedules/relievers'
 import { Route as HrSchedulesRosterRouteImport } from './routes/hr/schedules/roster'
 import { Route as HrSchedulesSwapsRouteImport } from './routes/hr/schedules/swaps'
 import { Route as HrTrainingIndexRouteImport } from './routes/hr/training/index'
@@ -271,6 +275,11 @@ const HrAttendancePatrolRoute = HrAttendancePatrolRouteImport.update({
   path: '/attendance/patrol',
   getParentRoute: () => HrRouteRoute,
 } as any)
+const HrDataTransferIndexRoute = HrDataTransferIndexRouteImport.update({
+  id: '/data-transfer/',
+  path: '/data-transfer/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
 const HrEmployeesIndexRoute = HrEmployeesIndexRouteImport.update({
   id: '/employees/',
   path: '/employees/',
@@ -330,6 +339,11 @@ const HrMasterBonusRulesRoute = HrMasterBonusRulesRouteImport.update({
 const HrMasterBranchesRoute = HrMasterBranchesRouteImport.update({
   id: '/master/branches',
   path: '/master/branches',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrMasterClientSitesRoute = HrMasterClientSitesRouteImport.update({
+  id: '/master/client-sites',
+  path: '/master/client-sites',
   getParentRoute: () => HrRouteRoute,
 } as any)
 const HrMasterDepartmentsRoute = HrMasterDepartmentsRouteImport.update({
@@ -475,6 +489,11 @@ const HrReportsAttendanceRoute = HrReportsAttendanceRouteImport.update({
   path: '/reports/attendance',
   getParentRoute: () => HrRouteRoute,
 } as any)
+const HrReportsClientBillingRoute = HrReportsClientBillingRouteImport.update({
+  id: '/reports/client-billing',
+  path: '/reports/client-billing',
+  getParentRoute: () => HrRouteRoute,
+} as any)
 const HrReportsLeaveOvertimeRoute = HrReportsLeaveOvertimeRouteImport.update({
   id: '/reports/leave-overtime',
   path: '/reports/leave-overtime',
@@ -488,6 +507,11 @@ const HrReportsPayrollTaxRoute = HrReportsPayrollTaxRouteImport.update({
 const HrSchedulesIndexRoute = HrSchedulesIndexRouteImport.update({
   id: '/schedules/',
   path: '/schedules/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrSchedulesRelieversRoute = HrSchedulesRelieversRouteImport.update({
+  id: '/schedules/relievers',
+  path: '/schedules/relievers',
   getParentRoute: () => HrRouteRoute,
 } as any)
 const HrSchedulesRosterRoute = HrSchedulesRosterRouteImport.update({
@@ -577,6 +601,7 @@ export interface FileRoutesByFullPath {
   '/hr/master/approvals': typeof HrMasterApprovalsRoute
   '/hr/master/bonus-rules': typeof HrMasterBonusRulesRoute
   '/hr/master/branches': typeof HrMasterBranchesRoute
+  '/hr/master/client-sites': typeof HrMasterClientSitesRoute
   '/hr/master/departments': typeof HrMasterDepartmentsRoute
   '/hr/master/educations': typeof HrMasterEducationsRoute
   '/hr/master/employment-statuses': typeof HrMasterEmploymentStatusesRoute
@@ -600,8 +625,10 @@ export interface FileRoutesByFullPath {
   '/hr/recruitment/candidates': typeof HrRecruitmentCandidatesRoute
   '/hr/recruitment/jobs': typeof HrRecruitmentJobsRoute
   '/hr/reports/attendance': typeof HrReportsAttendanceRoute
+  '/hr/reports/client-billing': typeof HrReportsClientBillingRoute
   '/hr/reports/leave-overtime': typeof HrReportsLeaveOvertimeRoute
   '/hr/reports/payroll-tax': typeof HrReportsPayrollTaxRoute
+  '/hr/schedules/relievers': typeof HrSchedulesRelieversRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/training/external': typeof HrTrainingExternalRoute
@@ -609,6 +636,7 @@ export interface FileRoutesByFullPath {
   '/hr/training/internal': typeof HrTrainingInternalRoute
   '/ess/home/': typeof EssHomeIndexRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
+  '/hr/data-transfer/': typeof HrDataTransferIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
   '/hr/leave/': typeof HrLeaveIndexRoute
   '/hr/overtime/': typeof HrOvertimeIndexRoute
@@ -663,6 +691,7 @@ export interface FileRoutesByTo {
   '/hr/master/approvals': typeof HrMasterApprovalsRoute
   '/hr/master/bonus-rules': typeof HrMasterBonusRulesRoute
   '/hr/master/branches': typeof HrMasterBranchesRoute
+  '/hr/master/client-sites': typeof HrMasterClientSitesRoute
   '/hr/master/departments': typeof HrMasterDepartmentsRoute
   '/hr/master/educations': typeof HrMasterEducationsRoute
   '/hr/master/employment-statuses': typeof HrMasterEmploymentStatusesRoute
@@ -686,8 +715,10 @@ export interface FileRoutesByTo {
   '/hr/recruitment/candidates': typeof HrRecruitmentCandidatesRoute
   '/hr/recruitment/jobs': typeof HrRecruitmentJobsRoute
   '/hr/reports/attendance': typeof HrReportsAttendanceRoute
+  '/hr/reports/client-billing': typeof HrReportsClientBillingRoute
   '/hr/reports/leave-overtime': typeof HrReportsLeaveOvertimeRoute
   '/hr/reports/payroll-tax': typeof HrReportsPayrollTaxRoute
+  '/hr/schedules/relievers': typeof HrSchedulesRelieversRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/training/external': typeof HrTrainingExternalRoute
@@ -695,6 +726,7 @@ export interface FileRoutesByTo {
   '/hr/training/internal': typeof HrTrainingInternalRoute
   '/ess/home': typeof EssHomeIndexRoute
   '/hr/attendance': typeof HrAttendanceIndexRoute
+  '/hr/data-transfer': typeof HrDataTransferIndexRoute
   '/hr/employees': typeof HrEmployeesIndexRoute
   '/hr/leave': typeof HrLeaveIndexRoute
   '/hr/overtime': typeof HrOvertimeIndexRoute
@@ -752,6 +784,7 @@ export interface FileRoutesById {
   '/hr/master/approvals': typeof HrMasterApprovalsRoute
   '/hr/master/bonus-rules': typeof HrMasterBonusRulesRoute
   '/hr/master/branches': typeof HrMasterBranchesRoute
+  '/hr/master/client-sites': typeof HrMasterClientSitesRoute
   '/hr/master/departments': typeof HrMasterDepartmentsRoute
   '/hr/master/educations': typeof HrMasterEducationsRoute
   '/hr/master/employment-statuses': typeof HrMasterEmploymentStatusesRoute
@@ -775,8 +808,10 @@ export interface FileRoutesById {
   '/hr/recruitment/candidates': typeof HrRecruitmentCandidatesRoute
   '/hr/recruitment/jobs': typeof HrRecruitmentJobsRoute
   '/hr/reports/attendance': typeof HrReportsAttendanceRoute
+  '/hr/reports/client-billing': typeof HrReportsClientBillingRoute
   '/hr/reports/leave-overtime': typeof HrReportsLeaveOvertimeRoute
   '/hr/reports/payroll-tax': typeof HrReportsPayrollTaxRoute
+  '/hr/schedules/relievers': typeof HrSchedulesRelieversRoute
   '/hr/schedules/roster': typeof HrSchedulesRosterRoute
   '/hr/schedules/swaps': typeof HrSchedulesSwapsRoute
   '/hr/training/external': typeof HrTrainingExternalRoute
@@ -784,6 +819,7 @@ export interface FileRoutesById {
   '/hr/training/internal': typeof HrTrainingInternalRoute
   '/ess/home/': typeof EssHomeIndexRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
+  '/hr/data-transfer/': typeof HrDataTransferIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
   '/hr/leave/': typeof HrLeaveIndexRoute
   '/hr/overtime/': typeof HrOvertimeIndexRoute
@@ -842,6 +878,7 @@ export interface FileRouteTypes {
     | '/hr/master/approvals'
     | '/hr/master/bonus-rules'
     | '/hr/master/branches'
+    | '/hr/master/client-sites'
     | '/hr/master/departments'
     | '/hr/master/educations'
     | '/hr/master/employment-statuses'
@@ -865,8 +902,10 @@ export interface FileRouteTypes {
     | '/hr/recruitment/candidates'
     | '/hr/recruitment/jobs'
     | '/hr/reports/attendance'
+    | '/hr/reports/client-billing'
     | '/hr/reports/leave-overtime'
     | '/hr/reports/payroll-tax'
+    | '/hr/schedules/relievers'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/training/external'
@@ -874,6 +913,7 @@ export interface FileRouteTypes {
     | '/hr/training/internal'
     | '/ess/home/'
     | '/hr/attendance/'
+    | '/hr/data-transfer/'
     | '/hr/employees/'
     | '/hr/leave/'
     | '/hr/overtime/'
@@ -928,6 +968,7 @@ export interface FileRouteTypes {
     | '/hr/master/approvals'
     | '/hr/master/bonus-rules'
     | '/hr/master/branches'
+    | '/hr/master/client-sites'
     | '/hr/master/departments'
     | '/hr/master/educations'
     | '/hr/master/employment-statuses'
@@ -951,8 +992,10 @@ export interface FileRouteTypes {
     | '/hr/recruitment/candidates'
     | '/hr/recruitment/jobs'
     | '/hr/reports/attendance'
+    | '/hr/reports/client-billing'
     | '/hr/reports/leave-overtime'
     | '/hr/reports/payroll-tax'
+    | '/hr/schedules/relievers'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/training/external'
@@ -960,6 +1003,7 @@ export interface FileRouteTypes {
     | '/hr/training/internal'
     | '/ess/home'
     | '/hr/attendance'
+    | '/hr/data-transfer'
     | '/hr/employees'
     | '/hr/leave'
     | '/hr/overtime'
@@ -1016,6 +1060,7 @@ export interface FileRouteTypes {
     | '/hr/master/approvals'
     | '/hr/master/bonus-rules'
     | '/hr/master/branches'
+    | '/hr/master/client-sites'
     | '/hr/master/departments'
     | '/hr/master/educations'
     | '/hr/master/employment-statuses'
@@ -1039,8 +1084,10 @@ export interface FileRouteTypes {
     | '/hr/recruitment/candidates'
     | '/hr/recruitment/jobs'
     | '/hr/reports/attendance'
+    | '/hr/reports/client-billing'
     | '/hr/reports/leave-overtime'
     | '/hr/reports/payroll-tax'
+    | '/hr/schedules/relievers'
     | '/hr/schedules/roster'
     | '/hr/schedules/swaps'
     | '/hr/training/external'
@@ -1048,6 +1095,7 @@ export interface FileRouteTypes {
     | '/hr/training/internal'
     | '/ess/home/'
     | '/hr/attendance/'
+    | '/hr/data-transfer/'
     | '/hr/employees/'
     | '/hr/leave/'
     | '/hr/overtime/'
@@ -1319,6 +1367,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrAttendancePatrolRouteImport
       parentRoute: typeof HrRouteRoute
     }
+    '/hr/data-transfer/': {
+      id: '/hr/data-transfer/'
+      path: '/data-transfer'
+      fullPath: '/hr/data-transfer/'
+      preLoaderRoute: typeof HrDataTransferIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
     '/hr/employees/': {
       id: '/hr/employees/'
       path: '/employees'
@@ -1401,6 +1456,13 @@ declare module '@tanstack/react-router' {
       path: '/master/branches'
       fullPath: '/hr/master/branches'
       preLoaderRoute: typeof HrMasterBranchesRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/master/client-sites': {
+      id: '/hr/master/client-sites'
+      path: '/master/client-sites'
+      fullPath: '/hr/master/client-sites'
+      preLoaderRoute: typeof HrMasterClientSitesRouteImport
       parentRoute: typeof HrRouteRoute
     }
     '/hr/master/departments': {
@@ -1599,6 +1661,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrReportsAttendanceRouteImport
       parentRoute: typeof HrRouteRoute
     }
+    '/hr/reports/client-billing': {
+      id: '/hr/reports/client-billing'
+      path: '/reports/client-billing'
+      fullPath: '/hr/reports/client-billing'
+      preLoaderRoute: typeof HrReportsClientBillingRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
     '/hr/reports/leave-overtime': {
       id: '/hr/reports/leave-overtime'
       path: '/reports/leave-overtime'
@@ -1618,6 +1687,13 @@ declare module '@tanstack/react-router' {
       path: '/schedules'
       fullPath: '/hr/schedules/'
       preLoaderRoute: typeof HrSchedulesIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/schedules/relievers': {
+      id: '/hr/schedules/relievers'
+      path: '/schedules/relievers'
+      fullPath: '/hr/schedules/relievers'
+      preLoaderRoute: typeof HrSchedulesRelieversRouteImport
       parentRoute: typeof HrRouteRoute
     }
     '/hr/schedules/roster': {
@@ -1747,6 +1823,7 @@ interface HrRouteRouteChildren {
   HrMasterApprovalsRoute: typeof HrMasterApprovalsRoute
   HrMasterBonusRulesRoute: typeof HrMasterBonusRulesRoute
   HrMasterBranchesRoute: typeof HrMasterBranchesRoute
+  HrMasterClientSitesRoute: typeof HrMasterClientSitesRoute
   HrMasterDepartmentsRoute: typeof HrMasterDepartmentsRoute
   HrMasterEducationsRoute: typeof HrMasterEducationsRoute
   HrMasterEmploymentStatusesRoute: typeof HrMasterEmploymentStatusesRoute
@@ -1770,14 +1847,17 @@ interface HrRouteRouteChildren {
   HrRecruitmentCandidatesRoute: typeof HrRecruitmentCandidatesRoute
   HrRecruitmentJobsRoute: typeof HrRecruitmentJobsRoute
   HrReportsAttendanceRoute: typeof HrReportsAttendanceRoute
+  HrReportsClientBillingRoute: typeof HrReportsClientBillingRoute
   HrReportsLeaveOvertimeRoute: typeof HrReportsLeaveOvertimeRoute
   HrReportsPayrollTaxRoute: typeof HrReportsPayrollTaxRoute
+  HrSchedulesRelieversRoute: typeof HrSchedulesRelieversRoute
   HrSchedulesRosterRoute: typeof HrSchedulesRosterRoute
   HrSchedulesSwapsRoute: typeof HrSchedulesSwapsRoute
   HrTrainingExternalRoute: typeof HrTrainingExternalRoute
   HrTrainingHistoryRoute: typeof HrTrainingHistoryRoute
   HrTrainingInternalRoute: typeof HrTrainingInternalRoute
   HrAttendanceIndexRoute: typeof HrAttendanceIndexRoute
+  HrDataTransferIndexRoute: typeof HrDataTransferIndexRoute
   HrEmployeesIndexRoute: typeof HrEmployeesIndexRoute
   HrLeaveIndexRoute: typeof HrLeaveIndexRoute
   HrOvertimeIndexRoute: typeof HrOvertimeIndexRoute
@@ -1810,6 +1890,7 @@ const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrMasterApprovalsRoute: HrMasterApprovalsRoute,
   HrMasterBonusRulesRoute: HrMasterBonusRulesRoute,
   HrMasterBranchesRoute: HrMasterBranchesRoute,
+  HrMasterClientSitesRoute: HrMasterClientSitesRoute,
   HrMasterDepartmentsRoute: HrMasterDepartmentsRoute,
   HrMasterEducationsRoute: HrMasterEducationsRoute,
   HrMasterEmploymentStatusesRoute: HrMasterEmploymentStatusesRoute,
@@ -1833,14 +1914,17 @@ const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrRecruitmentCandidatesRoute: HrRecruitmentCandidatesRoute,
   HrRecruitmentJobsRoute: HrRecruitmentJobsRoute,
   HrReportsAttendanceRoute: HrReportsAttendanceRoute,
+  HrReportsClientBillingRoute: HrReportsClientBillingRoute,
   HrReportsLeaveOvertimeRoute: HrReportsLeaveOvertimeRoute,
   HrReportsPayrollTaxRoute: HrReportsPayrollTaxRoute,
+  HrSchedulesRelieversRoute: HrSchedulesRelieversRoute,
   HrSchedulesRosterRoute: HrSchedulesRosterRoute,
   HrSchedulesSwapsRoute: HrSchedulesSwapsRoute,
   HrTrainingExternalRoute: HrTrainingExternalRoute,
   HrTrainingHistoryRoute: HrTrainingHistoryRoute,
   HrTrainingInternalRoute: HrTrainingInternalRoute,
   HrAttendanceIndexRoute: HrAttendanceIndexRoute,
+  HrDataTransferIndexRoute: HrDataTransferIndexRoute,
   HrEmployeesIndexRoute: HrEmployeesIndexRoute,
   HrLeaveIndexRoute: HrLeaveIndexRoute,
   HrOvertimeIndexRoute: HrOvertimeIndexRoute,

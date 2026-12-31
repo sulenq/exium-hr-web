@@ -1,5 +1,6 @@
 // src/features/ess/types/ess-service.type.ts
 
+import type { NavItemFlag } from "@/shared/types/nav.type";
 import type { ComponentType } from "react";
 
 export type EssServiceIconProps = {
@@ -11,6 +12,7 @@ export type EssServiceItem = {
   icon: ComponentType<EssServiceIconProps>;
   title: string;
   subtitle: string;
+  flag?: NavItemFlag;
   to:
     | "/ess/home/patrol"
     | "/ess/home/leave"

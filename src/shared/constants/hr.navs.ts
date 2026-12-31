@@ -5,6 +5,7 @@ import {
   AirplaneTakeoffIcon,
   AlarmIcon,
   ArrowsLeftRightIcon,
+  ArrowsMergeIcon,
   BankIcon,
   BookOpenIcon,
   BriefcaseIcon,
@@ -38,6 +39,7 @@ import {
   HourglassIcon,
   IdentificationBadgeIcon,
   IdentificationCardIcon,
+  InvoiceIcon,
   LaptopIcon,
   ListChecksIcon,
   LockKeyIcon,
@@ -63,10 +65,14 @@ import {
   TreeStructureIcon,
   UserMinusIcon,
   UserPlusIcon,
+  UserSwitchIcon,
   UsersFourIcon,
   UsersIcon,
   WalletIcon,
 } from "@phosphor-icons/react";
+
+const P1_FLAG = { label: "P1", colorPalette: "orange" } as const;
+const P2_FLAG = { label: "P2", colorPalette: "neutral" } as const;
 
 export const HR_NAVS = {
   // Dashboard
@@ -101,6 +107,7 @@ export const HR_NAVS = {
     title: "Permintaan Ubah Data",
     pathname: "/hr/employees/change-requests",
     permission: "hr.employee.change_request.view",
+    flag: P1_FLAG,
   },
   hr_employee_documents: {
     icon: FilesIcon,
@@ -113,6 +120,7 @@ export const HR_NAVS = {
     title: "Offboarding & Resign",
     pathname: "/hr/employees/offboarding",
     permission: "hr.employee.offboarding.view",
+    flag: P1_FLAG,
   },
 
   // Waktu & Kehadiran
@@ -148,9 +156,16 @@ export const HR_NAVS = {
   },
   hr_schedule_roster: {
     icon: CalendarBlankIcon,
-    title: "Roster / Kalender",
+    title: "Roster Matrix (1–31)",
     pathname: "/hr/schedules/roster",
     permission: "hr.schedule.view",
+  },
+  hr_schedule_relievers: {
+    icon: UserSwitchIcon,
+    title: "Reliever / Backup Shift",
+    pathname: "/hr/schedules/relievers",
+    permission: "hr.schedule.view",
+    flag: P1_FLAG,
   },
   hr_shift_swaps: {
     icon: SwapIcon,
@@ -207,6 +222,7 @@ export const HR_NAVS = {
     title: "Pencairan THR & Bonus",
     pathname: "/hr/payroll/thr-bonus",
     permission: "hr.payroll.thr.view",
+    flag: P1_FLAG,
   },
   hr_salary_config: {
     icon: SlidersHorizontalIcon,
@@ -237,18 +253,21 @@ export const HR_NAVS = {
     title: "BPJS & Pajak (1721-A1)",
     pathname: "/hr/payroll/tax-bpjs",
     permission: "hr.payroll.tax.view",
+    flag: P1_FLAG,
   },
   hr_reimbursements: {
     icon: WalletIcon,
     title: "Reimbursement",
     pathname: "/hr/reimbursements",
     permission: "hr.reimbursement.view",
+    flag: P1_FLAG,
   },
   hr_business_trips: {
     icon: AirplaneTakeoffIcon,
     title: "Perjalanan Dinas",
     pathname: "/hr/business-trips",
     permission: "hr.business_trip.view",
+    flag: P2_FLAG,
   },
 
   // Laporan
@@ -269,12 +288,21 @@ export const HR_NAVS = {
     title: "Cuti & Lembur",
     pathname: "/hr/reports/leave-overtime",
     permission: "hr.report.leave.view",
+    flag: P1_FLAG,
   },
   hr_report_payroll_tax: {
     icon: FileTextIcon,
     title: "Penggajian & Pajak",
     pathname: "/hr/reports/payroll-tax",
     permission: "hr.report.payroll.view",
+    flag: P1_FLAG,
+  },
+  hr_report_client_billing: {
+    icon: InvoiceIcon,
+    title: "Rekap Penagihan Klien",
+    pathname: "/hr/reports/client-billing",
+    permission: "hr.report.billing.view",
+    flag: P1_FLAG,
   },
 
   // Pengembangan
@@ -283,48 +311,56 @@ export const HR_NAVS = {
     title: "Diklat",
     pathname: "/hr/training",
     permission: "hr.training.view",
+    flag: P2_FLAG,
   },
   hr_training_internal: {
     icon: ChalkboardTeacherIcon,
     title: "Program Internal",
     pathname: "/hr/training/internal",
     permission: "hr.training.view",
+    flag: P2_FLAG,
   },
   hr_training_external: {
     icon: GlobeIcon,
     title: "Program Eksternal",
     pathname: "/hr/training/external",
     permission: "hr.training.view",
+    flag: P2_FLAG,
   },
   hr_training_history: {
     icon: CertificateIcon,
     title: "Riwayat Diklat",
     pathname: "/hr/training/history",
     permission: "hr.training.view",
+    flag: P2_FLAG,
   },
   hr_performance: {
     icon: TargetIcon,
     title: "Kinerja / KPI",
     pathname: "/hr/performance",
     permission: "hr.performance.view",
+    flag: P2_FLAG,
   },
   hr_recruitment: {
     icon: UserPlusIcon,
     title: "Rekrutmen",
     pathname: "/hr/recruitment",
     permission: "hr.recruitment.view",
+    flag: P2_FLAG,
   },
   hr_recruitment_jobs: {
     icon: BriefcaseIcon,
     title: "Lowongan",
     pathname: "/hr/recruitment/jobs",
     permission: "hr.recruitment.view",
+    flag: P2_FLAG,
   },
   hr_recruitment_candidates: {
     icon: UsersFourIcon,
     title: "Kandidat",
     pathname: "/hr/recruitment/candidates",
     permission: "hr.recruitment.view",
+    flag: P2_FLAG,
   },
 
   // Master Data & Kebijakan HR
@@ -338,6 +374,12 @@ export const HR_NAVS = {
     icon: MapTrifoldIcon,
     title: "Cabang & Lokasi",
     pathname: "/hr/master/branches",
+    permission: "hr.master.org.view",
+  },
+  hr_master_client_sites: {
+    icon: BuildingsIcon,
+    title: "Klien & Kontrak Site",
+    pathname: "/hr/master/client-sites",
     permission: "hr.master.org.view",
   },
   hr_master_departments: {
@@ -366,7 +408,7 @@ export const HR_NAVS = {
   },
   hr_master_educations: {
     icon: BookOpenIcon,
-    title: "Pendidikan",
+    title: "Jenjang Pendidikan",
     pathname: "/hr/master/educations",
     permission: "hr.master.employee.view",
   },
@@ -447,6 +489,7 @@ export const HR_NAVS = {
     title: "Kebijakan Insentif",
     pathname: "/hr/master/bonus-rules",
     permission: "hr.master.payroll.view",
+    flag: P1_FLAG,
   },
 
   // Operasional & Sistem
@@ -456,11 +499,18 @@ export const HR_NAVS = {
     pathname: "/hr/announcements",
     permission: "hr.announcement.view",
   },
+  hr_data_transfer: {
+    icon: ArrowsMergeIcon,
+    title: "Pusat Impor & Ekspor",
+    pathname: "/hr/data-transfer",
+    permission: "hr.data_transfer.view",
+  },
   hr_assets: {
     icon: LaptopIcon,
     title: "Aset Perusahaan",
     pathname: "/hr/assets",
     permission: "hr.asset.view",
+    flag: P1_FLAG,
   },
   hr_audit_logs: {
     icon: ClockUserIcon,

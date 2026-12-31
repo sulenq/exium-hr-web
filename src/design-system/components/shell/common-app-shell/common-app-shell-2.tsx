@@ -334,7 +334,7 @@ const AppSidebarBody = (props: {
   const activeKey = getActiveNavKeyFromGroups(navs, navGroups, currentPathname);
 
   const searchIndex: SearchIndex = Object.entries(navs)
-    .filter(([key]) => !key.startsWith("cat_"))
+    .filter(([key, item]) => !key.startsWith("cat_") && !item.disabled)
     .map(([id, item]) => ({
       id,
       title: item.title ?? id,
@@ -367,8 +367,9 @@ const AppSidebarBody = (props: {
               queryKey={searchQueryKey}
               searchIndex={searchIndex}
               onResultSelect={(result) => {
-                const to = navs[result.id]?.pathname;
-                if (!to || to === ".") return;
+                const targetNav = navs[result.id];
+                const to = targetNav?.pathname;
+                if (!to || to === "." || targetNav?.disabled) return;
                 setTimeout(() => {
                   void navigate({
                     to,
@@ -399,8 +400,9 @@ const AppSidebarBody = (props: {
             activeKey={activeKey}
             expanded={isExpanded}
             onNavClick={(key) => {
-              const to = navs[key]?.pathname;
-              if (!to || to === ".") return;
+              const targetNav = navs[key];
+              const to = targetNav?.pathname;
+              if (!to || to === "." || targetNav?.disabled) return;
               navigate({
                 to,
                 resetScroll: false,

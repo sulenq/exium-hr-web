@@ -76,9 +76,16 @@ export function EssRequestsOvertimePage() {
     <AppContentContainer>
       <PageTitle
         title={"Lembur"}
-        description={"Ajukan jam lembur dan pantau riwayat persetujuannya."}
+        description={
+          "Pantau riwayat lembur Anda. Pengajuan mandiri aktif di P1 (sementara diinput manual oleh HR)."
+        }
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            disabled={true}
+            tooltip={"Sementara diinput manual oleh HR (aktif di P1)"}
+          >
             <AppIcon icon={PlusIcon} />
 
             {"Ajukan Lembur"}
