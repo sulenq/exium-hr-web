@@ -30,6 +30,7 @@ export const ApprovalActionModal = (props: ApprovalActionModalProps) => {
   // Props
   const {
     modalKey,
+    children,
     mode,
     title,
     description,
@@ -75,6 +76,8 @@ export const ApprovalActionModal = (props: ApprovalActionModalProps) => {
       close={handleClose}
       size={"sm"}
     >
+      {children && <Modal.Trigger asChild={true}>{children}</Modal.Trigger>}
+
       <Modal.Content>
         <Modal.Header>
           <Modal.Title>{title}</Modal.Title>

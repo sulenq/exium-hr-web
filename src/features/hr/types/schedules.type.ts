@@ -9,6 +9,7 @@ import type {
   PaginatedParams,
   ReviewFields,
 } from "@/shared/types/common-response.type";
+import type { ReactNode } from "react";
 
 export type ScheduleItem = {
   id: string;
@@ -112,6 +113,7 @@ export type RosterCellEditTarget = {
 
 export type RosterCellEditModalProps = {
   modalKey: string;
+  children?: ReactNode;
   target: RosterCellEditTarget | null;
   shiftOptions: RosterShiftOption[];
   isSubmitting?: boolean;

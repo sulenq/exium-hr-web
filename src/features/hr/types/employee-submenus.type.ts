@@ -279,6 +279,7 @@ export type EmployeeOnboardingFormValues = {
 
 export type EmployeeOnboardingModalProps = {
   modalKey: string;
+  children?: ReactNode;
   isSubmitting?: boolean;
   onSubmitOnboarding: (
     values: EmployeeOnboardingFormValues,
@@ -348,4 +349,31 @@ export type HrEmployeeDetailSubmenuRouterProps = {
   menuTitle: string;
   menuDescription: string;
   menuIcon: Icon;
+};
+
+export type EmployeeOnboardingSectionProps = {
+  title: string;
+  children: ReactNode;
+};
+
+export type EmployeeOnboardingStepFormProps = {
+  modalKey: string;
+  control: import("react-hook-form").Control<EmployeeOnboardingFormValues>;
+  register: import("react-hook-form").UseFormRegister<EmployeeOnboardingFormValues>;
+  errors: import("react-hook-form").FieldErrors<EmployeeOnboardingFormValues>;
+  selectedStatus?: string;
+};
+
+export type EmployeeOnboardingFooterSurface = "glass" | "frosted" | "solid";
+
+export type EmployeeOnboardingFooterProps = {
+  isSmallViewport: boolean;
+  isFirstStep: boolean;
+  isLastStep: boolean;
+  isSubmitting: boolean;
+  onCancel: () => void;
+  onBack: () => void;
+  onNext: () => void;
+  onQuickSave: () => void;
+  onSubmit: () => void;
 };

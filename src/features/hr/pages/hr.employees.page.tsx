@@ -146,15 +146,36 @@ export function HrEmployeesPage() {
           "Kelola data induk, jabatan, divisi, dan status kepegawaian."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => createModal.open()}
+          <EmployeeOnboardingModal
+            modalKey={"hr-employee-create"}
+            isSubmitting={createMutation.isPending}
+            onSubmitOnboarding={async (v) => {
+              await createMutation.mutateAsync({
+                nip: v.nip,
+                name: v.name,
+                role: v.role,
+                department: v.department,
+                branch: v.branch,
+                email: v.email || undefined,
+                phone: v.phone || undefined,
+                joinDate: v.joinDate || undefined,
+                contractEndDate: v.contractEndDate || undefined,
+                lastEducationInstitution:
+                  v.lastEducationInstitution || undefined,
+                lastEducationMajor: v.lastEducationMajor || undefined,
+                status: v.employmentStatus as EmployeeStatus,
+              });
+              toast.success(
+                `Karyawan ${v.name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.`,
+              );
+            }}
           >
-            <AppIcon icon={PlusIcon} />
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
 
-            {"Tambah Karyawan"}
-          </Button>
+              {"Tambah Karyawan"}
+            </Button>
+          </EmployeeOnboardingModal>
         }
       />
 
@@ -204,30 +225,6 @@ export function HrEmployeesPage() {
           </DataViewTable.Root>
         </MasterTableShell>
       </VStack>
-
-      <EmployeeOnboardingModal
-        modalKey={"hr-employee-create"}
-        isSubmitting={createMutation.isPending}
-        onSubmitOnboarding={async (v) => {
-          await createMutation.mutateAsync({
-            nip: v.nip,
-            name: v.name,
-            role: v.role,
-            department: v.department,
-            branch: v.branch,
-            email: v.email || undefined,
-            phone: v.phone || undefined,
-            joinDate: v.joinDate || undefined,
-            contractEndDate: v.contractEndDate || undefined,
-            lastEducationInstitution: v.lastEducationInstitution || undefined,
-            lastEducationMajor: v.lastEducationMajor || undefined,
-            status: v.employmentStatus as EmployeeStatus,
-          });
-          toast.success(
-            `Karyawan ${v.name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.`,
-          );
-        }}
-      />
 
       <MasterFormModal
         modalKey={"hr-employee-edit"}

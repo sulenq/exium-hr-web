@@ -25,6 +25,7 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
   // Props
   const {
     modalKey,
+    children,
     title,
     submitLabel = "Simpan",
     fields,
@@ -125,6 +126,8 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
       close={handleClose}
       size={"sm"}
     >
+      {children && <Modal.Trigger asChild={true}>{children}</Modal.Trigger>}
+
       <Modal.Content>
         <Modal.Header>
           <Modal.Title>{title}</Modal.Title>

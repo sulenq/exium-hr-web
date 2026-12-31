@@ -16,6 +16,7 @@ export const RosterCellEditModal = (props: RosterCellEditModalProps) => {
   // Props
   const {
     modalKey,
+    children,
     target,
     shiftOptions,
     isSubmitting = false,
@@ -82,6 +83,8 @@ export const RosterCellEditModal = (props: RosterCellEditModalProps) => {
       close={handleClose}
       size={"sm"}
     >
+      {children && <Modal.Trigger asChild={true}>{children}</Modal.Trigger>}
+
       <Modal.Content>
         <Modal.Header>
           <Modal.Title>{"Atur Shift Karyawan"}</Modal.Title>
@@ -145,4 +148,3 @@ export const RosterCellEditModal = (props: RosterCellEditModalProps) => {
     </Modal.Root>
   );
 };
-

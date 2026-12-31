@@ -21,6 +21,7 @@ export type MasterFormFieldDef = {
 
 export type MasterFormModalProps = {
   modalKey: string;
+  children?: ReactNode;
   title: string;
   submitLabel?: string;
   fields: MasterFormFieldDef[];
