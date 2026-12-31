@@ -1,6 +1,6 @@
 # HRMS Base App — Architecture Blueprint & Principles
 
-Dokumen ringkas untuk pegangan perencanaan produk, skema DB/API, dan eksekusi pengembangan HRMS modular berbasis repository `hrms-frontend` (Exium Design System).
+Dokumen ringkas untuk pegangan perencanaan produk, skema DB/API, dan eksekusi pengembangan HRMS modular berbasis repository `hrms-frontend` (Karya by Exium ).
 
 ---
 

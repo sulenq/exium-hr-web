@@ -49,7 +49,7 @@ export const ColorsFoundationPage = () => {
       <FoundationHeader
         title={"Colors & Palettes"}
         description={
-          "Authentic color palettes supported by Exium Design System with light and dark mode scales."
+          "Authentic color palettes supported by Karya by Exium  with light and dark mode scales."
         }
       />
 

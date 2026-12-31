@@ -213,7 +213,7 @@ export const authService = {
         qrCodeDataUrl:
           "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='%23f1f5f9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='14'>Mock QR Code</text></svg>",
         manualEntryKey: "JBSWY3DPEHPK3PXP",
-        issuer: "Exium Design System",
+        issuer: "Karya by Exium ",
         accountName: "admin@exium.design",
       };
     }

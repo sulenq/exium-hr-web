@@ -90,7 +90,7 @@ export const SsoCallbackPage = () => {
 
           <VStack align={"start"} gap={0}>
             <P fontSize={"md"} fontWeight={"semibold"}>
-              {"Exium Design System"}
+              {"Karya by Exium "}
             </P>
 
             <PSerif fontSize={"xs"} color={"fg.muted"}>

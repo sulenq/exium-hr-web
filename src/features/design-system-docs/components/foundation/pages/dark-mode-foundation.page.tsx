@@ -62,7 +62,7 @@ export const DarkModeFoundationPage = () => {
 
         <P fontSize={"sm"} color={"fg.muted"}>
           {
-            "Color mode di Exium Design System ditenagai oleh next-themes via ColorModeProvider yang menginjeksi atribut class dark pada elemen html root. Token semantik Chakra UI v3 otomatis beralih menggunakan pseudo-selector _dark."
+            "Color mode di Karya by Exium  ditenagai oleh next-themes via ColorModeProvider yang menginjeksi atribut class dark pada elemen html root. Token semantik Chakra UI v3 otomatis beralih menggunakan pseudo-selector _dark."
           }
         </P>
 

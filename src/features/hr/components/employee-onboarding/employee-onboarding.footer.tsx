@@ -56,9 +56,9 @@ export const EmployeeOnboardingFooter = (
       w={"full"}
       px={{ base: 4, lg: 6 }}
       pointerEvents={"none"}
-      className={"debug"}
     >
       <VStack
+        layerStyle={"glass"}
         w={"full"}
         p={3}
         rounded={radii.container}

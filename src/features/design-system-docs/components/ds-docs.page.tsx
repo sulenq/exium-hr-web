@@ -186,9 +186,7 @@ export const DsDocsPage = memo(function DsDocsPage() {
             )}
 
             {!isSmallViewport && (
-              <P fontWeight={"semibold"}>
-                {"Exium Design System Documentation"}
-              </P>
+              <P fontWeight={"semibold"}>{"Karya by Exium  Documentation"}</P>
             )}
           </HStack>
 

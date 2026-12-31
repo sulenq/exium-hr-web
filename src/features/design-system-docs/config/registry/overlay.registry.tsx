@@ -63,8 +63,8 @@ const DialogPlaygroundDemo = (props: Record<string, unknown>) => {
         <Dialog.Body>
           <VStack gap={4}>
             <P color={"fg.muted"}>
-              Ini adalah contoh dialog modal terpusat dari Exium Design System
-              dengan animasi origin klik halus dan backdrop blur.
+              Ini adalah contoh dialog modal terpusat dari Karya by Exium dengan
+              animasi origin klik halus dan backdrop blur.
             </P>
 
             <P color={"fg.muted"}>
@@ -74,9 +74,9 @@ const DialogPlaygroundDemo = (props: Record<string, unknown>) => {
             </P>
 
             <P color={"fg.muted"}>
-              Scroll test paragraf 1: Exium Design System mengutamakan
-              konsistensi UX pada overlay dengan menyinkronkan state ke query
-              param URL ?overlay=.
+              Scroll test paragraf 1: Karya by Exium mengutamakan konsistensi UX
+              pada overlay dengan menyinkronkan state ke query param URL
+              ?overlay=.
             </P>
 
             <P color={"fg.muted"}>

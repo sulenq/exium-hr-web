@@ -50,7 +50,7 @@ export const PrinciplesFoundationPage = () => {
       <FoundationHeader
         title={"Design Principles"}
         description={
-          "Fundamental guidelines and architectural decisions powering Exium Design System."
+          "Fundamental guidelines and architectural decisions powering Karya by Exium ."
         }
       />
 

@@ -22,7 +22,7 @@ export const TYPOGRAPHY_DOCS: Record<string, ComponentDocSpec> = {
     component: P,
     defaultProps: {
       children:
-        "Exium Design System Typography Example — Laporan_Keuangan_2026_Final.pdf",
+        "Karya by Exium  Typography Example — Laporan_Keuangan_2026_Final.pdf",
       fontSize: "md",
       fontWeight: "normal",
       color: "fg.default",
@@ -73,7 +73,7 @@ export const TYPOGRAPHY_DOCS: Record<string, ComponentDocSpec> = {
     generateCode: (props) => {
       const childrenVal = String(
         props.children ||
-          "Exium Design System Typography Example — Laporan_Keuangan_2026_Final.pdf",
+          "Karya by Exium  Typography Example — Laporan_Keuangan_2026_Final.pdf",
       );
       const fsProp =
         props.fontSize && props.fontSize !== "md"
@@ -114,7 +114,7 @@ export const TYPOGRAPHY_DOCS: Record<string, ComponentDocSpec> = {
         >
           {String(
             props.children ||
-              "Exium Design System Typography Example — Laporan_Keuangan_2026_Final.pdf",
+              "Karya by Exium  Typography Example — Laporan_Keuangan_2026_Final.pdf",
           )}
         </P>
       </Box>
@@ -203,8 +203,7 @@ export const TYPOGRAPHY_DOCS: Record<string, ComponentDocSpec> = {
       'import { Heading } from "@/design-system/components/typography/heading/heading";',
     component: Heading,
     defaultProps: {
-      children:
-        "Exium Design System Heading — Ringkasan_Laporan_2026_Final.pdf",
+      children: "Karya by Exium  Heading — Ringkasan_Laporan_2026_Final.pdf",
       fontSize: "xl",
       lineClamp: undefined,
       middleClamp: undefined,
@@ -245,7 +244,7 @@ export const TYPOGRAPHY_DOCS: Record<string, ComponentDocSpec> = {
     generateCode: (props) => {
       const childrenVal = String(
         props.children ||
-          "Exium Design System Heading — Ringkasan_Laporan_2026_Final.pdf",
+          "Karya by Exium  Heading — Ringkasan_Laporan_2026_Final.pdf",
       );
       const fsProp =
         props.fontSize && props.fontSize !== "xl"
@@ -273,7 +272,7 @@ export const TYPOGRAPHY_DOCS: Record<string, ComponentDocSpec> = {
         >
           {String(
             props.children ||
-              "Exium Design System Heading — Ringkasan_Laporan_2026_Final.pdf",
+              "Karya by Exium  Heading — Ringkasan_Laporan_2026_Final.pdf",
           )}
         </Heading>
       </Box>
