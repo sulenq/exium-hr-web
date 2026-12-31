@@ -1,6 +1,6 @@
 // src/features/notification/api/notification.inbox.api.ts
 
-import { DUMMY_INBOX_ITEMS } from "@/shared/constants/dummy-data/dummy-inbox";
+import { DEMO_INBOX_ITEMS } from "@/features/notification/constants/demo-inbox.constant";
 import type {
   InboxItem,
   InboxListResponse,
@@ -11,7 +11,7 @@ import { apiClient } from "@/shared/libs/api-client/api-client";
 import type { ApiResponse } from "@/shared/types/common-response.type";
 import { isDummyDataEnabled } from "@/shared/utils/env/env.utils";
 
-let localDummyInbox = [...DUMMY_INBOX_ITEMS];
+let localDummyInbox = [...DEMO_INBOX_ITEMS];
 
 export const getInboxListApi = async (
   params?: InboxQueryParams,

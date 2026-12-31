@@ -58,7 +58,7 @@ Folder ini **sudah 100% bebas domain HR/ESS** — aman di-copy utuh ke `exium-de
 - [ ] `src/features/auth/` _(`user-profile-menu.tsx` sudah pakai prop optional `profilePath`, tidak hardcode `/ess/profile` lagi)_
 - [ ] `src/features/branding/`
 - [ ] `src/features/design-system-docs/`
-- [ ] `src/features/notification/`
+- [ ] `src/features/notification/` _(sudah self-contained dengan `demo-inbox.constant.ts`, tidak lagi bergantung ke `src/shared/constants/dummy-data/`)_
 - [ ] `src/features/settings/`
 - [ ] `src/features/shared/` _(sudah bersih dari `hr-app-shell` & `ess-app-shell`; isinya sekarang cuma komponen generik: `page-title`, `stat-card`, `detail-section-card`, `flagged-route-guard`, `role-filter.select`, `status-filter.select`, `user-role.badge`)_
 
