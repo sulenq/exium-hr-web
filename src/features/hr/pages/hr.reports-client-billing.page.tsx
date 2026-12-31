@@ -101,7 +101,7 @@ export function HrReportsClientBillingPage() {
         }
       />
 
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
         <DataViewTable.Root
           data={DUMMY_HR_REPORT_CLIENT_BILLING_ITEMS}
           columns={COLUMNS}

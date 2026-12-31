@@ -22,6 +22,8 @@ import { t } from "@/shared/libs/i18n";
 import { DotsThreeIcon as EllipsisIcon } from "@phosphor-icons/react";
 
 const MAX_INLINE_ITEMS = 5;
+export const SNACKBAR_ITEM_HEIGHT = "56px";
+export const SNACKBAR_HEIGHT = 72;
 
 /**
  * Bottom navigation bar for mobile ("Snackbar" in Exium; not a transient message like
@@ -46,6 +48,11 @@ export const SnackbarContainer = (props: SnackbarContainerProps) => {
       as={"nav"}
       aria-label={t["snackbar.label"]()}
       w={"full"}
+      h={
+        safeArea
+          ? `calc(env(safe-area-inset-bottom) + ${SNACKBAR_HEIGHT}px)`
+          : `${SNACKBAR_HEIGHT}px`
+      }
       bg={"bg.body"}
       borderTop={"1px solid"}
       borderColor={"border.subtle"}
@@ -95,13 +102,12 @@ export const Snackbar = (props: SnackbarProps) => {
               variant={"ghost"}
               flex={1}
               minW={0}
-              h={showLabels ? "auto" : "44px"}
-              minH={showLabels ? 12 : undefined}
+              h={SNACKBAR_ITEM_HEIGHT}
               px={1}
               py={2}
               aria-current={isOverflowActive ? "page" : undefined}
             >
-              <VStack align={"center"} gap={1}>
+              <VStack align={"center"} justify={"center"} gap={1}>
                 <AppIcon icon={EllipsisIcon} color={"fg.muted"} />
                 {showLabels && (
                   <P fontSize={"2xs"} fontWeight={"medium"} color={"fg.muted"}>
@@ -153,14 +159,13 @@ const SnackbarButton = (props: {
       variant={"ghost"}
       flex={1}
       minW={0}
-      h={showLabels ? "auto" : "44px"}
-      minH={showLabels ? 12 : undefined}
+      h={SNACKBAR_ITEM_HEIGHT}
       px={1}
       py={2}
       aria-current={isActive ? "page" : undefined}
       onClick={() => onSelect(item.key)}
     >
-      <VStack align={"center"} gap={1} minW={0}>
+      <VStack align={"center"} justify={"center"} gap={1} minW={0}>
         <Box pos={"relative"}>
           <AppIcon icon={item.icon} color={color} />
           {item.badge !== undefined && item.badge > 0 && (

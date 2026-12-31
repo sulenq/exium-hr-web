@@ -97,7 +97,7 @@ export function HrEmployeesChangeRequestsPage() {
         description={"Tinjau pengajuan perubahan data pribadi dari karyawan."}
       />
 
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
         <DataViewTable.Root
           data={DUMMY_CHANGE_REQUESTS}
           columns={CHANGE_REQUEST_COLUMNS}

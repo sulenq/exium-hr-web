@@ -10,8 +10,8 @@ import type { DataViewTableColumn } from "@/design-system/components/data-displa
 import { Tabs } from "@/design-system/components/disclosure/tabs/tabs";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { DateInput } from "@/design-system/components/input/date-input/date-input";
-import { Field } from "@/design-system/components/input/field/field";
 import Select from "@/design-system/components/input/select-input/select-input";
+import { Box } from "@/design-system/components/layout/box/box";
 import {
   HStack,
   VStack,
@@ -312,7 +312,12 @@ export function HrSchedulesRosterPage() {
                 }}
                 searchPlaceholder={"Cari nama, NIP, divisi, atau cabang..."}
                 filters={
-                  <HStack gap={2} align={"center"} flexWrap={"wrap"}>
+                  <HStack
+                    gap={2}
+                    align={"center"}
+                    flexWrap={"wrap"}
+                    flexShrink={0}
+                  >
                     <IconButton
                       variant={"outline"}
                       aria-label={"Minggu sebelumnya"}
@@ -324,17 +329,18 @@ export function HrSchedulesRosterPage() {
                       <AppIcon icon={CaretLeftIcon} />
                     </IconButton>
 
-                    <Field label={"Mulai Tanggal"} w={"190px"}>
+                    <Box w={"168px"} flexShrink={0}>
                       <DateInput
                         modalKey={"hr-roster-start-date"}
                         value={startDate}
+                        floatingLabel={false}
                         onValueChange={(val) => {
                           if (!val) return;
                           setStartDate(val);
                           setEmpPage(1);
                         }}
                       />
-                    </Field>
+                    </Box>
 
                     <IconButton
                       variant={"outline"}
@@ -351,8 +357,10 @@ export function HrSchedulesRosterPage() {
                       modalKey={"hr-roster-range-days"}
                       options={RANGE_OPTIONS}
                       value={String(rangeDays)}
+                      floatingLabel={false}
                       clearable={false}
-                      w={"190px"}
+                      w={"180px"}
+                      flexShrink={0}
                       onValueChange={(val) => {
                         const parsed = Number(val);
                         if (parsed === 7 || parsed === 14) {
@@ -363,7 +371,8 @@ export function HrSchedulesRosterPage() {
                     />
 
                     <Button
-                      variant={"ghost"}
+                      variant={"subtle"}
+                      flexShrink={0}
                       onClick={() => {
                         setStartDate(getMondayIso());
                         setEmpPage(1);

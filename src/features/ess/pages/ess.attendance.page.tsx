@@ -110,7 +110,7 @@ export function EssAttendancePage() {
         }
       />
 
-      <VStack gap={4}>
+      <VStack flex={1} gap={4}>
         <VStack gap={4} p={5} rounded={radii.container} bg={"bg.body"}>
           <HStack align={"start"} gap={3}>
             <AppIcon icon={IdentificationBadgeIcon} color={"fg.muted"} mt={2} />
@@ -188,7 +188,7 @@ export function EssAttendancePage() {
           ))}
         </SimpleGrid>
 
-        <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
           <DataViewTable.Root
             data={DUMMY_ATTENDANCE_LOGS}
             columns={ATTENDANCE_COLUMNS}

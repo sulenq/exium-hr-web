@@ -1,6 +1,7 @@
 // src/features/shared/types/detail-section-card.type.ts
 
 import type { Icon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 
 export type DetailSectionField = {
   label: string;
@@ -11,8 +12,9 @@ export type DetailSectionField = {
 
 export type DetailSectionCardProps = {
   title: string;
-  icon: Icon;
+  subtitle?: string;
+  icon?: Icon;
+  badge?: ReactNode;
   fields: readonly DetailSectionField[];
   bg?: string;
 };
-

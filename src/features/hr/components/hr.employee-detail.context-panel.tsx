@@ -1,19 +1,16 @@
 // src/features/hr/components/hr.employee-detail.context-panel.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { ClipboardButton } from "@/design-system/components/data-display/clipboard/clipboard-button";
 import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
 import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
 import { StateRetry } from "@/design-system/components/feedback/state-retry/state.retry";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Center } from "@/design-system/components/layout/center/center";
-import { Container } from "@/design-system/components/layout/container/container";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
   ContextPanel,
   useContextPanel,
@@ -30,9 +27,9 @@ import type {
   HrEmployeeDetailContextPanelProps,
   HrEmployeeDetailSubmenuContextPanelProps,
 } from "@/features/hr/types/hr-employee-detail.type";
+import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { isEmptyArray } from "@/shared/utils/data/array";
 import { CaretRightIcon, PencilSimpleIcon } from "@phosphor-icons/react";
-import { Fragment } from "react";
 
 export const HrEmployeeDetailContextPanel = (
   props: HrEmployeeDetailContextPanelProps,
@@ -281,30 +278,12 @@ export const HrEmployeeDetailSubmenuContextPanel = (
           {!isLoading && !isError && !isEmptyArray(items) && (
             <VStack gap={4} w={"full"}>
               {items.map((item) => (
-                <Container.Root
+                <DetailSectionCard
                   key={item.id}
-                  rounded={radii.container}
-                  bg={"bg.subtle"}
-                  overflow={"clip"}
-                >
-                  <Container.Header
-                    gap={3}
-                    align={"start"}
-                    justify={"space-between"}
-                  >
-                    <VStack flex={1} minW={0} gap={1}>
-                      <P fontWeight={"medium"} wordBreak={"break-word"}>
-                        {item.title}
-                      </P>
-
-                      {item.subtitle && (
-                        <P fontSize={"sm"} color={"fg.subtle"}>
-                          {item.subtitle}
-                        </P>
-                      )}
-                    </VStack>
-
-                    {item.badgeLabel && (
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  badge={
+                    item.badgeLabel && (
                       <Badge
                         variant={"subtle"}
                         colorPalette={item.badgeColorPalette ?? "neutral"}
@@ -312,53 +291,10 @@ export const HrEmployeeDetailSubmenuContextPanel = (
                       >
                         {item.badgeLabel}
                       </Badge>
-                    )}
-                  </Container.Header>
-
-                  {!isEmptyArray(item.fields) && (
-                    <>
-                      <Separator />
-
-                      <Container.Body p={0} bg={"transparent"} rounded={0}>
-                        {item.fields.map((field, idx) => (
-                          <Fragment key={`${item.id}-${field.label}`}>
-                            {idx > 0 && <Separator />}
-
-                            <HStack
-                              justify={"space-between"}
-                              align={"center"}
-                              gap={3}
-                              px={4}
-                              py={3}
-                              w={"full"}
-                            >
-                              <VStack flex={1} minW={0} gap={1}>
-                                <P fontSize={"sm"} color={"fg.subtle"}>
-                                  {field.label}
-                                </P>
-
-                                <P
-                                  fontFamily={field.mono ? "mono" : undefined}
-                                  wordBreak={"break-word"}
-                                >
-                                  {field.value}
-                                </P>
-                              </VStack>
-
-                              {field.copyable && (
-                                <ClipboardButton
-                                  value={field.value}
-                                  flexShrink={0}
-                                  aria-label={`Salin ${field.label}`}
-                                />
-                              )}
-                            </HStack>
-                          </Fragment>
-                        ))}
-                      </Container.Body>
-                    </>
-                  )}
-                </Container.Root>
+                    )
+                  }
+                  fields={item.fields}
+                />
               ))}
             </VStack>
           )}
