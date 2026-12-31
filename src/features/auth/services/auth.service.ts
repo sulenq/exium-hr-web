@@ -53,8 +53,50 @@ import {
   isDummyDataEnabled,
 } from "@/shared/utils/env/env.utils";
 
+function createDummyLoginUser(
+  email: string,
+  role: "internal" | "mitra",
+  id = role === "internal" ? "2" : "1",
+): User {
+  const now = new Date().toISOString();
+  const mockToken = `mock-token-${Date.now()}`;
+  localStorage.setItem("auth_token", mockToken);
+
+  if (role === "internal") {
+    const dummyInternalUser: InternalUser = {
+      id,
+      email,
+      name: "Demo User",
+      role: "internal",
+      createdAt: now,
+      updatedAt: now,
+      department: "Core Architecture",
+      internalRoles: ["administrator"],
+    };
+    setStorage("user", JSON.stringify(dummyInternalUser));
+    return dummyInternalUser;
+  }
+
+  const dummyMitraUser: MitraUser = {
+    id,
+    email,
+    name: "Demo User",
+    role: "mitra",
+    companyName: "Acme Design Corp",
+    tier: "premium",
+    createdAt: now,
+    updatedAt: now,
+  };
+  setStorage("user", JSON.stringify(dummyMitraUser));
+  return dummyMitraUser;
+}
+
 export const authService = {
   getSigninConfig: async (signal?: AbortSignal): Promise<SigninConfig> => {
+    if (isDummyDataEnabled()) {
+      return { sso: false };
+    }
+
     const response = await getSigninConfigApi(signal);
     if (typeof response?.data?.sso !== "boolean") {
       throw new ApiError("Respon konfigurasi sign-in tidak valid", 500);
@@ -69,6 +111,10 @@ export const authService = {
     localStorage.removeItem("auth_token");
     removeStorage("user");
 
+    if (isDummyDataEnabled()) {
+      return createDummyLoginUser(payload.email, payload.role ?? "mitra");
+    }
+
     try {
       const response = await postLoginApi(payload, signal);
 
@@ -82,40 +128,11 @@ export const authService = {
 
       throw new ApiError("Respon login tidak valid", 400);
     } catch (error) {
-      // Demo bypass explicitly requested while dev mode or dummy fallback is enabled
-      if (!isDummyDataEnabled() && !isDevModeEnabled()) {
+      // Demo bypass explicitly requested while dev mode is enabled
+      if (!isDevModeEnabled()) {
         throw error;
       }
-      const mockToken = `mock-token-${Date.now()}`;
-      localStorage.setItem("auth_token", mockToken);
-
-      if (payload.role === "internal") {
-        const dummyInternalUser: InternalUser = {
-          id: "2",
-          email: payload.email,
-          name: "Demo User",
-          role: "internal",
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          department: "Core Architecture",
-          internalRoles: ["administrator"],
-        };
-        setStorage("user", JSON.stringify(dummyInternalUser));
-        return dummyInternalUser;
-      }
-
-      const dummyMitraUser: MitraUser = {
-        id: "1",
-        email: payload.email,
-        name: "Design System Partner",
-        role: "mitra",
-        companyName: "Acme Design Corp",
-        tier: "premium",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      setStorage("user", JSON.stringify(dummyMitraUser));
-      return dummyMitraUser;
+      return createDummyLoginUser(payload.email, payload.role ?? "mitra");
     }
   },
 
@@ -126,44 +143,16 @@ export const authService = {
     localStorage.removeItem("auth_token");
     removeStorage("user");
 
-    try {
-      const response = await postLoginApi(payload, signal);
-
-      if ("accessToken" in response.data && response.data.accessToken) {
-        localStorage.setItem("auth_token", response.data.accessToken);
-        if (response.data.user) {
-          setStorage("user", JSON.stringify(response.data.user));
-        }
-      }
-
-      return response.data;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback for development environment when backend is offline and dummy data is enabled
+    if (isDummyDataEnabled()) {
       if (payload.email === "internal@demo.com") {
-        const mockToken = `mock-token-${Date.now()}`;
-        localStorage.setItem("auth_token", mockToken);
-        const dummyInternalUser: InternalUser = {
-          id: "3",
-          email: payload.email,
-          name: "Demo User",
-          role: "internal",
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          department: "Core Architecture",
-          internalRoles: ["administrator"],
-        };
-        setStorage("user", JSON.stringify(dummyInternalUser));
+        const dummyInternalUser = createDummyLoginUser(
+          payload.email,
+          "internal",
+          "3",
+        );
         return {
           tokenType: "Bearer",
-          accessToken: mockToken,
+          accessToken: localStorage.getItem("auth_token") ?? "",
           user: dummyInternalUser,
         };
       }
@@ -182,67 +171,44 @@ export const authService = {
         mfaTokenExpiresIn: 300,
       };
     }
+
+    const response = await postLoginApi(payload, signal);
+
+    if ("accessToken" in response.data && response.data.accessToken) {
+      localStorage.setItem("auth_token", response.data.accessToken);
+      if (response.data.user) {
+        setStorage("user", JSON.stringify(response.data.user));
+      }
+    }
+
+    return response.data;
   },
 
   verifyTotp: async (
     payload: TotpVerifyPayload,
     signal?: AbortSignal,
   ): Promise<User> => {
-    try {
-      const response = await postLoginTotpVerifyApi(payload, signal);
-
-      if (response.data.accessToken) {
-        localStorage.setItem("auth_token", response.data.accessToken);
-      }
-      if (response.data.user) {
-        setStorage("user", JSON.stringify(response.data.user));
-      }
-
-      return response.data.user;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback
-      const mockToken = `mock-token-${Date.now()}`;
-      localStorage.setItem("auth_token", mockToken);
-      const dummyInternalUser: InternalUser = {
-        id: "1",
-        email: "internal@demo.com",
-        name: "Demo User",
-        role: "internal",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        department: "Core Architecture",
-        internalRoles: ["administrator"],
-      };
-      setStorage("user", JSON.stringify(dummyInternalUser));
-      return dummyInternalUser;
+    if (isDummyDataEnabled()) {
+      return createDummyLoginUser("internal@demo.com", "internal", "1");
     }
+
+    const response = await postLoginTotpVerifyApi(payload, signal);
+
+    if (response.data.accessToken) {
+      localStorage.setItem("auth_token", response.data.accessToken);
+    }
+    if (response.data.user) {
+      setStorage("user", JSON.stringify(response.data.user));
+    }
+
+    return response.data.user;
   },
 
   getTotpSetup: async (
     mfaToken: string,
     signal?: AbortSignal,
   ): Promise<TotpSetupData> => {
-    try {
-      const response = await getTotpSetupApi(mfaToken, signal);
-      return response.data;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback
+    if (isDummyDataEnabled()) {
       return {
         qrCodeDataUrl:
           "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='%23f1f5f9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='14'>Mock QR Code</text></svg>",
@@ -251,6 +217,9 @@ export const authService = {
         accountName: "admin@exium.design",
       };
     }
+
+    const response = await getTotpSetupApi(mfaToken, signal);
+    return response.data;
   },
 
   confirmTotpSetup: async (
@@ -258,42 +227,20 @@ export const authService = {
     payload: TotpSetupConfirmPayload,
     signal?: AbortSignal,
   ): Promise<User> => {
-    try {
-      const response = await postTotpSetupConfirmApi(mfaToken, payload, signal);
-
-      if (response.data.accessToken) {
-        localStorage.setItem("auth_token", response.data.accessToken);
-      }
-      if (response.data.user) {
-        setStorage("user", JSON.stringify(response.data.user));
-      }
-
-      return response.data.user;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback
-      const mockToken = `mock-token-${Date.now()}`;
-      localStorage.setItem("auth_token", mockToken);
-      const dummyInternalUser: InternalUser = {
-        id: "1",
-        email: "admin@exium.design",
-        name: "Demo User",
-        role: "internal",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        department: "Core Architecture",
-        internalRoles: ["administrator"],
-      };
-      setStorage("user", JSON.stringify(dummyInternalUser));
-      return dummyInternalUser;
+    if (isDummyDataEnabled()) {
+      return createDummyLoginUser("admin@exium.design", "internal", "1");
     }
+
+    const response = await postTotpSetupConfirmApi(mfaToken, payload, signal);
+
+    if (response.data.accessToken) {
+      localStorage.setItem("auth_token", response.data.accessToken);
+    }
+    if (response.data.user) {
+      setStorage("user", JSON.stringify(response.data.user));
+    }
+
+    return response.data.user;
   },
 
   getSsoLoginUrl: async (signal?: AbortSignal): Promise<string> => {
@@ -306,6 +253,10 @@ export const authService = {
 
     sessionStorage.setItem("sso_state", state);
     sessionStorage.setItem("sso_redirect_uri", callbackUrl);
+
+    if (isDummyDataEnabled()) {
+      return `${callbackUrl}?code=mock-sso-code&state=${encodeURIComponent(state)}`;
+    }
 
     const response = await getSsoInternalUrlApi(
       {
@@ -331,6 +282,10 @@ export const authService = {
     // Clear state after usage
     sessionStorage.removeItem("sso_state");
     sessionStorage.removeItem("sso_redirect_uri");
+
+    if (isDummyDataEnabled()) {
+      return createDummyLoginUser("internal@demo.com", "internal", "1");
+    }
 
     if (!code || !state || !stateFromStorage || state !== stateFromStorage) {
       throw new Error(
@@ -362,6 +317,10 @@ export const authService = {
   verifyMe: async (signal?: AbortSignal): Promise<User | null> => {
     const token = localStorage.getItem("auth_token");
     if (!token) return null;
+
+    if (isDummyDataEnabled()) {
+      return getUserSession();
+    }
 
     try {
       const response = await getAuthMeApi(signal);
@@ -404,20 +363,22 @@ export const authService = {
     let keycloakLogoutUrl: string | null = null;
 
     try {
-      if (role === "internal" && idToken) {
-        const postLogoutUri = `${window.location.origin}/admin`;
-        const response = await postSsoInternalLogoutUrlApi(
-          {
-            idToken,
-            postLogoutRedirectUri: postLogoutUri,
-          },
-          signal,
-        );
-        if (response.data?.logoutUrl) {
-          keycloakLogoutUrl = response.data.logoutUrl;
+      if (!isDummyDataEnabled()) {
+        if (role === "internal" && idToken) {
+          const postLogoutUri = `${window.location.origin}/admin`;
+          const response = await postSsoInternalLogoutUrlApi(
+            {
+              idToken,
+              postLogoutRedirectUri: postLogoutUri,
+            },
+            signal,
+          );
+          if (response.data?.logoutUrl) {
+            keycloakLogoutUrl = response.data.logoutUrl;
+          }
+        } else {
+          await postLogoutApi(signal);
         }
-      } else {
-        await postLogoutApi(signal);
       }
     } catch {
       // Ignore network / offline error during logout
@@ -446,19 +407,7 @@ export const authService = {
     payload: ResetPasswordRequestPayload,
     signal?: AbortSignal,
   ): Promise<ResetPasswordRequestData> => {
-    try {
-      const response = await postResetPasswordRequestApi(payload, signal);
-      return response.data;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback for development environment when backend is offline
+    if (isDummyDataEnabled()) {
       return {
         message:
           "Kode verifikasi reset kata sandi telah dikirimkan ke email Anda.",
@@ -467,25 +416,16 @@ export const authService = {
         resetToken: "123456",
       };
     }
+
+    const response = await postResetPasswordRequestApi(payload, signal);
+    return response.data;
   },
 
   verifyResetPasswordOtp: async (
     payload: ResetPasswordVerifyOtpPayload,
     signal?: AbortSignal,
   ): Promise<ResetPasswordVerifyOtpData> => {
-    try {
-      const response = await postResetPasswordVerifyOtpApi(payload, signal);
-      return response.data;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback
+    if (isDummyDataEnabled()) {
       return {
         success: true,
         message: "Kode OTP berhasil diverifikasi.",
@@ -493,25 +433,16 @@ export const authService = {
         resetToken: payload.resetToken,
       };
     }
+
+    const response = await postResetPasswordVerifyOtpApi(payload, signal);
+    return response.data;
   },
 
   verifyResetPasswordTotp: async (
     payload: ResetPasswordVerifyTotpPayload,
     signal?: AbortSignal,
   ): Promise<ResetPasswordVerifyTotpData> => {
-    try {
-      const response = await postResetPasswordVerifyTotpApi(payload, signal);
-      return response.data;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback
+    if (isDummyDataEnabled()) {
       return {
         success: true,
         message: "Kode Google Authenticator berhasil diverifikasi.",
@@ -519,30 +450,24 @@ export const authService = {
         resetToken: payload.totpCode,
       };
     }
+
+    const response = await postResetPasswordVerifyTotpApi(payload, signal);
+    return response.data;
   },
 
   confirmResetPassword: async (
     payload: ResetPasswordConfirmPayload,
     signal?: AbortSignal,
   ): Promise<ResetPasswordConfirmData> => {
-    try {
-      const response = await postResetPasswordConfirmApi(payload, signal);
-      return response.data;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      if (!isDummyDataEnabled()) {
-        throw error;
-      }
-
-      // Mock fallback
+    if (isDummyDataEnabled()) {
       return {
         success: true,
         message:
           "Kata sandi akun Anda berhasil diperbarui. Silakan masuk menggunakan kata sandi baru.",
       };
     }
+
+    const response = await postResetPasswordConfirmApi(payload, signal);
+    return response.data;
   },
 };

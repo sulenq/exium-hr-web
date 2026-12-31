@@ -17,10 +17,11 @@ import { Image } from "@/design-system/components/media/image/image";
 import { useIsSmallViewport } from "@/design-system/hooks/use-is-small-viewport";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { SigninForm } from "@/features/auth/components/ui/signin.form";
+import { PATH_CONFIG } from "@/shared/constants/paths";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
-const SIGNIN_COVER_IMAGE_URL = "https://picsum.photos/960/1280";
+const SIGNIN_COVER_IMAGE_URL = `${PATH_CONFIG.images}/signin-cover.jpg`;
 
 export const Route = createFileRoute("/sign-in")({
   component: SignInPage,
@@ -144,4 +145,3 @@ export function SignInPage() {
     </VStack>
   );
 }
-
