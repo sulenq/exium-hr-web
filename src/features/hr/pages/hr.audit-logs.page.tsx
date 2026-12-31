@@ -1,87 +1,111 @@
 // src/features/hr/pages/hr.audit-logs.page.tsx
 
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import { useAuditLogsQuery } from "@/features/hr/hooks/use-audit-logs.query";
+import type {
+  AuditLogItem,
+  AuditLogLevel,
+} from "@/shared/types/audit-log.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { DUMMY_HR_AUDIT_LOGS_ITEMS } from "@/shared/constants/dummy-data/hr/audit-logs.dummy";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_AUDIT_LOGS_ITEMS)[number]
->[] = [
+const LEVEL_META: Record<
+  AuditLogLevel,
+  { label: string; colorPalette: string }
+> = {
+  info: { label: "Info", colorPalette: "blue" },
+  warning: { label: "Peringatan", colorPalette: "orange" },
+  critical: { label: "Sensitif", colorPalette: "red" },
+};
+
+const COLUMNS: DataViewTableColumn<AuditLogItem>[] = [
+  { key: "createdAt", th: "Waktu", accessor: "createdAt", width: "160px" },
   {
-    key: "timestamp",
-    th: "Waktu",
-    accessor: "timestamp",
-    width: "160px",
-    cell: (row) => (
-      <P fontFamily={"mono"} fontSize={"sm"}>
-        {row.timestamp}
-      </P>
-    ),
-  },
-  {
-    key: "actor",
+    key: "actorName",
     th: "Pelaku",
-    accessor: "actor",
-    sortable: true,
+    accessor: "actorName",
     width: "170px",
-    cell: (row) => <P fontWeight={"medium"}>{row.actor}</P>,
+    cell: (row) => <P fontWeight={"medium"}>{row.actorName}</P>,
   },
-  {
-    key: "module",
-    th: "Modul",
-    accessor: "module",
-    sortable: true,
-    width: "120px",
-  },
+  { key: "module", th: "Modul", accessor: "module", width: "130px" },
   {
     key: "action",
     th: "Aktivitas",
     accessor: "action",
-    width: "minmax(260px, 1fr)",
+    width: "minmax(240px, 1fr)",
   },
   {
-    key: "severity",
+    key: "level",
     th: "Level",
-    accessor: "severity",
+    accessor: "level",
     align: "start",
     width: "120px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.severity}
-      </Badge>
-    ),
+    cell: (row) => {
+      const meta = LEVEL_META[row.level];
+      return (
+        <Badge variant={"subtle"} colorPalette={meta.colorPalette}>
+          {meta.label}
+        </Badge>
+      );
+    },
   },
 ];
 
 export function HrAuditLogsPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const { data, isLoading, isFetching } = useAuditLogsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Audit Log"}
         description={
-          "Jejak aktivitas sensitif sistem, perubahan gaji, data karyawan, dan sinkronisasi."
+          "Jejak audit polimorfik seluruh aktivitas sensitif dan perubahan data."
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_HR_AUDIT_LOGS_ITEMS} columns={COLUMNS}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_AUDIT_LOGS_ITEMS.length}
-          totalData={DUMMY_HR_AUDIT_LOGS_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }

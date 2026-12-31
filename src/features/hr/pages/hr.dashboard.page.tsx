@@ -7,11 +7,16 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HR_OVERVIEW_ITEMS } from "@/features/hr/constants/hr-overview.constant";
+import { useHrDashboardSummaryQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
+import { StatCard } from "@/features/shared/components/stat-card";
 
 export function HrDashboardPage() {
   // Stores
   const radii = useThemeRadii();
+
+  // Hooks
+  const { data: summary } = useHrDashboardSummaryQuery();
 
   return (
     <AppContentContainer>
@@ -21,6 +26,26 @@ export function HrDashboardPage() {
           "Pusat operasional karyawan, kehadiran, payroll, dan master data."
         }
       />
+
+      {summary && (
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          <StatCard
+            label={"Karyawan Aktif"}
+            value={String(summary.activeEmployees)}
+            helper={`Hadir hari ini: ${summary.presentToday} • Telat: ${summary.lateToday}`}
+          />
+          <StatCard
+            label={"Menunggu Persetujuan"}
+            value={String(summary.pendingApprovals)}
+            helper={`Kontrak segera berakhir: ${summary.expiringContracts}`}
+          />
+          <StatCard
+            label={"Patroli Hari Ini"}
+            value={`${summary.patrolCompletedToday} / ${summary.patrolTotalToday}`}
+            helper={`Payroll ${summary.activePayrollPeriod}: ${summary.activePayrollStatus}`}
+          />
+        </SimpleGrid>
+      )}
 
       <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         {HR_OVERVIEW_ITEMS.map((item) => (

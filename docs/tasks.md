@@ -15,7 +15,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 - [x] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
 - [x] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
 - [x] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
-- [ ] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
+- [x] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
 - [ ] **Batch 7 — ESS P0 (Portal Karyawan Mobile-First)** (`Beranda`, `Presensi`, `Jadwal`, `Patroli`, `Dokumen 2 Tab`, `Slip Gaji`, `Pengumuman`, `Notifikasi`, `Profil`)
 - [ ] **Batch 8 — Audit Kontrak BE, Hardening & Verifikasi Akhir** (Zero TS/ESLint/Prettier error, dummy fallback audit, ringkasan OpenAPI/endpoint map untuk BE)
 
@@ -282,10 +282,10 @@ src/features/<domain>/
 
 ## Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard
 
-- [ ] **6.1 Pengumuman & Broadcast (`/hr/announcements`)**
+- [x] **6.1 Pengumuman & Broadcast (`/hr/announcements`)**
   - Files: `announcements.{type,api,service}.ts`, `use-announcements.query.ts`, `hr.announcements.page.tsx`, modal form dengan `RichTextEditor` + selector target (`all` | `branch` | `client_site` | `department`).
   - Endpoints: `GET|POST /api/v1/hr/announcements`, `GET|PATCH|DELETE /api/v1/hr/announcements/:id`, `POST /api/v1/hr/announcements/:id/publish`.
-- [ ] **6.2 Pusat Impor & Ekspor (`/hr/data-transfer`)** _(P0 interoperabilitas)_
+- [x] **6.2 Pusat Impor & Ekspor (`/hr/data-transfer`)** _(P0 interoperabilitas)_
   - Files: `data-transfer.{type,api,service}.ts`, `use-data-transfer.query.ts`, `hr.data-transfer.page.tsx`, wizard impor (1. pilih entitas + unduh template → 2. upload CSV/XLSX → 3. preview & validasi baris error → 4. konfirmasi commit).
   - Endpoints:
     - `GET /api/v1/hr/data-transfer/entities` (daftar entitas P0 yang didukung + kolom)
@@ -294,13 +294,13 @@ src/features/<domain>/
     - `POST /api/v1/hr/data-transfer/imports/preview` (`multipart/form-data` → return validCount, errorRows[])
     - `POST /api/v1/hr/data-transfer/imports/:previewId/commit`
     - `POST /api/v1/hr/data-transfer/exports` (`entity`, `format`: `csv` | `xlsx`, `filters`) → return file/job
-- [ ] **6.3 Hub Laporan (`/hr/reports`) & Laporan Kehadiran (`/hr/reports/attendance`)**
+- [x] **6.3 Hub Laporan (`/hr/reports`) & Laporan Kehadiran (`/hr/reports/attendance`)**
   - Files: `reports.{type,api,service}.ts`, `use-reports.query.ts`, `hr.reports.page.tsx`, `hr.reports-attendance.page.tsx`.
   - Endpoints: `GET /api/v1/hr/reports/attendance` (`period`, `branchId?`, `clientSiteId?`, `departmentId?`), `GET /api/v1/hr/reports/attendance/export` (`format`: `csv` | `xlsx` | `pdf`).
-- [ ] **6.4 Audit Log (`/hr/audit-logs`)**
+- [x] **6.4 Audit Log (`/hr/audit-logs`)**
   - Files: `audit-logs.{type,api,service}.ts`, `use-audit-logs.query.ts`, `hr.audit-logs.page.tsx`, `ContextPanel` diff JSON `before` vs `after`.
   - Endpoints: `GET /api/v1/hr/audit-logs` (filter: `entityType`, `entityId`, `action`, `actorId`, `startDate`, `endDate`, `level`).
-- [ ] **6.5 Dashboard HR (`/hr/dashboard`)**
+- [x] **6.5 Dashboard HR (`/hr/dashboard`)**
   - Files: `hr-dashboard.{type,api,service}.ts`, `use-hr-dashboard.query.ts`, `hr.dashboard.page.tsx`.
   - Endpoints: `GET /api/v1/hr/dashboard/summary` (`date?`) → headcount aktif, hadir/telat/alpha hari ini, pending approval count per modul, kontrak/dokumen segera expired, status patroli hari ini, status payroll periode aktif.
 

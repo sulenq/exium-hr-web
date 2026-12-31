@@ -1,97 +1,133 @@
 // src/features/hr/pages/hr.reports-attendance.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { toast } from "@/design-system/components/toast";
-import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
-import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_REPORTS_ATTENDANCE_ITEMS } from "@/shared/constants/dummy-data/hr/reports/attendance.dummy";
+import { P } from "@/design-system/components/typography/p/p";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import { useAttendanceReportsQuery } from "@/features/hr/hooks/use-reports.query";
+import type { AttendanceReportRecord } from "@/features/hr/types/reports.type";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_REPORTS_ATTENDANCE_ITEMS)[number]
->[] = [
+const COLUMNS: DataViewTableColumn<AttendanceReportRecord>[] = [
   {
     key: "period",
     th: "Periode",
     accessor: "period",
     sortable: true,
-    width: "minmax(200px, 1fr)",
-    cell: (row) => (
-      <P fontWeight={"medium"}>{`Rekap Kehadiran ${row.period}`}</P>
-    ),
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
   },
   {
     key: "employees",
     th: "Karyawan",
     accessor: "employees",
-    dataType: "number",
     align: "end",
     width: "120px",
-    cell: (row) => <P>{`${row.employees} org`}</P>,
   },
   {
-    key: "attendanceRate",
+    key: "attendanceRateLabel",
     th: "Tingkat Hadir",
     accessor: "attendanceRate",
-    dataType: "number",
-    sortable: true,
     align: "end",
     width: "140px",
-    cell: (row) => <P fontWeight={"semibold"}>{row.attendanceRateLabel}</P>,
-  },
-];
-
-const ACTIONS: DataViewItemActionsGenerator<
-  (typeof DUMMY_HR_REPORTS_ATTENDANCE_ITEMS)[number]
->[] = [
-  {
-    key: "download",
-    label: "Unduh",
-    icon: DownloadSimpleIcon,
-    onClick: (row) => {
-      toast.info(`Mengunduh laporan ${row.period} (demo)`);
-    },
   },
 ];
 
 export function HrReportsAttendancePage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const { data, isLoading, isFetching } = useAttendanceReportsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "download",
+          label: "Unduh CSV",
+          icon: DownloadSimpleIcon,
+          onClick: (row: AttendanceReportRecord) => {
+            exportRowsToCsv(
+              ["Periode", "Jumlah Karyawan", "Tingkat Hadir"],
+              [[row.period, row.employees, row.attendanceRateLabel]],
+              `laporan-kehadiran-${row.id}.csv`,
+            );
+          },
+        },
+      ] as DataViewItemActionsGenerator<AttendanceReportRecord>[],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Laporan Kehadiran"}
-        description={"Rekapitulasi kehadiran dan keterlambatan bulanan."}
+        description={
+          "Rekapitulasi bulanan tingkat kehadiran dan keterlambatan."
+        }
         actions={
-          <Button variant={"outline"}>
+          <Button
+            variant={"outline"}
+            onClick={() => {
+              exportRowsToCsv(
+                ["Periode", "Jumlah Karyawan", "Tingkat Hadir"],
+                items.map((r) => [
+                  r.period,
+                  r.employees,
+                  r.attendanceRateLabel,
+                ]),
+                "laporan-kehadiran-rekap.csv",
+              );
+            }}
+          >
             <AppIcon icon={DownloadSimpleIcon} />
             {"Ekspor CSV"}
           </Button>
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
         <DataViewTable.Root
-          data={DUMMY_HR_REPORTS_ATTENDANCE_ITEMS}
-          columns={COLUMNS}
-          itemActions={ACTIONS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
+          withStickyMenu={true}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_REPORTS_ATTENDANCE_ITEMS.length}
-          totalData={DUMMY_HR_REPORTS_ATTENDANCE_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }

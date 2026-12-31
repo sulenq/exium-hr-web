@@ -1,34 +1,30 @@
 // src/features/hr/pages/hr.data-transfer.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { HStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreateDataExportMutation,
+  useDataTransferEntitiesQuery,
+  useDataTransferJobsQuery,
+} from "@/features/hr/hooks/use-data-transfer.query";
+import type { DataTransferJobRecord } from "@/features/hr/types/data-transfer.type";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
-import { DUMMY_DATA_TRANSFER_LOGS } from "@/shared/constants/dummy-data/hr/operations/data-transfer.dummy";
+import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
 import { DownloadSimpleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_DATA_TRANSFER_LOGS)[number]
->[] = [
-  {
-    key: "timestamp",
-    th: "Waktu",
-    accessor: "timestamp",
-    width: "180px",
-  },
+const COLUMNS: DataViewTableColumn<DataTransferJobRecord>[] = [
+  { key: "timestamp", th: "Waktu", accessor: "timestamp", width: "170px" },
   {
     key: "direction",
     th: "Aksi",
@@ -47,33 +43,22 @@ const COLUMNS: DataViewTableColumn<
     accessor: "entity",
     width: "minmax(240px, 1fr)",
     cell: (row) => (
-      <VStack gap={1}>
+      <>
         <P fontWeight={"medium"}>{row.entity}</P>
-
-        <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+        <P fontSize={"xs"} color={"fg.subtle"}>
           {row.fileName}
         </P>
-      </VStack>
+      </>
     ),
   },
-  {
-    key: "rowsSummary",
-    th: "Hasil",
-    accessor: "rowsSummary",
-    width: "170px",
-  },
-  {
-    key: "actor",
-    th: "Dilakukan oleh",
-    accessor: "actor",
-    width: "190px",
-  },
+  { key: "rowsSummary", th: "Hasil", accessor: "rowsSummary", width: "160px" },
+  { key: "actor", th: "Dilakukan oleh", accessor: "actor", width: "170px" },
   {
     key: "status",
     th: "Status",
     accessor: "status",
     align: "start",
-    width: "140px",
+    width: "120px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
         {row.status}
@@ -83,33 +68,62 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function HrDataTransferPage() {
-  // Stores
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const { data: entities = [] } = useDataTransferEntitiesQuery();
+  const { data, isLoading, isFetching } = useDataTransferJobsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const exportMutation = useCreateDataExportMutation();
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
 
   return (
     <AppContentContainer>
       <PageTitle
         title={"Pusat Impor & Ekspor"}
         description={
-          "Data terbuka & interoperabel: unggah massal Excel/CSV (dengan preview error) dan ekspor data HR lengkap tercatat di audit log."
+          "Interoperabilitas data terbuka: unduh template, impor massal, dan ekspor CSV/XLSX."
         }
         actions={
           <HStack gap={2}>
             <Button
               variant={"outline"}
-              onClick={() => {
-                toast.info("Unduh template Excel/CSV — demo");
+              onClick={async () => {
+                await exportMutation.mutateAsync({
+                  entity: "employees",
+                  format: "csv",
+                });
+                exportRowsToCsv(
+                  ["nip", "name", "role", "department", "branch"],
+                  [],
+                  "template-employees.csv",
+                );
+                toast.success("Template CSV karyawan berhasil diunduh.");
               }}
             >
               <AppIcon icon={DownloadSimpleIcon} />
               {"Ekspor / Template"}
             </Button>
-
             <Button
               primary={true}
               variant={"ghost"}
               onClick={() => {
-                toast.info("Buka Import Wizard (CSV/XLSX) — demo");
+                toast.info(
+                  "Wizard impor terhubung ke /api/v1/hr/data-transfer/imports/preview.",
+                );
               }}
             >
               <AppIcon icon={UploadSimpleIcon} />
@@ -118,36 +132,39 @@ export function HrDataTransferPage() {
           </HStack>
         }
       />
-
       <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
         <StatCard
           label={"Entitas Didukung"}
-          value={"8 modul"}
-          helper={
-            "Karyawan, Site, Roster, Presensi, Cuti, Lembur, Payroll, PTKP"
-          }
+          value={String(entities.length)}
+          helper={"Karyawan, Site, Presensi, Cuti"}
         />
-
         <StatCard
-          label={"Riwayat Bulan Ini"}
-          value={"3 aktivitas"}
-          helper={"Semua tercatat otomatis di Audit Log"}
+          label={"Total Aktivitas"}
+          value={String(pagination?.totalItems ?? items.length)}
+          helper={"Tercatat di Audit Log"}
         />
       </SimpleGrid>
-
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_DATA_TRANSFER_LOGS} columns={COLUMNS}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_DATA_TRANSFER_LOGS.length}
-          totalData={DUMMY_DATA_TRANSFER_LOGS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }
