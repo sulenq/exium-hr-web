@@ -46,10 +46,44 @@ export const createPaginationMeta = (
   };
 };
 
+export type SortDir = "asc" | "desc";
+
+export type SortParams = {
+  sortBy?: string;
+  sortDir?: SortDir;
+};
+
 export type PaginatedParams = {
   page?: number;
   pageSize?: number;
   search?: string;
+} & SortParams;
+
+export type AuditFields = {
+  createdBy: string;
+  createdByName?: string;
+  createdAt: string;
+  updatedBy: string;
+  updatedByName?: string;
+  updatedAt: string;
+};
+
+export type ReviewFields = {
+  reviewedBy?: string | null;
+  reviewedByName?: string | null;
+  reviewedAt?: string | null;
+  reviewNote?: string | null;
+};
+
+export type EffectivePeriod = {
+  effectiveFrom: string;
+  effectiveTo?: string | null;
+};
+
+export type EntityOption = {
+  value: string;
+  label: string;
+  description?: string;
 };
 
 // Auth

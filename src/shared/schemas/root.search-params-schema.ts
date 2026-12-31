@@ -6,6 +6,7 @@ import { z } from "zod";
 
 export const globalSearchParamsSchema = z.object({
   overlay: modalSchema.optional(),
+  panel: z.string().optional(),
   activeModalKey: modalSchema.optional(), // Backwards compatibility fallback
   activeSettingNavKey: settingsNavKeySchema.optional(),
 });

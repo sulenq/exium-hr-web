@@ -176,4 +176,170 @@ export const queryKeys = {
       [...queryKeys.userGuide.all, "list", params] as const,
     detail: (id: string) => [...queryKeys.userGuide.all, "detail", id] as const,
   },
+  hr: {
+    all: ["hr"] as const,
+    dashboard: {
+      all: ["hr", "dashboard"] as const,
+      summary: (date?: string) =>
+        [...queryKeys.hr.dashboard.all, "summary", date] as const,
+    },
+    master: {
+      all: ["hr", "master"] as const,
+      list: (resource: string, params?: Record<string, unknown>) =>
+        [...queryKeys.hr.master.all, resource, "list", params] as const,
+      detail: (resource: string, id: string) =>
+        [...queryKeys.hr.master.all, resource, "detail", id] as const,
+      permissions: () => [...queryKeys.hr.master.all, "permissions"] as const,
+      checkpoints: (siteId: string) =>
+        [
+          ...queryKeys.hr.master.all,
+          "client-sites",
+          siteId,
+          "checkpoints",
+        ] as const,
+    },
+    employees: {
+      all: ["hr", "employees"] as const,
+      list: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.employees.all, "list", params] as const,
+      detail: (id: string) =>
+        [...queryKeys.hr.employees.all, "detail", id] as const,
+      section: (id: string, section: string) =>
+        [
+          ...queryKeys.hr.employees.all,
+          "detail",
+          id,
+          "section",
+          section,
+        ] as const,
+      changes: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.employees.all, "changes", params] as const,
+      transfers: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.employees.all, "transfers", params] as const,
+      documents: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.employees.all, "documents", params] as const,
+      documentVersions: (documentId: string) =>
+        [
+          ...queryKeys.hr.employees.all,
+          "documents",
+          documentId,
+          "versions",
+        ] as const,
+    },
+    attendance: {
+      all: ["hr", "attendance"] as const,
+      summary: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.attendance.all, "summary", params] as const,
+      list: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.attendance.all, "list", params] as const,
+      logs: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.attendance.all, "logs", params] as const,
+      corrections: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.attendance.all, "corrections", params] as const,
+      patrol: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.attendance.all, "patrol", params] as const,
+      patrolDetail: (sessionId: string) =>
+        [...queryKeys.hr.attendance.all, "patrol", sessionId] as const,
+    },
+    schedules: {
+      all: ["hr", "schedules"] as const,
+      list: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.schedules.all, "list", params] as const,
+      roster: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.schedules.all, "roster", params] as const,
+      swaps: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.schedules.all, "swaps", params] as const,
+    },
+    leave: {
+      all: ["hr", "leave"] as const,
+      summary: () => [...queryKeys.hr.leave.all, "summary"] as const,
+      requests: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.leave.all, "requests", params] as const,
+      quotas: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.leave.all, "quotas", params] as const,
+    },
+    overtime: {
+      all: ["hr", "overtime"] as const,
+      list: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.overtime.all, "list", params] as const,
+    },
+    payroll: {
+      all: ["hr", "payroll"] as const,
+      variables: () => [...queryKeys.hr.payroll.all, "variables"] as const,
+      components: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.payroll.all, "components", params] as const,
+      structures: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.payroll.all, "structures", params] as const,
+      deductions: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.payroll.all, "deductions", params] as const,
+      installments: (id: string) =>
+        [
+          ...queryKeys.hr.payroll.all,
+          "deductions",
+          id,
+          "installments",
+        ] as const,
+      summary: (period?: string) =>
+        [...queryKeys.hr.payroll.all, "summary", period] as const,
+      runs: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.payroll.all, "runs", params] as const,
+      runDetail: (runId: string) =>
+        [...queryKeys.hr.payroll.all, "runs", runId] as const,
+      history: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.payroll.all, "history", params] as const,
+    },
+    announcements: {
+      all: ["hr", "announcements"] as const,
+      list: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.announcements.all, "list", params] as const,
+    },
+    dataTransfer: {
+      all: ["hr", "data-transfer"] as const,
+      entities: () => [...queryKeys.hr.dataTransfer.all, "entities"] as const,
+      jobs: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.dataTransfer.all, "jobs", params] as const,
+    },
+    reports: {
+      all: ["hr", "reports"] as const,
+      attendance: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.reports.all, "attendance", params] as const,
+    },
+    auditLogs: {
+      all: ["hr", "audit-logs"] as const,
+      list: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.auditLogs.all, "list", params] as const,
+    },
+  },
+  ess: {
+    all: ["ess"] as const,
+    home: () => [...queryKeys.ess.all, "home"] as const,
+    attendanceToday: () =>
+      [...queryKeys.ess.all, "attendance", "today"] as const,
+    attendanceHistory: (params?: Record<string, unknown>) =>
+      [...queryKeys.ess.all, "attendance", "history", params] as const,
+    schedules: (params?: Record<string, unknown>) =>
+      [...queryKeys.ess.all, "schedules", params] as const,
+    patrolToday: () => [...queryKeys.ess.all, "patrol", "today"] as const,
+    documentsMandatory: () =>
+      [...queryKeys.ess.all, "documents", "mandatory"] as const,
+    documentHistory: (slotCode: string) =>
+      [
+        ...queryKeys.ess.all,
+        "documents",
+        "mandatory",
+        slotCode,
+        "history",
+      ] as const,
+    documentsPersonal: (params?: Record<string, unknown>) =>
+      [...queryKeys.ess.all, "documents", "personal", params] as const,
+    payslips: (year?: number) =>
+      [...queryKeys.ess.all, "payslips", year] as const,
+    payslipDetail: (id: string) =>
+      [...queryKeys.ess.all, "payslips", id] as const,
+    announcements: (params?: Record<string, unknown>) =>
+      [...queryKeys.ess.all, "announcements", params] as const,
+    announcementDetail: (id: string) =>
+      [...queryKeys.ess.all, "announcements", id] as const,
+    profile: () => [...queryKeys.ess.all, "profile"] as const,
+  },
 };
