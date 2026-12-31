@@ -122,11 +122,11 @@ export const HrEmployeeDetailContextPanel = (
                   </Center>
 
                   <VStack flex={1} minW={0}>
-                    <P fontSize={"sm"} fontWeight={"medium"} lineClamp={1}>
+                    <P fontWeight={"medium"} lineClamp={1}>
                       {menu.title}
                     </P>
 
-                    <P fontSize={"xs"} color={"fg.subtle"} lineClamp={1}>
+                    <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
                       {menu.description}
                     </P>
                   </VStack>
