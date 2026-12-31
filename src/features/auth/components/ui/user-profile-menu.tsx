@@ -176,7 +176,6 @@ const UserProfileMenuContent = (props: {
             clicky={false}
             loading={signoutMutation.isPending}
             justifyContent={"start"}
-            onClick={onClose}
           >
             <AppIcon icon={SignOutIcon} />
             {"Keluar"}
