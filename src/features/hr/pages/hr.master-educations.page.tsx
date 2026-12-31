@@ -1,28 +1,73 @@
 // src/features/hr/pages/hr.master-educations.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { ConfirmationTrigger } from "@/design-system/components/feedback/confirmation-trigger/confirmation-trigger";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlusIcon } from "@phosphor-icons/react";
-import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_MASTER_EDUCATIONS_ITEMS } from "@/shared/constants/dummy-data/hr/master/educations.dummy";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
+import { toast } from "@/design-system/components/toast";
+import { P } from "@/design-system/components/typography/p/p";
+import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreateMasterEducationMutation,
+  useDeleteMasterEducationMutation,
+  useMasterEducationsQuery,
+  useUpdateMasterEducationMutation,
+} from "@/features/hr/hooks/master/use-master-educations.query";
+import type { MasterEducation } from "@/features/hr/types/master/master-educations.type";
+import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { NotePencilIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_MASTER_EDUCATIONS_ITEMS)[number]
->[] = [
+const EDUCATION_FIELDS: MasterFormFieldDef[] = [
+  { name: "code", label: "Kode Jenjang", type: "text", placeholder: "S1" },
+  {
+    name: "name",
+    label: "Nama Jenjang",
+    type: "text",
+    placeholder: "Sarjana (S1)",
+  },
+  {
+    name: "rankOrder",
+    label: "Urutan Tingkat",
+    type: "number",
+    defaultValue: 1,
+    min: 1,
+  },
+  {
+    name: "description",
+    label: "Keterangan",
+    type: "textarea",
+    optional: true,
+  },
+  {
+    name: "isActive",
+    label: "Status Aktif",
+    type: "switch",
+    defaultValue: true,
+  },
+];
+
+const COLUMNS: DataViewTableColumn<MasterEducation>[] = [
   {
     key: "code",
     th: "Jenjang",
     accessor: "code",
     sortable: true,
-    width: "180px",
-    cell: (row) => <P fontWeight={"medium"}>{row.code}</P>,
+    width: "160px",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "rankOrder",
+    th: "Urutan",
+    accessor: "rankOrder",
+    align: "end",
+    width: "100px",
   },
   {
     key: "description",
@@ -33,36 +78,155 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function HrMasterEducationsPage() {
-  const radii = useThemeRadii();
+  // States
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [editing, setEditing] = useState<MasterEducation | null>(null);
+
+  // Hooks
+  const createModal = usePopDisclosure({ modalKey: "hr-master-edu-create" });
+  const editModal = usePopDisclosure({ modalKey: "hr-master-edu-edit" });
+  const { data, isLoading, isFetching } = useMasterEducationsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const createMutation = useCreateMasterEducationMutation();
+  const updateMutation = useUpdateMasterEducationMutation();
+  const deleteMutation = useDeleteMasterEducationMutation();
+
+  // Derived Values
+  const items = data?.items ?? [];
+  const pagination = data?.pagination;
+
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "edit",
+          label: "Ubah",
+          icon: NotePencilIcon,
+          onClick: (row: MasterEducation) => {
+            setEditing(row);
+            editModal.open();
+          },
+        },
+        {
+          key: "delete",
+          label: "Hapus",
+          icon: TrashIcon,
+          colorPalette: "red",
+          modal: {
+            triggerComponent: (row: MasterEducation) => (
+              <ConfirmationTrigger
+                modalKey={`hr-master-edu-delete-${row.id}`}
+                title={"Hapus Jenjang Pendidikan"}
+                description={`Jenjang ${row.name} akan dihapus dari daftar master.`}
+                confirmLabel={"Hapus"}
+                colorPalette={"red"}
+                onConfirm={async () => {
+                  await deleteMutation.mutateAsync(row.id);
+                  toast.success(`Jenjang ${row.name} berhasil dihapus.`);
+                }}
+              />
+            ),
+          },
+        },
+      ] as DataViewItemActionsGenerator<MasterEducation>[],
+    }),
+    [items, editModal, deleteMutation],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Jenjang Pendidikan"}
         description={
-          "Master tingkatan pendidikan yang dipakai pada kolom Pendidikan Terakhir karyawan."
+          "Master tingkatan pendidikan untuk kolom Pendidikan Terakhir karyawan."
         }
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => createModal.open()}
+          >
             <AppIcon icon={PlusIcon} />
             {"Tambah Jenjang"}
           </Button>
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+
+      <MasterTableShell
+        search={search}
+        onSearchChange={(val) => {
+          setSearch(val);
+          setPage(1);
+        }}
+        searchPlaceholder={"Cari jenjang pendidikan..."}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
         <DataViewTable.Root
-          data={DUMMY_HR_MASTER_EDUCATIONS_ITEMS}
-          columns={COLUMNS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
+          withStickyMenu={true}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_MASTER_EDUCATIONS_ITEMS.length}
-          totalData={DUMMY_HR_MASTER_EDUCATIONS_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
+
+      <MasterFormModal
+        modalKey={"hr-master-edu-create"}
+        title={"Tambah Jenjang Pendidikan"}
+        fields={EDUCATION_FIELDS}
+        isSubmitting={createMutation.isPending}
+        onSubmitValues={async (values) => {
+          await createMutation.mutateAsync({
+            code: String(values.code),
+            name: String(values.name),
+            rankOrder: Number(values.rankOrder),
+            description: String(values.description || ""),
+            isActive: Boolean(values.isActive),
+          });
+          toast.success("Jenjang pendidikan baru berhasil ditambahkan.");
+        }}
+      />
+
+      <MasterFormModal
+        modalKey={"hr-master-edu-edit"}
+        title={"Ubah Jenjang Pendidikan"}
+        fields={EDUCATION_FIELDS}
+        initialValues={editing ?? undefined}
+        isSubmitting={updateMutation.isPending}
+        onSubmitValues={async (values) => {
+          if (!editing) return;
+          await updateMutation.mutateAsync({
+            id: editing.id,
+            payload: {
+              code: String(values.code),
+              name: String(values.name),
+              rankOrder: Number(values.rankOrder),
+              description: String(values.description || ""),
+              isActive: Boolean(values.isActive),
+            },
+          });
+          toast.success(`Jenjang ${String(values.name)} berhasil diperbarui.`);
+          setEditing(null);
+        }}
+      />
     </AppContentContainer>
   );
 }

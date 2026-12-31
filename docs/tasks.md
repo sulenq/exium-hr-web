@@ -10,7 +10,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 ## Checkpoint Batch (Progress Tracker)
 
 - [x] **Batch 0 — Fondasi Data Layer & Kontrak Bersama** (`audit`, `approval`, `queryKeys`, helper pagination/response, reusable components)
-- [ ] **Batch 1 — Lapis 1A: Master Organisasi, Kepegawaian & Akses** (8 modul: Cabang, Klien/Site, Divisi, Jabatan, Status, Pendidikan, Role, Alur Persetujuan)
+- [x] **Batch 1 — Lapis 1A: Master Organisasi, Kepegawaian & Akses** (8 modul: Cabang, Klien/Site, Divisi, Jabatan, Status, Pendidikan, Role, Alur Persetujuan)
 - [ ] **Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi** (8 modul: Shift, Non-Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi)
 - [ ] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
 - [ ] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
@@ -90,37 +90,37 @@ src/features/<domain>/
 
 > Semua master mengikuti kontrak standar: `GET` list (paginated + search + filter `isActive`), `GET /:id`, `POST`, `PATCH /:id`, `DELETE /:id` (atau soft toggle active). Folder `src/features/hr/api/master/`, `services/master/`, `types/master/`, `hooks/master/`.
 
-- [ ] **1.1 Cabang & Lokasi (`/hr/master/branches`)**
+- [x] **1.1 Cabang & Lokasi (`/hr/master/branches`)**
   - Files: `master-branches.{type,api,service}.ts`, `use-master-branches.query.ts`, `hr.master-branches.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/branches`, `GET|PATCH|DELETE /api/v1/hr/master/branches/:id`.
   - Field penting: `code`, `name`, `city`, `address`, `latitude`, `longitude`, `geofenceRadiusMeters`, `timezone`, `isActive`.
   - Action: `Tambah Cabang`, `Edit`, `Aktif/Nonaktifkan`, `Hapus`.
-- [ ] **1.2 Klien & Kontrak Site (`/hr/master/client-sites`)** _(P0 outsourcing)_
+- [x] **1.2 Klien & Kontrak Site (`/hr/master/client-sites`)** _(P0 outsourcing)_
   - Files: `master-client-sites.{type,api,service}.ts`, `use-master-client-sites.query.ts`, `hr.master-client-sites.page.tsx`, modal form + `ContextPanel` detail kontrak/checkpoint site.
   - Endpoints: `GET|POST /api/v1/hr/master/client-sites`, `GET|PATCH|DELETE /api/v1/hr/master/client-sites/:id`, `GET|PUT /api/v1/hr/master/client-sites/:id/checkpoints`.
   - Field penting: `clientName`, `siteCode`, `siteName`, `branchId`, `city`, `umkAmount`, `contractStart`, `contractEnd`, `requiredHeadcount`, `cutoffDay`, `latitude`, `longitude`, `geofenceRadiusMeters`, `checkpoints[]` (`order`, `name`, `qrCodeToken`, `notes`), `status`.
   - Action: `Tambah Site`, `Edit`, `Kelola Pos Checkpoint`, `Detail` (`ContextPanel`), `Arsipkan`.
-- [ ] **1.3 Divisi / Unit (`/hr/master/departments`)**
+- [x] **1.3 Divisi / Unit (`/hr/master/departments`)**
   - Files: `master-departments.{type,api,service}.ts`, `use-master-departments.query.ts`, `hr.master-departments.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/departments`, `GET|PATCH|DELETE /api/v1/hr/master/departments/:id`.
   - Field penting: `code`, `name`, `parentDepartmentId?`, `headEmployeeId?`, `employeeCount`, `isActive`.
-- [ ] **1.4 Jabatan & Grade (`/hr/master/positions`)**
+- [x] **1.4 Jabatan & Grade (`/hr/master/positions`)**
   - Files: `master-positions.{type,api,service}.ts`, `use-master-positions.query.ts`, `hr.master-positions.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/positions`, `GET|PATCH|DELETE /api/v1/hr/master/positions/:id`.
   - Field penting: `code`, `name`, `level`, `grade`, `departmentId?`, `defaultPayrollStructureId?`, `isActive`.
-- [ ] **1.5 Status Karyawan (`/hr/master/employment-statuses`)**
+- [x] **1.5 Status Karyawan (`/hr/master/employment-statuses`)**
   - Files: `master-employment-statuses.{type,api,service}.ts`, `use-master-employment-statuses.query.ts`, `hr.master-employment-statuses.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/employment-statuses`, `GET|PATCH|DELETE /api/v1/hr/master/employment-statuses/:id`.
   - Field penting: `code`, `name` (`PKWT`, `PKWTT`, `Harian`, `Magang`, dll.), `isContractBased`, `requiresEndDate`, `employeeCount`, `isActive`.
-- [ ] **1.6 Jenjang Pendidikan (`/hr/master/educations`)** _(P0)_
+- [x] **1.6 Jenjang Pendidikan (`/hr/master/educations`)** _(P0)_
   - Files: `master-educations.{type,api,service}.ts`, `use-master-educations.query.ts`, `hr.master-educations.page.tsx`, modal form.
   - Endpoints: `GET|POST /api/v1/hr/master/educations`, `GET|PATCH|DELETE /api/v1/hr/master/educations/:id`.
   - Field penting: `code`, `name` (`SD`, `SMP`, `SMA/SMK`, `D3`, `S1`, `S2`, `S3`), `rankOrder`, `description`, `isActive`.
-- [ ] **1.7 Role & Hak Akses (`/hr/master/roles`)**
+- [x] **1.7 Role & Hak Akses (`/hr/master/roles`)**
   - Files: `master-roles.{type,api,service}.ts`, `use-master-roles.query.ts`, `hr.master-roles.page.tsx`, modal/panel permission matrix.
   - Endpoints: `GET /api/v1/hr/master/permissions`, `GET|POST /api/v1/hr/master/roles`, `GET|PATCH|DELETE /api/v1/hr/master/roles/:id`.
   - Field penting: `code`, `name`, `description`, `permissionKeys[]`, `userCount`, `isSystemRole` (system role tidak bisa dihapus).
-- [ ] **1.8 Alur Persetujuan (`/hr/master/approvals`)**
+- [x] **1.8 Alur Persetujuan (`/hr/master/approvals`)**
   - Files: `master-approvals.{type,api,service}.ts`, `use-master-approvals.query.ts`, `hr.master-approvals.page.tsx`, builder step modal/panel.
   - Endpoints: `GET|POST /api/v1/hr/master/approvals`, `GET|PATCH|DELETE /api/v1/hr/master/approvals/:id`.
   - Field penting: `moduleKey` (`leave` | `overtime` | `shift_swap` | `attendance_correction` | `employee_document` | `employee_transfer`), `name`, `isActive`, `steps[]` (`order`, `approverType`: `direct_manager` | `department_head` | `user` | `position` | `role`, `targetId?`, `mode`: `any` | `all`, `fallbackRoleId`).
