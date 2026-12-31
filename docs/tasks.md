@@ -16,7 +16,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 - [x] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
 - [x] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
 - [x] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
-- [ ] **Batch 7 — ESS P0 (Portal Karyawan Mobile-First)** (`Beranda`, `Presensi`, `Jadwal`, `Patroli`, `Dokumen 2 Tab`, `Slip Gaji`, `Pengumuman`, `Notifikasi`, `Profil`)
+- [x] **Batch 7 — ESS P0 (Portal Karyawan Mobile-First)** (`Beranda`, `Presensi`, `Jadwal`, `Patroli`, `Dokumen 2 Tab`, `Slip Gaji`, `Pengumuman`, `Notifikasi`, `Profil`)
 - [ ] **Batch 8 — Audit Kontrak BE, Hardening & Verifikasi Akhir** (Zero TS/ESLint/Prettier error, dummy fallback audit, ringkasan OpenAPI/endpoint map untuk BE)
 
 ---
@@ -310,26 +310,26 @@ src/features/<domain>/
 
 > Folder `src/features/ess/{types,api,services,hooks,components,pages}/`.
 
-- [ ] **7.1 Beranda ESS (`/ess/home`)**
+- [x] **7.1 Beranda ESS (`/ess/home`)**
   - Files: `ess-home.{type,api,service}.ts`, `use-ess-home.query.ts`, `ess.home.page.tsx`, wire `EssAttendanceCard` & `EssAnnouncementsCard`.
   - Endpoint: `GET /api/v1/ess/home` (shift hari ini, status presensi, ringkasan KPI bulan ini, status patroli hari ini, 5 pengumuman terbaru).
-- [ ] **7.2 Presensi ESS (`/ess/attendance`)**
+- [x] **7.2 Presensi ESS (`/ess/attendance`)**
   - Files: `ess-attendance.{type,api,service}.ts`, `use-ess-attendance.query.ts`, `ess.attendance.page.tsx`.
   - Endpoints:
     - `GET /api/v1/ess/attendance/today`
     - `GET /api/v1/ess/attendance/history` (`month`, `page`, `pageSize`)
     - `POST /api/v1/ess/attendance/clock-in` (`latitude`, `longitude`, `accuracyMeters`, `photoFileId?`, `notes?`)
     - `POST /api/v1/ess/attendance/clock-out` (`latitude`, `longitude`, `accuracyMeters`, `photoFileId?`, `notes?`)
-- [ ] **7.3 Jadwal Saya (`/ess/schedules`)**
+- [x] **7.3 Jadwal Saya (`/ess/schedules`)**
   - Files: `ess-schedules.{type,api,service}.ts`, `use-ess-schedules.query.ts`, `ess.schedules.page.tsx`.
   - Endpoint: `GET /api/v1/ess/schedules` (`startDate`, `endDate`, read-only).
-- [ ] **7.4 Patroli / Checkpoint (`/ess/home/patrol`)** _(P0 klien pertama + offline queue)_
+- [x] **7.4 Patroli / Checkpoint (`/ess/home/patrol`)** _(P0 klien pertama + offline queue)_
   - Files: `ess-patrol.{type,api,service}.ts`, `use-ess-patrol.query.ts`, `hooks/use-patrol-offline-queue.ts` (IndexedDB/localStorage queue + auto-sync saat online), `ess.patrol.page.tsx`, modal `Check-in Pos` (integrasi `CodeScanner` QR + `CameraCapture` + geolocation).
   - Endpoints:
     - `GET /api/v1/ess/patrol/today` (rute sekuensial + status tiap pos)
     - `POST /api/v1/ess/patrol/check-ins` (`clientEventId` untuk idempotency offline sync!, `checkpointId`, `qrCodeToken`, `scannedAt`, `latitude`, `longitude`, `photoFileId?`, `notes?`)
     - `POST /api/v1/ess/patrol/check-ins/sync` (batch offline sync, return per-item status `synced` | `duplicate` | `rejected`)
-- [ ] **7.5 Dokumen ESS (`/ess/home/documents`)** _(2 Tab, non-destructive versioning)_
+- [x] **7.5 Dokumen ESS (`/ess/home/documents`)** _(2 Tab, non-destructive versioning)_
   - Files: `ess-documents.{type,api,service}.ts`, `use-ess-documents.query.ts`, `ess.documents.page.tsx`, modal `Unggah / Perbarui Dokumen` + `ContextPanel` riwayat verifikasi.
   - Endpoints:
     - `GET /api/v1/ess/documents/mandatory` (9 slot wajib: KTP, KK, NPWP, BPJS Kes, BPJS TK, Rekening, Ijazah, SKCK/Surat Sehat, Kontrak — dengan `activeVersion`, `pendingVersion`, `verificationStatus`, `updatedByName`, `reviewedByName`, `reviewNote`)
@@ -338,15 +338,15 @@ src/features/<domain>/
     - `GET|POST /api/v1/ess/documents/personal` (storage pribadi maks `5 MB/file`, kuota `50 MB`, return `usedBytes` & `quotaBytes`)
     - `DELETE /api/v1/ess/documents/personal/:id`
     - `GET /api/v1/ess/documents/:id/download`
-- [ ] **7.6 Slip Gaji (`/ess/home/payslips`)**
+- [x] **7.6 Slip Gaji (`/ess/home/payslips`)**
   - Files: `ess-payslips.{type,api,service}.ts`, `use-ess-payslips.query.ts`, `ess.payslips.page.tsx`, preview slip (`PrintLayout`).
   - Endpoints: `GET /api/v1/ess/payslips` (`year`), `GET /api/v1/ess/payslips/:id`, `GET /api/v1/ess/payslips/:id/download`.
-- [ ] **7.7 Pengumuman ESS (`/ess/home/announcements` & `/$announcementId`)**
+- [x] **7.7 Pengumuman ESS (`/ess/home/announcements` & `/$announcementId`)**
   - Files: `ess-announcements.{type,api,service}.ts`, `use-ess-announcements.query.ts`, `ess.announcements.page.tsx`, `ess.announcement-detail.page.tsx` (render aman rich HTML/content).
   - Endpoints: `GET /api/v1/ess/announcements`, `GET /api/v1/ess/announcements/:id`.
-- [ ] **7.8 Notifikasi ESS (`/ess/notifications`)**
+- [x] **7.8 Notifikasi ESS (`/ess/notifications`)**
   - Wire penuh ke [notification.inbox.service.ts](../src/features/notification/services/notification.inbox.service.ts) yang sudah tersedia (`list`, `markAsRead`, `markAllAsRead`, `delete`, `clearAll`).
-- [ ] **7.9 Profil Saya ESS (`/ess/profile`)**
+- [x] **7.9 Profil Saya ESS (`/ess/profile`)**
   - Files: `ess-profile.{type,api,service}.ts`, `use-ess-profile.query.ts`, `ess.profile.page.tsx`.
   - Endpoint: `GET /api/v1/ess/profile` (read-only biodata + info penempatan/atasan/status verifikasi dokumen).
 

@@ -19,7 +19,7 @@ import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { UserIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_PROFILE_FIELDS } from "@/shared/constants/dummy-data/ess/profile.dummy";
+import { useEssProfileQuery } from "@/features/ess/hooks/use-ess.query";
 
 export function EssProfilePage() {
   // Stores
@@ -28,6 +28,7 @@ export function EssProfilePage() {
 
   // Hooks
   const { user } = useAuthSession();
+  const { data: profileFields = [] } = useEssProfileQuery();
 
   // Derived Values
   const displayName = user?.name || "Karyawan Demo";
@@ -69,11 +70,11 @@ export function EssProfilePage() {
         <HStack gap={2} align={"center"}>
           <AppIcon icon={UserIcon} color={"fg.muted"} />
 
-          <P fontWeight={"semibold"}>{"Data Kepegawaian (dummy)"}</P>
+          <P fontWeight={"semibold"}>{"Data Kepegawaian"}</P>
         </HStack>
 
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          {DUMMY_PROFILE_FIELDS.map((field) => (
+          {profileFields.map((field) => (
             <VStack key={field.label} gap={1}>
               <P fontSize={"xs"} color={"fg.subtle"}>
                 {field.label}

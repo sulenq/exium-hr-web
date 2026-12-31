@@ -12,11 +12,12 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_PAYSLIP_ITEMS } from "@/shared/constants/dummy-data/ess/payslips.dummy";
+import { useEssPayslipsQuery } from "@/features/ess/hooks/use-ess.query";
+import type { EssPayslipItem } from "@/features/ess/types/ess-api.type";
+import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
+import { useMemo } from "react";
 
-const PAYSLIP_COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_PAYSLIP_ITEMS)[number]
->[] = [
+const PAYSLIP_COLUMNS: DataViewTableColumn<EssPayslipItem>[] = [
   {
     key: "period",
     th: "Periode",
@@ -62,15 +63,18 @@ const PAYSLIP_COLUMNS: DataViewTableColumn<
   },
 ];
 
-const PAYSLIP_ACTIONS: DataViewItemActionsGenerator<
-  (typeof DUMMY_PAYSLIP_ITEMS)[number]
->[] = [
+const PAYSLIP_ACTIONS: DataViewItemActionsGenerator<EssPayslipItem>[] = [
   {
     key: "download",
-    label: "Unduh PDF",
+    label: "Unduh Rekap",
     icon: DownloadSimpleIcon,
     onClick: (row) => {
-      toast.info(`Mengunduh slip gaji ${row.period} (demo)`);
+      exportRowsToCsv(
+        ["Periode", "Tanggal Bayar", "Gaji Bersih", "Status"],
+        [[row.period, row.paidAtLabel, row.netSalary, row.status]],
+        `slip-gaji-${row.id}.csv`,
+      );
+      toast.success(`Slip gaji ${row.period} berhasil diunduh.`);
     },
   },
 ];
@@ -78,6 +82,17 @@ const PAYSLIP_ACTIONS: DataViewItemActionsGenerator<
 export function EssPayslipsPage() {
   // Stores
   const radii = useThemeRadii();
+  const { data } = useEssPayslipsQuery();
+  const items = useMemo(() => data ?? [], [data]);
+  const dataList = useMemo(
+    () => ({
+      columns: PAYSLIP_COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: PAYSLIP_ACTIONS,
+    }),
+    [items],
+  );
 
   return (
     <AppContentContainer>
@@ -88,9 +103,9 @@ export function EssPayslipsPage() {
 
       <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
         <DataViewTable.Root
-          data={DUMMY_PAYSLIP_ITEMS}
-          columns={PAYSLIP_COLUMNS}
-          itemActions={PAYSLIP_ACTIONS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
@@ -99,8 +114,8 @@ export function EssPayslipsPage() {
         <DataViewFooter
           page={1}
           pageSize={20}
-          currentDataLength={DUMMY_PAYSLIP_ITEMS.length}
-          totalData={DUMMY_PAYSLIP_ITEMS.length}
+          currentDataLength={items.length}
+          totalData={items.length}
         />
       </VStack>
     </AppContentContainer>
