@@ -1,108 +1,120 @@
 // src/features/hr/pages/hr.payroll.page.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlayIcon } from "@phosphor-icons/react";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  usePayrollOverviewQuery,
+  usePayrollSummaryQuery,
+} from "@/features/hr/hooks/use-payroll.query";
+import type { PayrollOverviewRecord } from "@/features/hr/types/payroll.type";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import {
-  DUMMY_HR_PAYROLL_STATS,
-  DUMMY_HR_PAYROLL_ITEMS,
-} from "@/shared/constants/dummy-data/hr/payroll/index.dummy";
+import { formatNumber } from "@/shared/utils/formatter/number.formatter";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_PAYROLL_ITEMS)[number]>[] =
-  [
-    {
-      key: "period",
-      th: "Periode",
-      accessor: "period",
-      sortable: true,
-      width: "minmax(180px, 1fr)",
-      cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
-    },
-    {
-      key: "employees",
-      th: "Karyawan",
-      accessor: "employees",
-      dataType: "number",
-      align: "end",
-      width: "110px",
-      cell: (row) => <P>{`${row.employees} org`}</P>,
-    },
-    {
-      key: "totalNet",
-      th: "Total Netto",
-      accessor: "totalNet",
-      dataType: "number",
-      sortable: true,
-      align: "end",
-      width: "180px",
-      cell: (row) => (
-        <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-          {row.totalNetLabel}
-        </P>
-      ),
-    },
-    { key: "paidAt", th: "Tanggal Bayar", accessor: "paidAt", width: "150px" },
-    {
-      key: "status",
-      th: "Status",
-      accessor: "status",
-      align: "start",
-      width: "130px",
-      cell: (row) => (
-        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-          {row.status}
-        </Badge>
-      ),
-    },
-  ];
+const COLUMNS: DataViewTableColumn<PayrollOverviewRecord>[] = [
+  {
+    key: "period",
+    th: "Periode",
+    accessor: "period",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
+  },
+  {
+    key: "employees",
+    th: "Karyawan",
+    accessor: "employees",
+    align: "end",
+    width: "110px",
+  },
+  {
+    key: "totalNet",
+    th: "Total Netto",
+    accessor: "totalNet",
+    align: "end",
+    width: "180px",
+    cell: (row) => `Rp ${formatNumber(row.totalNet, { locale: "id-ID" })}`,
+  },
+  { key: "paidAt", th: "Tanggal Bayar", accessor: "paidAt", width: "140px" },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "120px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.status}
+      </Badge>
+    ),
+  },
+];
 
 export function HrPayrollPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const { data: stats = [] } = usePayrollSummaryQuery();
+  const { data, isLoading, isFetching } = usePayrollOverviewQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Proses Payroll"}
-        description={"Ringkasan perhitungan dan pembayaran gaji bulanan."}
-        actions={
-          <Button primary={true} variant={"ghost"}>
-            <AppIcon icon={PlayIcon} />
-            {"Jalankan Payroll"}
-          </Button>
-        }
+        description={"Ringkasan penggajian bulanan dan status periode."}
       />
       <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_HR_PAYROLL_STATS.map((s) => (
+        {stats.map((item) => (
           <StatCard
-            key={s.label}
-            label={s.label}
-            value={s.value}
-            helper={s.helper}
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            helper={item.helper}
           />
         ))}
       </SimpleGrid>
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_HR_PAYROLL_ITEMS} columns={COLUMNS}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_PAYROLL_ITEMS.length}
-          totalData={DUMMY_HR_PAYROLL_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }

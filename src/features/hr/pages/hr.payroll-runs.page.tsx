@@ -1,22 +1,46 @@
 // src/features/hr/pages/hr.payroll-runs.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { ConfirmationTrigger } from "@/design-system/components/feedback/confirmation-trigger/confirmation-trigger";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlayIcon } from "@phosphor-icons/react";
+import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreatePayrollRunMutation,
+  useFinalizePayrollRunMutation,
+  usePayrollRunsQuery,
+} from "@/features/hr/hooks/use-payroll.query";
+import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import type { PayrollRunRecord } from "@/features/hr/types/payroll.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_PAYROLL_RUNS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/runs.dummy";
+import { isConflictError } from "@/shared/utils/api/api-response.utils";
+import { LockIcon, PlusIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_PAYROLL_RUNS_ITEMS)[number]
->[] = [
+const RUN_FIELDS: MasterFormFieldDef[] = [
+  {
+    name: "period",
+    label: "Nama Batch / Periode",
+    type: "text",
+    placeholder: "Februari 2027 (Reguler)",
+  },
+  {
+    name: "cutoffLabel",
+    label: "Tanggal Cut-off",
+    type: "text",
+    placeholder: "20 Feb 2027",
+  },
+];
+
+const COLUMNS: DataViewTableColumn<PayrollRunRecord>[] = [
   {
     key: "period",
     th: "Batch / Periode",
@@ -25,59 +49,147 @@ const COLUMNS: DataViewTableColumn<
     width: "minmax(220px, 1fr)",
     cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
   },
-  { key: "cutoff", th: "Cut-off", accessor: "cutoff", width: "150px" },
+  {
+    key: "cutoffLabel",
+    th: "Cut-off",
+    accessor: "cutoffLabel",
+    width: "150px",
+  },
   {
     key: "employees",
     th: "Karyawan",
     accessor: "employees",
-    dataType: "number",
     align: "end",
-    width: "120px",
-    cell: (row) => <P>{`${row.employees} org`}</P>,
+    width: "110px",
   },
   {
     key: "status",
     th: "Status",
-    accessor: "status",
+    accessor: "statusLabel",
     align: "start",
-    width: "130px",
+    width: "120px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.status}
+        {row.statusLabel}
       </Badge>
     ),
   },
 ];
 
 export function HrPayrollRunsPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const createModal = usePopDisclosure({ modalKey: "hr-payroll-run-create" });
+  const { data, isLoading, isFetching } = usePayrollRunsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const createMutation = useCreatePayrollRunMutation();
+  const finalizeMutation = useFinalizePayrollRunMutation();
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "finalize",
+          label: "Finalisasi & Lock",
+          icon: LockIcon,
+          colorPalette: "green",
+          hidden: (row: PayrollRunRecord) => row.status !== "draft",
+          modal: {
+            triggerComponent: (row: PayrollRunRecord) => (
+              <ConfirmationTrigger
+                modalKey={`hr-payroll-run-lock-${row.id}`}
+                title={"Finalisasi & Lock Payroll"}
+                description={`Periode ${row.period} akan dikunci dan snapshot formula disimpan immutable.`}
+                confirmLabel={"Kunci Periode"}
+                onConfirm={async () => {
+                  try {
+                    await finalizeMutation.mutateAsync(row.id);
+                    toast.success(`Payroll ${row.period} berhasil dikunci.`);
+                  } catch (error) {
+                    if (isConflictError(error)) {
+                      toast.error(
+                        "Periode payroll ini sudah terkunci sebelumnya.",
+                      );
+                      return;
+                    }
+                    throw error;
+                  }
+                }}
+              />
+            ),
+          },
+        },
+      ] as DataViewItemActionsGenerator<PayrollRunRecord>[],
+    }),
+    [items, finalizeMutation],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Run Payroll"}
-        description={"Eksekusi dan validasi batch penggajian."}
+        description={
+          "Batch eksekusi, validasi delta, override audit, dan finalisasi snapshot immutable."
+        }
         actions={
-          <Button primary={true} variant={"ghost"}>
-            <AppIcon icon={PlayIcon} />
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => createModal.open()}
+          >
+            <AppIcon icon={PlusIcon} />
             {"Buat Run Baru"}
           </Button>
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
         <DataViewTable.Root
-          data={DUMMY_HR_PAYROLL_RUNS_ITEMS}
-          columns={COLUMNS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
+          withStickyMenu={true}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_PAYROLL_RUNS_ITEMS.length}
-          totalData={DUMMY_HR_PAYROLL_RUNS_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
+      <MasterFormModal
+        modalKey={"hr-payroll-run-create"}
+        title={"Buat Batch Run Payroll"}
+        fields={RUN_FIELDS}
+        isSubmitting={createMutation.isPending}
+        onSubmitValues={async (v) => {
+          await createMutation.mutateAsync({
+            period: String(v.period),
+            cutoffLabel: String(v.cutoffLabel),
+          });
+          toast.success("Batch payroll baru berhasil dibuat.");
+        }}
+      />
     </AppContentContainer>
   );
 }

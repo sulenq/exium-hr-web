@@ -1,28 +1,76 @@
 // src/features/hr/pages/hr.payroll-components.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlusIcon } from "@phosphor-icons/react";
+import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreatePayrollComponentMutation,
+  usePayrollComponentsQuery,
+} from "@/features/hr/hooks/use-payroll.query";
+import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import type {
+  PayrollCalculationType,
+  PayrollComponentRecord,
+  PayrollComponentType,
+} from "@/features/hr/types/payroll.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_PAYROLL_COMPONENTS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/components.dummy";
+import { PlusIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_PAYROLL_COMPONENTS_ITEMS)[number]
->[] = [
+const FIELDS: MasterFormFieldDef[] = [
+  {
+    name: "code",
+    label: "Kode Komponen",
+    type: "text",
+    placeholder: "meal_allowance",
+  },
+  { name: "name", label: "Nama Komponen", type: "text" },
+  {
+    name: "type",
+    label: "Tipe",
+    type: "select",
+    defaultValue: "earning",
+    options: [
+      { value: "earning", label: "Pendapatan" },
+      { value: "deduction", label: "Potongan" },
+      { value: "benefit", label: "Benefit" },
+    ],
+  },
+  {
+    name: "calculationType",
+    label: "Skema Hitung",
+    type: "select",
+    defaultValue: "fixed",
+    options: [
+      { value: "fixed", label: "Tetap" },
+      { value: "daily", label: "Harian" },
+      { value: "percentage", label: "Persentase" },
+      { value: "formula", label: "Formula" },
+    ],
+  },
+  {
+    name: "formula",
+    label: "Rumus (opsional)",
+    type: "textarea",
+    optional: true,
+  },
+];
+
+const COLUMNS: DataViewTableColumn<PayrollComponentRecord>[] = [
   {
     key: "name",
     th: "Nama Komponen",
     accessor: "name",
     sortable: true,
-    width: "minmax(200px, 1fr)",
+    width: "minmax(220px, 1fr)",
     cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
   },
   {
@@ -37,56 +85,105 @@ const COLUMNS: DataViewTableColumn<
     ),
   },
   {
-    key: "calculation",
+    key: "calculationLabel",
     th: "Skema Hitung",
-    accessor: "calculation",
-    width: "140px",
+    accessor: "calculationLabel",
+    width: "130px",
   },
   {
-    key: "type",
+    key: "typeLabel",
     th: "Tipe",
-    accessor: "type",
+    accessor: "typeLabel",
     align: "start",
-    width: "140px",
+    width: "130px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.type}
+        {row.typeLabel}
       </Badge>
     ),
   },
 ];
 
 export function HrPayrollComponentsPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const createModal = usePopDisclosure({ modalKey: "hr-payroll-comp-create" });
+  const { data, isLoading, isFetching } = usePayrollComponentsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const createMutation = useCreatePayrollComponentMutation();
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Komponen Gaji"}
         description={
-          "Atur komponen pendapatan, potongan, dan formula perhitungan."
+          "Master komponen pendapatan, potongan, benefit, dan rumus payroll."
         }
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => createModal.open()}
+          >
             <AppIcon icon={PlusIcon} />
             {"Tambah Komponen"}
           </Button>
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_HR_PAYROLL_COMPONENTS_ITEMS}
-          columns={COLUMNS}
-        >
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_PAYROLL_COMPONENTS_ITEMS.length}
-          totalData={DUMMY_HR_PAYROLL_COMPONENTS_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
+      <MasterFormModal
+        modalKey={"hr-payroll-comp-create"}
+        title={"Tambah Komponen Gaji"}
+        fields={FIELDS}
+        isSubmitting={createMutation.isPending}
+        onSubmitValues={async (v) => {
+          await createMutation.mutateAsync({
+            code: String(v.code),
+            name: String(v.name),
+            type: String(v.type) as PayrollComponentType,
+            calculationType: String(
+              v.calculationType,
+            ) as PayrollCalculationType,
+            formula: String(v.formula || "") || null,
+          });
+          toast.success("Komponen gaji baru berhasil ditambahkan.");
+        }}
+      />
     </AppContentContainer>
   );
 }

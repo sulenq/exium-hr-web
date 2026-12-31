@@ -14,7 +14,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 - [x] **Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi** (8 modul: Shift, Non-Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi)
 - [x] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
 - [x] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
-- [ ] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
+- [x] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
 - [ ] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
 - [ ] **Batch 7 — ESS P0 (Portal Karyawan Mobile-First)** (`Beranda`, `Presensi`, `Jadwal`, `Patroli`, `Dokumen 2 Tab`, `Slip Gaji`, `Pengumuman`, `Notifikasi`, `Profil`)
 - [ ] **Batch 8 — Audit Kontrak BE, Hardening & Verifikasi Akhir** (Zero TS/ESLint/Prettier error, dummy fallback audit, ringkasan OpenAPI/endpoint map untuk BE)
@@ -247,21 +247,21 @@ src/features/<domain>/
 
 ## Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip
 
-- [ ] **5.1 Komponen Gaji (`/hr/payroll/components`)**
+- [x] **5.1 Komponen Gaji (`/hr/payroll/components`)**
   - Files: `payroll-components.{type,api,service}.ts`, `use-payroll-components.query.ts`, `hr.payroll-components.page.tsx`, modal/drawer form dengan integrasi `FormulaBuilder` (saat `calculationType === "formula"`).
   - Endpoints:
     - `GET /api/v1/hr/payroll/variables` (whitelist variabel payroll untuk `Palette` `FormulaBuilder`, sesuai blueprint §5.3)
     - `GET|POST /api/v1/hr/payroll/components`, `GET|PATCH|DELETE /api/v1/hr/payroll/components/:id`
   - Field penting: `code`, `name`, `type` (`earning` | `deduction` | `benefit`), `calculationType` (`fixed` | `percentage` | `formula`), `defaultAmount?`, `percentageOf?`, `formula?`, `isTaxable`, `isBpjsBase`, `isProrated`, `sortOrder`, `isActive`.
-- [ ] **5.2 Struktur Gaji (`/hr/payroll/structures`)**
+- [x] **5.2 Struktur Gaji (`/hr/payroll/structures`)**
   - Files: `payroll-structures.{type,api,service}.ts`, `use-payroll-structures.query.ts`, `hr.payroll-structures.page.tsx`, modal form + bulk assign ke karyawan.
   - Endpoints: `GET|POST /api/v1/hr/payroll/structures`, `GET|PATCH|DELETE /api/v1/hr/payroll/structures/:id`, `POST /api/v1/hr/payroll/structures/:id/bulk-assign`.
   - Field penting: `code`, `name`, `description`, `items[]` (`componentId`, `overrideAmount?`, `overrideFormula?`, `isOptional`), `assignedEmployeeCount`, `effectiveFrom`, `effectiveTo?`.
-- [ ] **5.3 Pinjaman & Potongan (`/hr/payroll/deductions`)**
+- [x] **5.3 Pinjaman & Potongan (`/hr/payroll/deductions`)**
   - Files: `payroll-deductions.{type,api,service}.ts`, `use-payroll-deductions.query.ts`, `hr.payroll-deductions.page.tsx`, modal form + `ContextPanel` jadwal cicilan.
   - Endpoints: `GET|POST /api/v1/hr/payroll/deductions`, `GET|PATCH|DELETE /api/v1/hr/payroll/deductions/:id`, `GET /api/v1/hr/payroll/deductions/:id/installments`.
   - Field penting: `employeeId`, `type` (`loan` | `cash_advance` | `penalty` | `other`), `totalAmount`, `tenorMonths`, `monthlyAmount`, `remainingBalance`, `startPeriod`, `status`.
-- [ ] **5.4 Proses Payroll & Run Payroll (`/hr/payroll` & `/hr/payroll/runs`)**
+- [x] **5.4 Proses Payroll & Run Payroll (`/hr/payroll` & `/hr/payroll/runs`)**
   - Files: `payroll-runs.{type,api,service}.ts`, `use-payroll-runs.query.ts`, `hr.payroll.page.tsx`, `hr.payroll-runs.page.tsx`, workspace detail run (`ContextPanel` / view dalam halaman dengan badge **`F`**, override modal + wajib alasan, panel **Delta vs Periode Lalu**, tombol **Finalize & Lock**).
   - Endpoints:
     - `GET /api/v1/hr/payroll/summary` (`period`)
@@ -270,7 +270,7 @@ src/features/<domain>/
     - `POST /api/v1/hr/payroll/runs/:runId/recalculate`
     - `PATCH /api/v1/hr/payroll/runs/:runId/items/:employeeId/override` (`componentCode`, `amount`, `reason` wajib — masuk `audit_logs`)
     - `POST /api/v1/hr/payroll/runs/:runId/finalize` (lock & simpan immutable `formulaSnapshot` — `409` jika sudah locked)
-- [ ] **5.5 Riwayat & Slip (`/hr/payroll/history`)**
+- [x] **5.5 Riwayat & Slip (`/hr/payroll/history`)**
   - Files: `payroll-history.{type,api,service}.ts`, `use-payroll-history.query.ts`, `hr.payroll-history.page.tsx`, preview slip (`PrintLayout`).
   - Endpoints:
     - `GET /api/v1/hr/payroll/history` (filter `year`, `payrollScheduleId`, `status`)

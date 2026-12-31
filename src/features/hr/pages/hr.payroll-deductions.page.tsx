@@ -1,58 +1,93 @@
 // src/features/hr/pages/hr.payroll-deductions.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlusIcon } from "@phosphor-icons/react";
+import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreatePayrollDeductionMutation,
+  usePayrollDeductionsQuery,
+} from "@/features/hr/hooks/use-payroll.query";
+import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import type { PayrollDeductionRecord } from "@/features/hr/types/payroll.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/deductions.dummy";
+import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
+import { formatNumber } from "@/shared/utils/formatter/number.formatter";
+import { PlusIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS)[number]
->[] = [
+const FIELDS: MasterFormFieldDef[] = [
   {
-    key: "employee",
+    name: "employeeId",
+    label: "Karyawan",
+    type: "select",
+    options: DUMMY_EMPLOYEE_ITEMS.map((e) => ({
+      value: e.id,
+      label: `${e.name} (${e.nip})`,
+    })),
+  },
+  {
+    name: "type",
+    label: "Jenis Potongan",
+    type: "text",
+    placeholder: "Pinjaman Koperasi",
+  },
+  {
+    name: "installmentLabel",
+    label: "Cicilan",
+    type: "text",
+    placeholder: "1/12",
+  },
+  {
+    name: "monthlyAmount",
+    label: "Nominal / Bulan (Rp)",
+    type: "number",
+    min: 0,
+  },
+];
+
+const COLUMNS: DataViewTableColumn<PayrollDeductionRecord>[] = [
+  {
+    key: "employeeName",
     th: "Karyawan",
-    accessor: "employee",
+    accessor: "employeeName",
     sortable: true,
+    width: "190px",
+    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+  },
+  {
+    key: "type",
+    th: "Jenis Potongan",
+    accessor: "type",
     width: "minmax(180px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
   },
-  { key: "type", th: "Jenis Potongan", accessor: "type", width: "180px" },
   {
-    key: "installment",
+    key: "installmentLabel",
     th: "Cicilan",
-    accessor: "installment",
-    align: "center",
-    width: "100px",
+    accessor: "installmentLabel",
+    width: "110px",
   },
   {
-    key: "monthly",
+    key: "monthlyAmount",
     th: "Nominal / Bln",
-    accessor: "monthly",
-    dataType: "number",
-    sortable: true,
+    accessor: "monthlyAmount",
     align: "end",
     width: "150px",
-    cell: (row) => (
-      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-        {row.monthlyLabel}
-      </P>
-    ),
+    cell: (row) => `Rp ${formatNumber(row.monthlyAmount, { locale: "id-ID" })}`,
   },
   {
     key: "status",
     th: "Status",
     accessor: "status",
     align: "start",
-    width: "130px",
+    width: "120px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
         {row.status}
@@ -62,36 +97,84 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function HrPayrollDeductionsPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const createModal = usePopDisclosure({ modalKey: "hr-payroll-ded-create" });
+  const { data, isLoading, isFetching } = usePayrollDeductionsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const createMutation = useCreatePayrollDeductionMutation();
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Pinjaman & Potongan"}
         description={
-          "Kelola cicilan pinjaman, kasbon, dan potongan khusus karyawan."
+          "Kelola cicilan pinjaman, kasbon, dan potongan khusus payroll."
         }
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => createModal.open()}
+          >
             <AppIcon icon={PlusIcon} />
             {"Tambah Potongan"}
           </Button>
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS}
-          columns={COLUMNS}
-        >
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS.length}
-          totalData={DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
+      <MasterFormModal
+        modalKey={"hr-payroll-ded-create"}
+        title={"Tambah Pinjaman / Potongan"}
+        fields={FIELDS}
+        isSubmitting={createMutation.isPending}
+        onSubmitValues={async (v) => {
+          const emp = DUMMY_EMPLOYEE_ITEMS.find((e) => e.id === v.employeeId);
+          await createMutation.mutateAsync({
+            employeeId: String(v.employeeId),
+            employeeName: emp?.name,
+            type: String(v.type),
+            installmentLabel: String(v.installmentLabel),
+            monthlyAmount: Number(v.monthlyAmount),
+          });
+          toast.success("Potongan payroll berhasil ditambahkan.");
+        }}
+      />
     </AppContentContainer>
   );
 }
