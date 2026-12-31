@@ -12,7 +12,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 - [x] **Batch 0 — Fondasi Data Layer & Kontrak Bersama** (`audit`, `approval`, `queryKeys`, helper pagination/response, reusable components)
 - [x] **Batch 1 — Lapis 1A: Master Organisasi, Kepegawaian & Akses** (8 modul: Cabang, Klien/Site, Divisi, Jabatan, Status, Pendidikan, Role, Alur Persetujuan)
 - [x] **Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi** (8 modul: Shift, Non-Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi)
-- [ ] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
+- [x] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
 - [ ] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
 - [ ] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
 - [ ] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
@@ -167,7 +167,7 @@ src/features/<domain>/
 
 ## Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen
 
-- [ ] **3.1 Direktori Karyawan (`/hr/employees`)**
+- [x] **3.1 Direktori Karyawan (`/hr/employees`)**
   - Files: `employees.{type,api,service}.ts`, `use-employees.query.ts`, `hr.employees.page.tsx`, form modal Tambah/Edit karyawan + Bulk Assign policy.
   - Endpoints:
     - `GET /api/v1/hr/employees` (filter: `branchId`, `clientSiteId`, `departmentId`, `positionId`, `statusId`, `search`)
@@ -176,18 +176,18 @@ src/features/<domain>/
     - `PATCH /api/v1/hr/employees/:id`
     - `POST /api/v1/hr/employees/bulk-assign-policy` (`employeeIds[]`, `payrollStructureId?`, `overtimePolicyId?`, `leaveTypeIds?`, `effectiveFrom`)
   - Field penting: `nip`, `name`, `nik`, `kkNumber`, `npwp`, `bpjsTk`, `bpjsKes`, `gender`, `birthPlace`, `birthDate`, `religion`, `maritalStatus`, `lastEducationId` (FK `master_educations`), `lastEducationInstitution`, `lastEducationMajor`, `phone`, `email`, `domicileAddress`, `bankName`, `bankAccountNumber`, `bankAccountHolder`, `branchId`, `clientSiteId?`, `departmentId`, `positionId`, `employmentStatusId`, `supervisorId?` (Mekari-compatible), `ptkpId`, `joinDate`, `contractEndDate?`, `payrollStructureId`, `overtimePolicyId`, `payrollScheduleId`, `status`.
-- [ ] **3.2 Detail Karyawan `ContextPanel` (`?panel=employee.<id>.<section>`)**
+- [x] **3.2 Detail Karyawan `ContextPanel` (`?panel=employee.<id>.<section>`)**
   - Files: `hr.employee-detail.context-panel.tsx`, `hr.employee-detail.profile.context-panel.tsx`, sub-panel P0 (`employment`, `attendance`, `leave`, `overtime`, `payroll`, `documents`, `loans`, `career`, `family`, `education`, `activity`).
   - Endpoints: `GET /api/v1/hr/employees/:id/sections/:section` (lazy query hanya saat sub-menu dibuka; menjaga `scrollTop` di panel root!).
   - Action: Tombol `Edit` di header/card membuka modal edit yang ter-wire ke `PATCH /api/v1/hr/employees/:id`.
-- [ ] **3.3 Perubahan & Mutasi (`/hr/employees/changes` & `/hr/employees/transfers`)**
+- [x] **3.3 Perubahan & Mutasi (`/hr/employees/changes` & `/hr/employees/transfers`)**
   - Files: `employee-changes.{type,api,service}.ts`, `use-employee-changes.query.ts`, `hr.employees-changes.page.tsx`, `hr.employees-transfers.page.tsx`, modal `Buat Mutasi`.
   - Endpoints:
     - `GET /api/v1/hr/employees/changes` (filter `type`, `status`, `effectiveFrom`, `effectiveTo`)
     - `GET|POST /api/v1/hr/employees/transfers`
     - `POST /api/v1/hr/employees/transfers/:id/approve` & `/reject` (`note`, `409` jika sudah diproses)
   - Field penting: `employeeId`, `changeType` (`promotion` | `rotation` | `mutation` | `status_change` | `salary_change`), `fromBranchId/DepartmentId/PositionId/ClientSiteId`, `toBranchId/DepartmentId/PositionId/ClientSiteId`, `effectiveFrom`, `skNumber`, `attachmentFileId`, `approvalSummary`.
-- [ ] **3.4 Dokumen & Kontrak (`/hr/employees/documents`)**
+- [x] **3.4 Dokumen & Kontrak (`/hr/employees/documents`)**
   - Files: `employee-documents.{type,api,service}.ts`, `use-employee-documents.query.ts`, `hr.employees-documents.page.tsx`, modal `Unggah Dokumen`, modal `Verifikasi / Tolak` + riwayat versi.
   - Endpoints:
     - `GET /api/v1/hr/employees/documents` (filter: `category`, `isMandatory`, `verificationStatus`, `expiringWithinDays`, `employeeId`)
