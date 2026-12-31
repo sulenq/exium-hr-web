@@ -1,6 +1,7 @@
 // src/features/shared/components/detail-section-card.tsx
 
 import { ClipboardButton } from "@/design-system/components/data-display/clipboard/clipboard-button";
+import { MaskedText } from "@/design-system/components/data-display/masked-text/masked-text";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Container } from "@/design-system/components/layout/container/container";
 import {
@@ -72,15 +73,26 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
                     {field.label}
                   </P>
 
-                  <P
-                    fontFamily={field.mono ? "mono" : undefined}
-                    wordBreak={"break-word"}
-                  >
-                    {field.value}
-                  </P>
+                  {field.masked && (
+                    <MaskedText
+                      value={field.value}
+                      maskLength={12}
+                      withCopy={Boolean(field.copyable)}
+                      copyLabel={`Salin ${field.label}`}
+                    />
+                  )}
+
+                  {!field.masked && (
+                    <P
+                      fontFamily={field.mono ? "mono" : undefined}
+                      wordBreak={"break-word"}
+                    >
+                      {field.value}
+                    </P>
+                  )}
                 </VStack>
 
-                {field.copyable && (
+                {!field.masked && field.copyable && (
                   <ClipboardButton
                     value={field.value}
                     flexShrink={0}

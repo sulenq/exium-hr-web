@@ -8,6 +8,7 @@ export type DetailSectionField = {
   value: string;
   mono?: boolean;
   copyable?: boolean;
+  masked?: boolean;
 };
 
 export type DetailSectionCardProps = {

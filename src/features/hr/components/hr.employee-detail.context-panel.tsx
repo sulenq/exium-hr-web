@@ -1,16 +1,12 @@
 // src/features/hr/components/hr.employee-detail.context-panel.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
-import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
-import { StateRetry } from "@/design-system/components/feedback/state-retry/state.retry";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Center } from "@/design-system/components/layout/center/center";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import {
   ContextPanel,
   useContextPanel,
@@ -20,15 +16,13 @@ import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
+import { HrEmployeeDetailSubmenuRouter } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-router";
 import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
 import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
-import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   HrEmployeeDetailContextPanelProps,
   HrEmployeeDetailSubmenuContextPanelProps,
 } from "@/features/hr/types/hr-employee-detail.type";
-import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
-import { isEmptyArray } from "@/shared/utils/data/array";
 import { CaretRightIcon, PencilSimpleIcon } from "@phosphor-icons/react";
 
 export const HrEmployeeDetailContextPanel = (
@@ -115,6 +109,7 @@ export const HrEmployeeDetailContextPanel = (
                       push(
                         <HrEmployeeDetailProfileContextPanel
                           employee={employee}
+                          onEdit={onEdit}
                         />,
                         { urlParams },
                       );
@@ -170,19 +165,6 @@ export const HrEmployeeDetailSubmenuContextPanel = (
   // Props
   const { employee, menu } = props;
 
-  // Stores
-  const radii = useThemeRadii();
-
-  // Hooks
-  const { data, isLoading, isError, refetch } = useEmployeeSectionQuery(
-    employee.id,
-    menu.key,
-  );
-
-  // Derived Values
-  const summary = data?.summary ?? [];
-  const items = data?.items ?? [];
-
   return (
     <>
       <ContextPanel.Header>
@@ -215,88 +197,13 @@ export const HrEmployeeDetailSubmenuContextPanel = (
             </VStack>
           </HStack>
 
-          {isLoading && (
-            <VStack gap={3} w={"full"}>
-              <Skeleton h={"84px"} w={"full"} />
-
-              <Skeleton h={"180px"} w={"full"} />
-            </VStack>
-          )}
-
-          {!isLoading && isError && (
-            <Center py={8} w={"full"}>
-              <StateRetry
-                title={`Gagal memuat ${menu.title}`}
-                description={"Terjadi kendala saat mengambil data karyawan."}
-                onRetry={() => {
-                  void refetch();
-                }}
-              />
-            </Center>
-          )}
-
-          {!isLoading && !isError && !isEmptyArray(summary) && (
-            <SimpleGrid columns={2} gap={2} w={"full"}>
-              {summary.map((metric) => (
-                <VStack
-                  key={metric.label}
-                  gap={1}
-                  p={4}
-                  rounded={radii.container}
-                  bg={"bg.subtle"}
-                >
-                  <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-                    {metric.label}
-                  </P>
-
-                  <P
-                    fontWeight={"medium"}
-                    color={
-                      metric.colorPalette
-                        ? `${metric.colorPalette}.fg`
-                        : undefined
-                    }
-                    lineClamp={1}
-                  >
-                    {metric.value}
-                  </P>
-                </VStack>
-              ))}
-            </SimpleGrid>
-          )}
-
-          {!isLoading && !isError && isEmptyArray(items) && (
-            <Center py={8} w={"full"}>
-              <StateNoData
-                icon={menu.icon}
-                title={`Belum ada data ${menu.title}`}
-                description={menu.description}
-              />
-            </Center>
-          )}
-
-          {!isLoading && !isError && !isEmptyArray(items) && (
-            <VStack gap={4} w={"full"}>
-              {items.map((item) => (
-                <DetailSectionCard
-                  key={item.id}
-                  title={item.title}
-                  badge={
-                    item.badgeLabel && (
-                      <Badge
-                        variant={"subtle"}
-                        colorPalette={item.badgeColorPalette ?? "neutral"}
-                        flexShrink={0}
-                      >
-                        {item.badgeLabel}
-                      </Badge>
-                    )
-                  }
-                  fields={item.fields}
-                />
-              ))}
-            </VStack>
-          )}
+          <HrEmployeeDetailSubmenuRouter
+            employee={employee}
+            menuKey={menu.key}
+            menuTitle={menu.title}
+            menuDescription={menu.description}
+            menuIcon={menu.icon}
+          />
         </VStack>
       </ContextPanel.Body>
     </>

@@ -26,7 +26,7 @@ export const PageTitle = (props: PageTitleProps) => {
         {description && (
           <InfoTip
             contentProps={{ maxW: "320px", px: 3, py: 2 }}
-            appIconProps={{ color: "fg.muted" }}
+            appIconProps={{ size: "sm", color: "fg.muted" }}
           >
             {description}
           </InfoTip>

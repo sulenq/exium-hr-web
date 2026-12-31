@@ -12,6 +12,7 @@ import { useContextPanelDisclosure } from "@/design-system/components/overlay/ho
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
+import { EmployeeOnboardingModal } from "@/features/hr/components/employee-onboarding.modal";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
@@ -204,25 +205,27 @@ export function HrEmployeesPage() {
         </MasterTableShell>
       </VStack>
 
-      <MasterFormModal
+      <EmployeeOnboardingModal
         modalKey={"hr-employee-create"}
-        title={"Tambah Karyawan"}
-        fields={EMPLOYEE_FORM_FIELDS}
         isSubmitting={createMutation.isPending}
-        onSubmitValues={async (v) => {
+        onSubmitOnboarding={async (v) => {
           await createMutation.mutateAsync({
-            nip: String(v.nip),
-            name: String(v.name),
-            role: String(v.role),
-            department: String(v.department),
-            branch: String(v.branch),
-            email: String(v.email || ""),
-            phone: String(v.phone || ""),
-            lastEducationInstitution: String(v.lastEducationInstitution || ""),
-            lastEducationMajor: String(v.lastEducationMajor || ""),
-            status: String(v.status) as EmployeeStatus,
+            nip: v.nip,
+            name: v.name,
+            role: v.role,
+            department: v.department,
+            branch: v.branch,
+            email: v.email || undefined,
+            phone: v.phone || undefined,
+            joinDate: v.joinDate || undefined,
+            contractEndDate: v.contractEndDate || undefined,
+            lastEducationInstitution: v.lastEducationInstitution || undefined,
+            lastEducationMajor: v.lastEducationMajor || undefined,
+            status: v.employmentStatus as EmployeeStatus,
           });
-          toast.success("Karyawan baru berhasil ditambahkan.");
+          toast.success(
+            `Karyawan ${v.name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.`,
+          );
         }}
       />
 

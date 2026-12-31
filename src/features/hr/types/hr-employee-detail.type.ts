@@ -54,4 +54,5 @@ export type HrEmployeeProfileData = {
 
 export type HrEmployeeDetailProfileContextPanelProps = {
   employee: HrEmployeeSummary;
+  onEdit?: () => void;
 };

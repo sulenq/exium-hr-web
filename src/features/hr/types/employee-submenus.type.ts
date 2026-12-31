@@ -1,0 +1,351 @@
+// src/features/hr/types/employee-submenus.type.ts
+
+import type { HrEmployeeSummary } from "@/features/hr/types/hr-employee-detail.type";
+import type { Icon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
+
+export type EmployeeEmploymentInfo = {
+  statusCode: string;
+  statusLabel: string;
+  tenureLabel: string;
+  joinDate: string;
+  contractEndDate: string | null;
+  contractAlert: string | null;
+  department: string;
+  position: string;
+  grade: string;
+  branch: string;
+  clientSite: string;
+  supervisorName: string;
+  skNumber: string;
+  scheduleType: string;
+  overtimePolicy: string;
+  payrollStructure: string;
+  payrollSchedule: string;
+  ptkpCode: string;
+};
+
+export type EmployeeAttendanceDay = {
+  id: string;
+  dateLabel: string;
+  shift: string;
+  clockIn: string;
+  clockOut: string;
+  status: "present" | "late" | "absent" | "off";
+  statusLabel: string;
+  note?: string;
+};
+
+export type EmployeeAttendanceData = {
+  presentDays: number;
+  workDays: number;
+  lateCount: number;
+  absentCount: number;
+  logs: EmployeeAttendanceDay[];
+};
+
+export type EmployeeLeaveItem = {
+  id: string;
+  type: string;
+  dateRange: string;
+  days: number;
+  reason: string;
+  status: "pending" | "approved" | "rejected";
+  approvedBy?: string;
+};
+
+export type EmployeeLeaveData = {
+  year: number;
+  totalQuota: number;
+  carriedOver: number;
+  usedDays: number;
+  requests: EmployeeLeaveItem[];
+};
+
+export type EmployeeOvertimeItem = {
+  id: string;
+  splNumber: string;
+  dateLabel: string;
+  timeRange: string;
+  hours: number;
+  reason: string;
+  estimatedPay: string;
+  status: "pending" | "approved" | "rejected";
+};
+
+export type EmployeeOvertimeData = {
+  monthlyHours: number;
+  monthlyCapHours: number;
+  items: EmployeeOvertimeItem[];
+};
+
+export type EmployeePayrollLine = {
+  label: string;
+  amount: string;
+  kind: "earning" | "deduction";
+};
+
+export type EmployeePayrollData = {
+  periodLabel: string;
+  paidAtLabel: string;
+  netAmount: string;
+  grossAmount: string;
+  deductionAmount: string;
+  bpjsKesehatan: string;
+  bpjsKetenagakerjaan: string;
+  npwp: string;
+  ptkpCode: string;
+  bankLabel: string;
+  bankAccount: string;
+  lines: EmployeePayrollLine[];
+};
+
+export type EmployeeDocumentItem = {
+  id: string;
+  slotName: string;
+  fileName: string;
+  mimeType: string;
+  sizeLabel: string;
+  updatedAtLabel: string;
+  updatedBy: string;
+  status: "verified" | "pending_verification" | "rejected" | "missing";
+  note?: string;
+  isMandatory: boolean;
+};
+
+export type EmployeeDocumentsData = {
+  mandatoryCompleted: number;
+  mandatoryTotal: number;
+  items: EmployeeDocumentItem[];
+};
+
+export type EmployeeReimbursementItem = {
+  id: string;
+  title: string;
+  category: "Medis" | "Operasional" | "SPPD";
+  dateLabel: string;
+  amountLabel: string;
+  receiptFile: string;
+  status: "pending" | "approved" | "rejected";
+};
+
+export type EmployeeLoanItem = {
+  id: string;
+  title: string;
+  principalLabel: string;
+  monthlyLabel: string;
+  paidInstallments: number;
+  totalInstallments: number;
+  remainingLabel: string;
+  status: "active" | "paid";
+};
+
+export type EmployeePerformanceItem = {
+  id: string;
+  period: string;
+  score: number;
+  grade: string;
+  evaluator: string;
+  note: string;
+  kind: "review" | "warning" | "appreciation";
+};
+
+export type EmployeePerformanceData = {
+  latestScore: number;
+  latestGrade: string;
+  activeWarningCount: number;
+  items: EmployeePerformanceItem[];
+};
+
+export type EmployeeCareerItem = {
+  id: string;
+  title: string;
+  effectiveDate: string;
+  unitLabel: string;
+  skNumber: string;
+  kind: "promotion" | "permanent" | "transfer" | "onboarding";
+};
+
+export type EmployeeLicenseItem = {
+  id: string;
+  name: string;
+  issuer: string;
+  licenseNumber: string;
+  expiryLabel: string;
+  status: "active" | "expiring_soon" | "expired";
+};
+
+export type EmployeeFamilyMember = {
+  id: string;
+  name: string;
+  relation: string;
+  phone?: string;
+  birthDate?: string;
+  occupation?: string;
+  isEmergencyContact: boolean;
+  isBpjsCovered: boolean;
+};
+
+export type EmployeeEducationItem = {
+  id: string;
+  level: string;
+  institution: string;
+  major: string;
+  periodLabel: string;
+  gpa?: string;
+  city?: string;
+};
+
+export type EmployeeEducationData = {
+  items: EmployeeEducationItem[];
+  skills: string[];
+  languages: string[];
+};
+
+export type EmployeeAssetItem = {
+  id: string;
+  name: string;
+  assetCode: string;
+  serialNumber: string;
+  handedOverAt: string;
+  condition: "Baik" | "Perlu Servis";
+  status: "assigned" | "returned";
+};
+
+export type EmployeeActivityItem = {
+  id: string;
+  title: string;
+  description: string;
+  actor: string;
+  timestampLabel: string;
+  category: "document" | "approval" | "profile" | "payroll";
+};
+
+export type EmployeeSubmenuBundle = {
+  employment: EmployeeEmploymentInfo;
+  attendance: EmployeeAttendanceData;
+  leave: EmployeeLeaveData;
+  overtime: EmployeeOvertimeData;
+  payroll: EmployeePayrollData;
+  documents: EmployeeDocumentsData;
+  reimbursements: EmployeeReimbursementItem[];
+  loans: EmployeeLoanItem[];
+  performance: EmployeePerformanceData;
+  career: EmployeeCareerItem[];
+  licenses: EmployeeLicenseItem[];
+  family: EmployeeFamilyMember[];
+  education: EmployeeEducationData;
+  assets: EmployeeAssetItem[];
+  activity: EmployeeActivityItem[];
+};
+
+export type EmployeeOnboardingFormValues = {
+  // Step 1 — Required
+  nip: string;
+  name: string;
+  nik: string;
+  email: string;
+  phone: string;
+  employmentStatus: string;
+  role: string;
+  department: string;
+  branch: string;
+  joinDate: string;
+  contractEndDate: string;
+  supervisorName: string;
+  // Step 2 — Optional Payroll & BPJS
+  ptkpCode: string;
+  npwp: string;
+  payrollSchedule: string;
+  bankName: string;
+  bankAccountNumber: string;
+  bankAccountHolder: string;
+  bpjsKesehatan: string;
+  bpjsKetenagakerjaan: string;
+  // Step 3 — Optional Domicile & Emergency
+  domicileAddress: string;
+  city: string;
+  postalCode: string;
+  emergencyContactName: string;
+  emergencyContactRelation: string;
+  emergencyContactPhone: string;
+  // Step 4 — Optional Education & Notes
+  lastEducationLevel: string;
+  lastEducationInstitution: string;
+  lastEducationMajor: string;
+  graduationYear: string;
+  notes: string;
+};
+
+export type EmployeeOnboardingModalProps = {
+  modalKey: string;
+  isSubmitting?: boolean;
+  onSubmitOnboarding: (
+    values: EmployeeOnboardingFormValues,
+  ) => Promise<void> | void;
+};
+
+export type SubmenuViewProps = {
+  employee: HrEmployeeSummary;
+};
+
+export type SubmenuSectionProps = {
+  title: string;
+  icon?: Icon;
+  action?: ReactNode;
+  children: ReactNode;
+};
+
+export type SubmenuMetricTileProps = {
+  label: string;
+  value: string;
+  colorPalette?: string;
+};
+
+export type SubmenuRowAction = {
+  label: string;
+  colorPalette?: string;
+  onClick: () => void;
+};
+
+export type PerformanceSubmenuViewProps = {
+  employeeId: string;
+  data: EmployeePerformanceData;
+};
+
+export type CareerSubmenuViewProps = {
+  employeeId: string;
+  items: EmployeeCareerItem[];
+};
+
+export type LicensesSubmenuViewProps = {
+  employeeId: string;
+  items: EmployeeLicenseItem[];
+};
+
+export type FamilySubmenuViewProps = {
+  employeeId: string;
+  items: EmployeeFamilyMember[];
+};
+
+export type EducationSubmenuViewProps = {
+  employeeId: string;
+  data: EmployeeEducationData;
+};
+
+export type AssetsSubmenuViewProps = {
+  employeeId: string;
+  items: EmployeeAssetItem[];
+};
+
+export type ActivitySubmenuViewProps = {
+  items: EmployeeActivityItem[];
+};
+
+export type HrEmployeeDetailSubmenuRouterProps = {
+  employee: HrEmployeeSummary;
+  menuKey: string;
+  menuTitle: string;
+  menuDescription: string;
+  menuIcon: Icon;
+};

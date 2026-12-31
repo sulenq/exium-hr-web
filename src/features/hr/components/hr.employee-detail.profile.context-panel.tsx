@@ -11,7 +11,6 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
-import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
@@ -31,11 +30,28 @@ import {
   UserIcon,
 } from "@phosphor-icons/react";
 
+const SENSITIVE_PROFILE_LABELS = new Set([
+  "NIK (KTP)",
+  "No. Kartu Keluarga",
+  "NPWP",
+  "No. BPJS Kesehatan",
+  "No. BPJS Ketenagakerjaan",
+  "Nomor Rekening",
+]);
+
+function maskSensitiveFields(fields: HrEmployeeProfileSection["fields"]) {
+  return fields.map((field) =>
+    SENSITIVE_PROFILE_LABELS.has(field.label) && field.value !== "-"
+      ? { ...field, masked: true }
+      : field,
+  );
+}
+
 export const HrEmployeeDetailProfileContextPanel = (
   props: HrEmployeeDetailProfileContextPanelProps,
 ) => {
   // Props
-  const { employee } = props;
+  const { employee, onEdit } = props;
 
   // Hooks
   const { data, isLoading, isError, refetch } = useEmployeeSectionQuery(
@@ -58,7 +74,7 @@ export const HrEmployeeDetailProfileContextPanel = (
           key: "identity",
           title: "Dokumen & Nomor Identitas",
           icon: IdentificationCardIcon,
-          fields: profile.identity,
+          fields: maskSensitiveFields(profile.identity),
         },
         {
           key: "contact",
@@ -76,7 +92,7 @@ export const HrEmployeeDetailProfileContextPanel = (
           key: "bank",
           title: "Rekening Bank & Payroll",
           icon: BankIcon,
-          fields: profile.bank,
+          fields: maskSensitiveFields(profile.bank),
         },
         {
           key: "education",
@@ -174,18 +190,14 @@ export const HrEmployeeDetailProfileContextPanel = (
         </VStack>
       </ContextPanel.Body>
 
-      <ContextPanel.Footer>
-        <Button
-          primary={true}
-          w={"full"}
-          onClick={() => {
-            toast.info(`Edit biodata ${employee.name} — demo`);
-          }}
-        >
-          <AppIcon icon={PencilSimpleIcon} />
-          {"Edit Biodata"}
-        </Button>
-      </ContextPanel.Footer>
+      {onEdit && (
+        <ContextPanel.Footer>
+          <Button primary={true} w={"full"} onClick={onEdit}>
+            <AppIcon icon={PencilSimpleIcon} />
+            {"Edit Biodata"}
+          </Button>
+        </ContextPanel.Footer>
+      )}
     </>
   );
 };

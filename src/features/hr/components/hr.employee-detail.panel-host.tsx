@@ -99,7 +99,12 @@ export const HrEmployeeDetailPanelHost = () => {
           key: `${employee.id}.${menu.key}`,
           content:
             menu.key === "profile" ? (
-              <HrEmployeeDetailProfileContextPanel employee={summary} />
+              <HrEmployeeDetailProfileContextPanel
+                employee={summary}
+                onEdit={() => {
+                  openEditModal();
+                }}
+              />
             ) : (
               <HrEmployeeDetailSubmenuContextPanel
                 employee={summary}
@@ -168,4 +173,3 @@ export const HrEmployeeDetailPanelHost = () => {
     />
   );
 };
-
