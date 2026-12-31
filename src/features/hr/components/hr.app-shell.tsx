@@ -5,6 +5,7 @@
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { CommonAppShell2 } from "@/design-system/components/shell/common-app-shell/common-app-shell-2";
+import { HrEmployeeDetailPanelHost } from "@/features/hr/components/hr.employee-detail.panel-host";
 import type { HrAppShellProps } from "@/features/hr/types/hr-app-shell.type";
 import { HR_NAV_GROUPS } from "@/shared/constants/hr.nav-groups";
 import { HR_NAVS } from "@/shared/constants/hr.navs";
@@ -65,7 +66,8 @@ export const HrAppShell = (props: HrAppShellProps) => {
       {...restProps}
     >
       {children}
+
+      <HrEmployeeDetailPanelHost />
     </CommonAppShell2>
   );
 };
-

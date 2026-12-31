@@ -12,6 +12,7 @@ import type {
   PatrolQueryParams,
   PatrolSessionRecord,
 } from "@/features/hr/types/attendance.type";
+import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS } from "@/shared/constants/dummy-data/hr/attendance/corrections.dummy";
 import {
   DUMMY_HR_ATTENDANCE_ITEMS,
@@ -41,10 +42,17 @@ export const ATTENDANCE_CORRECTIONS_ENDPOINT =
   "/api/v1/hr/attendance/corrections";
 export const ATTENDANCE_PATROL_ENDPOINT = "/api/v1/hr/attendance/patrol";
 
+function resolveDummyEmployeeId(name: string, idx: number): string {
+  const matched = DUMMY_EMPLOYEE_ITEMS.find((e) => e.name === name);
+  return matched
+    ? matched.id
+    : DUMMY_EMPLOYEE_ITEMS[idx % DUMMY_EMPLOYEE_ITEMS.length].id;
+}
+
 const INITIAL_ATTENDANCE: AttendanceRecord[] = DUMMY_HR_ATTENDANCE_ITEMS.map(
-  (item) => ({
+  (item, idx) => ({
     id: item.id,
-    employeeId: `emp-${item.id}`,
+    employeeId: resolveDummyEmployeeId(item.employee, idx),
     employeeName: item.employee,
     shiftName: item.shift,
     clockIn: item.clockIn,
@@ -56,9 +64,9 @@ const INITIAL_ATTENDANCE: AttendanceRecord[] = DUMMY_HR_ATTENDANCE_ITEMS.map(
 );
 
 let localLogs: AttendanceLogRecord[] = DUMMY_HR_ATTENDANCE_LOGS_ITEMS.map(
-  (item) => ({
+  (item, idx) => ({
     id: item.id,
-    employeeId: `emp-${item.id}`,
+    employeeId: resolveDummyEmployeeId(item.employee, idx),
     employeeName: item.employee,
     date: item.date,
     clockIn: item.clockIn,
@@ -71,12 +79,12 @@ let localLogs: AttendanceLogRecord[] = DUMMY_HR_ATTENDANCE_LOGS_ITEMS.map(
 );
 
 let localCorrections: AttendanceCorrectionRecord[] =
-  DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS.map((item) => {
+  DUMMY_HR_ATTENDANCE_CORRECTIONS_ITEMS.map((item, idx) => {
     const approved = item.status === "Disetujui";
     return {
       ...createClientAuditStamp("System Seed"),
       id: item.id,
-      employeeId: `emp-${item.id}`,
+      employeeId: resolveDummyEmployeeId(item.employee, idx),
       employeeName: item.employee,
       date: item.date,
       type: item.type,
@@ -330,4 +338,3 @@ export const attendanceApi = {
     return unwrapApiData(response);
   },
 };
-

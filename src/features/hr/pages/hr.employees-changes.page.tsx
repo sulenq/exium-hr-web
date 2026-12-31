@@ -4,10 +4,10 @@ import { DataViewTable } from "@/design-system/components/data-display/data-view
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import { useEmployeeChangesQuery } from "@/features/hr/hooks/use-employee-changes.query";
 import type { EmployeeChangeRecord } from "@/features/hr/types/employee-changes.type";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { useMemo, useState } from "react";
 
@@ -17,8 +17,10 @@ const COLUMNS: DataViewTableColumn<EmployeeChangeRecord>[] = [
     th: "Karyawan",
     accessor: "employeeName",
     sortable: true,
-    width: "190px",
-    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+    width: "220px",
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   {
     key: "typeLabel",

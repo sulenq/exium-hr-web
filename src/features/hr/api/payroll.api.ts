@@ -16,6 +16,7 @@ import type {
   PayrollSummaryStat,
   PayrollVariableDef,
 } from "@/features/hr/types/payroll.type";
+import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { DUMMY_HR_PAYROLL_COMPONENTS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/components.dummy";
 import { DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/deductions.dummy";
 import { DUMMY_HR_PAYROLL_HISTORY_ITEMS } from "@/shared/constants/dummy-data/hr/payroll/history.dummy";
@@ -108,17 +109,22 @@ let localStructures: PayrollStructureRecord[] =
   }));
 
 let localDeductions: PayrollDeductionRecord[] =
-  DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS.map((item) => ({
-    ...createClientAuditStamp("System Seed"),
-    id: item.id,
-    employeeId: `emp-${item.id}`,
-    employeeName: item.employee,
-    type: item.type,
-    installmentLabel: item.installment,
-    monthlyAmount: item.monthly,
-    status: item.status,
-    colorPalette: item.colorPalette,
-  }));
+  DUMMY_HR_PAYROLL_DEDUCTIONS_ITEMS.map((item, idx) => {
+    const matched = DUMMY_EMPLOYEE_ITEMS.find((e) => e.name === item.employee);
+    return {
+      ...createClientAuditStamp("System Seed"),
+      id: item.id,
+      employeeId: matched
+        ? matched.id
+        : DUMMY_EMPLOYEE_ITEMS[idx % DUMMY_EMPLOYEE_ITEMS.length].id,
+      employeeName: item.employee,
+      type: item.type,
+      installmentLabel: item.installment,
+      monthlyAmount: item.monthly,
+      status: item.status,
+      colorPalette: item.colorPalette,
+    };
+  });
 
 let localRuns: PayrollRunRecord[] = DUMMY_HR_PAYROLL_RUNS_ITEMS.map((item) => ({
   ...createClientAuditStamp("System Seed"),

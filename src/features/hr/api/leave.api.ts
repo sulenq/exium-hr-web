@@ -8,6 +8,7 @@ import type {
   LeaveRequestRecord,
   LeaveSummaryStat,
 } from "@/features/hr/types/leave.type";
+import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { DUMMY_HR_LEAVE_STATS } from "@/shared/constants/dummy-data/hr/leave/index.dummy";
 import { DUMMY_HR_LEAVE_QUOTAS_ITEMS } from "@/shared/constants/dummy-data/hr/leave/quotas.dummy";
 import { DUMMY_HR_LEAVE_REQUESTS_ITEMS } from "@/shared/constants/dummy-data/hr/leave/requests.dummy";
@@ -31,11 +32,18 @@ export const LEAVE_QUOTAS_ENDPOINT = "/api/v1/hr/leave/quotas";
 export const LEAVE_QUOTAS_GENERATE_ENDPOINT =
   "/api/v1/hr/leave/quotas/generate";
 
+function resolveDummyEmployeeId(name: string, idx: number): string {
+  const matched = DUMMY_EMPLOYEE_ITEMS.find((e) => e.name === name);
+  return matched
+    ? matched.id
+    : DUMMY_EMPLOYEE_ITEMS[idx % DUMMY_EMPLOYEE_ITEMS.length].id;
+}
+
 let localRequests: LeaveRequestRecord[] = DUMMY_HR_LEAVE_REQUESTS_ITEMS.map(
-  (item) => ({
+  (item, idx) => ({
     ...createClientAuditStamp("System Seed"),
     id: item.id,
-    employeeId: `emp-${item.id}`,
+    employeeId: resolveDummyEmployeeId(item.employee, idx),
     employeeName: item.employee,
     type: item.type,
     dateRange: item.dateRange,
@@ -67,10 +75,10 @@ let localRequests: LeaveRequestRecord[] = DUMMY_HR_LEAVE_REQUESTS_ITEMS.map(
 );
 
 let localQuotas: LeaveQuotaRecord[] = DUMMY_HR_LEAVE_QUOTAS_ITEMS.map(
-  (item) => ({
+  (item, idx) => ({
     ...createClientAuditStamp("System Seed"),
     id: item.id,
-    employeeId: `emp-${item.id}`,
+    employeeId: resolveDummyEmployeeId(item.employee, idx),
     employeeName: item.employee,
     department: item.department,
     year: 2026,

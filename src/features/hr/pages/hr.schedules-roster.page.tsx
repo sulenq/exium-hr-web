@@ -7,9 +7,10 @@ import {
 import { DEFAULT_PAGE_SIZE_OPTIONS } from "@/design-system/components/data-display/data-view/data-view-page-size";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { Tabs } from "@/design-system/components/disclosure/tabs/tabs";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { DateInput } from "@/design-system/components/input/date-input/date-input";
+import { SegmentGroupInput } from "@/design-system/components/input/segment-group/segment-group-input";
+import type { SegmentGroupInputOption } from "@/design-system/components/input/segment-group/segmented-control.type";
 import Select from "@/design-system/components/input/select-input/select-input";
 import { Box } from "@/design-system/components/layout/box/box";
 import {
@@ -22,6 +23,7 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import { RosterCellEditModal } from "@/features/hr/components/schedules/roster-cell-edit.modal";
 import {
@@ -53,6 +55,11 @@ import { useMemo, useState } from "react";
 const DEFAULT_PAGE_SIZE = DEFAULT_PAGE_SIZE_OPTIONS[0];
 
 const SHIFT_COLOR_PALETTES = ["blue", "orange", "purple", "teal"] as const;
+
+const VIEW_OPTIONS: SegmentGroupInputOption[] = [
+  { value: "weekly", label: "Penugasan Shift", leftIcon: UsersThreeIcon },
+  { value: "daily", label: "Rekap Harian", leftIcon: CalendarBlankIcon },
+];
 
 const RANGE_OPTIONS = [
   { value: "7", label: "7 Hari (1 Minggu)" },
@@ -121,6 +128,9 @@ export function HrSchedulesRosterPage() {
   // Stores
   const radii = useThemeRadii();
 
+  // States
+  const [activeView, setActiveView] = useState<"weekly" | "daily">("weekly");
+
   // States — Weekly Per-Employee Assignment Matrix
   const [startDate, setStartDate] = useState<string>(() => getMondayIso());
   const [rangeDays, setRangeDays] = useState<number>(7);
@@ -145,6 +155,7 @@ export function HrSchedulesRosterPage() {
 
   // Hooks
   const editCellModal = usePopDisclosure({ modalKey: "hr-roster-cell-edit" });
+  const { open: openEditCellModal } = editCellModal;
   const employeeRosterQuery = useEmployeeRosterQuery({
     startDate,
     endDate,
@@ -173,17 +184,13 @@ export function HrSchedulesRosterPage() {
         th: "Karyawan",
         accessor: "employeeName",
         sortable: true,
-        width: "minmax(220px, 260px)",
+        width: "minmax(240px, 280px)",
         cell: (row) => (
-          <VStack>
-            <P fontWeight={"medium"} lineClamp={1}>
-              {row.employeeName}
-            </P>
-
-            <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-              {`${row.nip} • ${row.department}`}
-            </P>
-          </VStack>
+          <HrEmployeeUserCell
+            employeeId={row.employeeId}
+            name={row.employeeName}
+            subtitle={`${row.nip} • ${row.department}`}
+          />
         ),
       },
       ...dateColumns.map((day) => ({
@@ -224,7 +231,7 @@ export function HrSchedulesRosterPage() {
                   dateLabel: `${day.weekdayLabel}, ${day.dayMonthLabel}`,
                   shiftId,
                 });
-                editCellModal.open();
+                openEditCellModal();
               }}
             >
               <Badge
@@ -238,7 +245,7 @@ export function HrSchedulesRosterPage() {
         },
       })),
     ],
-    [dateColumns, editCellModal, radii.component],
+    [dateColumns, openEditCellModal, radii.component],
   );
 
   const employeeDataList = useMemo(
@@ -275,184 +282,165 @@ export function HrSchedulesRosterPage() {
         description={
           "Atur jadwal shift per karyawan secara mingguan dan pantau rekap harian per site."
         }
+        actions={
+          <SegmentGroupInput
+            options={VIEW_OPTIONS}
+            value={activeView}
+            bg={"bg.body"}
+            w={"fit-content"}
+            flexShrink={0}
+            itemProps={{
+              flex: "0 0 auto",
+              whiteSpace: "nowrap",
+              px: 3,
+            }}
+            onValueChange={(e) => {
+              if (e.value === "weekly" || e.value === "daily") {
+                setActiveView(e.value);
+              }
+            }}
+          />
+        }
       />
 
-      <VStack flex={1} gap={4}>
-        <Tabs.Root
-          defaultValue={"weekly"}
-          variant={"line"}
-          display={"flex"}
-          flexDir={"column"}
-          flex={1}
-          w={"full"}
-        >
-          <Tabs.List gap={2}>
-            <Tabs.Trigger value={"weekly"}>
-              <HStack gap={2} align={"center"}>
-                <AppIcon icon={UsersThreeIcon} />
-                {"Penugasan Shift"}
-              </HStack>
-            </Tabs.Trigger>
-
-            <Tabs.Trigger value={"daily"}>
-              <HStack gap={2} align={"center"}>
-                <AppIcon icon={CalendarBlankIcon} />
-                {"Rekap Harian (1–31)"}
-              </HStack>
-            </Tabs.Trigger>
-          </Tabs.List>
-
-          <Tabs.Content value={"weekly"} flex={1} pt={4}>
-            <VStack flex={1} h={"full"} gap={4}>
-              <MasterTableShell
-                search={empSearch}
-                onSearchChange={(v) => {
-                  setEmpSearch(v);
+      {activeView === "weekly" && (
+        <MasterTableShell
+          search={empSearch}
+          onSearchChange={(v) => {
+            setEmpSearch(v);
+            setEmpPage(1);
+          }}
+          searchPlaceholder={"Cari nama, NIP, divisi, atau cabang..."}
+          filters={
+            <HStack gap={2} align={"center"} flexShrink={0}>
+              <IconButton
+                variant={"outline"}
+                aria-label={"Minggu sebelumnya"}
+                onClick={() => {
+                  setStartDate((prev) => addDaysToIso(prev, -rangeDays));
                   setEmpPage(1);
                 }}
-                searchPlaceholder={"Cari nama, NIP, divisi, atau cabang..."}
-                filters={
-                  <HStack
-                    gap={2}
-                    align={"center"}
-                    flexWrap={"wrap"}
-                    flexShrink={0}
-                  >
-                    <IconButton
-                      variant={"outline"}
-                      aria-label={"Minggu sebelumnya"}
-                      onClick={() => {
-                        setStartDate((prev) => addDaysToIso(prev, -rangeDays));
-                        setEmpPage(1);
-                      }}
-                    >
-                      <AppIcon icon={CaretLeftIcon} />
-                    </IconButton>
-
-                    <Box w={"168px"} flexShrink={0}>
-                      <DateInput
-                        modalKey={"hr-roster-start-date"}
-                        value={startDate}
-                        floatingLabel={false}
-                        onValueChange={(val) => {
-                          if (!val) return;
-                          setStartDate(val);
-                          setEmpPage(1);
-                        }}
-                      />
-                    </Box>
-
-                    <IconButton
-                      variant={"outline"}
-                      aria-label={"Minggu berikutnya"}
-                      onClick={() => {
-                        setStartDate((prev) => addDaysToIso(prev, rangeDays));
-                        setEmpPage(1);
-                      }}
-                    >
-                      <AppIcon icon={CaretRightIcon} />
-                    </IconButton>
-
-                    <Select
-                      modalKey={"hr-roster-range-days"}
-                      options={RANGE_OPTIONS}
-                      value={String(rangeDays)}
-                      floatingLabel={false}
-                      clearable={false}
-                      w={"180px"}
-                      flexShrink={0}
-                      onValueChange={(val) => {
-                        const parsed = Number(val);
-                        if (parsed === 7 || parsed === 14) {
-                          setRangeDays(parsed);
-                          setEmpPage(1);
-                        }
-                      }}
-                    />
-
-                    <Button
-                      variant={"subtle"}
-                      flexShrink={0}
-                      onClick={() => {
-                        setStartDate(getMondayIso());
-                        setEmpPage(1);
-                      }}
-                    >
-                      {"Minggu Ini"}
-                    </Button>
-                  </HStack>
-                }
-                isLoading={employeeRosterQuery.isLoading}
-                isFetching={employeeRosterQuery.isFetching}
-                isError={employeeRosterQuery.isError}
-                onRetry={() => {
-                  void employeeRosterQuery.refetch();
-                }}
-                page={empPage}
-                pageSize={empPageSize}
-                currentDataLength={employeeItems.length}
-                totalData={
-                  employeePagination?.totalItems ?? employeeItems.length
-                }
-                totalPage={employeePagination?.totalPages ?? 1}
-                onPageChange={setEmpPage}
-                onPageSizeChange={setEmpPageSize}
-                emptyTitle={"Belum ada penugasan shift"}
-                emptyDescription={
-                  "Data penugasan shift per karyawan pada rentang tanggal ini belum tersedia."
-                }
               >
-                <DataViewTable.Root
-                  data={employeeDataList.data}
-                  columns={employeeDataList.columns}
-                  withNumbering={false}
-                >
-                  <DataViewTable.Header />
-                  <DataViewTable.Body />
-                </DataViewTable.Root>
-              </MasterTableShell>
-            </VStack>
-          </Tabs.Content>
+                <AppIcon icon={CaretLeftIcon} />
+              </IconButton>
 
-          <Tabs.Content value={"daily"} flex={1} pt={4}>
-            <VStack flex={1} h={"full"} gap={4}>
-              <MasterTableShell
-                search={summarySearch}
-                onSearchChange={(v) => {
-                  setSummarySearch(v);
-                  setSummaryPage(1);
+              <Box w={"168px"} flexShrink={0}>
+                <DateInput
+                  modalKey={"hr-roster-start-date"}
+                  value={startDate}
+                  floatingLabel={false}
+                  onValueChange={(val) => {
+                    if (!val) return;
+                    setStartDate(val);
+                    setEmpPage(1);
+                  }}
+                />
+              </Box>
+
+              <IconButton
+                variant={"outline"}
+                aria-label={"Minggu berikutnya"}
+                onClick={() => {
+                  setStartDate((prev) => addDaysToIso(prev, rangeDays));
+                  setEmpPage(1);
                 }}
-                searchPlaceholder={"Cari tanggal..."}
-                isLoading={summaryRosterQuery.isLoading}
-                isFetching={summaryRosterQuery.isFetching}
-                isError={summaryRosterQuery.isError}
-                onRetry={() => {
-                  void summaryRosterQuery.refetch();
-                }}
-                page={summaryPage}
-                pageSize={summaryPageSize}
-                currentDataLength={summaryItems.length}
-                totalData={summaryPagination?.totalItems ?? summaryItems.length}
-                totalPage={summaryPagination?.totalPages ?? 1}
-                onPageChange={setSummaryPage}
-                onPageSizeChange={setSummaryPageSize}
-                emptyTitle={"Belum ada data roster"}
-                emptyDescription={
-                  "Matriks jadwal 1–31 akan tampil setelah jadwal shift karyawan ditetapkan."
-                }
               >
-                <DataViewTable.Root
-                  data={summaryDataList.data}
-                  columns={summaryDataList.columns}
-                >
-                  <DataViewTable.Header />
-                  <DataViewTable.Body />
-                </DataViewTable.Root>
-              </MasterTableShell>
-            </VStack>
-          </Tabs.Content>
-        </Tabs.Root>
-      </VStack>
+                <AppIcon icon={CaretRightIcon} />
+              </IconButton>
+
+              <Select
+                modalKey={"hr-roster-range-days"}
+                options={RANGE_OPTIONS}
+                value={String(rangeDays)}
+                floatingLabel={false}
+                clearable={false}
+                w={"180px"}
+                flexShrink={0}
+                onValueChange={(val) => {
+                  const parsed = Number(val);
+                  if (parsed === 7 || parsed === 14) {
+                    setRangeDays(parsed);
+                    setEmpPage(1);
+                  }
+                }}
+              />
+
+              <Button
+                variant={"outline"}
+                flexShrink={0}
+                onClick={() => {
+                  setStartDate(getMondayIso());
+                  setEmpPage(1);
+                }}
+              >
+                {"Minggu Ini"}
+              </Button>
+            </HStack>
+          }
+          isLoading={employeeRosterQuery.isLoading}
+          isFetching={employeeRosterQuery.isFetching}
+          isError={employeeRosterQuery.isError}
+          onRetry={() => {
+            void employeeRosterQuery.refetch();
+          }}
+          page={empPage}
+          pageSize={empPageSize}
+          currentDataLength={employeeItems.length}
+          totalData={employeePagination?.totalItems ?? employeeItems.length}
+          totalPage={employeePagination?.totalPages ?? 1}
+          onPageChange={setEmpPage}
+          onPageSizeChange={setEmpPageSize}
+          emptyTitle={"Belum ada penugasan shift"}
+          emptyDescription={
+            "Data penugasan shift per karyawan pada rentang tanggal ini belum tersedia."
+          }
+        >
+          <DataViewTable.Root
+            data={employeeDataList.data}
+            columns={employeeDataList.columns}
+            withNumbering={false}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+        </MasterTableShell>
+      )}
+
+      {activeView === "daily" && (
+        <MasterTableShell
+          search={summarySearch}
+          onSearchChange={(v) => {
+            setSummarySearch(v);
+            setSummaryPage(1);
+          }}
+          searchPlaceholder={"Cari tanggal..."}
+          isLoading={summaryRosterQuery.isLoading}
+          isFetching={summaryRosterQuery.isFetching}
+          isError={summaryRosterQuery.isError}
+          onRetry={() => {
+            void summaryRosterQuery.refetch();
+          }}
+          page={summaryPage}
+          pageSize={summaryPageSize}
+          currentDataLength={summaryItems.length}
+          totalData={summaryPagination?.totalItems ?? summaryItems.length}
+          totalPage={summaryPagination?.totalPages ?? 1}
+          onPageChange={setSummaryPage}
+          onPageSizeChange={setSummaryPageSize}
+          emptyTitle={"Belum ada data roster"}
+          emptyDescription={
+            "Matriks jadwal 1–31 akan tampil setelah jadwal shift karyawan ditetapkan."
+          }
+        >
+          <DataViewTable.Root
+            data={summaryDataList.data}
+            columns={summaryDataList.columns}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+        </MasterTableShell>
+      )}
 
       <RosterCellEditModal
         modalKey={"hr-roster-cell-edit"}

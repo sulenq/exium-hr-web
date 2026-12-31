@@ -5,7 +5,6 @@ import type { DataViewTableColumn } from "@/design-system/components/data-displa
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { P } from "@/design-system/components/typography/p/p";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useLeaveRequestsQuery,
@@ -13,6 +12,7 @@ import {
 } from "@/features/hr/hooks/use-leave.query";
 import type { LeaveRequestRecord } from "@/features/hr/types/leave.type";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { useMemo, useState } from "react";
@@ -24,7 +24,9 @@ const COLUMNS: DataViewTableColumn<LeaveRequestRecord>[] = [
     accessor: "employeeName",
     sortable: true,
     width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   { key: "type", th: "Jenis Cuti", accessor: "type", width: "180px" },
   { key: "dateRange", th: "Tanggal", accessor: "dateRange", width: "170px" },

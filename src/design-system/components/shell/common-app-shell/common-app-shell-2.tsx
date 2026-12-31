@@ -143,6 +143,8 @@ export const CommonAppShell2 = (props: CommonAppShellProps) => {
 
         <Box
           as={"main"}
+          display={"flex"}
+          flexDir={"column"}
           pos={"relative"}
           zIndex={1}
           flex={1}

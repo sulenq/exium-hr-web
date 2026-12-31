@@ -6,13 +6,13 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useAttendanceListQuery,
   useAttendanceSummaryQuery,
 } from "@/features/hr/hooks/use-attendance.query";
 import type { AttendanceRecord } from "@/features/hr/types/attendance.type";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { useMemo, useState } from "react";
@@ -24,7 +24,9 @@ const COLUMNS: DataViewTableColumn<AttendanceRecord>[] = [
     accessor: "employeeName",
     sortable: true,
     width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   { key: "shiftName", th: "Shift", accessor: "shiftName", width: "130px" },
   { key: "clockIn", th: "Masuk", accessor: "clockIn", width: "90px" },

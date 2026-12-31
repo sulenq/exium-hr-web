@@ -8,7 +8,6 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
@@ -17,6 +16,7 @@ import {
 } from "@/features/hr/hooks/use-attendance.query";
 import type { AttendanceLogRecord } from "@/features/hr/types/attendance.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { PlusIcon } from "@phosphor-icons/react";
@@ -55,7 +55,9 @@ const COLUMNS: DataViewTableColumn<AttendanceLogRecord>[] = [
     accessor: "employeeName",
     sortable: true,
     width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   { key: "date", th: "Tanggal", accessor: "date", width: "130px" },
   { key: "clockIn", th: "Masuk", accessor: "clockIn", width: "90px" },

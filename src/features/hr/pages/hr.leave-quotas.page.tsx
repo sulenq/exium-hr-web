@@ -17,6 +17,7 @@ import {
 } from "@/features/hr/hooks/use-leave.query";
 import type { LeaveQuotaRecord } from "@/features/hr/types/leave.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
@@ -57,15 +58,13 @@ const COLUMNS: DataViewTableColumn<LeaveQuotaRecord>[] = [
     th: "Karyawan",
     accessor: "employeeName",
     sortable: true,
-    width: "minmax(210px, 1fr)",
+    width: "minmax(240px, 1fr)",
     cell: (row) => (
-      <VStack>
-        <P fontWeight={"medium"}>{row.employeeName}</P>
-
-        <P fontSize={"sm"} color={"fg.subtle"}>
-          {row.department}
-        </P>
-      </VStack>
+      <HrEmployeeUserCell
+        employeeId={row.employeeId}
+        name={row.employeeName}
+        subtitle={row.department}
+      />
     ),
   },
   {

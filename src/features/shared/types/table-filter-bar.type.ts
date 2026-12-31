@@ -7,8 +7,8 @@ export type TableFilterBarProps = {
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
   filters?: ReactNode;
+  filtersLayout?: "inline" | "stacked";
   actions?: ReactNode;
   hasActiveFilters?: boolean;
   onResetFilters?: () => void;
 };
-

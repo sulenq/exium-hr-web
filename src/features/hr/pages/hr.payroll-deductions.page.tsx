@@ -8,7 +8,6 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
@@ -17,6 +16,7 @@ import {
 } from "@/features/hr/hooks/use-payroll.query";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import type { PayrollDeductionRecord } from "@/features/hr/types/payroll.type";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { formatNumber } from "@/shared/utils/formatter/number.formatter";
@@ -59,8 +59,10 @@ const COLUMNS: DataViewTableColumn<PayrollDeductionRecord>[] = [
     th: "Karyawan",
     accessor: "employeeName",
     sortable: true,
-    width: "190px",
-    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+    width: "220px",
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   {
     key: "type",

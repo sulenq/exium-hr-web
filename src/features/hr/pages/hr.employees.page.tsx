@@ -5,29 +5,17 @@ import { DataViewTable } from "@/design-system/components/data-display/data-view
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { Avatar } from "@/design-system/components/media/avatar/avatar";
-import { useContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
-import type { ContextPanelRestoreEntry } from "@/design-system/components/overlay/context-panel/context-panel.type";
 import { useContextPanelDisclosure } from "@/design-system/components/overlay/hooks/use-context-panel-disclosure";
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
-import { useThemeStore } from "@/design-system/stores/theme-store";
-import {
-  HrEmployeeDetailContextPanel,
-  HrEmployeeDetailSubmenuContextPanel,
-} from "@/features/hr/components/hr.employee-detail.context-panel";
-import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
-import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
+import { EMPLOYEE_FORM_FIELDS } from "@/features/hr/constants/hr-employee-form-fields.constant";
 import {
   useCreateEmployeeMutation,
   useEmployeesQuery,
@@ -37,70 +25,74 @@ import type {
   EmployeeRecord,
   EmployeeStatus,
 } from "@/features/hr/types/employees.type";
-import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { DUMMY_EMPLOYEE_STATS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
-const EMPLOYEE_FIELDS: MasterFormFieldDef[] = [
-  { name: "nip", label: "NIP", type: "text", placeholder: "EXM-2026-0401" },
-  { name: "name", label: "Nama Lengkap", type: "text" },
-  { name: "role", label: "Jabatan", type: "text" },
-  { name: "department", label: "Divisi / Unit", type: "text" },
-  { name: "branch", label: "Cabang / Site", type: "text" },
-  { name: "email", label: "Email", type: "text", optional: true },
-  { name: "phone", label: "Telepon", type: "text", optional: true },
+const COLUMNS: DataViewTableColumn<EmployeeRecord>[] = [
   {
-    name: "lastEducationInstitution",
-    label: "Tempat Pendidikan Terakhir",
-    type: "text",
-    optional: true,
-    placeholder: "Universitas Dian Nuswantoro",
+    key: "employee",
+    th: "Karyawan",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(240px, 1fr)",
+    cell: (row) => (
+      <HrEmployeeUserCell
+        employeeId={row.id}
+        name={row.name}
+        subtitle={row.nip}
+      />
+    ),
   },
   {
-    name: "lastEducationMajor",
-    label: "Jurusan Pendidikan Terakhir",
-    type: "text",
-    optional: true,
-    placeholder: "Teknik Informatika",
+    key: "role",
+    th: "Jabatan",
+    accessor: "role",
+    sortable: true,
+    width: "190px",
   },
   {
-    name: "status",
-    label: "Status Karyawan",
-    type: "select",
-    defaultValue: "active",
-    options: [
-      { value: "active", label: "Aktif" },
-      { value: "probation", label: "Masa Percobaan" },
-      { value: "on_leave", label: "Cuti" },
-      { value: "inactive", label: "Nonaktif" },
-    ],
+    key: "department",
+    th: "Divisi / Unit",
+    accessor: "department",
+    sortable: true,
+    width: "170px",
+  },
+  {
+    key: "branch",
+    th: "Cabang",
+    accessor: "branch",
+    sortable: true,
+    width: "150px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "statusLabel",
+    sortable: true,
+    align: "start",
+    width: "150px",
+    cell: (row) => (
+      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+        {row.statusLabel}
+      </Badge>
+    ),
   },
 ];
 
 export function HrEmployeesPage() {
-  // Contexts
-  const { restore } = useContextPanel();
-
   // States
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [editing, setEditing] = useState<EmployeeRecord | null>(null);
 
-  // Hooks — URL-driven side panel (`?panel=employee.<id>` / `?panel=employee.<id>.<section>`)
-  const {
-    segments: panelSegments,
-    open: openPanel,
-    push: pushPanel,
-    back: backPanel,
-    close: closePanel,
-  } = useContextPanelDisclosure({ panelKey: "employee" });
-  const employeeId = panelSegments[0];
-  const sectionKey = panelSegments[1];
-
+  // Hooks
+  const { open: openPanel } = useContextPanelDisclosure({
+    panelKey: "employee",
+  });
   const createModal = usePopDisclosure({ modalKey: "hr-employee-create" });
   const editModal = usePopDisclosure({ modalKey: "hr-employee-edit" });
   const { open: openEditModal } = editModal;
@@ -112,166 +104,13 @@ export function HrEmployeesPage() {
   const createMutation = useCreateEmployeeMutation();
   const updateMutation = useUpdateEmployeeMutation();
 
-  // Refs
-  const wasSyncedRef = useRef(false);
-
-  // Stores
-  const colorPalette = useThemeStore((s) => s.theme.colorPalette);
-
   // Derived Values
   const items = useMemo(() => data?.items ?? [], [data]);
   const pagination = data?.pagination;
 
-  // Effects — keep ContextPanel stack synced with `?panel` URL state (preserves scrollTop via entry keys)
-  useEffect(() => {
-    if (!employeeId) {
-      if (wasSyncedRef.current) {
-        wasSyncedRef.current = false;
-        restore([]);
-      }
-      return;
-    }
-
-    const employee = items.find((item) => item.id === employeeId);
-    if (!employee) {
-      if (wasSyncedRef.current) {
-        wasSyncedRef.current = false;
-        restore([]);
-      }
-      return;
-    }
-
-    const summary = {
-      id: employee.id,
-      nip: employee.nip,
-      name: employee.name,
-      role: employee.role,
-      department: employee.department,
-      branch: employee.branch,
-      status: employee.statusLabel,
-      colorPalette: employee.colorPalette,
-    };
-
-    const entries: ContextPanelRestoreEntry[] = [
-      {
-        key: employee.id,
-        content: (
-          <HrEmployeeDetailContextPanel
-            employee={summary}
-            onSelectMenu={(menuKey) => {
-              pushPanel(menuKey);
-            }}
-            onEdit={() => {
-              setEditing(employee);
-              openEditModal();
-            }}
-          />
-        ),
-        options: { maxW: "440px" },
-      },
-    ];
-
-    if (sectionKey) {
-      const menu = EMPLOYEE_SUBMENUS.find((item) => item.key === sectionKey);
-      if (menu) {
-        entries.push({
-          key: `${employee.id}.${menu.key}`,
-          content:
-            menu.key === "profile" ? (
-              <HrEmployeeDetailProfileContextPanel employee={summary} />
-            ) : (
-              <HrEmployeeDetailSubmenuContextPanel
-                employee={summary}
-                menu={menu}
-              />
-            ),
-          options: { maxW: "440px" },
-        });
-      }
-    }
-
-    wasSyncedRef.current = true;
-    restore(entries, { onBack: backPanel, onClose: closePanel });
-  }, [
-    employeeId,
-    sectionKey,
-    items,
-    restore,
-    pushPanel,
-    backPanel,
-    closePanel,
-    openEditModal,
-  ]);
-
-  // Derived Values — Single useMemo for DataViewTable
-  const columns = useMemo<DataViewTableColumn<EmployeeRecord>[]>(
-    () => [
-      {
-        key: "employee",
-        th: "Karyawan",
-        accessor: "name",
-        sortable: true,
-        width: "minmax(240px, 1fr)",
-        cell: (row) => (
-          <HStack gap={3} align={"center"}>
-            <Avatar
-              name={row.name}
-              size={"sm"}
-              colorPalette={colorPalette}
-              flexShrink={0}
-            />
-
-            <VStack>
-              <P fontWeight={"medium"}>{row.name}</P>
-
-              <P fontSize={"xs"} color={"fg.subtle"}>
-                {row.nip}
-              </P>
-            </VStack>
-          </HStack>
-        ),
-      },
-      {
-        key: "role",
-        th: "Jabatan",
-        accessor: "role",
-        sortable: true,
-        width: "190px",
-      },
-      {
-        key: "department",
-        th: "Divisi / Unit",
-        accessor: "department",
-        sortable: true,
-        width: "170px",
-      },
-      {
-        key: "branch",
-        th: "Cabang",
-        accessor: "branch",
-        sortable: true,
-        width: "150px",
-      },
-      {
-        key: "status",
-        th: "Status",
-        accessor: "statusLabel",
-        sortable: true,
-        align: "start",
-        width: "150px",
-        cell: (row) => (
-          <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-            {row.statusLabel}
-          </Badge>
-        ),
-      },
-    ],
-    [colorPalette],
-  );
-
   const dataList = useMemo(
     () => ({
-      columns,
+      columns: COLUMNS,
       data: items,
       batchActions: [],
       itemActions: [
@@ -295,7 +134,7 @@ export function HrEmployeesPage() {
         },
       ] as DataViewItemActionsGenerator<EmployeeRecord>[],
     }),
-    [columns, items, openPanel, openEditModal],
+    [items, openPanel, openEditModal],
   );
 
   return (
@@ -368,7 +207,7 @@ export function HrEmployeesPage() {
       <MasterFormModal
         modalKey={"hr-employee-create"}
         title={"Tambah Karyawan"}
-        fields={EMPLOYEE_FIELDS}
+        fields={EMPLOYEE_FORM_FIELDS}
         isSubmitting={createMutation.isPending}
         onSubmitValues={async (v) => {
           await createMutation.mutateAsync({
@@ -390,7 +229,7 @@ export function HrEmployeesPage() {
       <MasterFormModal
         modalKey={"hr-employee-edit"}
         title={"Edit Karyawan"}
-        fields={EMPLOYEE_FIELDS}
+        fields={EMPLOYEE_FORM_FIELDS}
         initialValues={
           editing
             ? {

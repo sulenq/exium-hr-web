@@ -23,6 +23,7 @@ export const MasterTableShell = (props: MasterTableShellProps) => {
     onSearchChange,
     searchPlaceholder = "Cari data...",
     filters,
+    filtersLayout,
     hasActiveFilters,
     onResetFilters,
     isLoading,
@@ -84,6 +85,7 @@ export const MasterTableShell = (props: MasterTableShellProps) => {
           onSearchChange={onSearchChange}
           searchPlaceholder={searchPlaceholder}
           filters={filters}
+          filtersLayout={filtersLayout}
           hasActiveFilters={resolvedHasActiveFilters}
           onResetFilters={handleResetFilters}
         />

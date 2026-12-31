@@ -8,7 +8,6 @@ import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
-import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
@@ -20,6 +19,7 @@ import type { AttendanceCorrectionRecord } from "@/features/hr/types/attendance.
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
@@ -51,8 +51,10 @@ const COLUMNS: DataViewTableColumn<AttendanceCorrectionRecord>[] = [
     th: "Karyawan",
     accessor: "employeeName",
     sortable: true,
-    width: "180px",
-    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+    width: "220px",
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   { key: "date", th: "Tanggal", accessor: "date", width: "130px" },
   { key: "type", th: "Jenis", accessor: "type", width: "170px" },

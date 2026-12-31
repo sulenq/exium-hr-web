@@ -36,6 +36,7 @@ export type MasterTableShellProps = {
   onSearchChange: (value: string) => void;
   searchPlaceholder?: string;
   filters?: ReactNode;
+  filtersLayout?: "inline" | "stacked";
   hasActiveFilters?: boolean;
   onResetFilters?: () => void;
   isLoading: boolean;

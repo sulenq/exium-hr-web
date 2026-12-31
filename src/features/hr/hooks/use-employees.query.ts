@@ -18,6 +18,14 @@ export function useEmployeesQuery(params?: EmployeeQueryParams) {
   });
 }
 
+export function useEmployeeDetailQuery(employeeId?: string) {
+  return useQuery({
+    queryKey: queryKeys.hr.employees.detail(employeeId ?? ""),
+    queryFn: ({ signal }) => employeesService.detail(employeeId!, signal),
+    enabled: Boolean(employeeId),
+  });
+}
+
 export function useEmployeeSectionQuery(employeeId?: string, section?: string) {
   return useQuery({
     queryKey: queryKeys.hr.employees.section(employeeId ?? "", section ?? ""),

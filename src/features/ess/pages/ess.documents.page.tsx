@@ -272,8 +272,16 @@ export function EssDocumentsPage() {
             </Tabs.Trigger>
           </Tabs.List>
 
-          <Tabs.Content value={"mandatory"} flex={1} pt={4}>
-            <VStack flex={1} gap={3} w={"full"} h={"full"}>
+          <Tabs.Content
+            value={"mandatory"}
+            flex={1}
+            minH={0}
+            pt={4}
+            css={{
+              "&:not([hidden])": { display: "flex", flexDirection: "column" },
+            }}
+          >
+            <VStack flex={1} minH={0} gap={3} w={"full"}>
               <P fontSize={"sm"} color={"fg.muted"}>
                 {
                   "Pembaruan dokumen wajib disimpan sebagai pengajuan berstatus Perlu Verifikasi; versi aktif lama tetap berlaku sampai diverifikasi HR."
@@ -307,8 +315,16 @@ export function EssDocumentsPage() {
             </VStack>
           </Tabs.Content>
 
-          <Tabs.Content value={"others"} flex={1} pt={4}>
-            <VStack flex={1} gap={3} w={"full"} h={"full"}>
+          <Tabs.Content
+            value={"others"}
+            flex={1}
+            minH={0}
+            pt={4}
+            css={{
+              "&:not([hidden])": { display: "flex", flexDirection: "column" },
+            }}
+          >
+            <VStack flex={1} minH={0} gap={3} w={"full"}>
               <P fontSize={"sm"} color={"fg.muted"}>
                 {
                   "Ruang arsip pribadi untuk menyimpan sertifikat tambahan, surat keterangan, atau berkas pendukung (maks. 5 MB per file, kuota 50 MB)."

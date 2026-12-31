@@ -23,6 +23,7 @@ import type {
 } from "@/features/hr/types/employee-documents.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
@@ -78,7 +79,10 @@ const COLUMNS: DataViewTableColumn<EmployeeDocumentRecord>[] = [
     key: "employeeName",
     th: "Karyawan",
     accessor: "employeeName",
-    width: "180px",
+    width: "220px",
+    cell: (row) => (
+      <HrEmployeeUserCell employeeId={row.employeeId} name={row.employeeName} />
+    ),
   },
   {
     key: "expiryLabel",
