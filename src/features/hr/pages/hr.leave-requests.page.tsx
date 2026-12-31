@@ -172,6 +172,12 @@ export function HrLeaveRequestsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada pengajuan cuti"}
+        emptyDescription={
+          "Input pengajuan cuti atau izin secara manual untuk diproses persetujuannya."
+        }
+        emptyActionLabel={"Input Cuti"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

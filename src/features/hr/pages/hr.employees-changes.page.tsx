@@ -99,6 +99,10 @@ export function HrEmployeesChangesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada riwayat perubahan data"}
+        emptyDescription={
+          "Catatan perubahan profil dan kepegawaian akan muncul di sini."
+        }
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

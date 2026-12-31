@@ -124,6 +124,12 @@ export function HrPayrollStructuresPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada struktur gaji"}
+        emptyDescription={
+          "Tambahkan template struktur gaji untuk mempermudah penetapan upah karyawan."
+        }
+        emptyActionLabel={"Tambah Struktur"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

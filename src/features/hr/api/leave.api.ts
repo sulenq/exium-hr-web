@@ -1,6 +1,7 @@
 // src/features/hr/api/leave.api.ts
 
 import type {
+  AdjustLeaveQuotaPayload,
   CreateLeaveRequestPayload,
   LeaveQueryParams,
   LeaveQuotaRecord,
@@ -65,15 +66,20 @@ let localRequests: LeaveRequestRecord[] = DUMMY_HR_LEAVE_REQUESTS_ITEMS.map(
   }),
 );
 
-const INITIAL_QUOTAS: LeaveQuotaRecord[] = DUMMY_HR_LEAVE_QUOTAS_ITEMS.map(
+let localQuotas: LeaveQuotaRecord[] = DUMMY_HR_LEAVE_QUOTAS_ITEMS.map(
   (item) => ({
+    ...createClientAuditStamp("System Seed"),
     id: item.id,
     employeeId: `emp-${item.id}`,
     employeeName: item.employee,
     department: item.department,
+    year: 2026,
+    leaveTypeName: "Cuti Tahunan",
+    carriedOver: 0,
     used: item.used,
     remaining: item.remaining,
     total: item.total,
+    adjustmentNote: null,
   }),
 );
 
@@ -207,16 +213,54 @@ export const leaveApi = {
   ): Promise<PaginatedResponse<LeaveQuotaRecord>> => {
     if (isDummyDataEnabled()) {
       return buildDummyPaginatedResponse(
-        INITIAL_QUOTAS,
+        localQuotas,
         params,
         (item, q) =>
           item.employeeName.toLowerCase().includes(q) ||
-          item.department.toLowerCase().includes(q),
+          item.department.toLowerCase().includes(q) ||
+          item.leaveTypeName.toLowerCase().includes(q),
       );
     }
     const response = await apiClient.get<
       ApiResponse<PaginatedResponse<LeaveQuotaRecord>>
     >(LEAVE_QUOTAS_ENDPOINT, { params, signal });
+    return unwrapApiData(response);
+  },
+
+  adjustQuota: async (
+    id: string,
+    payload: AdjustLeaveQuotaPayload,
+    signal?: AbortSignal,
+  ): Promise<LeaveQuotaRecord> => {
+    if (isDummyDataEnabled()) {
+      let updated: LeaveQuotaRecord | undefined;
+      localQuotas = localQuotas.map((item) => {
+        if (item.id !== id) return item;
+        const remaining = payload.total + payload.carriedOver - payload.used;
+        updated = {
+          ...item,
+          total: payload.total,
+          carriedOver: payload.carriedOver,
+          used: payload.used,
+          remaining,
+          adjustmentNote: payload.note,
+          updatedBy: "demo-admin",
+          updatedByName: "Demo Admin",
+          updatedAt: new Date().toISOString(),
+        };
+        return updated;
+      });
+      if (!updated) {
+        throw new Error("Data kuota cuti tidak ditemukan.");
+      }
+      return updated;
+    }
+
+    const response = await apiClient.patch<ApiResponse<LeaveQuotaRecord>>(
+      `${LEAVE_QUOTAS_ENDPOINT}/${encodeURIComponent(id)}`,
+      payload,
+      { signal },
+    );
     return unwrapApiData(response);
   },
 
@@ -228,4 +272,3 @@ export const leaveApi = {
     await apiClient.post(LEAVE_QUOTAS_GENERATE_ENDPOINT, payload, { signal });
   },
 };
-

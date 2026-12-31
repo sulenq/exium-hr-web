@@ -21,7 +21,7 @@ export const PageTitle = (props: PageTitleProps) => {
       {...restProps}
     >
       <HStack align={"center"} gap={2} minW={0} pl={2}>
-        <Heading fontSize={"3xl"}>{title}</Heading>
+        <Heading fontSize={"2xl"}>{title}</Heading>
 
         {description && (
           <InfoTip

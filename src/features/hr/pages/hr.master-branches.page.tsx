@@ -200,6 +200,12 @@ export function HrMasterBranchesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada cabang"}
+        emptyDescription={
+          "Tambahkan cabang atau lokasi kerja pertama perusahaan."
+        }
+        emptyActionLabel={"Tambah Cabang"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

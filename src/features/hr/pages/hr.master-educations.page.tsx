@@ -176,6 +176,12 @@ export function HrMasterEducationsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada jenjang pendidikan"}
+        emptyDescription={
+          "Tambahkan daftar jenjang pendidikan untuk referensi data karyawan."
+        }
+        emptyActionLabel={"Tambah Jenjang"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

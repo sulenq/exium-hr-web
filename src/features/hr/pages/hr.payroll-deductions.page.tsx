@@ -152,6 +152,12 @@ export function HrPayrollDeductionsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada pinjaman atau potongan"}
+        emptyDescription={
+          "Catat pinjaman atau potongan karyawan yang berlaku pada payroll."
+        }
+        emptyActionLabel={"Tambah Potongan"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

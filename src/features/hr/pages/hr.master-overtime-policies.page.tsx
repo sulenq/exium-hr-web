@@ -179,6 +179,12 @@ export function HrMasterOvertimePoliciesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada kebijakan lembur"}
+        emptyDescription={
+          "Tambahkan aturan perhitungan dan tarif lembur perusahaan."
+        }
+        emptyActionLabel={"Tambah Kebijakan"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

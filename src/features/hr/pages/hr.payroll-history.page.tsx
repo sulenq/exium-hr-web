@@ -116,6 +116,10 @@ export function HrPayrollHistoryPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada riwayat payroll"}
+        emptyDescription={
+          "Batch payroll yang telah difinalisasi beserta slip gaji akan tampil di sini."
+        }
       >
         <DataViewTable.Root
           data={dataList.data}

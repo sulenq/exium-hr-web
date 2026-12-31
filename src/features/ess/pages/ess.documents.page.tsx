@@ -233,105 +233,116 @@ export function EssDocumentsPage() {
         }
       />
 
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        <StatCard
-          label={"Dokumen Wajib"}
-          value={"6 / 9"}
-          helper={"1 perlu verifikasi • 1 ditolak • 1 kosong"}
-        />
+      <VStack flex={1} gap={4}>
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          <StatCard
+            label={"Dokumen Wajib"}
+            value={"6 / 9"}
+            helper={"1 perlu verifikasi • 1 ditolak • 1 kosong"}
+          />
 
-        <StatCard
-          label={"Penyimpanan Pribadi"}
-          value={"1,8 / 50 MB"}
-          helper={"Maks. 5 MB/file • PDF, JPG, PNG, DOCX"}
-        />
-      </SimpleGrid>
+          <StatCard
+            label={"Penyimpanan Pribadi"}
+            value={"1,8 / 50 MB"}
+            helper={"Maks. 5 MB/file • PDF, JPG, PNG, DOCX"}
+          />
+        </SimpleGrid>
 
-      <Tabs.Root defaultValue={"mandatory"} variant={"line"} w={"full"}>
-        <Tabs.List gap={2}>
-          <Tabs.Trigger value={"mandatory"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={ShieldCheckIcon} />
-              {"Dokumen Wajib"}
-            </HStack>
-          </Tabs.Trigger>
+        <Tabs.Root
+          defaultValue={"mandatory"}
+          variant={"line"}
+          display={"flex"}
+          flexDir={"column"}
+          flex={1}
+          w={"full"}
+        >
+          <Tabs.List gap={2}>
+            <Tabs.Trigger value={"mandatory"}>
+              <HStack gap={2} align={"center"}>
+                <AppIcon icon={ShieldCheckIcon} />
+                {"Dokumen Wajib"}
+              </HStack>
+            </Tabs.Trigger>
 
-          <Tabs.Trigger value={"others"}>
-            <HStack gap={2} align={"center"}>
-              <AppIcon icon={HardDriveIcon} />
-              {"Dokumen Lainnya"}
-            </HStack>
-          </Tabs.Trigger>
-        </Tabs.List>
+            <Tabs.Trigger value={"others"}>
+              <HStack gap={2} align={"center"}>
+                <AppIcon icon={HardDriveIcon} />
+                {"Dokumen Lainnya"}
+              </HStack>
+            </Tabs.Trigger>
+          </Tabs.List>
 
-        <Tabs.Content value={"mandatory"} pt={4}>
-          <VStack gap={3} w={"full"}>
-            <P fontSize={"sm"} color={"fg.muted"}>
-              {
-                "Pembaruan dokumen wajib disimpan sebagai pengajuan berstatus Perlu Verifikasi; versi aktif lama tetap berlaku sampai diverifikasi HR."
-              }
-            </P>
+          <Tabs.Content value={"mandatory"} flex={1} pt={4}>
+            <VStack flex={1} gap={3} w={"full"} h={"full"}>
+              <P fontSize={"sm"} color={"fg.muted"}>
+                {
+                  "Pembaruan dokumen wajib disimpan sebagai pengajuan berstatus Perlu Verifikasi; versi aktif lama tetap berlaku sampai diverifikasi HR."
+                }
+              </P>
 
-            <VStack
-              rounded={radii.container}
-              bg={"bg.body"}
-              overflow={"hidden"}
-              w={"full"}
-            >
-              <DataViewTable.Root
-                data={DUMMY_MANDATORY_DOCUMENT_ITEMS}
-                columns={MANDATORY_COLUMNS}
-                itemActions={mandatoryActions}
-                withStickyMenu={true}
+              <VStack
+                flex={1}
+                rounded={radii.container}
+                bg={"bg.body"}
+                overflow={"hidden"}
+                w={"full"}
               >
-                <DataViewTable.Header />
-                <DataViewTable.Body />
-              </DataViewTable.Root>
+                <DataViewTable.Root
+                  data={DUMMY_MANDATORY_DOCUMENT_ITEMS}
+                  columns={MANDATORY_COLUMNS}
+                  itemActions={mandatoryActions}
+                  withStickyMenu={true}
+                >
+                  <DataViewTable.Header />
+                  <DataViewTable.Body />
+                </DataViewTable.Root>
 
-              <DataViewFooter
-                page={1}
-                pageSize={20}
-                currentDataLength={DUMMY_MANDATORY_DOCUMENT_ITEMS.length}
-                totalData={DUMMY_MANDATORY_DOCUMENT_ITEMS.length}
-              />
+                <DataViewFooter
+                  page={1}
+                  pageSize={20}
+                  currentDataLength={DUMMY_MANDATORY_DOCUMENT_ITEMS.length}
+                  totalData={DUMMY_MANDATORY_DOCUMENT_ITEMS.length}
+                />
+              </VStack>
             </VStack>
-          </VStack>
-        </Tabs.Content>
+          </Tabs.Content>
 
-        <Tabs.Content value={"others"} pt={4}>
-          <VStack gap={3} w={"full"}>
-            <P fontSize={"sm"} color={"fg.muted"}>
-              {
-                "Ruang arsip pribadi untuk menyimpan sertifikat tambahan, surat keterangan, atau berkas pendukung (maks. 5 MB per file, kuota 50 MB)."
-              }
-            </P>
+          <Tabs.Content value={"others"} flex={1} pt={4}>
+            <VStack flex={1} gap={3} w={"full"} h={"full"}>
+              <P fontSize={"sm"} color={"fg.muted"}>
+                {
+                  "Ruang arsip pribadi untuk menyimpan sertifikat tambahan, surat keterangan, atau berkas pendukung (maks. 5 MB per file, kuota 50 MB)."
+                }
+              </P>
 
-            <VStack
-              rounded={radii.container}
-              bg={"bg.body"}
-              overflow={"hidden"}
-              w={"full"}
-            >
-              <DataViewTable.Root
-                data={DUMMY_DOCUMENT_ITEMS}
-                columns={OTHER_DOCUMENT_COLUMNS}
-                itemActions={otherActions}
-                withStickyMenu={true}
+              <VStack
+                flex={1}
+                rounded={radii.container}
+                bg={"bg.body"}
+                overflow={"hidden"}
+                w={"full"}
               >
-                <DataViewTable.Header />
-                <DataViewTable.Body />
-              </DataViewTable.Root>
+                <DataViewTable.Root
+                  data={DUMMY_DOCUMENT_ITEMS}
+                  columns={OTHER_DOCUMENT_COLUMNS}
+                  itemActions={otherActions}
+                  withStickyMenu={true}
+                >
+                  <DataViewTable.Header />
+                  <DataViewTable.Body />
+                </DataViewTable.Root>
 
-              <DataViewFooter
-                page={1}
-                pageSize={20}
-                currentDataLength={DUMMY_DOCUMENT_ITEMS.length}
-                totalData={DUMMY_DOCUMENT_ITEMS.length}
-              />
+                <DataViewFooter
+                  page={1}
+                  pageSize={20}
+                  currentDataLength={DUMMY_DOCUMENT_ITEMS.length}
+                  totalData={DUMMY_DOCUMENT_ITEMS.length}
+                />
+              </VStack>
             </VStack>
-          </VStack>
-        </Tabs.Content>
-      </Tabs.Root>
+          </Tabs.Content>
+        </Tabs.Root>
+      </VStack>
     </AppContentContainer>
   );
 }

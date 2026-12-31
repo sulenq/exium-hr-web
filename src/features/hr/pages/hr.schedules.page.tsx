@@ -118,6 +118,12 @@ export function HrSchedulesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada jadwal kerja"}
+        emptyDescription={
+          "Atur jadwal dan shift karyawan untuk memulai pemantauan kehadiran."
+        }
+        emptyActionLabel={"Atur Jadwal"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

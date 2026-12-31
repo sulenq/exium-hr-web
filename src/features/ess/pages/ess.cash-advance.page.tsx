@@ -113,32 +113,39 @@ export function EssCashAdvancePage() {
         }
       />
 
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_ESS_CASH_ADVANCE_SUMMARY.map((item) => (
-          <StatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            helper={item.helper}
-          />
-        ))}
-      </SimpleGrid>
+      <VStack flex={1} gap={4}>
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          {DUMMY_ESS_CASH_ADVANCE_SUMMARY.map((item) => (
+            <StatCard
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              helper={item.helper}
+            />
+          ))}
+        </SimpleGrid>
 
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_ESS_CASH_ADVANCE_ITEMS}
-          columns={COLUMNS}
+        <VStack
+          flex={1}
+          rounded={radii.container}
+          bg={"bg.body"}
+          overflow={"hidden"}
         >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
+          <DataViewTable.Root
+            data={DUMMY_ESS_CASH_ADVANCE_ITEMS}
+            columns={COLUMNS}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_ESS_CASH_ADVANCE_ITEMS.length}
-          totalData={DUMMY_ESS_CASH_ADVANCE_ITEMS.length}
-        />
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={DUMMY_ESS_CASH_ADVANCE_ITEMS.length}
+            totalData={DUMMY_ESS_CASH_ADVANCE_ITEMS.length}
+          />
+        </VStack>
       </VStack>
     </AppContentContainer>
   );

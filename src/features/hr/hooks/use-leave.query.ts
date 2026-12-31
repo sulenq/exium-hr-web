@@ -2,6 +2,7 @@
 
 import { leaveService } from "@/features/hr/services/leave.service";
 import type {
+  AdjustLeaveQuotaPayload,
   CreateLeaveRequestPayload,
   LeaveQueryParams,
 } from "@/features/hr/types/leave.type";
@@ -41,6 +42,17 @@ export function useCreateLeaveRequestMutation() {
   });
 }
 
+export function useAdjustLeaveQuotaMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (args: { id: string; payload: AdjustLeaveQuotaPayload }) =>
+      leaveService.adjustQuota(args.id, args.payload),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: queryKeys.hr.leave.all });
+    },
+  });
+}
+
 export function useDecideLeaveRequestMutation() {
   const qc = useQueryClient();
   return useMutation({
@@ -57,4 +69,3 @@ export function useDecideLeaveRequestMutation() {
     },
   });
 }
-

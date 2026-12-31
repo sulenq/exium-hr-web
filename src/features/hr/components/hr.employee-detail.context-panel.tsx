@@ -1,12 +1,19 @@
 // src/features/hr/components/hr.employee-detail.context-panel.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { ClipboardButton } from "@/design-system/components/data-display/clipboard/clipboard-button";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { StateRetry } from "@/design-system/components/feedback/state-retry/state.retry";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Center } from "@/design-system/components/layout/center/center";
+import { Container } from "@/design-system/components/layout/container/container";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
+import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
   ContextPanel,
   useContextPanel,
@@ -18,17 +25,20 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
 import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
 import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
+import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   HrEmployeeDetailContextPanelProps,
   HrEmployeeDetailSubmenuContextPanelProps,
 } from "@/features/hr/types/hr-employee-detail.type";
+import { isEmptyArray } from "@/shared/utils/data/array";
 import { CaretRightIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import { Fragment } from "react";
 
 export const HrEmployeeDetailContextPanel = (
   props: HrEmployeeDetailContextPanelProps,
 ) => {
   // Props
-  const { employee, onSelectMenu } = props;
+  const { employee, onSelectMenu, onEdit } = props;
 
   // Contexts
   const { push } = useContextPanel();
@@ -67,14 +77,16 @@ export const HrEmployeeDetailContextPanel = (
               }
             />
 
-            <P fontSize={"xs"} color={"fg.subtle"} textAlign={"center"}>
+            <P fontSize={"sm"} color={"fg.subtle"} textAlign={"center"}>
               {`${employee.nip} • ${employee.branch}`}
             </P>
 
-            <Button primary variant={"ghost"}>
-              <AppIcon icon={PencilSimpleIcon} />
-              Edit
-            </Button>
+            {onEdit && (
+              <Button primary={true} variant={"ghost"} onClick={onEdit}>
+                <AppIcon icon={PencilSimpleIcon} />
+                {"Edit"}
+              </Button>
+            )}
           </VStack>
 
           <VStack gap={1} w={"full"} p={2}>
@@ -164,6 +176,16 @@ export const HrEmployeeDetailSubmenuContextPanel = (
   // Stores
   const radii = useThemeRadii();
 
+  // Hooks
+  const { data, isLoading, isError, refetch } = useEmployeeSectionQuery(
+    employee.id,
+    menu.key,
+  );
+
+  // Derived Values
+  const summary = data?.summary ?? [];
+  const items = data?.items ?? [];
+
   return (
     <>
       <ContextPanel.Header>
@@ -185,36 +207,161 @@ export const HrEmployeeDetailSubmenuContextPanel = (
               <AppIcon icon={menu.icon} />
             </Center>
 
-            <VStack gap={0.5} minW={0}>
-              <P fontWeight={"semibold"} lineClamp={1}>
+            <VStack flex={1} minW={0} gap={1}>
+              <P fontWeight={"medium"} lineClamp={1}>
                 {employee.name}
               </P>
 
-              <P fontSize={"xs"} color={"fg.subtle"} lineClamp={1}>
+              <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
                 {`${employee.nip} • ${employee.department}`}
               </P>
             </VStack>
           </HStack>
 
-          <VStack
-            gap={2}
-            p={4}
-            rounded={radii.container}
-            bg={"bg.subtle"}
-            w={"full"}
-          >
-            <P fontSize={"sm"} fontWeight={"medium"}>
-              {menu.title}
-            </P>
+          {isLoading && (
+            <VStack gap={3} w={"full"}>
+              <Skeleton h={"84px"} w={"full"} />
 
-            <P fontSize={"sm"} color={"fg.muted"}>
-              {menu.description}
-            </P>
+              <Skeleton h={"180px"} w={"full"} />
+            </VStack>
+          )}
 
-            <P fontSize={"xs"} color={"fg.subtle"}>
-              {"Konten detail modul ini akan terhubung ke API terkait."}
-            </P>
-          </VStack>
+          {!isLoading && isError && (
+            <Center py={8} w={"full"}>
+              <StateRetry
+                title={`Gagal memuat ${menu.title}`}
+                description={"Terjadi kendala saat mengambil data karyawan."}
+                onRetry={() => {
+                  void refetch();
+                }}
+              />
+            </Center>
+          )}
+
+          {!isLoading && !isError && !isEmptyArray(summary) && (
+            <SimpleGrid columns={2} gap={2} w={"full"}>
+              {summary.map((metric) => (
+                <VStack
+                  key={metric.label}
+                  gap={1}
+                  p={4}
+                  rounded={radii.container}
+                  bg={"bg.subtle"}
+                >
+                  <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+                    {metric.label}
+                  </P>
+
+                  <P
+                    fontWeight={"medium"}
+                    color={
+                      metric.colorPalette
+                        ? `${metric.colorPalette}.fg`
+                        : undefined
+                    }
+                    lineClamp={1}
+                  >
+                    {metric.value}
+                  </P>
+                </VStack>
+              ))}
+            </SimpleGrid>
+          )}
+
+          {!isLoading && !isError && isEmptyArray(items) && (
+            <Center py={8} w={"full"}>
+              <StateNoData
+                icon={menu.icon}
+                title={`Belum ada data ${menu.title}`}
+                description={menu.description}
+              />
+            </Center>
+          )}
+
+          {!isLoading && !isError && !isEmptyArray(items) && (
+            <VStack gap={4} w={"full"}>
+              {items.map((item) => (
+                <Container.Root
+                  key={item.id}
+                  rounded={radii.container}
+                  bg={"bg.subtle"}
+                  overflow={"clip"}
+                >
+                  <Container.Header
+                    gap={3}
+                    align={"start"}
+                    justify={"space-between"}
+                  >
+                    <VStack flex={1} minW={0} gap={1}>
+                      <P fontWeight={"medium"} wordBreak={"break-word"}>
+                        {item.title}
+                      </P>
+
+                      {item.subtitle && (
+                        <P fontSize={"sm"} color={"fg.subtle"}>
+                          {item.subtitle}
+                        </P>
+                      )}
+                    </VStack>
+
+                    {item.badgeLabel && (
+                      <Badge
+                        variant={"subtle"}
+                        colorPalette={item.badgeColorPalette ?? "neutral"}
+                        flexShrink={0}
+                      >
+                        {item.badgeLabel}
+                      </Badge>
+                    )}
+                  </Container.Header>
+
+                  {!isEmptyArray(item.fields) && (
+                    <>
+                      <Separator />
+
+                      <Container.Body p={0} bg={"transparent"} rounded={0}>
+                        {item.fields.map((field, idx) => (
+                          <Fragment key={`${item.id}-${field.label}`}>
+                            {idx > 0 && <Separator />}
+
+                            <HStack
+                              justify={"space-between"}
+                              align={"center"}
+                              gap={3}
+                              px={4}
+                              py={3}
+                              w={"full"}
+                            >
+                              <VStack flex={1} minW={0} gap={1}>
+                                <P fontSize={"sm"} color={"fg.subtle"}>
+                                  {field.label}
+                                </P>
+
+                                <P
+                                  fontFamily={field.mono ? "mono" : undefined}
+                                  wordBreak={"break-word"}
+                                >
+                                  {field.value}
+                                </P>
+                              </VStack>
+
+                              {field.copyable && (
+                                <ClipboardButton
+                                  value={field.value}
+                                  flexShrink={0}
+                                  aria-label={`Salin ${field.label}`}
+                                />
+                              )}
+                            </HStack>
+                          </Fragment>
+                        ))}
+                      </Container.Body>
+                    </>
+                  )}
+                </Container.Root>
+              ))}
+            </VStack>
+          )}
         </VStack>
       </ContextPanel.Body>
     </>

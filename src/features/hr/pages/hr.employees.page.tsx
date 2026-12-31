@@ -103,6 +103,7 @@ export function HrEmployeesPage() {
 
   const createModal = usePopDisclosure({ modalKey: "hr-employee-create" });
   const editModal = usePopDisclosure({ modalKey: "hr-employee-edit" });
+  const { open: openEditModal } = editModal;
   const { data, isLoading, isFetching } = useEmployeesQuery({
     page,
     pageSize,
@@ -160,6 +161,10 @@ export function HrEmployeesPage() {
             onSelectMenu={(menuKey) => {
               pushPanel(menuKey);
             }}
+            onEdit={() => {
+              setEditing(employee);
+              openEditModal();
+            }}
           />
         ),
         options: { maxW: "440px" },
@@ -195,6 +200,7 @@ export function HrEmployeesPage() {
     pushPanel,
     backPanel,
     closePanel,
+    openEditModal,
   ]);
 
   // Derived Values — Single useMemo for DataViewTable
@@ -284,12 +290,12 @@ export function HrEmployeesPage() {
           showInRow: false,
           onClick: (row: EmployeeRecord) => {
             setEditing(row);
-            editModal.open();
+            openEditModal();
           },
         },
       ] as DataViewItemActionsGenerator<EmployeeRecord>[],
     }),
-    [columns, items, openPanel, editModal],
+    [columns, items, openPanel, openEditModal],
   );
 
   return (
@@ -312,44 +318,52 @@ export function HrEmployeesPage() {
         }
       />
 
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_EMPLOYEE_STATS.map((item) => (
-          <StatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            helper={item.helper}
-          />
-        ))}
-      </SimpleGrid>
+      <VStack flex={1} gap={4}>
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          {DUMMY_EMPLOYEE_STATS.map((item) => (
+            <StatCard
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              helper={item.helper}
+            />
+          ))}
+        </SimpleGrid>
 
-      <MasterTableShell
-        search={search}
-        onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
-        }}
-        searchPlaceholder={"Cari nama, NIP, jabatan, atau cabang..."}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-      >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
+        <MasterTableShell
+          search={search}
+          onSearchChange={(val) => {
+            setSearch(val);
+            setPage(1);
+          }}
+          searchPlaceholder={"Cari nama, NIP, jabatan, atau cabang..."}
+          isLoading={isLoading}
+          isFetching={isFetching}
+          page={page}
+          pageSize={pageSize}
+          currentDataLength={items.length}
+          totalData={pagination?.totalItems ?? items.length}
+          totalPage={pagination?.totalPages ?? 1}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+          emptyTitle={"Belum ada data karyawan"}
+          emptyDescription={
+            "Tambahkan karyawan pertama untuk mulai mengelola direktori, jadwal, dan penggajian."
+          }
+          emptyActionLabel={"Tambah Karyawan"}
+          onEmptyAction={() => createModal.open()}
         >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
+          <DataViewTable.Root
+            data={dataList.data}
+            columns={dataList.columns}
+            itemActions={dataList.itemActions}
+            withStickyMenu={true}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+        </MasterTableShell>
+      </VStack>
 
       <MasterFormModal
         modalKey={"hr-employee-create"}

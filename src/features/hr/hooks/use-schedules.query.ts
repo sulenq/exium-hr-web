@@ -4,6 +4,8 @@ import { schedulesService } from "@/features/hr/services/schedules.service";
 import type {
   CreateSchedulePayload,
   CreateShiftSwapPayload,
+  RosterCellsUpsertPayload,
+  RosterEmployeeMatrixParams,
   RosterQueryParams,
 } from "@/features/hr/types/schedules.type";
 import { queryKeys } from "@/shared/libs/tanstack-query/query.keys";
@@ -32,6 +34,27 @@ export function useSchedulesRosterQuery(params?: RosterQueryParams) {
   return useQuery({
     queryKey: queryKeys.hr.schedules.roster(params as Record<string, unknown>),
     queryFn: ({ signal }) => schedulesService.listRoster(params, signal),
+  });
+}
+
+export function useEmployeeRosterQuery(params: RosterEmployeeMatrixParams) {
+  return useQuery({
+    queryKey: queryKeys.hr.schedules.employeeRoster(
+      params as unknown as Record<string, unknown>,
+    ),
+    queryFn: ({ signal }) =>
+      schedulesService.listEmployeeRoster(params, signal),
+  });
+}
+
+export function useUpsertRosterCellsMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: RosterCellsUpsertPayload) =>
+      schedulesService.upsertRosterCells(payload),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: queryKeys.hr.schedules.all });
+    },
   });
 }
 
@@ -69,4 +92,3 @@ export function useDecideShiftSwapMutation() {
     },
   });
 }
-

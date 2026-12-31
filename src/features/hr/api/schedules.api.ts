@@ -5,10 +5,13 @@ import type {
   CreateShiftSwapPayload,
   RosterCellsUpsertPayload,
   RosterDaySummary,
+  RosterEmployeeMatrixParams,
+  RosterEmployeeRow,
   RosterQueryParams,
   ScheduleItem,
   ShiftSwapRecord,
 } from "@/features/hr/types/schedules.type";
+import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { DUMMY_HR_SCHEDULES_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/index.dummy";
 import { DUMMY_HR_SCHEDULES_ROSTER_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/roster.dummy";
 import { DUMMY_HR_SCHEDULES_SWAPS_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/swaps.dummy";
@@ -28,6 +31,8 @@ import { isDummyDataEnabled } from "@/shared/utils/env/env.utils";
 
 export const SCHEDULES_ENDPOINT = "/api/v1/hr/schedules";
 export const SCHEDULES_ROSTER_ENDPOINT = "/api/v1/hr/schedules/roster";
+export const SCHEDULES_ROSTER_EMPLOYEES_ENDPOINT =
+  "/api/v1/hr/schedules/roster/employees";
 export const SCHEDULES_ROSTER_CELLS_ENDPOINT =
   "/api/v1/hr/schedules/roster/cells";
 export const SCHEDULES_ROSTER_COPY_ENDPOINT =
@@ -41,6 +46,49 @@ let localSchedules: ScheduleItem[] = DUMMY_HR_SCHEDULES_ITEMS.map((item) => ({
 const INITIAL_ROSTER: RosterDaySummary[] = DUMMY_HR_SCHEDULES_ROSTER_ITEMS.map(
   (item) => ({ ...item }),
 );
+
+const DEFAULT_SHIFT_CYCLE = ["1", "1", "2", "2", "3", "off", "off"] as const;
+
+// In-memory shift assignments per employeeId -> isoDate -> shiftId (null = off)
+const localEmployeeShiftOverrides = new Map<
+  string,
+  Record<string, string | null>
+>();
+
+function getDummyShiftForEmployeeDate(
+  employeeIndex: number,
+  employeeId: string,
+  isoDate: string,
+): string | null {
+  const override = localEmployeeShiftOverrides.get(employeeId);
+  if (override && isoDate in override) {
+    return override[isoDate];
+  }
+  const [y, m, d] = isoDate.split("-").map((part) => Number(part));
+  const dateObj = new Date(y, (m || 1) - 1, d || 1);
+  const slot = (dateObj.getDay() + employeeIndex * 2) % 7;
+  const shiftCode = DEFAULT_SHIFT_CYCLE[slot];
+  return shiftCode === "off" ? null : shiftCode;
+}
+
+function enumerateIsoDates(startDate: string, endDate: string): string[] {
+  const dates: string[] = [];
+  const [sy, sm, sd] = startDate.split("-").map((part) => Number(part));
+  const [ey, em, ed] = endDate.split("-").map((part) => Number(part));
+  if (!sy || !sm || !sd || !ey || !em || !ed) return dates;
+  const cursor = new Date(sy, sm - 1, sd);
+  const end = new Date(ey, em - 1, ed);
+  let guard = 0;
+  while (cursor <= end && guard < 31) {
+    const yy = cursor.getFullYear();
+    const mm = String(cursor.getMonth() + 1).padStart(2, "0");
+    const dd = String(cursor.getDate()).padStart(2, "0");
+    dates.push(`${yy}-${mm}-${dd}`);
+    cursor.setDate(cursor.getDate() + 1);
+    guard++;
+  }
+  return dates;
+}
 
 let localSwaps: ShiftSwapRecord[] = DUMMY_HR_SCHEDULES_SWAPS_ITEMS.map(
   (item, idx) => {
@@ -138,11 +186,60 @@ export const schedulesApi = {
     return unwrapApiData(response);
   },
 
+  listEmployeeRoster: async (
+    params: RosterEmployeeMatrixParams,
+    signal?: AbortSignal,
+  ): Promise<PaginatedResponse<RosterEmployeeRow>> => {
+    if (isDummyDataEnabled()) {
+      const dates = enumerateIsoDates(params.startDate, params.endDate);
+      const rows: RosterEmployeeRow[] = DUMMY_EMPLOYEE_ITEMS.map(
+        (emp, empIdx) => {
+          const shifts: Record<string, string | null> = {};
+          for (const iso of dates) {
+            shifts[iso] = getDummyShiftForEmployeeDate(empIdx, emp.id, iso);
+          }
+          return {
+            id: emp.id,
+            employeeId: emp.id,
+            nip: emp.nip,
+            employeeName: emp.name,
+            role: emp.role,
+            department: emp.department,
+            branch: emp.branch,
+            shifts,
+          };
+        },
+      );
+      return buildDummyPaginatedResponse(
+        rows,
+        params,
+        (item, q) =>
+          item.employeeName.toLowerCase().includes(q) ||
+          item.nip.toLowerCase().includes(q) ||
+          item.department.toLowerCase().includes(q) ||
+          item.branch.toLowerCase().includes(q),
+      );
+    }
+    const response = await apiClient.get<
+      ApiResponse<PaginatedResponse<RosterEmployeeRow>>
+    >(SCHEDULES_ROSTER_EMPLOYEES_ENDPOINT, { params, signal });
+    return unwrapApiData(response);
+  },
+
   upsertRosterCells: async (
     payload: RosterCellsUpsertPayload,
     signal?: AbortSignal,
   ): Promise<void> => {
-    if (isDummyDataEnabled()) return;
+    if (isDummyDataEnabled()) {
+      for (const entry of payload.entries) {
+        const current = localEmployeeShiftOverrides.get(entry.employeeId) ?? {};
+        localEmployeeShiftOverrides.set(entry.employeeId, {
+          ...current,
+          [entry.date]: entry.shiftId,
+        });
+      }
+      return;
+    }
     await apiClient.put(SCHEDULES_ROSTER_CELLS_ENDPOINT, payload, { signal });
   },
 

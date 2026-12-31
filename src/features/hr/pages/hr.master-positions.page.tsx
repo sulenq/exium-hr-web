@@ -161,6 +161,12 @@ export function HrMasterPositionsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada jabatan"}
+        emptyDescription={
+          "Tambahkan master jabatan dan grade kepegawaian pertama."
+        }
+        emptyActionLabel={"Tambah Jabatan"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

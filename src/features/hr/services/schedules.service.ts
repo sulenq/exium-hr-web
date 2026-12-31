@@ -5,6 +5,7 @@ import type {
   CreateSchedulePayload,
   CreateShiftSwapPayload,
   RosterCellsUpsertPayload,
+  RosterEmployeeMatrixParams,
   RosterQueryParams,
 } from "@/features/hr/types/schedules.type";
 import type { PaginatedParams } from "@/shared/types/common-response.type";
@@ -16,6 +17,10 @@ export const schedulesService = {
     schedulesApi.create(payload, signal),
   listRoster: (params?: RosterQueryParams, signal?: AbortSignal) =>
     schedulesApi.listRoster(params, signal),
+  listEmployeeRoster: (
+    params: RosterEmployeeMatrixParams,
+    signal?: AbortSignal,
+  ) => schedulesApi.listEmployeeRoster(params, signal),
   upsertRosterCells: (
     payload: RosterCellsUpsertPayload,
     signal?: AbortSignal,

@@ -158,6 +158,12 @@ export function HrEmployeesTransfersPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada riwayat mutasi"}
+        emptyDescription={
+          "Buat pengajuan transfer atau mutasi jabatan/site pertama."
+        }
+        emptyActionLabel={"Buat Mutasi"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

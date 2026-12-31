@@ -1,9 +1,12 @@
 // src/features/hr/components/master/master-form.modal.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { DateInput } from "@/design-system/components/input/date-input/date-input";
 import { Field } from "@/design-system/components/input/field/field";
 import { FocusSelectInput } from "@/design-system/components/input/focus-select/focus-select";
 import { Input } from "@/design-system/components/input/input/input";
+import { NumberInput } from "@/design-system/components/input/number-input/number-input";
+import { Switch } from "@/design-system/components/input/switch/switch";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
 import {
   HStack,
@@ -14,7 +17,7 @@ import { Modal } from "@/design-system/components/overlay/modal/modal";
 import { P } from "@/design-system/components/typography/p/p";
 import type { MasterFormModalProps } from "@/features/hr/types/master/master-ui.type";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -31,6 +34,7 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
   } = props;
 
   // Hooks
+  const formId = useId();
   const { isOpen, open, close } = usePopDisclosure({ modalKey });
 
   // Derived Values
@@ -119,99 +123,28 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
       opened={isOpen}
       open={open}
       close={handleClose}
+      size={"sm"}
     >
-      <Modal.Backdrop />
-
       <Modal.Content>
-        <VStack as={"form"} onSubmit={onSubmit} w={"full"}>
-          <Modal.Header>
-            <Modal.Title>{title}</Modal.Title>
-          </Modal.Header>
+        <Modal.Header>
+          <Modal.Title>{title}</Modal.Title>
 
-          <Modal.Body>
-            <VStack gap={4} w={"full"}>
-              {fields.map((field) => {
-                const errorMsg = errors[field.name]?.message as
-                  string | undefined;
+          <Modal.CloseButton />
+        </Modal.Header>
 
-                if (field.type === "textarea") {
-                  return (
-                    <Field
-                      key={field.name}
-                      label={field.label}
-                      optional={field.optional}
-                      invalid={Boolean(errorMsg)}
-                      errorText={errorMsg}
-                      w={"full"}
-                    >
-                      <Textarea
-                        {...register(field.name)}
-                        w={"full"}
-                        rows={3}
-                        placeholder={field.placeholder}
-                      />
-                    </Field>
-                  );
-                }
+        <Modal.Body>
+          <VStack
+            as={"form"}
+            id={formId}
+            onSubmit={onSubmit}
+            gap={4}
+            w={"full"}
+          >
+            {fields.map((field) => {
+              const errorMsg = errors[field.name]?.message as
+                string | undefined;
 
-                if (field.type === "select") {
-                  return (
-                    <Field
-                      key={field.name}
-                      label={field.label}
-                      optional={field.optional}
-                      invalid={Boolean(errorMsg)}
-                      errorText={errorMsg}
-                      w={"full"}
-                    >
-                      <Controller
-                        name={field.name}
-                        control={control}
-                        render={({ field: ctrl }) => (
-                          <FocusSelectInput
-                            modalKey={`${modalKey}.${field.name}`}
-                            options={field.options ?? []}
-                            value={String(ctrl.value ?? "")}
-                            onValueChange={(val) => ctrl.onChange(val ?? "")}
-                            placeholder={
-                              field.placeholder ?? `Pilih ${field.label}`
-                            }
-                            w={"full"}
-                          />
-                        )}
-                      />
-                    </Field>
-                  );
-                }
-
-                if (field.type === "switch") {
-                  return (
-                    <Controller
-                      key={field.name}
-                      name={field.name}
-                      control={control}
-                      render={({ field: ctrl }) => (
-                        <HStack
-                          align={"center"}
-                          justify={"space-between"}
-                          w={"full"}
-                          py={1}
-                        >
-                          <P fontSize={"sm"} fontWeight={"medium"}>
-                            {field.label}
-                          </P>
-
-                          <input
-                            type={"checkbox"}
-                            checked={Boolean(ctrl.value)}
-                            onChange={(e) => ctrl.onChange(e.target.checked)}
-                          />
-                        </HStack>
-                      )}
-                    />
-                  );
-                }
-
+              if (field.type === "textarea") {
                 return (
                   <Field
                     key={field.name}
@@ -221,41 +154,173 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
                     errorText={errorMsg}
                     w={"full"}
                   >
-                    <Input
+                    <Textarea
                       {...register(field.name)}
-                      type={
-                        field.type === "number"
-                          ? "number"
-                          : field.type === "date"
-                            ? "date"
-                            : "text"
-                      }
                       placeholder={field.placeholder}
                       w={"full"}
                     />
                   </Field>
                 );
-              })}
-            </VStack>
-          </Modal.Body>
+              }
 
-          <Modal.Footer>
-            <Modal.ActionContainer>
-              <Button type={"submit"} primary={true} loading={isSubmitting}>
-                {submitLabel}
-              </Button>
+              if (field.type === "select") {
+                return (
+                  <Field
+                    key={field.name}
+                    label={field.label}
+                    optional={field.optional}
+                    invalid={Boolean(errorMsg)}
+                    errorText={errorMsg}
+                    w={"full"}
+                  >
+                    <Controller
+                      name={field.name}
+                      control={control}
+                      render={({ field: ctrl }) => (
+                        <FocusSelectInput
+                          modalKey={`${modalKey}.${field.name}`}
+                          options={field.options ?? []}
+                          value={String(ctrl.value ?? "")}
+                          onValueChange={(val) => ctrl.onChange(val ?? "")}
+                          placeholder={
+                            field.placeholder ?? `Pilih ${field.label}`
+                          }
+                        />
+                      )}
+                    />
+                  </Field>
+                );
+              }
 
-              <Button
-                type={"button"}
-                variant={"outline"}
-                onClick={handleClose}
-                disabled={isSubmitting}
-              >
-                {"Batal"}
-              </Button>
-            </Modal.ActionContainer>
-          </Modal.Footer>
-        </VStack>
+              if (field.type === "date") {
+                return (
+                  <Field
+                    key={field.name}
+                    label={field.label}
+                    optional={field.optional}
+                    invalid={Boolean(errorMsg)}
+                    errorText={errorMsg}
+                    w={"full"}
+                  >
+                    <Controller
+                      name={field.name}
+                      control={control}
+                      render={({ field: ctrl }) => (
+                        <DateInput
+                          modalKey={`${modalKey}.${field.name}`}
+                          name={ctrl.name}
+                          value={ctrl.value ? String(ctrl.value) : null}
+                          onValueChange={(val) => ctrl.onChange(val ?? "")}
+                          onBlur={ctrl.onBlur}
+                        />
+                      )}
+                    />
+                  </Field>
+                );
+              }
+
+              if (field.type === "number") {
+                return (
+                  <Field
+                    key={field.name}
+                    label={field.label}
+                    optional={field.optional}
+                    invalid={Boolean(errorMsg)}
+                    errorText={errorMsg}
+                    w={"full"}
+                  >
+                    <Controller
+                      name={field.name}
+                      control={control}
+                      render={({ field: ctrl }) => (
+                        <NumberInput
+                          value={
+                            ctrl.value === undefined || ctrl.value === null
+                              ? ""
+                              : String(ctrl.value)
+                          }
+                          min={field.min}
+                          max={field.max}
+                          placeholder={field.placeholder}
+                          onValueChange={({ value }) => {
+                            ctrl.onChange(Number.isNaN(value) ? 0 : value);
+                          }}
+                          w={"full"}
+                        />
+                      )}
+                    />
+                  </Field>
+                );
+              }
+
+              if (field.type === "switch") {
+                return (
+                  <Controller
+                    key={field.name}
+                    name={field.name}
+                    control={control}
+                    render={({ field: ctrl }) => (
+                      <HStack
+                        align={"center"}
+                        justify={"space-between"}
+                        w={"full"}
+                        py={1}
+                      >
+                        <P fontSize={"sm"} fontWeight={"medium"}>
+                          {field.label}
+                        </P>
+
+                        <Switch
+                          checked={Boolean(ctrl.value)}
+                          onCheckedChange={(e) => ctrl.onChange(e.checked)}
+                        />
+                      </HStack>
+                    )}
+                  />
+                );
+              }
+
+              return (
+                <Field
+                  key={field.name}
+                  label={field.label}
+                  optional={field.optional}
+                  invalid={Boolean(errorMsg)}
+                  errorText={errorMsg}
+                  w={"full"}
+                >
+                  <Input
+                    {...register(field.name)}
+                    placeholder={field.placeholder}
+                    w={"full"}
+                  />
+                </Field>
+              );
+            })}
+          </VStack>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Modal.ActionContainer>
+            <Button
+              type={"submit"}
+              form={formId}
+              primary={true}
+              loading={isSubmitting}
+            >
+              {submitLabel}
+            </Button>
+
+            <Button
+              type={"button"}
+              variant={"outline"}
+              onClick={handleClose}
+              disabled={isSubmitting}
+            >
+              {"Batal"}
+            </Button>
+          </Modal.ActionContainer>
+        </Modal.Footer>
       </Modal.Content>
     </Modal.Root>
   );

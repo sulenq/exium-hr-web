@@ -24,14 +24,25 @@ export type LeaveRequestRecord = AuditFields &
     approvalSummary: ApprovalSummary;
   };
 
-export type LeaveQuotaRecord = {
+export type LeaveQuotaRecord = AuditFields & {
   id: string;
   employeeId: string;
   employeeName: string;
   department: string;
+  year: number;
+  leaveTypeName: string;
+  carriedOver: number;
   used: number;
   remaining: number;
   total: number;
+  adjustmentNote?: string | null;
+};
+
+export type AdjustLeaveQuotaPayload = {
+  total: number;
+  carriedOver: number;
+  used: number;
+  note: string;
 };
 
 export type CreateLeaveRequestPayload = {
@@ -42,4 +53,3 @@ export type CreateLeaveRequestPayload = {
   days: number;
 };
 export type LeaveQueryParams = PaginatedParams & { status?: ApprovalStatus };
-

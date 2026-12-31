@@ -198,6 +198,12 @@ export function HrMasterLookupTablesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada tabel referensi"}
+        emptyDescription={
+          "Tambahkan tabel referensi untuk kebutuhan aturan dan formula HR."
+        }
+        emptyActionLabel={"Tambah Tabel"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

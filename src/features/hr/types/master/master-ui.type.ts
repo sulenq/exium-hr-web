@@ -1,6 +1,6 @@
 // src/features/hr/types/master/master-ui.type.ts
 
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 export type MasterFormFieldOption = {
   value: string;
@@ -36,8 +36,21 @@ export type MasterTableShellProps = {
   onSearchChange: (value: string) => void;
   searchPlaceholder?: string;
   filters?: ReactNode;
+  hasActiveFilters?: boolean;
+  onResetFilters?: () => void;
   isLoading: boolean;
   isFetching: boolean;
+  isError?: boolean;
+  errorTitle?: string;
+  errorDescription?: string;
+  onRetry?: () => void;
+  emptyState?: ReactNode;
+  emptyIcon?: ComponentType;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  emptyActionLabel?: string;
+  emptyActionIcon?: ComponentType;
+  onEmptyAction?: () => void;
   page: number;
   pageSize: number;
   currentDataLength: number;

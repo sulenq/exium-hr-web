@@ -100,6 +100,10 @@ export function HrAuditLogsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada audit log"}
+        emptyDescription={
+          "Seluruh aktivitas perubahan data penting akan tercatat secara otomatis di sini."
+        }
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

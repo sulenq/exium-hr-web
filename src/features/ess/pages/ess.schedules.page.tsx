@@ -73,33 +73,40 @@ export function EssSchedulesPage() {
         description={"Lihat jadwal shift dan jam kerja Anda minggu ini."}
       />
 
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_SCHEDULE_SUMMARY.map((item) => (
-          <StatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            helper={item.helper}
-          />
-        ))}
-      </SimpleGrid>
+      <VStack flex={1} gap={4}>
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          {DUMMY_SCHEDULE_SUMMARY.map((item) => (
+            <StatCard
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              helper={item.helper}
+            />
+          ))}
+        </SimpleGrid>
 
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_WEEKLY_SCHEDULES}
-          columns={SCHEDULE_COLUMNS}
-          getRowDim={(row) => row.hours === "-"}
+        <VStack
+          flex={1}
+          rounded={radii.container}
+          bg={"bg.body"}
+          overflow={"hidden"}
         >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
+          <DataViewTable.Root
+            data={DUMMY_WEEKLY_SCHEDULES}
+            columns={SCHEDULE_COLUMNS}
+            getRowDim={(row) => row.hours === "-"}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_WEEKLY_SCHEDULES.length}
-          totalData={DUMMY_WEEKLY_SCHEDULES.length}
-        />
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={DUMMY_WEEKLY_SCHEDULES.length}
+            totalData={DUMMY_WEEKLY_SCHEDULES.length}
+          />
+        </VStack>
       </VStack>
     </AppContentContainer>
   );

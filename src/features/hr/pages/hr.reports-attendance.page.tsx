@@ -117,6 +117,10 @@ export function HrReportsAttendancePage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada data laporan kehadiran"}
+        emptyDescription={
+          "Rekap laporan kehadiran akan tampil setelah data presensi tersedia."
+        }
       >
         <DataViewTable.Root
           data={dataList.data}

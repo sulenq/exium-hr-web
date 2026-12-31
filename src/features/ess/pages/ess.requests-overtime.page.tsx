@@ -93,32 +93,39 @@ export function EssRequestsOvertimePage() {
         }
       />
 
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_OVERTIME_SUMMARY.map((item) => (
-          <StatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            helper={item.helper}
-          />
-        ))}
-      </SimpleGrid>
+      <VStack flex={1} gap={4}>
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          {DUMMY_OVERTIME_SUMMARY.map((item) => (
+            <StatCard
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              helper={item.helper}
+            />
+          ))}
+        </SimpleGrid>
 
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_OVERTIME_REQUESTS}
-          columns={OVERTIME_COLUMNS}
+        <VStack
+          flex={1}
+          rounded={radii.container}
+          bg={"bg.body"}
+          overflow={"hidden"}
         >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
+          <DataViewTable.Root
+            data={DUMMY_OVERTIME_REQUESTS}
+            columns={OVERTIME_COLUMNS}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
 
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_OVERTIME_REQUESTS.length}
-          totalData={DUMMY_OVERTIME_REQUESTS.length}
-        />
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={DUMMY_OVERTIME_REQUESTS.length}
+            totalData={DUMMY_OVERTIME_REQUESTS.length}
+          />
+        </VStack>
       </VStack>
     </AppContentContainer>
   );

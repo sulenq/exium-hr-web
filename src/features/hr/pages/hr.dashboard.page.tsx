@@ -27,45 +27,47 @@ export function HrDashboardPage() {
         }
       />
 
-      {summary && (
+      <VStack flex={1} gap={4}>
+        {summary && (
+          <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+            <StatCard
+              label={"Karyawan Aktif"}
+              value={String(summary.activeEmployees)}
+              helper={`Hadir hari ini: ${summary.presentToday} • Telat: ${summary.lateToday}`}
+            />
+            <StatCard
+              label={"Menunggu Persetujuan"}
+              value={String(summary.pendingApprovals)}
+              helper={`Kontrak segera berakhir: ${summary.expiringContracts}`}
+            />
+            <StatCard
+              label={"Patroli Hari Ini"}
+              value={`${summary.patrolCompletedToday} / ${summary.patrolTotalToday}`}
+              helper={`Payroll ${summary.activePayrollPeriod}: ${summary.activePayrollStatus}`}
+            />
+          </SimpleGrid>
+        )}
+
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          <StatCard
-            label={"Karyawan Aktif"}
-            value={String(summary.activeEmployees)}
-            helper={`Hadir hari ini: ${summary.presentToday} • Telat: ${summary.lateToday}`}
-          />
-          <StatCard
-            label={"Menunggu Persetujuan"}
-            value={String(summary.pendingApprovals)}
-            helper={`Kontrak segera berakhir: ${summary.expiringContracts}`}
-          />
-          <StatCard
-            label={"Patroli Hari Ini"}
-            value={`${summary.patrolCompletedToday} / ${summary.patrolTotalToday}`}
-            helper={`Payroll ${summary.activePayrollPeriod}: ${summary.activePayrollStatus}`}
-          />
+          {HR_OVERVIEW_ITEMS.map((item) => (
+            <VStack
+              key={item.title}
+              gap={2}
+              p={5}
+              rounded={radii.container}
+              bg={"bg.body"}
+            >
+              <AppIcon icon={item.icon} color={"fg.muted"} />
+
+              <P fontWeight={"semibold"}>{item.title}</P>
+
+              <P fontSize={"sm"} color={"fg.subtle"}>
+                {item.description}
+              </P>
+            </VStack>
+          ))}
         </SimpleGrid>
-      )}
-
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {HR_OVERVIEW_ITEMS.map((item) => (
-          <VStack
-            key={item.title}
-            gap={2}
-            p={5}
-            rounded={radii.container}
-            bg={"bg.body"}
-          >
-            <AppIcon icon={item.icon} color={"fg.muted"} />
-
-            <P fontWeight={"semibold"}>{item.title}</P>
-
-            <P fontSize={"sm"} color={"fg.subtle"}>
-              {item.description}
-            </P>
-          </VStack>
-        ))}
-      </SimpleGrid>
+      </VStack>
     </AppContentContainer>
   );
 }

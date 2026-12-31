@@ -166,6 +166,12 @@ export function HrPayrollRunsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada run payroll"}
+        emptyDescription={
+          "Buat batch run payroll baru untuk menghitung gaji periode berjalan."
+        }
+        emptyActionLabel={"Buat Run Baru"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

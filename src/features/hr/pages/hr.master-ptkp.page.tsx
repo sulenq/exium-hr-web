@@ -188,6 +188,12 @@ export function HrMasterPtkpPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada data PTKP"}
+        emptyDescription={
+          "Tambahkan status dan nilai PTKP untuk perhitungan pajak penghasilan."
+        }
+        emptyActionLabel={"Tambah PTKP"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

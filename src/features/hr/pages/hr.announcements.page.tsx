@@ -135,6 +135,12 @@ export function HrAnnouncementsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada pengumuman"}
+        emptyDescription={
+          "Buat pengumuman atau broadcast pertama untuk seluruh karyawan."
+        }
+        emptyActionLabel={"Buat Broadcast"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

@@ -172,6 +172,12 @@ export function HrSchedulesSwapsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada pengajuan tukar shift"}
+        emptyDescription={
+          "Input permintaan tukar shift antar karyawan agar tercatat dan bebas bentrok jadwal."
+        }
+        emptyActionLabel={"Input Tukar Shift"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

@@ -164,6 +164,12 @@ export function HrMasterNonShiftHoursPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada aturan jam kerja"}
+        emptyDescription={
+          "Tambahkan jadwal jam kerja standar untuk karyawan non-shift."
+        }
+        emptyActionLabel={"Tambah Aturan"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

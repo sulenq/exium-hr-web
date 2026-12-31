@@ -4,8 +4,10 @@ import { employeesApi } from "@/features/hr/api/employees.api";
 import type {
   BulkAssignEmployeePolicyPayload,
   CreateEmployeePayload,
+  CreateEmployeeSectionItemPayload,
   EmployeeQueryParams,
   EmployeeRecord,
+  EmployeeSectionItem,
   EmployeeSectionResponse,
   UpdateEmployeePayload,
 } from "@/features/hr/types/employees.type";
@@ -28,6 +30,22 @@ export const employeesService = {
   ): Promise<EmployeeSectionResponse> =>
     employeesApi.getSection(id, section, signal),
 
+  createSectionItem: (
+    id: string,
+    section: string,
+    payload: CreateEmployeeSectionItemPayload,
+    signal?: AbortSignal,
+  ): Promise<EmployeeSectionItem> =>
+    employeesApi.createSectionItem(id, section, payload, signal),
+
+  deleteSectionItem: (
+    id: string,
+    section: string,
+    itemId: string,
+    signal?: AbortSignal,
+  ): Promise<void> =>
+    employeesApi.deleteSectionItem(id, section, itemId, signal),
+
   create: (
     payload: CreateEmployeePayload,
     signal?: AbortSignal,
@@ -44,4 +62,3 @@ export const employeesService = {
     signal?: AbortSignal,
   ): Promise<void> => employeesApi.bulkAssignPolicy(payload, signal),
 };
-

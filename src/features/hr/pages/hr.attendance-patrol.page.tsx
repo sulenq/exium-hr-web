@@ -143,6 +143,10 @@ export function HrAttendancePatrolPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada sesi patroli"}
+        emptyDescription={
+          "Sesi patroli dan hasil scan checkpoint dari ESS akan tampil di sini."
+        }
       >
         <DataViewTable.Root
           data={dataList.data}

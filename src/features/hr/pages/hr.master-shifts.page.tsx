@@ -194,6 +194,12 @@ export function HrMasterShiftsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada shift"}
+        emptyDescription={
+          "Tambahkan master shift kerja beserta jam masuk dan pulang."
+        }
+        emptyActionLabel={"Tambah Shift"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

@@ -186,6 +186,12 @@ export function HrMasterHolidaysPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada hari libur"}
+        emptyDescription={
+          "Tambahkan daftar hari libur nasional atau cuti bersama."
+        }
+        emptyActionLabel={"Tambah Libur"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

@@ -129,6 +129,12 @@ export function HrAttendanceLogsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada log presensi"}
+        emptyDescription={
+          "Belum ada catatan clock-in/clock-out pada periode ini. Anda bisa menambahkannya secara manual."
+        }
+        emptyActionLabel={"Input Manual"}
+        onEmptyAction={() => manualModal.open()}
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

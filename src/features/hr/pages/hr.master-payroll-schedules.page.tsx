@@ -217,6 +217,12 @@ export function HrMasterPayrollSchedulesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada jadwal penggajian"}
+        emptyDescription={
+          "Tambahkan siklus cut-off dan tanggal pembayaran gaji."
+        }
+        emptyActionLabel={"Tambah Jadwal"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

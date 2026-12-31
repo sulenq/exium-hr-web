@@ -69,3 +69,56 @@ export type RosterCellsUpsertPayload = {
   entries: { employeeId: string; date: string; shiftId: string | null }[];
 };
 
+export type RosterShiftOption = {
+  id: string;
+  label: string;
+  shortLabel: string;
+  hours: string;
+  colorPalette: string;
+};
+
+export type RosterEmployeeMatrixParams = PaginatedParams & {
+  startDate: string;
+  endDate: string;
+  clientSiteId?: string;
+  branchId?: string;
+};
+
+export type RosterEmployeeRow = {
+  id: string;
+  employeeId: string;
+  nip: string;
+  employeeName: string;
+  role: string;
+  department: string;
+  branch: string;
+  shifts: Record<string, string | null>;
+};
+
+export type RosterDateColumnDef = {
+  date: string;
+  weekdayLabel: string;
+  dayMonthLabel: string;
+  isWeekend: boolean;
+};
+
+export type RosterCellEditTarget = {
+  employeeId: string;
+  employeeName: string;
+  date: string;
+  dateLabel: string;
+  shiftId: string | null;
+};
+
+export type RosterCellEditModalProps = {
+  modalKey: string;
+  target: RosterCellEditTarget | null;
+  shiftOptions: RosterShiftOption[];
+  isSubmitting?: boolean;
+  onConfirm: (payload: {
+    employeeId: string;
+    date: string;
+    shiftId: string | null;
+  }) => Promise<void> | void;
+  onCloseComplete: () => void;
+};

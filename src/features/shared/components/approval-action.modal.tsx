@@ -13,6 +13,7 @@ import type {
 } from "@/features/shared/types/approval-action-modal.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useId } from "react";
 import { z } from "zod";
 
 const buildSchema = (isReject: boolean) =>
@@ -42,6 +43,7 @@ export const ApprovalActionModal = (props: ApprovalActionModalProps) => {
   const resolvedConfirmLabel = confirmLabel ?? (isReject ? "Tolak" : "Setujui");
 
   // Hooks
+  const formId = useId();
   const { isOpen, open, close } = usePopDisclosure({ modalKey });
   const {
     register,
@@ -71,66 +73,71 @@ export const ApprovalActionModal = (props: ApprovalActionModalProps) => {
       opened={isOpen}
       open={open}
       close={handleClose}
+      size={"sm"}
     >
-      <Modal.Backdrop />
-
       <Modal.Content>
-        <VStack as={"form"} onSubmit={onSubmit} w={"full"}>
-          <Modal.Header>
-            <Modal.Title>{title}</Modal.Title>
-          </Modal.Header>
+        <Modal.Header>
+          <Modal.Title>{title}</Modal.Title>
 
-          <Modal.Body>
-            <VStack gap={4} w={"full"}>
-              {description && (
-                <P fontSize={"sm"} color={"fg.muted"}>
-                  {description}
-                </P>
-              )}
+          <Modal.CloseButton />
+        </Modal.Header>
 
-              <Field
-                label={isReject ? "Alasan Penolakan" : "Catatan"}
-                optional={!isReject}
-                invalid={Boolean(errors.note)}
-                errorText={errors.note?.message}
+        <Modal.Body>
+          <VStack
+            as={"form"}
+            id={formId}
+            onSubmit={onSubmit}
+            gap={4}
+            w={"full"}
+          >
+            {description && (
+              <P fontSize={"sm"} color={"fg.muted"}>
+                {description}
+              </P>
+            )}
+
+            <Field
+              label={isReject ? "Alasan Penolakan" : "Catatan"}
+              optional={!isReject}
+              invalid={Boolean(errors.note)}
+              errorText={errors.note?.message}
+              w={"full"}
+            >
+              <Textarea
+                {...register("note")}
+                placeholder={
+                  isReject
+                    ? "Tuliskan alasan penolakan dengan jelas..."
+                    : "Tambahkan catatan bila diperlukan..."
+                }
                 w={"full"}
-              >
-                <Textarea
-                  {...register("note")}
-                  w={"full"}
-                  rows={3}
-                  placeholder={
-                    isReject
-                      ? "Tuliskan alasan penolakan dengan jelas..."
-                      : "Tambahkan catatan bila diperlukan..."
-                  }
-                />
-              </Field>
-            </VStack>
-          </Modal.Body>
+              />
+            </Field>
+          </VStack>
+        </Modal.Body>
 
-          <Modal.Footer>
-            <Modal.ActionContainer>
-              <Button
-                type={"submit"}
-                primary={!isReject}
-                colorPalette={isReject ? "red" : undefined}
-                loading={isSubmitting}
-              >
-                {resolvedConfirmLabel}
-              </Button>
+        <Modal.Footer>
+          <Modal.ActionContainer>
+            <Button
+              type={"submit"}
+              form={formId}
+              primary={!isReject}
+              colorPalette={isReject ? "red" : undefined}
+              loading={isSubmitting}
+            >
+              {resolvedConfirmLabel}
+            </Button>
 
-              <Button
-                type={"button"}
-                variant={"outline"}
-                onClick={handleClose}
-                disabled={isSubmitting}
-              >
-                {"Batal"}
-              </Button>
-            </Modal.ActionContainer>
-          </Modal.Footer>
-        </VStack>
+            <Button
+              type={"button"}
+              variant={"outline"}
+              onClick={handleClose}
+              disabled={isSubmitting}
+            >
+              {"Batal"}
+            </Button>
+          </Modal.ActionContainer>
+        </Modal.Footer>
       </Modal.Content>
     </Modal.Root>
   );

@@ -157,6 +157,12 @@ export function HrAttendanceCorrectionsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada koreksi presensi"}
+        emptyDescription={
+          "Catat koreksi atau anulir presensi ketika terdapat ketidaksesuaian jam kerja."
+        }
+        emptyActionLabel={"Buat Koreksi"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

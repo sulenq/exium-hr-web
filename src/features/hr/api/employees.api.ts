@@ -3,13 +3,18 @@
 import type {
   BulkAssignEmployeePolicyPayload,
   CreateEmployeePayload,
+  CreateEmployeeSectionItemPayload,
   EmployeeQueryParams,
   EmployeeRecord,
+  EmployeeSectionItem,
+  EmployeeSectionKey,
   EmployeeSectionResponse,
   EmployeeStatus,
   UpdateEmployeePayload,
 } from "@/features/hr/types/employees.type";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
+import { DUMMY_EMPLOYEE_PROFILES } from "@/shared/constants/dummy-data/hr/employees/profiles.dummy";
+import { DUMMY_EMPLOYEE_SECTIONS } from "@/shared/constants/dummy-data/hr/employees/sections.dummy";
 import { apiClient } from "@/shared/libs/api-client/api-client";
 import type {
   ApiResponse,
@@ -55,6 +60,21 @@ let localEmployees: EmployeeRecord[] = DUMMY_EMPLOYEE_ITEMS.map((item) => {
     colorPalette: item.colorPalette,
   };
 });
+
+// In-memory store for employee submenu items created/deleted in dummy mode
+const localSectionItems = new Map<string, EmployeeSectionItem[]>();
+
+function getDummySectionItems(
+  employeeId: string,
+  section: string,
+): EmployeeSectionItem[] {
+  const key = `${employeeId}:${section}`;
+  const existing = localSectionItems.get(key);
+  if (existing) return existing;
+  const seed =
+    DUMMY_EMPLOYEE_SECTIONS[section as Exclude<EmployeeSectionKey, "profile">];
+  return seed ? [...seed.items] : [];
+}
 
 export const employeesApi = {
   list: async (
@@ -110,10 +130,27 @@ export const employeesApi = {
     signal?: AbortSignal,
   ): Promise<EmployeeSectionResponse> => {
     if (isDummyDataEnabled()) {
+      if (section === "profile") {
+        const profile =
+          DUMMY_EMPLOYEE_PROFILES[id] ?? DUMMY_EMPLOYEE_PROFILES["emp-1"];
+        return {
+          employeeId: id,
+          section,
+          summary: [],
+          items: [],
+          profile,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      const seed =
+        DUMMY_EMPLOYEE_SECTIONS[
+          section as Exclude<EmployeeSectionKey, "profile">
+        ];
       return {
         employeeId: id,
         section,
-        items: [],
+        summary: seed ? [...seed.summary] : [],
+        items: getDummySectionItems(id, section),
         updatedAt: new Date().toISOString(),
       };
     }
@@ -123,6 +160,57 @@ export const employeesApi = {
       { signal },
     );
     return unwrapApiData(response);
+  },
+
+  createSectionItem: async (
+    id: string,
+    section: string,
+    payload: CreateEmployeeSectionItemPayload,
+    signal?: AbortSignal,
+  ): Promise<EmployeeSectionItem> => {
+    if (isDummyDataEnabled()) {
+      const created: EmployeeSectionItem = {
+        id: generateTempId(`${section}-item`),
+        title: payload.title,
+        subtitle: payload.subtitle,
+        badgeLabel: payload.badgeLabel,
+        badgeColorPalette: payload.badgeColorPalette,
+        fields: payload.fields,
+      };
+      const key = `${id}:${section}`;
+      const current = getDummySectionItems(id, section);
+      localSectionItems.set(key, [created, ...current]);
+      return created;
+    }
+
+    const response = await apiClient.post<ApiResponse<EmployeeSectionItem>>(
+      `${EMPLOYEES_ENDPOINT}/${encodeURIComponent(id)}/sections/${encodeURIComponent(section)}`,
+      payload,
+      { signal },
+    );
+    return unwrapApiData(response);
+  },
+
+  deleteSectionItem: async (
+    id: string,
+    section: string,
+    itemId: string,
+    signal?: AbortSignal,
+  ): Promise<void> => {
+    if (isDummyDataEnabled()) {
+      const key = `${id}:${section}`;
+      const current = getDummySectionItems(id, section);
+      localSectionItems.set(
+        key,
+        current.filter((item) => item.id !== itemId),
+      );
+      return;
+    }
+
+    await apiClient.delete(
+      `${EMPLOYEES_ENDPOINT}/${encodeURIComponent(id)}/sections/${encodeURIComponent(section)}/${encodeURIComponent(itemId)}`,
+      { signal },
+    );
   },
 
   create: async (

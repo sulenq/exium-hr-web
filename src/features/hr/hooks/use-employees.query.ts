@@ -4,6 +4,7 @@ import { employeesService } from "@/features/hr/services/employees.service";
 import type {
   BulkAssignEmployeePolicyPayload,
   CreateEmployeePayload,
+  CreateEmployeeSectionItemPayload,
   EmployeeQueryParams,
   UpdateEmployeePayload,
 } from "@/features/hr/types/employees.type";
@@ -23,6 +24,48 @@ export function useEmployeeSectionQuery(employeeId?: string, section?: string) {
     queryFn: ({ signal }) =>
       employeesService.getSection(employeeId!, section!, signal),
     enabled: Boolean(employeeId && section),
+  });
+}
+
+export function useCreateEmployeeSectionItemMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (args: {
+      employeeId: string;
+      section: string;
+      payload: CreateEmployeeSectionItemPayload;
+    }) =>
+      employeesService.createSectionItem(
+        args.employeeId,
+        args.section,
+        args.payload,
+      ),
+    onSuccess: (_data, vars) => {
+      void qc.invalidateQueries({
+        queryKey: queryKeys.hr.employees.section(vars.employeeId, vars.section),
+      });
+    },
+  });
+}
+
+export function useDeleteEmployeeSectionItemMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (args: {
+      employeeId: string;
+      section: string;
+      itemId: string;
+    }) =>
+      employeesService.deleteSectionItem(
+        args.employeeId,
+        args.section,
+        args.itemId,
+      ),
+    onSuccess: (_data, vars) => {
+      void qc.invalidateQueries({
+        queryKey: queryKeys.hr.employees.section(vars.employeeId, vars.section),
+      });
+    },
   });
 }
 
@@ -58,4 +101,3 @@ export function useBulkAssignEmployeePolicyMutation() {
     },
   });
 }
-

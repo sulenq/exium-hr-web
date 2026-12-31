@@ -188,6 +188,12 @@ export function HrMasterEmploymentStatusesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada status karyawan"}
+        emptyDescription={
+          "Tambahkan master status kepegawaian seperti PKWT, PKWTT, atau Probation."
+        }
+        emptyActionLabel={"Tambah Status"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

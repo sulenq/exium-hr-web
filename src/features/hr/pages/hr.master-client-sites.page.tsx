@@ -285,6 +285,12 @@ export function HrMasterClientSitesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada client site"}
+        emptyDescription={
+          "Tambahkan klien dan kontrak site penempatan karyawan."
+        }
+        emptyActionLabel={"Tambah Site"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

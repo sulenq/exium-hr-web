@@ -160,6 +160,12 @@ export function HrPayrollComponentsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada komponen gaji"}
+        emptyDescription={
+          "Tambahkan komponen pendapatan atau potongan untuk struktur penggajian."
+        }
+        emptyActionLabel={"Tambah Komponen"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />

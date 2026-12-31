@@ -164,6 +164,12 @@ export function HrMasterDepartmentsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada divisi / unit"}
+        emptyDescription={
+          "Tambahkan struktur divisi atau unit organisasi pertama."
+        }
+        emptyActionLabel={"Tambah Divisi"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

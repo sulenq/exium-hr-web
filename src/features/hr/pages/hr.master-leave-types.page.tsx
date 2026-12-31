@@ -191,6 +191,12 @@ export function HrMasterLeaveTypesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada tipe cuti"}
+        emptyDescription={
+          "Tambahkan jenis cuti beserta aturan kuota dan pemotongan saldo."
+        }
+        emptyActionLabel={"Tambah Tipe"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

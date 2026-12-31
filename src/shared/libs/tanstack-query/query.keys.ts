@@ -247,6 +247,8 @@ export const queryKeys = {
         [...queryKeys.hr.schedules.all, "list", params] as const,
       roster: (params?: Record<string, unknown>) =>
         [...queryKeys.hr.schedules.all, "roster", params] as const,
+      employeeRoster: (params?: Record<string, unknown>) =>
+        [...queryKeys.hr.schedules.all, "employee-roster", params] as const,
       swaps: (params?: Record<string, unknown>) =>
         [...queryKeys.hr.schedules.all, "swaps", params] as const,
     },

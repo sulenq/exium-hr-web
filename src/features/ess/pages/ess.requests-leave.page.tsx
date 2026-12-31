@@ -92,29 +92,39 @@ export function EssRequestsLeavePage() {
         }
       />
 
-      <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_LEAVE_QUOTAS.map((item) => (
-          <StatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            helper={item.helper}
+      <VStack flex={1} gap={4}>
+        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
+          {DUMMY_LEAVE_QUOTAS.map((item) => (
+            <StatCard
+              key={item.label}
+              label={item.label}
+              value={item.value}
+              helper={item.helper}
+            />
+          ))}
+        </SimpleGrid>
+
+        <VStack
+          flex={1}
+          rounded={radii.container}
+          bg={"bg.body"}
+          overflow={"hidden"}
+        >
+          <DataViewTable.Root
+            data={DUMMY_LEAVE_REQUESTS}
+            columns={LEAVE_COLUMNS}
+          >
+            <DataViewTable.Header />
+            <DataViewTable.Body />
+          </DataViewTable.Root>
+
+          <DataViewFooter
+            page={1}
+            pageSize={20}
+            currentDataLength={DUMMY_LEAVE_REQUESTS.length}
+            totalData={DUMMY_LEAVE_REQUESTS.length}
           />
-        ))}
-      </SimpleGrid>
-
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_LEAVE_REQUESTS} columns={LEAVE_COLUMNS}>
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_LEAVE_REQUESTS.length}
-          totalData={DUMMY_LEAVE_REQUESTS.length}
-        />
+        </VStack>
       </VStack>
     </AppContentContainer>
   );

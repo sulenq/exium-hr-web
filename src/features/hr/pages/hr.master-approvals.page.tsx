@@ -198,6 +198,12 @@ export function HrMasterApprovalsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada alur persetujuan"}
+        emptyDescription={
+          "Tambahkan skema persetujuan berjenjang agar pengajuan dapat diproses sesuai aturan."
+        }
+        emptyActionLabel={"Tambah Alur"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

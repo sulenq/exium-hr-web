@@ -190,6 +190,12 @@ export function HrMasterRolesPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada role"}
+        emptyDescription={
+          "Tambahkan role dan hak akses untuk pengguna sistem HR."
+        }
+        emptyActionLabel={"Tambah Role"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

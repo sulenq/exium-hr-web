@@ -1,5 +1,7 @@
 // src/features/hr/types/employees.type.ts
 
+import type { HrEmployeeProfileData } from "@/features/hr/types/hr-employee-detail.type";
+import type { DetailSectionField } from "@/features/shared/types/detail-section-card.type";
 import type {
   AuditFields,
   PaginatedParams,
@@ -78,10 +80,57 @@ export type BulkAssignEmployeePolicyPayload = {
   effectiveFrom: string;
 };
 
+export type EmployeeSectionKey =
+  | "profile"
+  | "employment"
+  | "attendance"
+  | "leave"
+  | "overtime"
+  | "payroll"
+  | "documents"
+  | "reimbursements"
+  | "loans"
+  | "performance"
+  | "career"
+  | "licenses"
+  | "family"
+  | "education"
+  | "assets"
+  | "activity";
+
+export type EmployeeSectionMetric = {
+  label: string;
+  value: string;
+  colorPalette?: string;
+};
+
+export type EmployeeSectionItem = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  badgeLabel?: string;
+  badgeColorPalette?: string;
+  fields: DetailSectionField[];
+};
+
+export type EmployeeSectionSeed = {
+  summary: EmployeeSectionMetric[];
+  items: EmployeeSectionItem[];
+};
+
 export type EmployeeSectionResponse = {
   employeeId: string;
   section: string;
-  items: Record<string, unknown>[];
+  summary: EmployeeSectionMetric[];
+  items: EmployeeSectionItem[];
+  profile?: HrEmployeeProfileData;
   updatedAt: string;
 };
 
+export type CreateEmployeeSectionItemPayload = {
+  title: string;
+  subtitle?: string;
+  badgeLabel?: string;
+  badgeColorPalette?: string;
+  fields: DetailSectionField[];
+};

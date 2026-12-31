@@ -195,6 +195,12 @@ export function HrEmployeesDocumentsPage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada dokumen karyawan"}
+        emptyDescription={
+          "Unggah dokumen kontrak, KTP, KK, atau arsip kepegawaian lainnya."
+        }
+        emptyActionLabel={"Unggah Dokumen"}
+        onEmptyAction={() => uploadModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}

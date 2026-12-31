@@ -173,6 +173,12 @@ export function HrOvertimePage() {
         totalPage={pagination?.totalPages ?? 1}
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
+        emptyTitle={"Belum ada data lembur"}
+        emptyDescription={
+          "Input SPL atau pengajuan lembur manual untuk diproses persetujuannya."
+        }
+        emptyActionLabel={"Input Lembur"}
+        onEmptyAction={() => createModal.open()}
       >
         <DataViewTable.Root
           data={dataList.data}
