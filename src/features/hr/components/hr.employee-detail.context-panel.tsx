@@ -281,7 +281,6 @@ export const HrEmployeeDetailSubmenuContextPanel = (
                 <DetailSectionCard
                   key={item.id}
                   title={item.title}
-                  subtitle={item.subtitle}
                   badge={
                     item.badgeLabel && (
                       <Badge

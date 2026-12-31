@@ -12,7 +12,6 @@ export type DetailSectionField = {
 
 export type DetailSectionCardProps = {
   title: string;
-  subtitle?: string;
   icon?: Icon;
   badge?: ReactNode;
   fields: readonly DetailSectionField[];

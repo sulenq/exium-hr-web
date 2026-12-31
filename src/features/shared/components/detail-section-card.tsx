@@ -16,13 +16,13 @@ import { Fragment } from "react";
 
 export const DetailSectionCard = (props: DetailSectionCardProps) => {
   // Props
-  const { title, subtitle, icon, badge, fields, bg = "bg.subtle" } = props;
+  const { title, icon, badge, fields, bg = "bg.subtle" } = props;
 
   // Stores
   const radii = useThemeRadii();
 
   return (
-    <VStack gap={2} w={"full"}>
+    <Container.Root gap={2}>
       <HStack
         gap={2}
         px={4}
@@ -40,68 +40,58 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
             />
           )}
 
-          <VStack flex={1} minW={0}>
-            <P
-              fontSize={"sm"}
-              fontWeight={"medium"}
-              color={"fg.muted"}
-              wordBreak={"break-word"}
-            >
-              {title}
-            </P>
-
-            {subtitle && (
-              <P fontSize={"sm"} color={"fg.subtle"} wordBreak={"break-word"}>
-                {subtitle}
-              </P>
-            )}
-          </VStack>
+          <P
+            fontSize={"sm"}
+            fontWeight={"semibold"}
+            color={"fg.muted"}
+            lineClamp={1}
+          >
+            {title}
+          </P>
         </HStack>
 
         {badge}
       </HStack>
 
       {!isEmptyArray([...fields]) && (
-        <Container.Root rounded={radii.container} bg={bg} overflow={"clip"}>
-          <Container.Body p={0} bg={"transparent"} rounded={0}>
-            {fields.map((field, idx) => (
-              <Fragment key={`${title}-${field.label}`}>
-                {idx > 0 && <Separator />}
+        <Container.Body p={0} bg={bg} rounded={radii.container}>
+          {fields.map((field, idx) => (
+            <Fragment key={`${title}-${field.label}`}>
+              {idx > 0 && <Separator />}
 
-                <HStack
-                  justify={"space-between"}
-                  align={"center"}
-                  gap={3}
-                  px={4}
-                  py={3}
-                  w={"full"}
-                >
-                  <VStack flex={1} minW={0} gap={1}>
-                    <P fontSize={"sm"} color={"fg.subtle"}>
-                      {field.label}
-                    </P>
+              <HStack
+                justify={"space-between"}
+                align={"center"}
+                gap={3}
+                px={4}
+                py={3}
+                w={"full"}
+              >
+                <VStack flex={1} minW={0} gap={1}>
+                  <P fontSize={"sm"} color={"fg.subtle"}>
+                    {field.label}
+                  </P>
 
-                    <P
-                      fontFamily={field.mono ? "mono" : undefined}
-                      wordBreak={"break-word"}
-                    >
-                      {field.value}
-                    </P>
-                  </VStack>
+                  <P
+                    fontFamily={field.mono ? "mono" : undefined}
+                    wordBreak={"break-word"}
+                  >
+                    {field.value}
+                  </P>
+                </VStack>
 
-                  {field.copyable && (
-                    <ClipboardButton
-                      value={field.value}
-                      flexShrink={0}
-                      aria-label={`Salin ${field.label}`}
-                    />
-                  )}
-                </HStack>
-              </Fragment>
-            ))}
-          </Container.Body>
-        </Container.Root>
+                {field.copyable && (
+                  <ClipboardButton
+                    value={field.value}
+                    flexShrink={0}
+                    aria-label={`Salin ${field.label}`}
+                  />
+                )}
+              </HStack>
+            </Fragment>
+          ))}
+        </Container.Body>
       )}
-    </VStack>
+    </Container.Root>
   );
 };
