@@ -1,22 +1,38 @@
 // src/features/hr/pages/hr.schedules.page.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { PlusIcon } from "@phosphor-icons/react";
+import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreateScheduleMutation,
+  useSchedulesQuery,
+} from "@/features/hr/hooks/use-schedules.query";
+import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import type { ScheduleItem } from "@/features/hr/types/schedules.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_SCHEDULES_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/index.dummy";
+import { PlusIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_SCHEDULES_ITEMS)[number]
->[] = [
+const FIELDS: MasterFormFieldDef[] = [
+  { name: "name", label: "Nama Jadwal", type: "text" },
+  {
+    name: "hours",
+    label: "Jam Kerja",
+    type: "text",
+    placeholder: "08:00 – 16:00",
+  },
+  { name: "days", label: "Hari Kerja", type: "text", placeholder: "Sen – Jum" },
+];
+
+const COLUMNS: DataViewTableColumn<ScheduleItem>[] = [
   {
     key: "name",
     th: "Nama Jadwal",
@@ -31,11 +47,8 @@ const COLUMNS: DataViewTableColumn<
     key: "employees",
     th: "Karyawan",
     accessor: "employees",
-    dataType: "number",
-    sortable: true,
     align: "end",
-    width: "120px",
-    cell: (row) => <P>{`${row.employees} org`}</P>,
+    width: "100px",
   },
   {
     key: "status",
@@ -52,31 +65,79 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function HrSchedulesPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const createModal = usePopDisclosure({ modalKey: "hr-schedule-create" });
+  const { data, isLoading, isFetching } = useSchedulesQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const createMutation = useCreateScheduleMutation();
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Jadwal & Shift"}
-        description={"Kelola penugasan jadwal kerja dan pola shift unit."}
+        description={"Penugasan jadwal kerja dan pola shift per unit."}
         actions={
-          <Button primary={true} variant={"ghost"}>
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => createModal.open()}
+          >
             <AppIcon icon={PlusIcon} />
             {"Atur Jadwal"}
           </Button>
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_HR_SCHEDULES_ITEMS} columns={COLUMNS}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_SCHEDULES_ITEMS.length}
-          totalData={DUMMY_HR_SCHEDULES_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
+      <MasterFormModal
+        modalKey={"hr-schedule-create"}
+        title={"Tambah Jadwal Kerja"}
+        fields={FIELDS}
+        isSubmitting={createMutation.isPending}
+        onSubmitValues={async (v) => {
+          await createMutation.mutateAsync({
+            name: String(v.name),
+            hours: String(v.hours),
+            days: String(v.days),
+          });
+          toast.success("Jadwal baru berhasil ditambahkan.");
+        }}
+      />
     </AppContentContainer>
   );
 }

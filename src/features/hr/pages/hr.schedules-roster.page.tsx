@@ -1,33 +1,29 @@
 // src/features/hr/pages/hr.schedules-roster.page.tsx
 
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import { useSchedulesRosterQuery } from "@/features/hr/hooks/use-schedules.query";
+import type { RosterDaySummary } from "@/features/hr/types/schedules.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_SCHEDULES_ROSTER_ITEMS } from "@/shared/constants/dummy-data/hr/schedules/roster.dummy";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_SCHEDULES_ROSTER_ITEMS)[number]
->[] = [
+const COLUMNS: DataViewTableColumn<RosterDaySummary>[] = [
   {
-    key: "date",
+    key: "dateLabel",
     th: "Tanggal",
     accessor: "date",
-    dataType: "date",
     sortable: true,
-    width: "minmax(180px, 1fr)",
+    width: "minmax(200px, 1fr)",
     cell: (row) => <P fontWeight={"medium"}>{row.dateLabel}</P>,
   },
   {
     key: "morning",
     th: "Shift Pagi",
     accessor: "morning",
-    dataType: "number",
     align: "end",
     width: "120px",
   },
@@ -35,15 +31,13 @@ const COLUMNS: DataViewTableColumn<
     key: "afternoon",
     th: "Shift Siang",
     accessor: "afternoon",
-    dataType: "number",
     align: "end",
     width: "120px",
   },
   {
     key: "off",
-    th: "Off / Libur",
+    th: "Libur / Off",
     accessor: "off",
-    dataType: "number",
     align: "end",
     width: "120px",
   },
@@ -52,7 +46,7 @@ const COLUMNS: DataViewTableColumn<
     th: "Status",
     accessor: "status",
     align: "start",
-    width: "130px",
+    width: "120px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
         {row.status}
@@ -62,30 +56,55 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function HrSchedulesRosterPage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(31);
+  const { data, isLoading, isFetching } = useSchedulesRosterQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Roster Matrix (1–31)"}
         description={
-          "Matriks distribusi jadwal shift harian per client site (tanggal 1–31) untuk deteksi pos kosong secara cepat."
+          "Distribusi jadwal shift harian per client site untuk deteksi pos kosong."
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root
-          data={DUMMY_HR_SCHEDULES_ROSTER_ITEMS}
-          columns={COLUMNS}
-        >
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_SCHEDULES_ROSTER_ITEMS.length}
-          totalData={DUMMY_HR_SCHEDULES_ROSTER_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }

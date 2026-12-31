@@ -13,7 +13,7 @@ Dokumen eksekusi **Frontend-first (P0 Mandatory)** agar tim **Backend** bisa lan
 - [x] **Batch 1 — Lapis 1A: Master Organisasi, Kepegawaian & Akses** (8 modul: Cabang, Klien/Site, Divisi, Jabatan, Status, Pendidikan, Role, Alur Persetujuan)
 - [x] **Batch 2 — Lapis 1B: Master Kebijakan Waktu, Pajak & Referensi** (8 modul: Shift, Non-Shift, Libur, Tipe Cuti, Lembur, PTKP, Jadwal Payroll, Tabel Referensi)
 - [x] **Batch 3 — Lapis 2A: Karyawan, Mutasi & Dokumen** (`Direktori`, `Detail ContextPanel`, `Perubahan & Transfer`, `Dokumen & Kontrak` + verifikasi versi)
-- [ ] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
+- [x] **Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli** (`Presensi`, `Log`, `Koreksi`, `Patroli`, `Jadwal`, `Roster Matrix 1–31`, `Tukar Shift`, `Cuti & Kuota`, `Lembur`)
 - [ ] **Batch 5 — Lapis 3A: Payroll Engine, Potongan & Slip** (`Komponen Gaji`, `Struktur Gaji`, `Pinjaman & Potongan`, `Run Payroll`, `Proses Payroll`, `Riwayat & Slip`)
 - [ ] **Batch 6 — Lapis 3B: Operasional, Laporan, Impor/Ekspor & Dashboard** (`Pengumuman`, `Pusat Impor & Ekspor`, `Laporan Kehadiran`, `Audit Log`, `Dashboard`)
 - [ ] **Batch 7 — ESS P0 (Portal Karyawan Mobile-First)** (`Beranda`, `Presensi`, `Jadwal`, `Patroli`, `Dokumen 2 Tab`, `Slip Gaji`, `Pengumuman`, `Notifikasi`, `Profil`)
@@ -202,35 +202,35 @@ src/features/<domain>/
 
 ## Batch 4 — Lapis 2B: Waktu, Kehadiran, Roster & Patroli
 
-- [ ] **4.1 Presensi & Log Presensi (`/hr/attendance` & `/hr/attendance/logs`)**
+- [x] **4.1 Presensi & Log Presensi (`/hr/attendance` & `/hr/attendance/logs`)**
   - Files: `attendance.{type,api,service}.ts`, `use-attendance.query.ts`, `hr.attendance.page.tsx`, `hr.attendance-logs.page.tsx`, `ContextPanel` detail foto/GPS clock-in/out.
   - Endpoints:
     - `GET /api/v1/hr/attendance/summary` (`date`, `branchId`, `clientSiteId`, `departmentId`)
     - `GET /api/v1/hr/attendance` (daily recap per karyawan)
     - `GET /api/v1/hr/attendance/logs` (raw logs: `employeeId`, `startDate`, `endDate`, `source`: `ess_gps` | `device` | `manual`)
     - `POST /api/v1/hr/attendance/manual` (input manual oleh HR + wajib `reason`)
-- [ ] **4.2 Koreksi / Anulir Presensi (`/hr/attendance/corrections`)**
+- [x] **4.2 Koreksi / Anulir Presensi (`/hr/attendance/corrections`)**
   - Files: `attendance-corrections.{type,api,service}.ts`, `use-attendance-corrections.query.ts`, `hr.attendance-corrections.page.tsx`, modal buat koreksi/anulir + approve/reject.
   - Endpoints: `GET|POST /api/v1/hr/attendance/corrections`, `POST /api/v1/hr/attendance/corrections/:id/approve`, `POST /api/v1/hr/attendance/corrections/:id/reject`.
   - Field penting: `employeeId`, `attendanceDate`, `type` (`clock_in_fix` | `clock_out_fix` | `full_day_fix` | `annul`), `originalClockIn/Out`, `requestedClockIn/Out`, `reason`, `attachmentFileId?`, `approvalSummary`.
-- [ ] **4.3 Patroli & Checkpoint (`/hr/attendance/patrol`)** _(P0 klien pertama)_
+- [x] **4.3 Patroli & Checkpoint (`/hr/attendance/patrol`)** _(P0 klien pertama)_
   - Files: `patrol.{type,api,service}.ts`, `use-patrol.query.ts`, `hr.attendance-patrol.page.tsx`, `ContextPanel` detail urutan scan checkpoint + foto + koordinat GPS.
   - Endpoints:
     - `GET /api/v1/hr/attendance/patrol` (filter: `date`, `clientSiteId`, `employeeId`, `status`: `completed` | `in_progress` | `missed`)
     - `GET /api/v1/hr/attendance/patrol/:sessionId` (urutan checkpoint + waktu scan + GPS + foto + status sinkron offline)
     - `GET /api/v1/hr/attendance/patrol/export` (CSV/Excel)
-- [ ] **4.4 Jadwal & Shift (`/hr/schedules`) + Roster Matrix 1–31 (`/hr/schedules/roster`)**
+- [x] **4.4 Jadwal & Shift (`/hr/schedules`) + Roster Matrix 1–31 (`/hr/schedules/roster`)**
   - Files: `schedules.{type,api,service}.ts`, `use-schedules.query.ts`, `hr.schedules.page.tsx`, `hr.schedules-roster.page.tsx`, komponen reusable `ShiftRosterMatrix` (sticky kolom nama karyawan, kolom tanggal 1–31, highlight pos kosong vs `requiredHeadcount`, quick-assign shift per sel).
   - Endpoints:
     - `GET|POST /api/v1/hr/schedules`, `GET|PATCH|DELETE /api/v1/hr/schedules/:id`
     - `GET /api/v1/hr/schedules/roster` (`month`: `YYYY-MM`, `clientSiteId?`, `branchId?`, `departmentId?`)
     - `PUT /api/v1/hr/schedules/roster/cells` (bulk upsert cell: `entries: [{ employeeId, date, shiftId | null }]`)
     - `POST /api/v1/hr/schedules/roster/copy-previous` (`sourceMonth`, `targetMonth`, `clientSiteId?`)
-- [ ] **4.5 Tukar Shift (`/hr/schedules/swaps`)**
+- [x] **4.5 Tukar Shift (`/hr/schedules/swaps`)**
   - Files: `shift-swaps.{type,api,service}.ts`, `use-shift-swaps.query.ts`, `hr.schedules-swaps.page.tsx`, modal `Input Tukar Shift` (oleh HR karena ESS P1).
   - Endpoints: `GET|POST /api/v1/hr/schedules/swaps`, `POST /api/v1/hr/schedules/swaps/:id/approve`, `POST /api/v1/hr/schedules/swaps/:id/reject`.
   - Concurrency note: wajib tangani `409 Conflict` saat slot target sudah dipakai pengajuan lain yang lebih dulu disetujui.
-- [ ] **4.6 Cuti & Izin (`/hr/leave`, `/hr/leave/requests`, `/hr/leave/quotas`)**
+- [x] **4.6 Cuti & Izin (`/hr/leave`, `/hr/leave/requests`, `/hr/leave/quotas`)**
   - Files: `leave.{type,api,service}.ts`, `use-leave.query.ts`, `hr.leave.page.tsx`, `hr.leave-requests.page.tsx`, `hr.leave-quotas.page.tsx`, modal `Input Pengajuan Cuti` (manual oleh HR) & modal `Atur / Generate Kuota`.
   - Endpoints:
     - `GET /api/v1/hr/leave/summary`
@@ -238,7 +238,7 @@ src/features/<domain>/
     - `POST /api/v1/hr/leave/requests/:id/approve` & `/reject`
     - `GET /api/v1/hr/leave/quotas` & `PUT /api/v1/hr/leave/quotas/:employeeId/:leaveTypeId`
     - `POST /api/v1/hr/leave/quotas/generate` (`year`, `leaveTypeId`, `branchId?`)
-- [ ] **4.7 Lembur (`/hr/overtime`)**
+- [x] **4.7 Lembur (`/hr/overtime`)**
   - Files: `overtime.{type,api,service}.ts`, `use-overtime.query.ts`, `hr.overtime.page.tsx`, modal `Input Lembur / SPL` (manual oleh HR karena ESS P1) + approve/reject.
   - Endpoints: `GET|POST /api/v1/hr/overtime`, `POST /api/v1/hr/overtime/:id/approve`, `POST /api/v1/hr/overtime/:id/reject`.
   - Field penting: `employeeId`, `date`, `startTime`, `endTime`, `durationMinutes`, `policyId`, `estimatedAmount` (preview dari BE), `reason`, `approvalSummary`.

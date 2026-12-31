@@ -1,80 +1,159 @@
 // src/features/hr/pages/hr.attendance-patrol.page.tsx
 
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import {
+  ContextPanel,
+  useContextPanel,
+} from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import { usePatrolListQuery } from "@/features/hr/hooks/use-attendance.query";
+import type { PatrolSessionRecord } from "@/features/hr/types/attendance.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { DUMMY_HR_ATTENDANCE_PATROL_ITEMS } from "@/shared/constants/dummy-data/hr/attendance/patrol.dummy";
+import { EyeIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_ATTENDANCE_PATROL_ITEMS)[number]
->[] = [
+const COLUMNS: DataViewTableColumn<PatrolSessionRecord>[] = [
   {
-    key: "guard",
+    key: "guardName",
     th: "Petugas",
-    accessor: "guard",
+    accessor: "guardName",
     sortable: true,
     width: "180px",
-    cell: (row) => <P fontWeight={"medium"}>{row.guard}</P>,
+    cell: (row) => <P fontWeight={"medium"}>{row.guardName}</P>,
   },
-  { key: "site", th: "Client Site", accessor: "site", width: "160px" },
+  { key: "siteName", th: "Client Site", accessor: "siteName", width: "170px" },
   {
-    key: "checkpoint",
+    key: "routeLabel",
     th: "Rute Sekuensial",
-    accessor: "checkpoint",
-    width: "minmax(220px, 1fr)",
+    accessor: "routeLabel",
+    width: "minmax(200px, 1fr)",
   },
   {
     key: "progress",
     th: "Progres",
     accessor: "progress",
-    align: "center",
-    width: "110px",
+    align: "end",
+    width: "100px",
   },
   {
-    key: "sync",
+    key: "syncStatus",
     th: "Status",
-    accessor: "sync",
+    accessor: "syncStatus",
     align: "start",
     width: "160px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.sync}
+        {row.syncStatus}
       </Badge>
     ),
   },
 ];
 
 export function HrAttendancePatrolPage() {
-  const radii = useThemeRadii();
+  const { open } = useContextPanel();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const { data, isLoading, isFetching } = usePatrolListQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "detail",
+          label: "Detail Rute",
+          icon: EyeIcon,
+          onClick: (row: PatrolSessionRecord) => {
+            open(
+              <>
+                <ContextPanel.Header>
+                  <P fontWeight={"semibold"} lineClamp={1}>
+                    {`Patroli • ${row.guardName}`}
+                  </P>
+                </ContextPanel.Header>
+                <ContextPanel.Body>
+                  <VStack gap={3} w={"full"}>
+                    <P fontSize={"sm"} color={"fg.muted"}>
+                      {`${row.siteName} • Progres ${row.progress}`}
+                    </P>
+                    {row.checkpoints.map((cp) => (
+                      <VStack
+                        key={cp.order}
+                        p={3}
+                        bg={"bg.subtle"}
+                        rounded={"md"}
+                        gap={0.5}
+                        w={"full"}
+                      >
+                        <P fontWeight={"medium"}>{`${cp.order}. ${cp.name}`}</P>
+                        <P fontSize={"xs"} color={"fg.subtle"}>
+                          {cp.scannedAt
+                            ? `Scan: ${cp.scannedAt} • ${cp.synced ? "Tersinkron" : "Menunggu Sync"}`
+                            : "Belum di-scan"}
+                        </P>
+                      </VStack>
+                    ))}
+                  </VStack>
+                </ContextPanel.Body>
+              </>,
+              { maxW: "400px" },
+            );
+          },
+        },
+      ] as DataViewItemActionsGenerator<PatrolSessionRecord>[],
+    }),
+    [items, open],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Patroli & Checkpoint"}
         description={
-          "Monitoring check-in sekuensial petugas lapangan/satpam per client site (draft UI)."
+          "Monitoring check-in sekuensial petugas lapangan dan status sinkronisasi offline."
         }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
         <DataViewTable.Root
-          data={DUMMY_HR_ATTENDANCE_PATROL_ITEMS}
-          columns={COLUMNS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
+          withStickyMenu={true}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_ATTENDANCE_PATROL_ITEMS.length}
-          totalData={DUMMY_HR_ATTENDANCE_PATROL_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }

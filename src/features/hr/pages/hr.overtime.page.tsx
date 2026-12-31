@@ -1,116 +1,230 @@
 // src/features/hr/pages/hr.overtime.page.tsx
 
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
+import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { toast } from "@/design-system/components/toast";
-import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { CheckIcon, XIcon } from "@phosphor-icons/react";
-import { PageTitle } from "@/features/shared/components/page-title";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { DUMMY_HR_OVERTIME_ITEMS } from "@/shared/constants/dummy-data/hr/overtime/index.dummy";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
+import { toast } from "@/design-system/components/toast";
+import { P } from "@/design-system/components/typography/p/p";
+import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useCreateOvertimeMutation,
+  useDecideOvertimeMutation,
+  useOvertimeListQuery,
+} from "@/features/hr/hooks/use-overtime.query";
+import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
+import type { OvertimeRecord } from "@/features/hr/types/overtime.type";
+import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
+import { PageTitle } from "@/features/shared/components/page-title";
+import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
+import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_OVERTIME_ITEMS)[number]>[] =
-  [
-    {
-      key: "employee",
-      th: "Karyawan",
-      accessor: "employee",
-      sortable: true,
-      width: "minmax(200px, 1fr)",
-      cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
-    },
-    {
-      key: "date",
-      th: "Tanggal",
-      accessor: "date",
-      dataType: "date",
-      sortable: true,
-      width: "140px",
-      cell: (row) => <P>{row.dateLabel}</P>,
-    },
-    {
-      key: "timeRange",
-      th: "Jam Lembur",
-      accessor: "timeRange",
-      width: "140px",
-    },
-    {
-      key: "hours",
-      th: "Durasi",
-      accessor: "hours",
-      dataType: "number",
-      align: "end",
-      width: "100px",
-      cell: (row) => <P>{`${row.hours} jam`}</P>,
-    },
-    {
-      key: "status",
-      th: "Status",
-      accessor: "status",
-      align: "start",
-      width: "130px",
-      cell: (row) => (
-        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-          {row.status}
-        </Badge>
-      ),
-    },
-  ];
-
-const ACTIONS: DataViewItemActionsGenerator<
-  (typeof DUMMY_HR_OVERTIME_ITEMS)[number]
->[] = [
+const FIELDS: MasterFormFieldDef[] = [
   {
-    key: "approve",
-    label: "Setujui",
-    icon: CheckIcon,
-    colorPalette: "green",
-    hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => {
-      toast.success(`Menyetujui lembur ${row.employee} (demo)`);
-    },
+    name: "employeeId",
+    label: "Karyawan",
+    type: "select",
+    options: DUMMY_EMPLOYEE_ITEMS.map((e) => ({
+      value: e.id,
+      label: `${e.name} (${e.nip})`,
+    })),
+  },
+  { name: "date", label: "Tanggal", type: "date" },
+  {
+    name: "timeRange",
+    label: "Jam Lembur",
+    type: "text",
+    placeholder: "16:30 – 18:30",
   },
   {
-    key: "reject",
-    label: "Tolak",
-    icon: XIcon,
-    colorPalette: "red",
-    hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => {
-      toast.info(`Menolak lembur ${row.employee} (demo)`);
-    },
+    name: "hours",
+    label: "Durasi (jam)",
+    type: "number",
+    min: 0.5,
+    defaultValue: 2,
+  },
+  {
+    name: "reason",
+    label: "Keterangan / SPL",
+    type: "textarea",
+    optional: true,
+  },
+];
+
+const COLUMNS: DataViewTableColumn<OvertimeRecord>[] = [
+  {
+    key: "employeeName",
+    th: "Karyawan",
+    accessor: "employeeName",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
+  },
+  { key: "date", th: "Tanggal", accessor: "date", width: "130px" },
+  { key: "timeRange", th: "Jam Lembur", accessor: "timeRange", width: "150px" },
+  {
+    key: "hours",
+    th: "Durasi",
+    accessor: "hours",
+    align: "end",
+    width: "100px",
+    cell: (row) => `${row.hours} jam`,
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "150px",
+    cell: (row) => <ApprovalStatusPopover summary={row.approvalSummary} />,
   },
 ];
 
 export function HrOvertimePage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [target, setTarget] = useState<{
+    row: OvertimeRecord;
+    mode: "approve" | "reject";
+  } | null>(null);
+
+  const createModal = usePopDisclosure({ modalKey: "hr-overtime-create" });
+  const decideModal = usePopDisclosure({ modalKey: "hr-overtime-decide" });
+  const { data, isLoading, isFetching } = useOvertimeListQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const createMutation = useCreateOvertimeMutation();
+  const decideMutation = useDecideOvertimeMutation();
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "approve",
+          label: "Setujui",
+          icon: CheckIcon,
+          colorPalette: "green",
+          hidden: (row: OvertimeRecord) => row.status !== "pending",
+          onClick: (row: OvertimeRecord) => {
+            setTarget({ row, mode: "approve" });
+            decideModal.open();
+          },
+        },
+        {
+          key: "reject",
+          label: "Tolak",
+          icon: XIcon,
+          colorPalette: "red",
+          hidden: (row: OvertimeRecord) => row.status !== "pending",
+          onClick: (row: OvertimeRecord) => {
+            setTarget({ row, mode: "reject" });
+            decideModal.open();
+          },
+        },
+      ] as DataViewItemActionsGenerator<OvertimeRecord>[],
+    }),
+    [items, decideModal],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Lembur"}
-        description={"Rekap dan persetujuan jam lembur karyawan."}
+        description={
+          "Input SPL manual oleh HR dan persetujuan rekap jam lembur."
+        }
+        actions={
+          <Button
+            primary={true}
+            variant={"ghost"}
+            onClick={() => createModal.open()}
+          >
+            <AppIcon icon={PlusIcon} />
+            {"Input Lembur"}
+          </Button>
+        }
       />
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
         <DataViewTable.Root
-          data={DUMMY_HR_OVERTIME_ITEMS}
-          columns={COLUMNS}
-          itemActions={ACTIONS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
+          withStickyMenu={true}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_OVERTIME_ITEMS.length}
-          totalData={DUMMY_HR_OVERTIME_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
+      <MasterFormModal
+        modalKey={"hr-overtime-create"}
+        title={"Input Lembur / SPL"}
+        fields={FIELDS}
+        isSubmitting={createMutation.isPending}
+        onSubmitValues={async (v) => {
+          const emp = DUMMY_EMPLOYEE_ITEMS.find((e) => e.id === v.employeeId);
+          await createMutation.mutateAsync({
+            employeeId: String(v.employeeId),
+            employeeName: emp?.name,
+            date: String(v.date),
+            timeRange: String(v.timeRange),
+            hours: Number(v.hours),
+            reason: String(v.reason || ""),
+          });
+          toast.success("Data lembur berhasil dicatat.");
+        }}
+      />
+      <ApprovalActionModal
+        modalKey={"hr-overtime-decide"}
+        mode={target?.mode ?? "approve"}
+        title={target?.mode === "reject" ? "Tolak Lembur" : "Setujui Lembur"}
+        description={
+          target
+            ? `${target.row.employeeName} • ${target.row.date} (${target.row.hours} jam)`
+            : undefined
+        }
+        isSubmitting={decideMutation.isPending}
+        onConfirm={async (note) => {
+          if (!target) return;
+          await decideMutation.mutateAsync({
+            id: target.row.id,
+            decision: target.mode,
+            note,
+          });
+          toast.success(
+            target.mode === "approve" ? "Lembur disetujui." : "Lembur ditolak.",
+          );
+          setTarget(null);
+        }}
+      />
     </AppContentContainer>
   );
 }

@@ -1,64 +1,40 @@
 // src/features/hr/pages/hr.attendance.page.tsx
 
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useAttendanceListQuery,
+  useAttendanceSummaryQuery,
+} from "@/features/hr/hooks/use-attendance.query";
+import type { AttendanceRecord } from "@/features/hr/types/attendance.type";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import {
-  DUMMY_HR_ATTENDANCE_STATS,
-  DUMMY_HR_ATTENDANCE_ITEMS,
-} from "@/shared/constants/dummy-data/hr/attendance/index.dummy";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<
-  (typeof DUMMY_HR_ATTENDANCE_ITEMS)[number]
->[] = [
+const COLUMNS: DataViewTableColumn<AttendanceRecord>[] = [
   {
-    key: "employee",
+    key: "employeeName",
     th: "Karyawan",
-    accessor: "employee",
+    accessor: "employeeName",
     sortable: true,
     width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
   },
-  { key: "shift", th: "Shift", accessor: "shift", width: "140px" },
-  {
-    key: "clockIn",
-    th: "Masuk",
-    accessor: "clockIn",
-    dataType: "time",
-    sortable: true,
-    align: "center",
-    width: "100px",
-  },
-  {
-    key: "clockOut",
-    th: "Pulang",
-    accessor: "clockOut",
-    dataType: "time",
-    align: "center",
-    width: "100px",
-  },
-  {
-    key: "branch",
-    th: "Cabang",
-    accessor: "branch",
-    sortable: true,
-    width: "160px",
-  },
+  { key: "shiftName", th: "Shift", accessor: "shiftName", width: "130px" },
+  { key: "clockIn", th: "Masuk", accessor: "clockIn", width: "90px" },
+  { key: "clockOut", th: "Pulang", accessor: "clockOut", width: "90px" },
+  { key: "branchName", th: "Cabang", accessor: "branchName", width: "150px" },
   {
     key: "status",
     th: "Status",
     accessor: "status",
-    sortable: true,
     align: "start",
-    width: "130px",
+    width: "120px",
     cell: (row) => (
       <Badge variant={"subtle"} colorPalette={row.colorPalette}>
         {row.status}
@@ -68,7 +44,28 @@ const COLUMNS: DataViewTableColumn<
 ];
 
 export function HrAttendancePage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+
+  const { data: stats = [] } = useAttendanceSummaryQuery();
+  const { data, isLoading, isFetching } = useAttendanceListQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
@@ -76,27 +73,36 @@ export function HrAttendancePage() {
         description={"Ringkasan kehadiran harian seluruh karyawan."}
       />
       <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_HR_ATTENDANCE_STATS.map((s) => (
+        {stats.map((item) => (
           <StatCard
-            key={s.label}
-            label={s.label}
-            value={s.value}
-            helper={s.helper}
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            helper={item.helper}
           />
         ))}
       </SimpleGrid>
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_HR_ATTENDANCE_ITEMS} columns={COLUMNS}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_ATTENDANCE_ITEMS.length}
-          totalData={DUMMY_HR_ATTENDANCE_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }

@@ -1,57 +1,72 @@
 // src/features/hr/pages/hr.leave.page.tsx
 
-import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
-import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Badge } from "@/design-system/components/typography/badge/badge";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
+import {
+  useLeaveRequestsQuery,
+  useLeaveSummaryQuery,
+} from "@/features/hr/hooks/use-leave.query";
+import type { LeaveRequestRecord } from "@/features/hr/types/leave.type";
+import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import {
-  DUMMY_HR_LEAVE_STATS,
-  DUMMY_HR_LEAVE_ITEMS,
-} from "@/shared/constants/dummy-data/hr/leave/index.dummy";
+import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<(typeof DUMMY_HR_LEAVE_ITEMS)[number]>[] = [
+const COLUMNS: DataViewTableColumn<LeaveRequestRecord>[] = [
   {
-    key: "employee",
+    key: "employeeName",
     th: "Karyawan",
-    accessor: "employee",
+    accessor: "employeeName",
     sortable: true,
     width: "minmax(200px, 1fr)",
-    cell: (row) => <P fontWeight={"medium"}>{row.employee}</P>,
+    cell: (row) => <P fontWeight={"medium"}>{row.employeeName}</P>,
   },
-  { key: "type", th: "Jenis Cuti", accessor: "type", width: "160px" },
+  { key: "type", th: "Jenis Cuti", accessor: "type", width: "180px" },
   { key: "dateRange", th: "Tanggal", accessor: "dateRange", width: "170px" },
   {
     key: "days",
     th: "Durasi",
     accessor: "days",
-    dataType: "number",
     align: "end",
     width: "100px",
-    cell: (row) => <P>{`${row.days} hari`}</P>,
+    cell: (row) => `${row.days} hari`,
   },
   {
     key: "status",
     th: "Status",
     accessor: "status",
     align: "start",
-    width: "130px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.status}
-      </Badge>
-    ),
+    width: "150px",
+    cell: (row) => <ApprovalStatusPopover summary={row.approvalSummary} />,
   },
 ];
 
 export function HrLeavePage() {
-  const radii = useThemeRadii();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const { data: stats = [] } = useLeaveSummaryQuery();
+  const { data, isLoading, isFetching } = useLeaveRequestsQuery({
+    page,
+    pageSize,
+    search,
+  });
+  const items = useMemo(() => data?.items ?? [], [data]);
+  const pagination = data?.pagination;
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: items,
+      batchActions: [],
+      itemActions: [],
+    }),
+    [items],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
@@ -59,27 +74,36 @@ export function HrLeavePage() {
         description={"Ringkasan pengajuan cuti dan izin karyawan."}
       />
       <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-        {DUMMY_HR_LEAVE_STATS.map((s) => (
+        {stats.map((item) => (
           <StatCard
-            key={s.label}
-            label={s.label}
-            value={s.value}
-            helper={s.helper}
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            helper={item.helper}
           />
         ))}
       </SimpleGrid>
-      <VStack rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
-        <DataViewTable.Root data={DUMMY_HR_LEAVE_ITEMS} columns={COLUMNS}>
+      <MasterTableShell
+        search={search}
+        onSearchChange={(v) => {
+          setSearch(v);
+          setPage(1);
+        }}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        page={page}
+        pageSize={pageSize}
+        currentDataLength={items.length}
+        totalData={pagination?.totalItems ?? items.length}
+        totalPage={pagination?.totalPages ?? 1}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+      >
+        <DataViewTable.Root data={dataList.data} columns={dataList.columns}>
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
-        <DataViewFooter
-          page={1}
-          pageSize={20}
-          currentDataLength={DUMMY_HR_LEAVE_ITEMS.length}
-          totalData={DUMMY_HR_LEAVE_ITEMS.length}
-        />
-      </VStack>
+      </MasterTableShell>
     </AppContentContainer>
   );
 }
