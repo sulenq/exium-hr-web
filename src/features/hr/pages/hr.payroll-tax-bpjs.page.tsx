@@ -81,7 +81,13 @@ export function HrPayrollTaxBpjsPage() {
           "Kelola iuran BPJS dan penerbitan bukti potong pajak tahunan."
         }
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_HR_PAYROLL_TAX_BPJS_ITEMS}
           columns={COLUMNS}

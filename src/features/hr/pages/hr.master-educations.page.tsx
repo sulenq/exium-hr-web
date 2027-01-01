@@ -1,5 +1,15 @@
 // src/features/hr/pages/hr.master-educations.page.tsx
 
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
+import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { Loader } from "@/design-system/components/feedback/loader/loader";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
@@ -11,7 +21,6 @@ import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-p
 import { toast } from "@/design-system/components/toast";
 import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useCreateMasterEducationMutation,
   useDeleteMasterEducationMutation,
@@ -21,7 +30,12 @@ import {
 import type { MasterEducation } from "@/features/hr/types/master/master-educations.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { NotePencilIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import {
+  NotePencilIcon,
+  PlusIcon,
+  TrashIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const EDUCATION_FIELDS: MasterFormFieldDef[] = [
@@ -78,6 +92,9 @@ const COLUMNS: DataViewTableColumn<MasterEducation>[] = [
 ];
 
 export function HrMasterEducationsPage() {
+  // Stores
+  const radii = useThemeRadii();
+
   // States
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -85,7 +102,6 @@ export function HrMasterEducationsPage() {
   const [editing, setEditing] = useState<MasterEducation | null>(null);
 
   // Hooks
-  const createModal = usePopDisclosure({ modalKey: "hr-master-edu-create" });
   const editModal = usePopDisclosure({ modalKey: "hr-master-edu-edit" });
   const { data, isLoading, isFetching } = useMasterEducationsQuery({
     page,
@@ -149,67 +165,189 @@ export function HrMasterEducationsPage() {
           "Master tingkatan pendidikan untuk kolom Pendidikan Terakhir karyawan."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => createModal.open()}
+          <MasterFormModal
+            modalKey={"hr-master-edu-create"}
+            title={"Tambah Jenjang Pendidikan"}
+            fields={EDUCATION_FIELDS}
+            isSubmitting={createMutation.isPending}
+            onSubmitValues={async (values) => {
+              await createMutation.mutateAsync({
+                code: String(values.code),
+                name: String(values.name),
+                rankOrder: Number(values.rankOrder),
+                description: String(values.description || ""),
+                isActive: Boolean(values.isActive),
+              });
+              toast.success("Jenjang pendidikan baru berhasil ditambahkan.");
+            }}
           >
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Jenjang"}
-          </Button>
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Jenjang"}
+            </Button>
+          </MasterFormModal>
         }
       />
 
-      <MasterTableShell
-        search={search}
-        onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
-        }}
-        searchPlaceholder={"Cari jenjang pendidikan..."}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        emptyTitle={"Belum ada jenjang pendidikan"}
-        emptyDescription={
-          "Tambahkan daftar jenjang pendidikan untuk referensi data karyawan."
-        }
-        emptyActionLabel={"Tambah Jenjang"}
-        onEmptyAction={() => createModal.open()}
+      <VStack
+        flex={1}
+        w={"full"}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
       >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
+        {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          <TableFilterBar
+            search={search}
+            onSearchChange={(val) => {
+              setSearch(val);
+              setPage(1);
+            }}
+            searchPlaceholder={"Cari jenjang pendidikan..."}
+            hasActiveFilters={Boolean(search.trim())}
+            onResetFilters={() => {
+              ((val) => {
+                setSearch(val);
+                setPage(1);
+              })("");
+              setPage(1);
+            }}
+          />
+        )}
 
-      <MasterFormModal
-        modalKey={"hr-master-edu-create"}
-        title={"Tambah Jenjang Pendidikan"}
-        fields={EDUCATION_FIELDS}
-        isSubmitting={createMutation.isPending}
-        onSubmitValues={async (values) => {
-          await createMutation.mutateAsync({
-            code: String(values.code),
-            name: String(values.name),
-            rankOrder: Number(values.rankOrder),
-            description: String(values.description || ""),
-            isActive: Boolean(values.isActive),
-          });
-          toast.success("Jenjang pendidikan baru berhasil ditambahkan.");
-        }}
-      />
+        {isLoading && (
+          <VStack flex={1} minH={"260px"} p={4} w={"full"}>
+            <Skeleton flex={1} minH={"260px"} w={"full"} />
+          </VStack>
+        )}
+
+        {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoResult query={search.trim() || "filter"}>
+              <Button
+                variant={"ghost"}
+                onClick={() => {
+                  ((val) => {
+                    setSearch(val);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset Pencarian"}
+              </Button>
+            </StateNoResult>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length === 0 && !search.trim() && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoData
+              title={"Belum ada jenjang pendidikan"}
+              description={
+                "Tambahkan daftar jenjang pendidikan untuk referensi data karyawan."
+              }
+            >
+              <MasterFormModal
+                modalKey={"hr-master-edu-create-empty"}
+                title={"Tambah Jenjang Pendidikan"}
+                fields={EDUCATION_FIELDS}
+                isSubmitting={createMutation.isPending}
+                onSubmitValues={async (values) => {
+                  await createMutation.mutateAsync({
+                    code: String(values.code),
+                    name: String(values.name),
+                    rankOrder: Number(values.rankOrder),
+                    description: String(values.description || ""),
+                    isActive: Boolean(values.isActive),
+                  });
+                  toast.success(
+                    "Jenjang pendidikan baru berhasil ditambahkan.",
+                  );
+                }}
+              >
+                <Button primary={true}>
+                  <AppIcon icon={PlusIcon} />
+                  {"Tambah Jenjang"}
+                </Button>
+              </MasterFormModal>
+            </StateNoData>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length > 0 && (
+          <>
+            <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
+              <DataViewTable.Root
+                data={dataList.data}
+                columns={dataList.columns}
+                itemActions={dataList.itemActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              {isFetching && (
+                <Box
+                  pos={"absolute"}
+                  inset={0}
+                  bg={"bg.canvas/50"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  zIndex={2}
+                >
+                  <Loader size={"md"} />
+                </Box>
+              )}
+            </VStack>
+
+            <DataViewFooter
+              page={page}
+              pageSize={pageSize}
+              currentDataLength={items.length}
+              totalData={pagination?.totalItems ?? items.length}
+              totalPage={pagination?.totalPages ?? 1}
+              setPage={setPage}
+              setPageSize={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
+          </>
+        )}
+      </VStack>
 
       <MasterFormModal
         modalKey={"hr-master-edu-edit"}

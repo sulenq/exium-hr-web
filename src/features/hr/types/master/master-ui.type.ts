@@ -1,6 +1,6 @@
 // src/features/hr/types/master/master-ui.type.ts
 
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export type MasterFormFieldOption = {
   value: string;
@@ -30,35 +30,4 @@ export type MasterFormModalProps = {
   onSubmitValues: (
     values: Record<string, string | number | boolean>,
   ) => Promise<void> | void;
-};
-
-export type MasterTableShellProps = {
-  search: string;
-  onSearchChange: (value: string) => void;
-  searchPlaceholder?: string;
-  filters?: ReactNode;
-  filtersLayout?: "inline" | "stacked";
-  hasActiveFilters?: boolean;
-  onResetFilters?: () => void;
-  isLoading: boolean;
-  isFetching: boolean;
-  isError?: boolean;
-  errorTitle?: string;
-  errorDescription?: string;
-  onRetry?: () => void;
-  emptyState?: ReactNode;
-  emptyIcon?: ComponentType;
-  emptyTitle?: string;
-  emptyDescription?: string;
-  emptyActionLabel?: string;
-  emptyActionIcon?: ComponentType;
-  onEmptyAction?: () => void;
-  page: number;
-  pageSize: number;
-  currentDataLength: number;
-  totalData: number;
-  totalPage: number;
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (size: number) => void;
-  children: ReactNode;
 };

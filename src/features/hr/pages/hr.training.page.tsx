@@ -63,7 +63,13 @@ export function HrTrainingPage() {
           </Button>
         }
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root data={DUMMY_HR_TRAINING_ITEMS} columns={COLUMNS}>
           <DataViewTable.Header />
           <DataViewTable.Body />

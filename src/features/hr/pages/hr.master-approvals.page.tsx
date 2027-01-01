@@ -1,5 +1,15 @@
 // src/features/hr/pages/hr.master-approvals.page.tsx
 
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
+import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { Loader } from "@/design-system/components/feedback/loader/loader";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
@@ -12,7 +22,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useCreateMasterApprovalMutation,
   useDeleteMasterApprovalMutation,
@@ -23,7 +32,12 @@ import type { MasterApprovalWorkflow } from "@/features/hr/types/master/master-a
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { PageTitle } from "@/features/shared/components/page-title";
 import type { ApprovalModuleKey } from "@/shared/types/approval.type";
-import { NotePencilIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import {
+  NotePencilIcon,
+  PlusIcon,
+  TrashIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const APPROVAL_FIELDS: MasterFormFieldDef[] = [
@@ -98,6 +112,9 @@ const COLUMNS: DataViewTableColumn<MasterApprovalWorkflow>[] = [
 ];
 
 export function HrMasterApprovalsPage() {
+  // Stores
+  const radii = useThemeRadii();
+
   // States
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -105,9 +122,6 @@ export function HrMasterApprovalsPage() {
   const [editing, setEditing] = useState<MasterApprovalWorkflow | null>(null);
 
   // Hooks
-  const createModal = usePopDisclosure({
-    modalKey: "hr-master-approval-create",
-  });
   const editModal = usePopDisclosure({ modalKey: "hr-master-approval-edit" });
   const { data, isLoading, isFetching } = useMasterApprovalsQuery({
     page,
@@ -171,75 +185,203 @@ export function HrMasterApprovalsPage() {
           "Konfigurasi jenjang approval modular (SSOT approval_workflows)."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => createModal.open()}
+          <MasterFormModal
+            modalKey={"hr-master-approval-create"}
+            title={"Tambah Alur Persetujuan"}
+            fields={APPROVAL_FIELDS}
+            isSubmitting={createMutation.isPending}
+            onSubmitValues={async (values) => {
+              await createMutation.mutateAsync({
+                moduleKey: String(values.moduleKey) as ApprovalModuleKey,
+                name: String(values.name),
+                isActive: Boolean(values.isActive),
+                steps: [
+                  {
+                    order: 1,
+                    approverType: "direct_manager",
+                    targetLabel: "Atasan Langsung",
+                    mode: "any",
+                    fallbackRoleId: "1",
+                    fallbackRoleName: "Super Admin HR",
+                  },
+                ],
+              });
+              toast.success("Alur persetujuan baru berhasil ditambahkan.");
+            }}
           >
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Alur"}
-          </Button>
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Alur"}
+            </Button>
+          </MasterFormModal>
         }
       />
 
-      <MasterTableShell
-        search={search}
-        onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
-        }}
-        searchPlaceholder={"Cari jenis pengajuan atau alur..."}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        emptyTitle={"Belum ada alur persetujuan"}
-        emptyDescription={
-          "Tambahkan skema persetujuan berjenjang agar pengajuan dapat diproses sesuai aturan."
-        }
-        emptyActionLabel={"Tambah Alur"}
-        onEmptyAction={() => createModal.open()}
+      <VStack
+        flex={1}
+        w={"full"}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
       >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
+        {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          <TableFilterBar
+            search={search}
+            onSearchChange={(val) => {
+              setSearch(val);
+              setPage(1);
+            }}
+            searchPlaceholder={"Cari jenis pengajuan atau alur..."}
+            hasActiveFilters={Boolean(search.trim())}
+            onResetFilters={() => {
+              ((val) => {
+                setSearch(val);
+                setPage(1);
+              })("");
+              setPage(1);
+            }}
+          />
+        )}
 
-      <MasterFormModal
-        modalKey={"hr-master-approval-create"}
-        title={"Tambah Alur Persetujuan"}
-        fields={APPROVAL_FIELDS}
-        isSubmitting={createMutation.isPending}
-        onSubmitValues={async (values) => {
-          await createMutation.mutateAsync({
-            moduleKey: String(values.moduleKey) as ApprovalModuleKey,
-            name: String(values.name),
-            isActive: Boolean(values.isActive),
-            steps: [
-              {
-                order: 1,
-                approverType: "direct_manager",
-                targetLabel: "Atasan Langsung",
-                mode: "any",
-                fallbackRoleId: "1",
-                fallbackRoleName: "Super Admin HR",
-              },
-            ],
-          });
-          toast.success("Alur persetujuan baru berhasil ditambahkan.");
-        }}
-      />
+        {isLoading && (
+          <VStack flex={1} minH={"260px"} p={4} w={"full"}>
+            <Skeleton flex={1} minH={"260px"} w={"full"} />
+          </VStack>
+        )}
+
+        {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoResult query={search.trim() || "filter"}>
+              <Button
+                variant={"ghost"}
+                onClick={() => {
+                  ((val) => {
+                    setSearch(val);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset Pencarian"}
+              </Button>
+            </StateNoResult>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length === 0 && !search.trim() && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoData
+              title={"Belum ada alur persetujuan"}
+              description={
+                "Tambahkan skema persetujuan berjenjang agar pengajuan dapat diproses sesuai aturan."
+              }
+            >
+              <MasterFormModal
+                modalKey={"hr-master-approval-create-empty"}
+                title={"Tambah Alur Persetujuan"}
+                fields={APPROVAL_FIELDS}
+                isSubmitting={createMutation.isPending}
+                onSubmitValues={async (values) => {
+                  await createMutation.mutateAsync({
+                    moduleKey: String(values.moduleKey) as ApprovalModuleKey,
+                    name: String(values.name),
+                    isActive: Boolean(values.isActive),
+                    steps: [
+                      {
+                        order: 1,
+                        approverType: "direct_manager",
+                        targetLabel: "Atasan Langsung",
+                        mode: "any",
+                        fallbackRoleId: "1",
+                        fallbackRoleName: "Super Admin HR",
+                      },
+                    ],
+                  });
+                  toast.success("Alur persetujuan baru berhasil ditambahkan.");
+                }}
+              >
+                <Button primary={true}>
+                  <AppIcon icon={PlusIcon} />
+                  {"Tambah Alur"}
+                </Button>
+              </MasterFormModal>
+            </StateNoData>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length > 0 && (
+          <>
+            <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
+              <DataViewTable.Root
+                data={dataList.data}
+                columns={dataList.columns}
+                itemActions={dataList.itemActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              {isFetching && (
+                <Box
+                  pos={"absolute"}
+                  inset={0}
+                  bg={"bg.canvas/50"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  zIndex={2}
+                >
+                  <Loader size={"md"} />
+                </Box>
+              )}
+            </VStack>
+
+            <DataViewFooter
+              page={page}
+              pageSize={pageSize}
+              currentDataLength={items.length}
+              totalData={pagination?.totalItems ?? items.length}
+              totalPage={pagination?.totalPages ?? 1}
+              setPage={setPage}
+              setPageSize={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
+          </>
+        )}
+      </VStack>
 
       <MasterFormModal
         modalKey={"hr-master-approval-edit"}

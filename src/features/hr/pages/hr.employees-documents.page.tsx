@@ -1,5 +1,15 @@
 // src/features/hr/pages/hr.employees-documents.page.tsx
 
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
+import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { Loader } from "@/design-system/components/feedback/loader/loader";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
@@ -11,7 +21,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useEmployeeDocumentsQuery,
   useUploadEmployeeDocumentMutation,
@@ -26,7 +35,11 @@ import { VerificationActionModal } from "@/features/shared/components/verificati
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
+import {
+  PlusIcon,
+  SealCheckIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const STATUS_META: Record<
@@ -108,12 +121,14 @@ const COLUMNS: DataViewTableColumn<EmployeeDocumentRecord>[] = [
 ];
 
 export function HrEmployeesDocumentsPage() {
+  // Stores
+  const radii = useThemeRadii();
+
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [target, setTarget] = useState<EmployeeDocumentRecord | null>(null);
 
-  const uploadModal = usePopDisclosure({ modalKey: "hr-edoc-upload" });
   const verifyModal = usePopDisclosure({ modalKey: "hr-edoc-verify" });
   const { data, isLoading, isFetching } = useEmployeeDocumentsQuery({
     page,
@@ -158,69 +173,199 @@ export function HrEmployeesDocumentsPage() {
           "Arsip kontrak kerja, SK, dokumen kepatuhan, dan verifikasi perubahan dokumen wajib dari ESS."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => uploadModal.open()}
+          <MasterFormModal
+            modalKey={"hr-edoc-upload"}
+            title={"Unggah Dokumen Karyawan"}
+            fields={DOC_FIELDS}
+            isSubmitting={uploadMutation.isPending}
+            onSubmitValues={async (v) => {
+              const emp = DUMMY_EMPLOYEE_ITEMS.find(
+                (e) => e.id === v.employeeId,
+              );
+              await uploadMutation.mutateAsync({
+                employeeId: String(v.employeeId),
+                employeeName: emp?.name,
+                documentName: String(v.documentName),
+                category: String(v.category),
+                expiresAt: String(v.expiresAt || "") || null,
+                fileId: `file-${Date.now()}`,
+              });
+              toast.success(
+                "Dokumen berhasil dicatat dan menunggu verifikasi.",
+              );
+            }}
           >
-            <AppIcon icon={PlusIcon} />
-            {"Unggah Dokumen"}
-          </Button>
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
+              {"Unggah Dokumen"}
+            </Button>
+          </MasterFormModal>
         }
       />
 
-      <MasterTableShell
-        search={search}
-        onSearchChange={(val) => {
-          setSearch(val);
-          setPage(1);
-        }}
-        searchPlaceholder={"Cari nama dokumen atau karyawan..."}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        emptyTitle={"Belum ada dokumen karyawan"}
-        emptyDescription={
-          "Unggah dokumen kontrak, KTP, KK, atau arsip kepegawaian lainnya."
-        }
-        emptyActionLabel={"Unggah Dokumen"}
-        onEmptyAction={() => uploadModal.open()}
+      <VStack
+        flex={1}
+        w={"full"}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
       >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
+        {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          <TableFilterBar
+            search={search}
+            onSearchChange={(val) => {
+              setSearch(val);
+              setPage(1);
+            }}
+            searchPlaceholder={"Cari nama dokumen atau karyawan..."}
+            hasActiveFilters={Boolean(search.trim())}
+            onResetFilters={() => {
+              ((val) => {
+                setSearch(val);
+                setPage(1);
+              })("");
+              setPage(1);
+            }}
+          />
+        )}
 
-      <MasterFormModal
-        modalKey={"hr-edoc-upload"}
-        title={"Unggah Dokumen Karyawan"}
-        fields={DOC_FIELDS}
-        isSubmitting={uploadMutation.isPending}
-        onSubmitValues={async (v) => {
-          const emp = DUMMY_EMPLOYEE_ITEMS.find((e) => e.id === v.employeeId);
-          await uploadMutation.mutateAsync({
-            employeeId: String(v.employeeId),
-            employeeName: emp?.name,
-            documentName: String(v.documentName),
-            category: String(v.category),
-            expiresAt: String(v.expiresAt || "") || null,
-            fileId: `file-${Date.now()}`,
-          });
-          toast.success("Dokumen berhasil dicatat dan menunggu verifikasi.");
-        }}
-      />
+        {isLoading && (
+          <VStack flex={1} minH={"260px"} p={4} w={"full"}>
+            <Skeleton flex={1} minH={"260px"} w={"full"} />
+          </VStack>
+        )}
+
+        {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoResult query={search.trim() || "filter"}>
+              <Button
+                variant={"ghost"}
+                onClick={() => {
+                  ((val) => {
+                    setSearch(val);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset Pencarian"}
+              </Button>
+            </StateNoResult>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length === 0 && !search.trim() && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoData
+              title={"Belum ada dokumen karyawan"}
+              description={
+                "Unggah dokumen kontrak, KTP, KK, atau arsip kepegawaian lainnya."
+              }
+            >
+              <MasterFormModal
+                modalKey={"hr-edoc-upload-empty"}
+                title={"Unggah Dokumen Karyawan"}
+                fields={DOC_FIELDS}
+                isSubmitting={uploadMutation.isPending}
+                onSubmitValues={async (v) => {
+                  const emp = DUMMY_EMPLOYEE_ITEMS.find(
+                    (e) => e.id === v.employeeId,
+                  );
+                  await uploadMutation.mutateAsync({
+                    employeeId: String(v.employeeId),
+                    employeeName: emp?.name,
+                    documentName: String(v.documentName),
+                    category: String(v.category),
+                    expiresAt: String(v.expiresAt || "") || null,
+                    fileId: `file-${Date.now()}`,
+                  });
+                  toast.success(
+                    "Dokumen berhasil dicatat dan menunggu verifikasi.",
+                  );
+                }}
+              >
+                <Button primary={true}>
+                  <AppIcon icon={PlusIcon} />
+                  {"Unggah Dokumen"}
+                </Button>
+              </MasterFormModal>
+            </StateNoData>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length > 0 && (
+          <>
+            <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
+              <DataViewTable.Root
+                data={dataList.data}
+                columns={dataList.columns}
+                itemActions={dataList.itemActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              {isFetching && (
+                <Box
+                  pos={"absolute"}
+                  inset={0}
+                  bg={"bg.canvas/50"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  zIndex={2}
+                >
+                  <Loader size={"md"} />
+                </Box>
+              )}
+            </VStack>
+
+            <DataViewFooter
+              page={page}
+              pageSize={pageSize}
+              currentDataLength={items.length}
+              totalData={pagination?.totalItems ?? items.length}
+              totalPage={pagination?.totalPages ?? 1}
+              setPage={setPage}
+              setPageSize={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
+          </>
+        )}
+      </VStack>
 
       <VerificationActionModal
         modalKey={"hr-edoc-verify"}

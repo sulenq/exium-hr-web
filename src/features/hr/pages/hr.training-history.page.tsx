@@ -51,7 +51,13 @@ export function HrTrainingHistoryPage() {
         title={"Riwayat Diklat"}
         description={"Arsip keikutsertaan dan kelulusan diklat karyawan."}
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_HR_TRAINING_HISTORY_ITEMS}
           columns={COLUMNS}

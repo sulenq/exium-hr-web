@@ -1,5 +1,15 @@
 // src/features/hr/pages/hr.master-lookup-tables.page.tsx
 
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
+import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { Loader } from "@/design-system/components/feedback/loader/loader";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
@@ -12,7 +22,6 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useCreateMasterLookupTableMutation,
   useDeleteMasterLookupTableMutation,
@@ -25,7 +34,12 @@ import type {
 } from "@/features/hr/types/master/master-lookup-tables.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { NotePencilIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import {
+  NotePencilIcon,
+  PlusIcon,
+  TrashIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const FIELDS: MasterFormFieldDef[] = [
@@ -105,12 +119,14 @@ const COLUMNS: DataViewTableColumn<MasterLookupTable>[] = [
 ];
 
 export function HrMasterLookupTablesPage() {
+  // Stores
+  const radii = useThemeRadii();
+
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [editing, setEditing] = useState<MasterLookupTable | null>(null);
 
-  const createModal = usePopDisclosure({ modalKey: "hr-master-lookup-create" });
   const editModal = usePopDisclosure({ modalKey: "hr-master-lookup-edit" });
   const { data, isLoading, isFetching } = useMasterLookupTablesQuery({
     page,
@@ -173,64 +189,186 @@ export function HrMasterLookupTablesPage() {
           "Master custom lookup table (lookup_table_*) untuk formula payroll dan pajak."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => createModal.open()}
+          <MasterFormModal
+            modalKey={"hr-master-lookup-create"}
+            title={"Tambah Tabel Referensi"}
+            fields={FIELDS}
+            isSubmitting={createMutation.isPending}
+            onSubmitValues={async (v) => {
+              await createMutation.mutateAsync({
+                code: String(v.code),
+                label: String(v.label),
+                description: String(v.description || ""),
+                matchMode: String(v.matchMode) as LookupTableMatchMode,
+                effectiveFrom: String(v.effectiveFrom),
+              });
+              toast.success("Tabel referensi baru berhasil ditambahkan.");
+            }}
           >
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Tabel"}
-          </Button>
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Tabel"}
+            </Button>
+          </MasterFormModal>
         }
       />
-      <MasterTableShell
-        search={search}
-        onSearchChange={(v) => {
-          setSearch(v);
-          setPage(1);
-        }}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        emptyTitle={"Belum ada tabel referensi"}
-        emptyDescription={
-          "Tambahkan tabel referensi untuk kebutuhan aturan dan formula HR."
-        }
-        emptyActionLabel={"Tambah Tabel"}
-        onEmptyAction={() => createModal.open()}
+      <VStack
+        flex={1}
+        w={"full"}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
       >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
-      <MasterFormModal
-        modalKey={"hr-master-lookup-create"}
-        title={"Tambah Tabel Referensi"}
-        fields={FIELDS}
-        isSubmitting={createMutation.isPending}
-        onSubmitValues={async (v) => {
-          await createMutation.mutateAsync({
-            code: String(v.code),
-            label: String(v.label),
-            description: String(v.description || ""),
-            matchMode: String(v.matchMode) as LookupTableMatchMode,
-            effectiveFrom: String(v.effectiveFrom),
-          });
-          toast.success("Tabel referensi baru berhasil ditambahkan.");
-        }}
-      />
+        {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          <TableFilterBar
+            search={search}
+            onSearchChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            searchPlaceholder={"Cari data..."}
+            hasActiveFilters={Boolean(search.trim())}
+            onResetFilters={() => {
+              ((v) => {
+                setSearch(v);
+                setPage(1);
+              })("");
+              setPage(1);
+            }}
+          />
+        )}
+
+        {isLoading && (
+          <VStack flex={1} minH={"260px"} p={4} w={"full"}>
+            <Skeleton flex={1} minH={"260px"} w={"full"} />
+          </VStack>
+        )}
+
+        {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoResult query={search.trim() || "filter"}>
+              <Button
+                variant={"ghost"}
+                onClick={() => {
+                  ((v) => {
+                    setSearch(v);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset Pencarian"}
+              </Button>
+            </StateNoResult>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length === 0 && !search.trim() && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoData
+              title={"Belum ada tabel referensi"}
+              description={
+                "Tambahkan tabel referensi untuk kebutuhan aturan dan formula HR."
+              }
+            >
+              <MasterFormModal
+                modalKey={"hr-master-lookup-create-empty"}
+                title={"Tambah Tabel Referensi"}
+                fields={FIELDS}
+                isSubmitting={createMutation.isPending}
+                onSubmitValues={async (v) => {
+                  await createMutation.mutateAsync({
+                    code: String(v.code),
+                    label: String(v.label),
+                    description: String(v.description || ""),
+                    matchMode: String(v.matchMode) as LookupTableMatchMode,
+                    effectiveFrom: String(v.effectiveFrom),
+                  });
+                  toast.success("Tabel referensi baru berhasil ditambahkan.");
+                }}
+              >
+                <Button primary={true}>
+                  <AppIcon icon={PlusIcon} />
+                  {"Tambah Tabel"}
+                </Button>
+              </MasterFormModal>
+            </StateNoData>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length > 0 && (
+          <>
+            <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
+              <DataViewTable.Root
+                data={dataList.data}
+                columns={dataList.columns}
+                itemActions={dataList.itemActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              {isFetching && (
+                <Box
+                  pos={"absolute"}
+                  inset={0}
+                  bg={"bg.canvas/50"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  zIndex={2}
+                >
+                  <Loader size={"md"} />
+                </Box>
+              )}
+            </VStack>
+
+            <DataViewFooter
+              page={page}
+              pageSize={pageSize}
+              currentDataLength={items.length}
+              totalData={pagination?.totalItems ?? items.length}
+              totalPage={pagination?.totalPages ?? 1}
+              setPage={setPage}
+              setPageSize={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
+          </>
+        )}
+      </VStack>
       <MasterFormModal
         modalKey={"hr-master-lookup-edit"}
         title={"Ubah Tabel Referensi"}

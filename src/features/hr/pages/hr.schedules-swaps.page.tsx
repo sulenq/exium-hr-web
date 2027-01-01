@@ -1,5 +1,15 @@
 // src/features/hr/pages/hr.schedules-swaps.page.tsx
 
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
+import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { Loader } from "@/design-system/components/feedback/loader/loader";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
@@ -10,7 +20,6 @@ import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-p
 import { toast } from "@/design-system/components/toast";
 import { P } from "@/design-system/components/typography/p/p";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useCreateShiftSwapMutation,
   useDecideShiftSwapMutation,
@@ -23,7 +32,11 @@ import { ApprovalStatusPopover } from "@/features/shared/components/approval-sta
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { isConflictError } from "@/shared/utils/api/api-response.utils";
-import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
+import {
+  PlusIcon,
+  SealCheckIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const EMPLOYEE_OPTIONS = DUMMY_EMPLOYEE_ITEMS.map((e) => ({
@@ -86,12 +99,14 @@ const COLUMNS: DataViewTableColumn<ShiftSwapRecord>[] = [
 ];
 
 export function HrSchedulesSwapsPage() {
+  // Stores
+  const radii = useThemeRadii();
+
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [target, setTarget] = useState<ShiftSwapRecord | null>(null);
 
-  const createModal = usePopDisclosure({ modalKey: "hr-swap-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-swap-decide" });
   const { data, isLoading, isFetching } = useShiftSwapsQuery({
     page,
@@ -134,67 +149,200 @@ export function HrSchedulesSwapsPage() {
           "Input dan persetujuan tukar shift antar karyawan (aman dari bentrok 409 Conflict)."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => createModal.open()}
+          <MasterFormModal
+            modalKey={"hr-swap-create"}
+            title={"Input Tukar Shift"}
+            fields={SWAP_FIELDS}
+            isSubmitting={createMutation.isPending}
+            onSubmitValues={async (v) => {
+              const req = DUMMY_EMPLOYEE_ITEMS.find(
+                (e) => e.id === v.requesterId,
+              );
+              const part = DUMMY_EMPLOYEE_ITEMS.find(
+                (e) => e.id === v.partnerId,
+              );
+              await createMutation.mutateAsync({
+                requesterId: String(v.requesterId),
+                requesterName: req?.name,
+                partnerId: String(v.partnerId),
+                partnerName: part?.name,
+                date: String(v.date),
+                detail: String(v.detail),
+              });
+              toast.success("Pengajuan tukar shift berhasil dibuat.");
+            }}
           >
-            <AppIcon icon={PlusIcon} />
-            {"Input Tukar Shift"}
-          </Button>
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
+              {"Input Tukar Shift"}
+            </Button>
+          </MasterFormModal>
         }
       />
-      <MasterTableShell
-        search={search}
-        onSearchChange={(v) => {
-          setSearch(v);
-          setPage(1);
-        }}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        emptyTitle={"Belum ada pengajuan tukar shift"}
-        emptyDescription={
-          "Input permintaan tukar shift antar karyawan agar tercatat dan bebas bentrok jadwal."
-        }
-        emptyActionLabel={"Input Tukar Shift"}
-        onEmptyAction={() => createModal.open()}
+      <VStack
+        flex={1}
+        w={"full"}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
       >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
-      <MasterFormModal
-        modalKey={"hr-swap-create"}
-        title={"Input Tukar Shift"}
-        fields={SWAP_FIELDS}
-        isSubmitting={createMutation.isPending}
-        onSubmitValues={async (v) => {
-          const req = DUMMY_EMPLOYEE_ITEMS.find((e) => e.id === v.requesterId);
-          const part = DUMMY_EMPLOYEE_ITEMS.find((e) => e.id === v.partnerId);
-          await createMutation.mutateAsync({
-            requesterId: String(v.requesterId),
-            requesterName: req?.name,
-            partnerId: String(v.partnerId),
-            partnerName: part?.name,
-            date: String(v.date),
-            detail: String(v.detail),
-          });
-          toast.success("Pengajuan tukar shift berhasil dibuat.");
-        }}
-      />
+        {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          <TableFilterBar
+            search={search}
+            onSearchChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            searchPlaceholder={"Cari data..."}
+            hasActiveFilters={Boolean(search.trim())}
+            onResetFilters={() => {
+              ((v) => {
+                setSearch(v);
+                setPage(1);
+              })("");
+              setPage(1);
+            }}
+          />
+        )}
+
+        {isLoading && (
+          <VStack flex={1} minH={"260px"} p={4} w={"full"}>
+            <Skeleton flex={1} minH={"260px"} w={"full"} />
+          </VStack>
+        )}
+
+        {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoResult query={search.trim() || "filter"}>
+              <Button
+                variant={"ghost"}
+                onClick={() => {
+                  ((v) => {
+                    setSearch(v);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset Pencarian"}
+              </Button>
+            </StateNoResult>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length === 0 && !search.trim() && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoData
+              title={"Belum ada pengajuan tukar shift"}
+              description={
+                "Input permintaan tukar shift antar karyawan agar tercatat dan bebas bentrok jadwal."
+              }
+            >
+              <MasterFormModal
+                modalKey={"hr-swap-create-empty"}
+                title={"Input Tukar Shift"}
+                fields={SWAP_FIELDS}
+                isSubmitting={createMutation.isPending}
+                onSubmitValues={async (v) => {
+                  const req = DUMMY_EMPLOYEE_ITEMS.find(
+                    (e) => e.id === v.requesterId,
+                  );
+                  const part = DUMMY_EMPLOYEE_ITEMS.find(
+                    (e) => e.id === v.partnerId,
+                  );
+                  await createMutation.mutateAsync({
+                    requesterId: String(v.requesterId),
+                    requesterName: req?.name,
+                    partnerId: String(v.partnerId),
+                    partnerName: part?.name,
+                    date: String(v.date),
+                    detail: String(v.detail),
+                  });
+                  toast.success("Pengajuan tukar shift berhasil dibuat.");
+                }}
+              >
+                <Button primary={true}>
+                  <AppIcon icon={PlusIcon} />
+                  {"Input Tukar Shift"}
+                </Button>
+              </MasterFormModal>
+            </StateNoData>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length > 0 && (
+          <>
+            <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
+              <DataViewTable.Root
+                data={dataList.data}
+                columns={dataList.columns}
+                itemActions={dataList.itemActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              {isFetching && (
+                <Box
+                  pos={"absolute"}
+                  inset={0}
+                  bg={"bg.canvas/50"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  zIndex={2}
+                >
+                  <Loader size={"md"} />
+                </Box>
+              )}
+            </VStack>
+
+            <DataViewFooter
+              page={page}
+              pageSize={pageSize}
+              currentDataLength={items.length}
+              totalData={pagination?.totalItems ?? items.length}
+              totalPage={pagination?.totalPages ?? 1}
+              setPage={setPage}
+              setPageSize={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
+          </>
+        )}
+      </VStack>
       <VerificationActionModal
         modalKey={"hr-swap-decide"}
         title={"Verifikasi Tukar Shift"}

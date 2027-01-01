@@ -1,5 +1,15 @@
 // src/features/hr/pages/hr.overtime.page.tsx
 
+import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
+import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
+import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
+import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { Loader } from "@/design-system/components/feedback/loader/loader";
+import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
@@ -9,7 +19,6 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { MasterTableShell } from "@/features/hr/components/master/master-table-shell";
 import {
   useCreateOvertimeMutation,
   useDecideOvertimeMutation,
@@ -22,7 +31,11 @@ import { ApprovalStatusPopover } from "@/features/shared/components/approval-sta
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
+import {
+  PlusIcon,
+  SealCheckIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const FIELDS: MasterFormFieldDef[] = [
@@ -89,12 +102,14 @@ const COLUMNS: DataViewTableColumn<OvertimeRecord>[] = [
 ];
 
 export function HrOvertimePage() {
+  // Stores
+  const radii = useThemeRadii();
+
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [target, setTarget] = useState<OvertimeRecord | null>(null);
 
-  const createModal = usePopDisclosure({ modalKey: "hr-overtime-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-overtime-decide" });
   const { data, isLoading, isFetching } = useOvertimeListQuery({
     page,
@@ -137,66 +152,194 @@ export function HrOvertimePage() {
           "Input SPL manual oleh HR dan persetujuan rekap jam lembur."
         }
         actions={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => createModal.open()}
+          <MasterFormModal
+            modalKey={"hr-overtime-create"}
+            title={"Input Lembur / SPL"}
+            fields={FIELDS}
+            isSubmitting={createMutation.isPending}
+            onSubmitValues={async (v) => {
+              const emp = DUMMY_EMPLOYEE_ITEMS.find(
+                (e) => e.id === v.employeeId,
+              );
+              await createMutation.mutateAsync({
+                employeeId: String(v.employeeId),
+                employeeName: emp?.name,
+                date: String(v.date),
+                timeRange: String(v.timeRange),
+                hours: Number(v.hours),
+                reason: String(v.reason || ""),
+              });
+              toast.success("Data lembur berhasil dicatat.");
+            }}
           >
-            <AppIcon icon={PlusIcon} />
-            {"Input Lembur"}
-          </Button>
+            <Button primary={true} variant={"ghost"}>
+              <AppIcon icon={PlusIcon} />
+              {"Input Lembur"}
+            </Button>
+          </MasterFormModal>
         }
       />
-      <MasterTableShell
-        search={search}
-        onSearchChange={(v) => {
-          setSearch(v);
-          setPage(1);
-        }}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        page={page}
-        pageSize={pageSize}
-        currentDataLength={items.length}
-        totalData={pagination?.totalItems ?? items.length}
-        totalPage={pagination?.totalPages ?? 1}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        emptyTitle={"Belum ada data lembur"}
-        emptyDescription={
-          "Input SPL atau pengajuan lembur manual untuk diproses persetujuannya."
-        }
-        emptyActionLabel={"Input Lembur"}
-        onEmptyAction={() => createModal.open()}
+      <VStack
+        flex={1}
+        w={"full"}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
       >
-        <DataViewTable.Root
-          data={dataList.data}
-          columns={dataList.columns}
-          itemActions={dataList.itemActions}
-          withStickyMenu={true}
-        >
-          <DataViewTable.Header />
-          <DataViewTable.Body />
-        </DataViewTable.Root>
-      </MasterTableShell>
-      <MasterFormModal
-        modalKey={"hr-overtime-create"}
-        title={"Input Lembur / SPL"}
-        fields={FIELDS}
-        isSubmitting={createMutation.isPending}
-        onSubmitValues={async (v) => {
-          const emp = DUMMY_EMPLOYEE_ITEMS.find((e) => e.id === v.employeeId);
-          await createMutation.mutateAsync({
-            employeeId: String(v.employeeId),
-            employeeName: emp?.name,
-            date: String(v.date),
-            timeRange: String(v.timeRange),
-            hours: Number(v.hours),
-            reason: String(v.reason || ""),
-          });
-          toast.success("Data lembur berhasil dicatat.");
-        }}
-      />
+        {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          <TableFilterBar
+            search={search}
+            onSearchChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            searchPlaceholder={"Cari data..."}
+            hasActiveFilters={Boolean(search.trim())}
+            onResetFilters={() => {
+              ((v) => {
+                setSearch(v);
+                setPage(1);
+              })("");
+              setPage(1);
+            }}
+          />
+        )}
+
+        {isLoading && (
+          <VStack flex={1} minH={"260px"} p={4} w={"full"}>
+            <Skeleton flex={1} minH={"260px"} w={"full"} />
+          </VStack>
+        )}
+
+        {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoResult query={search.trim() || "filter"}>
+              <Button
+                variant={"ghost"}
+                onClick={() => {
+                  ((v) => {
+                    setSearch(v);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset Pencarian"}
+              </Button>
+            </StateNoResult>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length === 0 && !search.trim() && (
+          <Center flex={1} pos={"relative"} p={8} w={"full"}>
+            <StateNoData
+              title={"Belum ada data lembur"}
+              description={
+                "Input SPL atau pengajuan lembur manual untuk diproses persetujuannya."
+              }
+            >
+              <MasterFormModal
+                modalKey={"hr-overtime-create-empty"}
+                title={"Input Lembur / SPL"}
+                fields={FIELDS}
+                isSubmitting={createMutation.isPending}
+                onSubmitValues={async (v) => {
+                  const emp = DUMMY_EMPLOYEE_ITEMS.find(
+                    (e) => e.id === v.employeeId,
+                  );
+                  await createMutation.mutateAsync({
+                    employeeId: String(v.employeeId),
+                    employeeName: emp?.name,
+                    date: String(v.date),
+                    timeRange: String(v.timeRange),
+                    hours: Number(v.hours),
+                    reason: String(v.reason || ""),
+                  });
+                  toast.success("Data lembur berhasil dicatat.");
+                }}
+              >
+                <Button primary={true}>
+                  <AppIcon icon={PlusIcon} />
+                  {"Input Lembur"}
+                </Button>
+              </MasterFormModal>
+            </StateNoData>
+
+            {isFetching && (
+              <Box
+                pos={"absolute"}
+                inset={0}
+                bg={"bg.canvas/50"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                zIndex={2}
+              >
+                <Loader size={"md"} />
+              </Box>
+            )}
+          </Center>
+        )}
+
+        {!isLoading && items.length > 0 && (
+          <>
+            <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
+              <DataViewTable.Root
+                data={dataList.data}
+                columns={dataList.columns}
+                itemActions={dataList.itemActions}
+                withStickyMenu={true}
+              >
+                <DataViewTable.Header />
+                <DataViewTable.Body />
+              </DataViewTable.Root>
+
+              {isFetching && (
+                <Box
+                  pos={"absolute"}
+                  inset={0}
+                  bg={"bg.canvas/50"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  zIndex={2}
+                >
+                  <Loader size={"md"} />
+                </Box>
+              )}
+            </VStack>
+
+            <DataViewFooter
+              page={page}
+              pageSize={pageSize}
+              currentDataLength={items.length}
+              totalData={pagination?.totalItems ?? items.length}
+              totalPage={pagination?.totalPages ?? 1}
+              setPage={setPage}
+              setPageSize={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
+          </>
+        )}
+      </VStack>
       <VerificationActionModal
         modalKey={"hr-overtime-decide"}
         title={"Verifikasi Lembur"}
