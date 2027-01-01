@@ -23,10 +23,6 @@ import type {
   StatCardValueProps,
 } from "@/features/shared/types/stat-card.type";
 
-/**
- * Composable borderless KPI card: combine Header, Label, Icon, Body, Value,
- * Helper, Footer, or custom elements (badges, sparklines, trends) freely.
- */
 const StatCardRoot = (props: StatCardRootProps) => {
   // Props
   const { children, ...restProps } = props;
