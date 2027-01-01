@@ -20,6 +20,7 @@ import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
+import { Box } from "@/design-system/components/layout/box/box";
 import { VScrollContainer } from "@/design-system/components/layout/scroll-container/scroll-container";
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { Modal } from "@/design-system/components/overlay/modal/modal";
@@ -37,7 +38,6 @@ import { chakra } from "@chakra-ui/react";
 import {
   CaretUpDownIcon,
   CheckIcon,
-  CheckSquareOffsetIcon,
   PlusIcon,
   XCircleIcon,
 } from "@phosphor-icons/react";
@@ -501,13 +501,9 @@ export const FocusSelectInput = (props: FocusSelectAnyProps) => {
     !options.some((opt) => opt.value === resolvedValue);
 
   const hasSearchQuery = Boolean(searchQuery.trim());
-  const selectAllLabel = isAllFilteredSelected
-    ? hasSearchQuery
-      ? `Batal pilih hasil (${filteredOptions.length})`
-      : `Batal pilih semua (${filteredOptions.length})`
-    : hasSearchQuery
-      ? `Pilih semua hasil (${filteredOptions.length})`
-      : `Pilih semua (${filteredOptions.length})`;
+  const selectAllLabel = hasSearchQuery
+    ? `Pilih semua hasil (${filteredOptions.length})`
+    : `Pilih semua (${filteredOptions.length})`;
 
   // Listbox keyboard navigation: ArrowUp/ArrowDown/Home/End move between options
   function focusOption(target: "first" | "last" | "next" | "prev") {
@@ -579,7 +575,7 @@ export const FocusSelectInput = (props: FocusSelectAnyProps) => {
         <Modal.Body p={0}>
           {/* Always render SearchInput when not fetching */}
           {!isFetchingLoading && !isError && (
-            <VStack w={"full"} gap={2} px={4} pt={"2px"} mb={3}>
+            <VStack w={"full"} px={4} pt={"2px"} mb={3}>
               <SearchInput
                 ref={searchInputRef}
                 placeholder={t["action.search"]()}
@@ -594,25 +590,6 @@ export const FocusSelectInput = (props: FocusSelectAnyProps) => {
                   }
                 }}
               />
-
-              {isMultiple && !isEmptyArray(filteredOptions) && (
-                <HStack justify={"space-between"} align={"center"} w={"full"}>
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`${draftValues.length} dipilih`}
-                  </P>
-
-                  <Button
-                    variant={isAllFilteredSelected ? "outline" : "subtle"}
-                    colorPalette={
-                      isAllFilteredSelected ? "neutral" : colorPalette
-                    }
-                    onClick={handleToggleSelectAllFiltered}
-                  >
-                    <AppIcon icon={CheckSquareOffsetIcon} />
-                    {selectAllLabel}
-                  </Button>
-                </HStack>
-              )}
             </VStack>
           )}
 
@@ -682,6 +659,38 @@ export const FocusSelectInput = (props: FocusSelectAnyProps) => {
                 w={"full"}
                 onKeyDown={handleListboxKeyDown}
               >
+                {isMultiple && (
+                  <>
+                    <Button
+                      variant={"ghost"}
+                      w={"full"}
+                      minH={"40px"}
+                      h={"max"}
+                      px={3}
+                      py={2}
+                      alignItems={"center"}
+                      justifyContent={"space-between"}
+                      onClick={handleToggleSelectAllFiltered}
+                    >
+                      <P
+                        fontWeight={"medium"}
+                        color={
+                          isAllFilteredSelected
+                            ? `${colorPalette}.fg`
+                            : "fg.muted"
+                        }
+                        textAlign={"start"}
+                      >
+                        {selectAllLabel}
+                      </P>
+
+                      <CheckIndicator checked={isAllFilteredSelected} />
+                    </Button>
+
+                    <Box h={"1px"} bg={"border.subtle"} mx={3} my={1} />
+                  </>
+                )}
+
                 {filteredOptions.map((opt) => {
                   const isSelected = isMultiple
                     ? draftSet.has(opt.value)
@@ -768,33 +777,24 @@ export const FocusSelectInput = (props: FocusSelectAnyProps) => {
 
         {isMultiple && (
           <Modal.Footer>
-            <HStack
-              gap={2}
-              justify={"space-between"}
-              align={"center"}
-              w={"full"}
-            >
+            <VStack gap={2} w={"full"}>
+              <Button primary={true} w={"full"} onClick={handleConfirmMultiple}>
+                {t["action.select"]()}
+                {!isEmptyArray(draftValues) && ` (${draftValues.length})`}
+              </Button>
+
               {clearable && (
                 <Button
                   variant={"ghost"}
+                  bouncy={true}
+                  w={"full"}
                   disabled={isEmptyArray(draftValues)}
                   onClick={handleResetSelection}
                 >
                   {t["action.reset"]()}
                 </Button>
               )}
-
-              <HStack gap={2} ml={"auto"}>
-                <Button variant={"subtle"} onClick={close}>
-                  {"Batal"}
-                </Button>
-
-                <Button primary={true} onClick={handleConfirmMultiple}>
-                  {"Terapkan"}
-                  {!isEmptyArray(draftValues) && ` (${draftValues.length})`}
-                </Button>
-              </HStack>
-            </HStack>
+            </VStack>
           </Modal.Footer>
         )}
       </Modal.Content>

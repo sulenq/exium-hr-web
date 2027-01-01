@@ -32,6 +32,7 @@ Wajib dipatuhi untuk semua kode di `src/`. Aturan mengalahkan contoh jika bentro
 - Overlay (`Modal`, `Dialog`, `Drawer`, `FocusAlert`, dll.) wajib dikontrol via `usePopDisclosure` (`@/design-system/components/overlay/hooks/use-pop-disclosure`), bukan `useState` lokal.
 - `modalKey` wajib **unik per item** (misal `` `layer-edit-${item.id}` ``).
 - **Nested overlay wajib prefix parent dengan titik (`.`):** `` modalKey={`${modalKey}.confirm-delete`} `` (dilarang berdiri sendiri agar parent tidak unmount).
+- **Footer `Modal` / `ContextPanel` sempit wajib `VStack`:** Untuk modal berukuran kecil (`xs`/`sm`), `ContextPanel`, atau footer dengan label tombol panjang / lebih dari 2 aksi, susun tombol secara vertikal dengan `<VStack gap={2} w={"full"}>` dan tombol `w={"full"}` (aksi utama `primary={true}` di atas, sekunder/reset di bawah) — jangan menjejalkan tombol ke satu `HStack`.
 
 ## 4. Data, API, Tabel & Loading
 - Pakai response asli backend; dummy data hanya fallback jika endpoint belum ada/404 **dan** `isDummyDataEnabled()` true.

@@ -112,7 +112,7 @@ export const TimePicker = (props: TimePickerProps) => {
           <VStack gap={2} w={"full"}>
             {onConfirm && (
               <Button primary={true} bouncy={true} onClick={handleConfirm}>
-                {t["action.confirm"]()}
+                {t["action.select"]()}
               </Button>
             )}
 

@@ -917,6 +917,7 @@ export const INPUTS_DOCS: Record<string, ComponentDocSpec> = {
     defaultProps: {
       placeholder: "Pilih opsi...",
       size: "md",
+      multiple: false,
       clearable: true,
       disabled: false,
     },
@@ -929,6 +930,9 @@ export const INPUTS_DOCS: Record<string, ComponentDocSpec> = {
       }
       if (props.size && props.size !== "md") {
         propList.push(`size={"${props.size}"}`);
+      }
+      if (props.multiple) {
+        propList.push("multiple={true}");
       }
       if (props.clearable === false) {
         propList.push("clearable={false}");
@@ -970,6 +974,13 @@ export const INPUTS_DOCS: Record<string, ComponentDocSpec> = {
         options: ["xs", "sm", "md", "lg", "xl"],
       },
       {
+        name: "multiple",
+        type: "boolean",
+        defaultValue: false,
+        description: "Mengaktifkan mode pilih banyak dengan toggle select all.",
+        controlKind: "boolean",
+      },
+      {
         name: "clearable",
         type: "boolean",
         defaultValue: true,
@@ -1001,34 +1012,56 @@ export const INPUTS_DOCS: Record<string, ComponentDocSpec> = {
     renderPlayground: (props) =>
       (() => {
         const FocusSelectPlaygroundDemo = (props: Record<string, unknown>) => {
+          const isMultiple = Boolean(props.multiple);
+          const demoOptions = [
+            {
+              label: "Opsi 1",
+              value: "opt1",
+              description: "Deskripsi opsi pertama",
+            },
+            {
+              label: "Opsi 2",
+              value: "opt2",
+              description: "Deskripsi opsi kedua",
+            },
+            {
+              label: "Opsi 3",
+              value: "opt3",
+              description: "Deskripsi opsi ketiga",
+            },
+          ];
+
           return (
             <Box w={"260px"}>
-              <FocusSelectInput
-                modalKey={"docs-focus-select-demo"}
-                placeholder={String(props.placeholder || "Pilih opsi...")}
-                size={(props.size as "sm" | "md" | "lg") || "md"}
-                clearable={Boolean(props.clearable)}
-                disabled={Boolean(props.disabled)}
-                isFetching={Boolean(props.isFetching)}
-                isError={Boolean(props.isError)}
-                options={[
-                  {
-                    label: "Opsi 1",
-                    value: "opt1",
-                    description: "Deskripsi opsi pertama",
-                  },
-                  {
-                    label: "Opsi 2",
-                    value: "opt2",
-                    description: "Deskripsi opsi kedua",
-                  },
-                  {
-                    label: "Opsi 3",
-                    value: "opt3",
-                    description: "Deskripsi opsi ketiga",
-                  },
-                ]}
-              />
+              {isMultiple && (
+                <FocusSelectInput
+                  key={"multi"}
+                  modalKey={"docs-focus-select-demo"}
+                  multiple={true}
+                  placeholder={String(props.placeholder || "Pilih opsi...")}
+                  size={(props.size as "sm" | "md" | "lg") || "md"}
+                  clearable={Boolean(props.clearable)}
+                  disabled={Boolean(props.disabled)}
+                  isFetching={Boolean(props.isFetching)}
+                  isError={Boolean(props.isError)}
+                  options={demoOptions}
+                />
+              )}
+
+              {!isMultiple && (
+                <FocusSelectInput
+                  key={"single"}
+                  modalKey={"docs-focus-select-demo"}
+                  multiple={false}
+                  placeholder={String(props.placeholder || "Pilih opsi...")}
+                  size={(props.size as "sm" | "md" | "lg") || "md"}
+                  clearable={Boolean(props.clearable)}
+                  disabled={Boolean(props.disabled)}
+                  isFetching={Boolean(props.isFetching)}
+                  isError={Boolean(props.isError)}
+                  options={demoOptions}
+                />
+              )}
             </Box>
           );
         };

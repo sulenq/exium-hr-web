@@ -549,10 +549,10 @@ export const EmployeeSelect = (props: EmployeeSelectProps) => {
                 )}
             </VStack>
 
-            {/* Scrollable Employee List (px={2} + row px={2} aligns avatar at 16px) */}
-            <VScrollContainer flex={1} minH={"220px"} px={2} pb={4} w={"full"}>
+            {/* Scrollable Employee List */}
+            <VScrollContainer flex={1} minH={"220px"} px={4} pb={4} w={"full"}>
               {isLoading && (
-                <VStack gap={2} px={2} w={"full"}>
+                <VStack gap={2} w={"full"}>
                   {Array.from({ length: SKELETON_ROW_COUNT }).map(
                     (_, index) => (
                       <Skeleton
@@ -684,7 +684,7 @@ export const EmployeeSelect = (props: EmployeeSelectProps) => {
                 </Button>
 
                 <Button primary={true} onClick={handleConfirm}>
-                  Terapkan
+                  {"Pilih"}
                   {!isEmptyArray(draftIds) && ` (${draftIds.length})`}
                 </Button>
               </HStack>
