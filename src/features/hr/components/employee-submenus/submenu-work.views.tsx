@@ -189,7 +189,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Tingkat Kehadiran Bulan Ini"}>
-        <VStack gap={3} p={4}>
+        <VStack gap={3} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -239,13 +239,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
           <Fragment key={log.id}>
             {idx > 0 && <Separator />}
 
-            <HStack
-              justify={"space-between"}
-              align={"center"}
-              gap={3}
-              px={4}
-              py={3}
-            >
+            <HStack justify={"space-between"} align={"center"} gap={3} py={3}>
               <VStack flex={1} minW={0} gap={1}>
                 <P fontWeight={"medium"}>{log.dateLabel}</P>
 
@@ -322,7 +316,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={`Saldo Cuti ${data.year}`}>
-        <VStack gap={3} p={4}>
+        <VStack gap={3} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -356,7 +350,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
           <Fragment key={req.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} px={4} py={3}>
+            <VStack gap={3} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P
@@ -472,7 +466,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Batas Jam Lembur Bulanan"}>
-        <VStack gap={3} p={4}>
+        <VStack gap={3} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -502,7 +496,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} px={4} py={3}>
+            <VStack gap={3} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P

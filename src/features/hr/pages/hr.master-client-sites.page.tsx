@@ -181,9 +181,7 @@ export function HrMasterClientSitesPage() {
             openContextPanel(
               <>
                 <ContextPanel.Header>
-                  <P fontWeight={"semibold"} lineClamp={1}>
-                    {row.siteName}
-                  </P>
+                  <ContextPanel.Title>{row.siteName}</ContextPanel.Title>
                 </ContextPanel.Header>
                 <ContextPanel.Body>
                   <VStack gap={3} w={"full"}>
@@ -194,15 +192,7 @@ export function HrMasterClientSitesPage() {
                       {`Daftar Checkpoint (${row.checkpoints.length})`}
                     </P>
                     {row.checkpoints.map((cp) => (
-                      <VStack
-                        key={cp.id}
-                        p={3}
-                        borderWidth={"1px"}
-                        borderColor={"border.subtle"}
-                        rounded={"md"}
-                        gap={0.5}
-                        w={"full"}
-                      >
+                      <VStack key={cp.id} py={2} gap={0.5} w={"full"}>
                         <P fontWeight={"medium"}>{`${cp.order}. ${cp.name}`}</P>
                         <P fontSize={"xs"} color={"fg.subtle"}>
                           {`Token QR: ${cp.qrCodeToken}`}

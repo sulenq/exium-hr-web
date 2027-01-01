@@ -9,7 +9,6 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
 import type {
   SubmenuMetricTileProps,
   SubmenuPanelLayoutProps,
@@ -26,7 +25,7 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   return (
     <>
       <ContextPanel.Body>
-        <VStack gap={4} w={"full"}>
+        <VStack gap={6} w={"full"}>
           <HStack gap={3} align={"center"} w={"full"}>
             <Center
               boxSize={"40px"}
@@ -59,25 +58,15 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
 };
 
 /**
- * Settings-style section wrapper: muted semibold single-line title outside card,
- * hairline-bordered rounded container below (zero `bg.subtle` fill on `bg.body`).
+ * Clean flat section wrapper with muted semibold title.
  */
 export const SubmenuSection = (props: SubmenuSectionProps) => {
   // Props
   const { title, action, children } = props;
 
-  // Stores
-  const radii = useThemeRadii();
-
   return (
     <Container.Root gap={2}>
-      <HStack
-        px={4}
-        gap={2}
-        align={"center"}
-        justify={"space-between"}
-        w={"full"}
-      >
+      <HStack gap={2} align={"center"} justify={"space-between"} w={"full"}>
         <P
           fontSize={"sm"}
           fontWeight={"semibold"}
@@ -90,13 +79,7 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
         {action}
       </HStack>
 
-      <Container.Body
-        p={0}
-        bg={"transparent"}
-        borderWidth={"1px"}
-        borderColor={"border.subtle"}
-        rounded={radii.container}
-      >
+      <Container.Body p={0} bg={"transparent"} rounded={"none"}>
         {children}
       </Container.Body>
     </Container.Root>
@@ -107,17 +90,8 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
   // Props
   const { label, value, colorPalette } = props;
 
-  // Stores
-  const radii = useThemeRadii();
-
   return (
-    <VStack
-      gap={1}
-      p={4}
-      borderWidth={"1px"}
-      borderColor={"border.subtle"}
-      rounded={radii.container}
-    >
+    <VStack gap={1} py={2}>
       <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
         {label}
       </P>

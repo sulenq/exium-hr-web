@@ -96,13 +96,11 @@ export const HrEmployeeDetailProfileContextPanel = (
   return (
     <>
       <ContextPanel.Header>
-        <P fontWeight={"semibold"} lineClamp={1}>
-          {"Profil & Biodata"}
-        </P>
+        <ContextPanel.Title>{"Profil & Biodata"}</ContextPanel.Title>
       </ContextPanel.Header>
 
       <ContextPanel.Body>
-        <VStack gap={4} w={"full"}>
+        <VStack gap={6} w={"full"}>
           <HStack gap={3} align={"center"} w={"full"}>
             <Center
               boxSize={"40px"}

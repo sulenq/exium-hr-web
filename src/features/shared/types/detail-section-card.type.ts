@@ -18,3 +18,9 @@ export type DetailSectionCardProps = {
   fields: readonly DetailSectionField[];
   bg?: string;
 };
+
+export type DetailSectionFieldsProps = {
+  title: string;
+  fields: readonly DetailSectionField[];
+  bg: string;
+};

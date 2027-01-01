@@ -189,13 +189,7 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
             <Fragment key={`ec-${contact.id}`}>
               {idx > 0 && <Separator />}
 
-              <HStack
-                justify={"space-between"}
-                align={"center"}
-                gap={3}
-                px={4}
-                py={3}
-              >
+              <HStack justify={"space-between"} align={"center"} gap={3} py={3}>
                 <VStack flex={1} minW={0} gap={1}>
                   <HStack gap={2} align={"center"}>
                     <P fontWeight={"semibold"}>{contact.name}</P>
@@ -242,13 +236,7 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
           <Fragment key={member.id}>
             {idx > 0 && <Separator />}
 
-            <HStack
-              justify={"space-between"}
-              align={"start"}
-              gap={3}
-              px={4}
-              py={3}
-            >
+            <HStack justify={"space-between"} align={"start"} gap={3} py={3}>
               <VStack flex={1} minW={0} gap={1}>
                 <HStack gap={2} align={"center"} flexWrap={"wrap"}>
                   <P fontWeight={"medium"}>{member.name}</P>
@@ -333,7 +321,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
           <Fragment key={edu.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={1} px={4} py={3}>
+            <VStack gap={1} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <P fontWeight={"medium"}>{edu.institution}</P>
 
@@ -361,7 +349,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
       </SubmenuSection>
 
       <SubmenuSection title={"Keahlian & Kompetensi"}>
-        <HStack gap={2} p={4} flexWrap={"wrap"}>
+        <HStack gap={2} py={3} flexWrap={"wrap"}>
           {data.skills.map((skill) => (
             <Badge key={skill} variant={"subtle"} colorPalette={"blue"}>
               {skill}
@@ -371,7 +359,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
       </SubmenuSection>
 
       <SubmenuSection title={"Bahasa"}>
-        <HStack gap={2} p={4} flexWrap={"wrap"}>
+        <HStack gap={2} py={3} flexWrap={"wrap"}>
           {data.languages.map((lang) => (
             <Badge key={lang} variant={"subtle"} colorPalette={"neutral"}>
               {lang}
@@ -424,7 +412,7 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
           <Fragment key={asset.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} px={4} py={3}>
+            <VStack gap={3} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P fontWeight={"medium"}>{asset.name}</P>
@@ -519,7 +507,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
       </HStack>
 
       <SubmenuSection title={"Riwayat Audit & Aktivitas"}>
-        <VStack p={4}>
+        <VStack py={3}>
           {isEmptyArray(filtered) && (
             <P fontSize={"sm"} color={"fg.subtle"}>
               {"Tidak ada aktivitas pada kategori ini."}

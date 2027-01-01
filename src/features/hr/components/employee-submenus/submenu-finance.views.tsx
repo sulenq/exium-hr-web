@@ -137,7 +137,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={`Take Home Pay • ${data.periodLabel}`}>
-        <VStack gap={2} p={4}>
+        <VStack gap={2} py={3}>
           <MaskedText
             value={data.netAmount}
             maskLength={14}
@@ -155,7 +155,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
           <Fragment key={line.label}>
             {idx > 0 && <Separator />}
 
-            <HStack justify={"space-between"} px={4} py={3} gap={3}>
+            <HStack justify={"space-between"} py={3} gap={3}>
               <P color={"fg.muted"}>{line.label}</P>
 
               <P
@@ -260,7 +260,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
       )}
 
       <SubmenuSection title={"Kelengkapan Dokumen Wajib"}>
-        <VStack gap={3} p={4}>
+        <VStack gap={3} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -414,7 +414,7 @@ export const ReimbursementsSubmenuView = (
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} px={4} py={3}>
+            <VStack gap={3} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P fontWeight={"medium"}>{item.title}</P>
@@ -535,7 +535,7 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
             <Fragment key={loan.id}>
               {idx > 0 && <Separator />}
 
-              <VStack gap={3} p={4}>
+              <VStack gap={3} py={3}>
                 <HStack justify={"space-between"} align={"start"} gap={2}>
                   <VStack flex={1} minW={0} gap={1}>
                     <P fontWeight={"medium"}>{loan.title}</P>

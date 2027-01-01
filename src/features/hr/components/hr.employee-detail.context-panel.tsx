@@ -12,7 +12,6 @@ import {
   useContextPanel,
 } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
@@ -51,11 +50,11 @@ export const HrEmployeeDetailContextPanel = (
   return (
     <>
       <ContextPanel.Header>
-        <Heading lineClamp={1}>{"Detail Karyawan"}</Heading>
+        <ContextPanel.Title>{"Detail Karyawan"}</ContextPanel.Title>
       </ContextPanel.Header>
 
       <ContextPanel.Body>
-        <VStack gap={4} w={"full"}>
+        <VStack gap={6} w={"full"}>
           <VStack align={"center"} gap={4} w={"full"} py={2}>
             <UserIdCard
               maxW={"220px"}
@@ -83,7 +82,7 @@ export const HrEmployeeDetailContextPanel = (
           {EMPLOYEE_SUBMENU_GROUPS.map((group) => (
             <VStack key={group.key} gap={2} w={"full"}>
               <P
-                px={4}
+                px={2}
                 fontSize={"sm"}
                 fontWeight={"semibold"}
                 color={"fg.muted"}
@@ -92,14 +91,7 @@ export const HrEmployeeDetailContextPanel = (
                 {group.title}
               </P>
 
-              <VStack
-                gap={1}
-                w={"full"}
-                p={2}
-                borderWidth={"1px"}
-                borderColor={"border.subtle"}
-                rounded={radii.container}
-              >
+              <VStack gap={1} w={"full"}>
                 {group.items.map((menu) => (
                   <HStack
                     key={menu.key}
@@ -187,9 +179,7 @@ export const HrEmployeeDetailSubmenuContextPanel = (
   return (
     <>
       <ContextPanel.Header>
-        <P fontWeight={"semibold"} lineClamp={1}>
-          {menu.title}
-        </P>
+        <ContextPanel.Title>{menu.title}</ContextPanel.Title>
       </ContextPanel.Header>
 
       <HrEmployeeDetailSubmenuRouter employee={employee} menu={menu} />

@@ -205,7 +205,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
       )}
 
       <SubmenuSection title={"Ringkasan KPI Terbaru"}>
-        <HStack gap={4} p={4} align={"center"}>
+        <HStack gap={4} py={3} align={"center"}>
           <ProgressCircle.Root
             value={data.latestScore}
             size={"lg"}
@@ -248,7 +248,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
             <Fragment key={item.id}>
               {idx > 0 && <Separator />}
 
-              <VStack gap={2} px={4} py={3}>
+              <VStack gap={2} py={3}>
                 <HStack justify={"space-between"} align={"start"} gap={2}>
                   <VStack flex={1} minW={0} gap={1}>
                     <P fontWeight={"medium"}>{item.period}</P>
@@ -318,7 +318,7 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Jejak Karir & SK"}>
-        <VStack p={4}>
+        <VStack py={3}>
           <Timeline.Root>
             {items.map((item) => {
               const color = getCareerColor(item.kind);
@@ -422,7 +422,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={2} px={4} py={3}>
+            <VStack gap={2} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P fontWeight={"medium"}>{item.name}</P>

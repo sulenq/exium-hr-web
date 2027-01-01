@@ -82,9 +82,9 @@ export function HrAttendancePatrolPage() {
             open(
               <>
                 <ContextPanel.Header>
-                  <P fontWeight={"semibold"} lineClamp={1}>
+                  <ContextPanel.Title>
                     {`Patroli • ${row.guardName}`}
-                  </P>
+                  </ContextPanel.Title>
                 </ContextPanel.Header>
                 <ContextPanel.Body>
                   <VStack gap={3} w={"full"}>
@@ -92,15 +92,7 @@ export function HrAttendancePatrolPage() {
                       {`${row.siteName} • Progres ${row.progress}`}
                     </P>
                     {row.checkpoints.map((cp) => (
-                      <VStack
-                        key={cp.order}
-                        p={3}
-                        borderWidth={"1px"}
-                        borderColor={"border.subtle"}
-                        rounded={"md"}
-                        gap={0.5}
-                        w={"full"}
-                      >
+                      <VStack key={cp.order} py={2} gap={0.5} w={"full"}>
                         <P fontWeight={"medium"}>{`${cp.order}. ${cp.name}`}</P>
                         <P fontSize={"xs"} color={"fg.subtle"}>
                           {cp.scannedAt
