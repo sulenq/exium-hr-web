@@ -127,7 +127,6 @@ export function HrEmployeesPage() {
           key: "edit",
           label: "Edit",
           icon: PencilSimpleIcon,
-          showInRow: false,
           onClick: (row: EmployeeRecord) => {
             setEditing(row);
             openEditModal();
