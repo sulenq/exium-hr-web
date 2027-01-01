@@ -189,23 +189,25 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
       }
     >
       {data.activeWarningCount > 0 && (
-        <Alert.Root status={"error"}>
-          <Alert.Indicator />
+        <VStack px={4} w={"full"}>
+          <Alert.Root status={"error"}>
+            <Alert.Indicator />
 
-          <Alert.Content>
-            <Alert.Title>{`${data.activeWarningCount} Surat Peringatan Aktif`}</Alert.Title>
+            <Alert.Content>
+              <Alert.Title>{`${data.activeWarningCount} Surat Peringatan Aktif`}</Alert.Title>
 
-            <Alert.Description>
-              {
-                "Perlu pemantauan pembinaan sebelum evaluasi periode berikutnya."
-              }
-            </Alert.Description>
-          </Alert.Content>
-        </Alert.Root>
+              <Alert.Description>
+                {
+                  "Perlu pemantauan pembinaan sebelum evaluasi periode berikutnya."
+                }
+              </Alert.Description>
+            </Alert.Content>
+          </Alert.Root>
+        </VStack>
       )}
 
       <SubmenuSection title={"Ringkasan KPI Terbaru"}>
-        <HStack gap={4} py={3} align={"center"}>
+        <HStack gap={4} px={4} py={3} align={"center"}>
           <ProgressCircle.Root
             value={data.latestScore}
             size={"lg"}
@@ -248,7 +250,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
             <Fragment key={item.id}>
               {idx > 0 && <Separator />}
 
-              <VStack gap={2} py={3}>
+              <VStack gap={2} px={4} py={3}>
                 <HStack justify={"space-between"} align={"start"} gap={2}>
                   <VStack flex={1} minW={0} gap={1}>
                     <P fontWeight={"medium"}>{item.period}</P>
@@ -318,7 +320,7 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Jejak Karir & SK"}>
-        <VStack py={3}>
+        <VStack px={4} py={3}>
           <Timeline.Root>
             {items.map((item) => {
               const color = getCareerColor(item.kind);
@@ -404,17 +406,19 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
       }
     >
       {!isEmptyArray(alertItems) && (
-        <Alert.Root status={"warning"}>
-          <Alert.Indicator />
+        <VStack px={4} w={"full"}>
+          <Alert.Root status={"warning"}>
+            <Alert.Indicator />
 
-          <Alert.Content>
-            <Alert.Title>{`${alertItems.length} Sertifikat Perlu Pembaruan`}</Alert.Title>
+            <Alert.Content>
+              <Alert.Title>{`${alertItems.length} Sertifikat Perlu Pembaruan`}</Alert.Title>
 
-            <Alert.Description>
-              {"Segera jadwalkan perpanjangan sebelum masa berlaku habis."}
-            </Alert.Description>
-          </Alert.Content>
-        </Alert.Root>
+              <Alert.Description>
+                {"Segera jadwalkan perpanjangan sebelum masa berlaku habis."}
+              </Alert.Description>
+            </Alert.Content>
+          </Alert.Root>
+        </VStack>
       )}
 
       <SubmenuSection title={"Daftar Sertifikasi & Lisensi"}>
@@ -422,7 +426,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={2} py={3}>
+            <VStack gap={2} px={4} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P fontWeight={"medium"}>{item.name}</P>

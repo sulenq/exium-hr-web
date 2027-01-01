@@ -183,16 +183,16 @@ export function HrMasterClientSitesPage() {
                 <ContextPanel.Header>
                   <ContextPanel.Title>{row.siteName}</ContextPanel.Title>
                 </ContextPanel.Header>
-                <ContextPanel.Body>
-                  <VStack gap={3} w={"full"}>
-                    <P fontSize={"sm"} color={"fg.muted"}>
+                <ContextPanel.Body p={0}>
+                  <VStack gap={3} py={4} w={"full"}>
+                    <P fontSize={"sm"} color={"fg.muted"} px={4}>
                       {`${row.clientName} • PIC: ${row.picName ?? "-"}`}
                     </P>
-                    <P fontSize={"sm"} fontWeight={"medium"}>
+                    <P fontSize={"sm"} fontWeight={"medium"} px={4}>
                       {`Daftar Checkpoint (${row.checkpoints.length})`}
                     </P>
                     {row.checkpoints.map((cp) => (
-                      <VStack key={cp.id} py={2} gap={0.5} w={"full"}>
+                      <VStack key={cp.id} px={4} py={2} gap={0.5} w={"full"}>
                         <P fontWeight={"medium"}>{`${cp.order}. ${cp.name}`}</P>
                         <P fontSize={"xs"} color={"fg.subtle"}>
                           {`Token QR: ${cp.qrCodeToken}`}

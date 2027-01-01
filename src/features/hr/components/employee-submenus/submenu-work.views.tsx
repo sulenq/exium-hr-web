@@ -91,18 +91,20 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
       }
     >
       {data.contractAlert && (
-        <Alert.Root status={"warning"}>
-          <Alert.Indicator />
+        <VStack px={4} w={"full"}>
+          <Alert.Root status={"warning"}>
+            <Alert.Indicator />
 
-          <Alert.Content>
-            <Alert.Title>{"Kontrak Segera Berakhir"}</Alert.Title>
+            <Alert.Content>
+              <Alert.Title>{"Kontrak Segera Berakhir"}</Alert.Title>
 
-            <Alert.Description>{data.contractAlert}</Alert.Description>
-          </Alert.Content>
-        </Alert.Root>
+              <Alert.Description>{data.contractAlert}</Alert.Description>
+            </Alert.Content>
+          </Alert.Root>
+        </VStack>
       )}
 
-      <SimpleGrid columns={2} gap={2} w={"full"}>
+      <SimpleGrid columns={2} gap={2} px={4} w={"full"}>
         <SubmenuMetricTile
           label={"Status Kerja"}
           value={data.statusCode}
@@ -189,7 +191,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Tingkat Kehadiran Bulan Ini"}>
-        <VStack gap={3} py={3}>
+        <VStack gap={3} px={4} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -214,7 +216,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SimpleGrid columns={3} gap={2} w={"full"}>
+      <SimpleGrid columns={3} gap={2} px={4} w={"full"}>
         <SubmenuMetricTile
           label={"Hadir"}
           value={String(data.presentDays)}
@@ -239,7 +241,13 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
           <Fragment key={log.id}>
             {idx > 0 && <Separator />}
 
-            <HStack justify={"space-between"} align={"center"} gap={3} py={3}>
+            <HStack
+              justify={"space-between"}
+              align={"center"}
+              gap={3}
+              px={4}
+              py={3}
+            >
               <VStack flex={1} minW={0} gap={1}>
                 <P fontWeight={"medium"}>{log.dateLabel}</P>
 
@@ -316,7 +324,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={`Saldo Cuti ${data.year}`}>
-        <VStack gap={3} py={3}>
+        <VStack gap={3} px={4} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -350,7 +358,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
           <Fragment key={req.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} py={3}>
+            <VStack gap={3} px={4} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P
@@ -466,7 +474,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Batas Jam Lembur Bulanan"}>
-        <VStack gap={3} py={3}>
+        <VStack gap={3} px={4} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -496,7 +504,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} py={3}>
+            <VStack gap={3} px={4} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P

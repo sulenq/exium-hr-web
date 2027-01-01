@@ -46,7 +46,7 @@ export const HrEmployeeDetailSubmenuRouter = (
   if (isLoading) {
     return (
       <SubmenuPanelLayout employee={employee} menu={menu}>
-        <VStack gap={3} w={"full"}>
+        <VStack gap={3} px={4} w={"full"}>
           <Skeleton h={"96px"} w={"full"} />
 
           <Skeleton h={"220px"} w={"full"} />
@@ -58,7 +58,7 @@ export const HrEmployeeDetailSubmenuRouter = (
   if (isError || !data) {
     return (
       <SubmenuPanelLayout employee={employee} menu={menu}>
-        <Center py={8} w={"full"}>
+        <Center px={4} py={8} w={"full"}>
           <StateRetry
             title={`Gagal memuat ${menu.title}`}
             description={"Terjadi kendala saat mengambil data karyawan."}
@@ -185,7 +185,7 @@ export const HrEmployeeDetailSubmenuRouter = (
 
   return (
     <SubmenuPanelLayout employee={employee} menu={menu}>
-      <Center py={8} w={"full"}>
+      <Center px={4} py={8} w={"full"}>
         <StateNoData
           icon={menu.icon}
           title={`Belum ada tampilan ${menu.title}`}

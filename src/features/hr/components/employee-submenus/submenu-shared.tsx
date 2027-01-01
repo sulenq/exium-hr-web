@@ -24,9 +24,9 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
 
   return (
     <>
-      <ContextPanel.Body>
-        <VStack gap={6} w={"full"}>
-          <HStack gap={3} align={"center"} w={"full"}>
+      <ContextPanel.Body p={0}>
+        <VStack gap={6} w={"full"} pb={4}>
+          <HStack gap={3} px={4} pt={4} align={"center"} w={"full"}>
             <Center
               boxSize={"40px"}
               rounded={"full"}
@@ -66,7 +66,13 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
 
   return (
     <Container.Root gap={2}>
-      <HStack gap={2} align={"center"} justify={"space-between"} w={"full"}>
+      <HStack
+        gap={2}
+        px={4}
+        align={"center"}
+        justify={"space-between"}
+        w={"full"}
+      >
         <P
           fontSize={"sm"}
           fontWeight={"semibold"}

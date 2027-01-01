@@ -99,9 +99,9 @@ export const HrEmployeeDetailProfileContextPanel = (
         <ContextPanel.Title>{"Profil & Biodata"}</ContextPanel.Title>
       </ContextPanel.Header>
 
-      <ContextPanel.Body>
-        <VStack gap={6} w={"full"}>
-          <HStack gap={3} align={"center"} w={"full"}>
+      <ContextPanel.Body p={0}>
+        <VStack gap={6} w={"full"} pb={4}>
+          <HStack gap={3} px={4} pt={4} align={"center"} w={"full"}>
             <Center
               boxSize={"40px"}
               rounded={"full"}
@@ -130,7 +130,7 @@ export const HrEmployeeDetailProfileContextPanel = (
           </HStack>
 
           {isLoading && (
-            <VStack gap={3} w={"full"}>
+            <VStack gap={3} px={4} w={"full"}>
               <Skeleton h={"140px"} w={"full"} />
 
               <Skeleton h={"140px"} w={"full"} />
@@ -138,7 +138,7 @@ export const HrEmployeeDetailProfileContextPanel = (
           )}
 
           {!isLoading && isError && (
-            <Center py={8} w={"full"}>
+            <Center px={4} py={8} w={"full"}>
               <StateRetry
                 title={"Gagal memuat Profil & Biodata"}
                 description={"Terjadi kendala saat mengambil data biodata."}
@@ -150,7 +150,7 @@ export const HrEmployeeDetailProfileContextPanel = (
           )}
 
           {!isLoading && !isError && !profile && (
-            <Center py={8} w={"full"}>
+            <Center px={4} py={8} w={"full"}>
               <StateNoData
                 icon={UserIcon}
                 title={"Belum ada biodata"}

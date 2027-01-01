@@ -53,9 +53,9 @@ export const HrEmployeeDetailContextPanel = (
         <ContextPanel.Title>{"Detail Karyawan"}</ContextPanel.Title>
       </ContextPanel.Header>
 
-      <ContextPanel.Body>
-        <VStack gap={6} w={"full"}>
-          <VStack align={"center"} gap={4} w={"full"} py={2}>
+      <ContextPanel.Body p={0}>
+        <VStack gap={6} w={"full"} pb={4}>
+          <VStack align={"center"} gap={4} w={"full"} px={4} pt={4}>
             <UserIdCard
               maxW={"220px"}
               user={idCardUser}
@@ -80,9 +80,9 @@ export const HrEmployeeDetailContextPanel = (
           </VStack>
 
           {EMPLOYEE_SUBMENU_GROUPS.map((group) => (
-            <VStack key={group.key} gap={2} w={"full"}>
+            <VStack key={group.key} w={"full"}>
               <P
-                px={2}
+                px={4}
                 fontSize={"sm"}
                 fontWeight={"semibold"}
                 color={"fg.muted"}
@@ -91,7 +91,7 @@ export const HrEmployeeDetailContextPanel = (
                 {group.title}
               </P>
 
-              <VStack gap={1} w={"full"}>
+              <VStack gap={1} w={"full"} p={2}>
                 {group.items.map((menu) => (
                   <HStack
                     key={menu.key}

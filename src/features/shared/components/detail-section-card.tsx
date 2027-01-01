@@ -40,6 +40,7 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
             justify={isStacked ? undefined : "space-between"}
             align={isStacked ? "stretch" : "start"}
             gap={isStacked ? 1 : 4}
+            px={4}
             py={3}
             w={"full"}
           >
@@ -101,7 +102,13 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
 
   return (
     <Container.Root withContext={true} gap={2}>
-      <HStack gap={2} align={"center"} justify={"space-between"} w={"full"}>
+      <HStack
+        gap={2}
+        px={4}
+        align={"center"}
+        justify={"space-between"}
+        w={"full"}
+      >
         <HStack gap={2} align={"center"} flex={1} minW={0}>
           {icon && (
             <AppIcon

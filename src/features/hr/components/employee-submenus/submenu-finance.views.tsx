@@ -137,7 +137,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={`Take Home Pay • ${data.periodLabel}`}>
-        <VStack gap={2} py={3}>
+        <VStack gap={2} px={4} py={3}>
           <MaskedText
             value={data.netAmount}
             maskLength={14}
@@ -155,7 +155,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
           <Fragment key={line.label}>
             {idx > 0 && <Separator />}
 
-            <HStack justify={"space-between"} py={3} gap={3}>
+            <HStack justify={"space-between"} px={4} py={3} gap={3}>
               <P color={"fg.muted"}>{line.label}</P>
 
               <P
@@ -246,21 +246,23 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
       }
     >
       {pendingCount > 0 && (
-        <Alert.Root status={"warning"}>
-          <Alert.Indicator />
+        <VStack px={4} w={"full"}>
+          <Alert.Root status={"warning"}>
+            <Alert.Indicator />
 
-          <Alert.Content>
-            <Alert.Title>{`${pendingCount} Dokumen Menunggu Verifikasi`}</Alert.Title>
+            <Alert.Content>
+              <Alert.Title>{`${pendingCount} Dokumen Menunggu Verifikasi`}</Alert.Title>
 
-            <Alert.Description>
-              {"Periksa kesesuaian berkas terbaru sebelum menyetujui."}
-            </Alert.Description>
-          </Alert.Content>
-        </Alert.Root>
+              <Alert.Description>
+                {"Periksa kesesuaian berkas terbaru sebelum menyetujui."}
+              </Alert.Description>
+            </Alert.Content>
+          </Alert.Root>
+        </VStack>
       )}
 
       <SubmenuSection title={"Kelengkapan Dokumen Wajib"}>
-        <VStack gap={3} py={3}>
+        <VStack gap={3} px={4} py={3}>
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -396,7 +398,7 @@ export const ReimbursementsSubmenuView = (
         </MasterFormModal>
       }
     >
-      <SimpleGrid columns={2} gap={2} w={"full"}>
+      <SimpleGrid columns={2} gap={2} px={4} w={"full"}>
         <SubmenuMetricTile
           label={"Total Klaim"}
           value={`${items.length} item`}
@@ -414,7 +416,7 @@ export const ReimbursementsSubmenuView = (
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
 
-            <VStack gap={3} py={3}>
+            <VStack gap={3} px={4} py={3}>
               <HStack justify={"space-between"} align={"start"} gap={2}>
                 <VStack flex={1} minW={0} gap={1}>
                   <P fontWeight={"medium"}>{item.title}</P>
@@ -535,7 +537,7 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
             <Fragment key={loan.id}>
               {idx > 0 && <Separator />}
 
-              <VStack gap={3} py={3}>
+              <VStack gap={3} px={4} py={3}>
                 <HStack justify={"space-between"} align={"start"} gap={2}>
                   <VStack flex={1} minW={0} gap={1}>
                     <P fontWeight={"medium"}>{loan.title}</P>
