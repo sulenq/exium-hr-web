@@ -19,45 +19,22 @@ import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
-import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
+import { CreateAttendanceCorrectionTrigger } from "@/features/hr/components/attendance/create-attendance-correction.trigger";
 import {
   useAttendanceCorrectionsQuery,
-  useCreateAttendanceCorrectionMutation,
   useDecideAttendanceCorrectionMutation,
 } from "@/features/hr/hooks/use-attendance.query";
 import type { AttendanceCorrectionRecord } from "@/features/hr/types/attendance.type";
-import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import {
   PlusIcon,
   SealCheckIcon,
   ArrowCounterClockwiseIcon,
 } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
-
-const FIELDS: MasterFormFieldDef[] = [
-  {
-    name: "employeeId",
-    label: "Karyawan",
-    type: "select",
-    options: DUMMY_EMPLOYEE_ITEMS.map((e) => ({
-      value: e.id,
-      label: `${e.name} (${e.nip})`,
-    })),
-  },
-  { name: "date", label: "Tanggal", type: "date" },
-  {
-    name: "type",
-    label: "Jenis Koreksi",
-    type: "text",
-    placeholder: "Lupa clock-out",
-  },
-  { name: "detail", label: "Keterangan / Usulan", type: "textarea" },
-];
 
 const COLUMNS: DataViewTableColumn<AttendanceCorrectionRecord>[] = [
   {
@@ -103,7 +80,6 @@ export function HrAttendanceCorrectionsPage() {
     pageSize,
     search,
   });
-  const createMutation = useCreateAttendanceCorrectionMutation();
   const decideMutation = useDecideAttendanceCorrectionMutation();
   const items = useMemo(() => data?.items ?? [], [data]);
   const pagination = data?.pagination;
@@ -137,30 +113,12 @@ export function HrAttendanceCorrectionsPage() {
         title={"Koreksi / Anulir"}
         description={"Antrean koreksi jam presensi dan anulir keterlambatan."}
         actions={
-          <MasterFormModal
-            modalKey={"hr-att-corr-create"}
-            title={"Buat Koreksi Presensi"}
-            fields={FIELDS}
-            isSubmitting={createMutation.isPending}
-            onSubmitValues={async (v) => {
-              const emp = DUMMY_EMPLOYEE_ITEMS.find(
-                (e) => e.id === v.employeeId,
-              );
-              await createMutation.mutateAsync({
-                employeeId: String(v.employeeId),
-                employeeName: emp?.name,
-                date: String(v.date),
-                type: String(v.type),
-                detail: String(v.detail),
-              });
-              toast.success("Koreksi presensi berhasil diajukan.");
-            }}
-          >
+          <CreateAttendanceCorrectionTrigger modalKey={"hr-att-corr-create"}>
             <Button primary={true} variant={"ghost"}>
               <AppIcon icon={PlusIcon} />
               {"Buat Koreksi"}
             </Button>
-          </MasterFormModal>
+          </CreateAttendanceCorrectionTrigger>
         }
       />
       <VStack
@@ -251,30 +209,14 @@ export function HrAttendanceCorrectionsPage() {
                 "Catat koreksi atau anulir presensi ketika terdapat ketidaksesuaian jam kerja."
               }
             >
-              <MasterFormModal
+              <CreateAttendanceCorrectionTrigger
                 modalKey={"hr-att-corr-create-empty"}
-                title={"Buat Koreksi Presensi"}
-                fields={FIELDS}
-                isSubmitting={createMutation.isPending}
-                onSubmitValues={async (v) => {
-                  const emp = DUMMY_EMPLOYEE_ITEMS.find(
-                    (e) => e.id === v.employeeId,
-                  );
-                  await createMutation.mutateAsync({
-                    employeeId: String(v.employeeId),
-                    employeeName: emp?.name,
-                    date: String(v.date),
-                    type: String(v.type),
-                    detail: String(v.detail),
-                  });
-                  toast.success("Koreksi presensi berhasil diajukan.");
-                }}
               >
                 <Button primary={true}>
                   <AppIcon icon={PlusIcon} />
                   {"Buat Koreksi"}
                 </Button>
-              </MasterFormModal>
+              </CreateAttendanceCorrectionTrigger>
             </StateNoData>
 
             {isFetching && (

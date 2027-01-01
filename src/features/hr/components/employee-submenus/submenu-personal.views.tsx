@@ -312,28 +312,46 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Tambah Anggota Keluarga"}
-          fields={FAMILY_FORM_FIELDS}
-          isSubmitting={mutations.addFamilyMember.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addFamilyMember.mutateAsync({
-              name: String(v.name),
-              relation: String(v.relation),
-              phone: String(v.phone || ""),
-              occupation: String(v.occupation || ""),
-              isEmergencyContact: Boolean(v.isEmergencyContact),
-              isBpjsCovered: Boolean(v.isBpjsCovered),
-            });
-            toast.success("Data keluarga berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Keluarga"}
-          </Button>
-        </MasterFormModal>
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Tambah Anggota Keluarga"}
+            fields={FAMILY_FORM_FIELDS}
+            isSubmitting={mutations.addFamilyMember.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addFamilyMember.mutateAsync({
+                name: String(v.name),
+                relation: String(v.relation),
+                phone: String(v.phone || ""),
+                occupation: String(v.occupation || ""),
+                isEmergencyContact: Boolean(v.isEmergencyContact),
+                isBpjsCovered: Boolean(v.isBpjsCovered),
+              });
+              toast.success("Data keluarga berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Keluarga"}
+            </Button>
+          </MasterFormModal>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-family-history-${employee.id}`}
+            title={"Anggota Keluarga & Tanggungan"}
+            subtitle={employee.name}
+            data={items}
+            columns={FAMILY_COLUMNS}
+            searchPlaceholder={"Cari nama, hubungan, telepon..."}
+            searchAccessor={(row) =>
+              `${row.name} ${row.relation} ${row.phone ?? ""} ${row.occupation ?? ""}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Keluarga"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       {!isEmptyArray(emergencyContacts) && (
@@ -385,26 +403,7 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
         </SubmenuSection>
       )}
 
-      <SubmenuSection
-        title={"Anggota Keluarga & Tanggungan"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-family-history-${employee.id}`}
-            title={"Anggota Keluarga & Tanggungan"}
-            subtitle={employee.name}
-            data={items}
-            columns={FAMILY_COLUMNS}
-            searchPlaceholder={"Cari nama, hubungan, telepon..."}
-            searchAccessor={(row) =>
-              `${row.name} ${row.relation} ${row.phone ?? ""} ${row.occupation ?? ""}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Anggota Keluarga & Tanggungan"}>
         <VStack gap={2} w={"full"}>
           {items.slice(0, 5).map((member) => (
             <SubmenuListItem
@@ -547,32 +546,29 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Catat Serah Terima Aset"}
-          fields={ASSET_FORM_FIELDS}
-          isSubmitting={mutations.addAsset.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addAsset.mutateAsync({
-              name: String(v.name),
-              assetCode: String(v.assetCode),
-              serialNumber: String(v.serialNumber),
-              handedOverAt: String(v.handedOverAt),
-              condition: String(v.condition) as "Baik" | "Perlu Servis",
-            });
-            toast.success("Aset berhasil dicatat.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Catat Aset"}
-          </Button>
-        </MasterFormModal>
-      }
-    >
-      <SubmenuSection
-        title={"Inventaris & Aset Dipegang"}
-        action={
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Catat Serah Terima Aset"}
+            fields={ASSET_FORM_FIELDS}
+            isSubmitting={mutations.addAsset.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addAsset.mutateAsync({
+                name: String(v.name),
+                assetCode: String(v.assetCode),
+                serialNumber: String(v.serialNumber),
+                handedOverAt: String(v.handedOverAt),
+                condition: String(v.condition) as "Baik" | "Perlu Servis",
+              });
+              toast.success("Aset berhasil dicatat.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Catat Aset"}
+            </Button>
+          </MasterFormModal>
+
           <SubmenuHistoryModal
             modalKey={`emp-asset-history-${employee.id}`}
             title={"Inventaris & Aset Karyawan"}
@@ -584,12 +580,14 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
               `${row.name} ${row.assetCode} ${row.serialNumber}`
             }
           >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Aset"}
             </Button>
           </SubmenuHistoryModal>
-        }
-      >
+        </VStack>
+      }
+    >
+      <SubmenuSection title={"Inventaris & Aset Dipegang"}>
         <VStack gap={2} w={"full"}>
           {items.slice(0, 5).map((asset) => (
             <SubmenuListItem
@@ -669,27 +667,28 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
       : items.filter((item) => item.category === category);
 
   return (
-    <SubmenuPanelLayout employee={employee} menu={menu}>
-      <SubmenuSection
-        title={"Riwayat Audit & Aktivitas"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-activity-history-${employee.id}`}
-            title={"Riwayat Audit & Aktivitas"}
-            subtitle={employee.name}
-            data={items}
-            columns={ACTIVITY_COLUMNS}
-            searchPlaceholder={"Cari aktivitas, aktor, kategori..."}
-            searchAccessor={(row) =>
-              `${row.title} ${row.description} ${row.actor} ${row.category}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <SubmenuHistoryModal
+          modalKey={`emp-activity-history-${employee.id}`}
+          title={"Riwayat Audit & Aktivitas"}
+          subtitle={employee.name}
+          data={items}
+          columns={ACTIVITY_COLUMNS}
+          searchPlaceholder={"Cari aktivitas, aktor, kategori..."}
+          searchAccessor={(row) =>
+            `${row.title} ${row.description} ${row.actor} ${row.category}`
+          }
+        >
+          <Button variant={"outline"} w={"full"}>
+            {"Lihat Semua Aktivitas"}
+          </Button>
+        </SubmenuHistoryModal>
+      }
+    >
+      <SubmenuSection title={"Riwayat Audit & Aktivitas"}>
         <VStack gap={2} w={"full"}>
           <HStack gap={2} px={3} flexWrap={"wrap"} w={"full"}>
             {ACTIVITY_FILTERS.map((filter) => (

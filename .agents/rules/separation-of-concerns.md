@@ -67,6 +67,12 @@ src/features/<feature-name>/
      - **Uncontrolled**: Mengelola state internal mandiri dengan nilai awal dari `defaultValue`.
    - Sediakan opsi **custom trigger** (via prop `children` sebagai ReactNode atau render function) agar fleksibel bagi consumer.
 
+4. **Self-Contained Create/Edit Modal Trigger Pattern (MUTLAK)**:
+   - Setiap aksi create/edit berbasis modal **WAJIB** dibungkus menjadi komponen `*Trigger` mandiri (pola yang sama seperti `ConfirmationTrigger`) yang sudah meng-include modal, skema/field form, mutation hook, validasi, dan toast feedback di dalamnya.
+   - Consumer cukup me-render `<CreateXxxTrigger modalKey={...} ...><Button>...</Button></CreateXxxTrigger>` tanpa perlu merakit ulang modal/form/mutation di setiap halaman atau submenu.
+   - **DILARANG** mengarahkan user (`navigate`) ke halaman lain hanya untuk melakukan aksi create/edit yang seharusnya bisa dibuka langsung lewat modal di tempat (misalnya dari `ContextPanel.Footer` sub menu).
+   - Sediakan prop konteks opsional bila relevan (misal `defaultEmployeeId`, `lockEmployee`, `onSuccess`) agar satu komponen `*Trigger` bisa dipakai ulang di halaman utama maupun di dalam sub menu detail entity.
+
 ---
 
 ## 5. DataView & Table State Patterns (Centralized Query State)

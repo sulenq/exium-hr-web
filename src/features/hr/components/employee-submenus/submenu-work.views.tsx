@@ -14,6 +14,7 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { CreateAttendanceCorrectionTrigger } from "@/features/hr/components/attendance/create-attendance-correction.trigger";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
   SubmenuListItem,
@@ -360,9 +361,6 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
   // Stores
   const radii = useThemeRadii();
 
-  // Hooks
-  const navigate = useNavigate();
-
   // Derived Values
   const rate =
     data.workDays > 0
@@ -374,16 +372,35 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <Button
-          variant={"outline"}
-          w={"full"}
-          onClick={() => {
-            void navigate({ to: "/hr/attendance/corrections" });
-          }}
-        >
-          <AppIcon icon={PlusIcon} />
-          {"Ajukan Koreksi / Anulir Presensi"}
-        </Button>
+        <VStack gap={2} w={"full"}>
+          <CreateAttendanceCorrectionTrigger
+            modalKey={`emp-att-corr-create-${employee.id}`}
+            defaultEmployeeId={employee.id}
+            defaultEmployeeName={employee.name}
+            lockEmployee={true}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Buat Koreksi / Anulir"}
+            </Button>
+          </CreateAttendanceCorrectionTrigger>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-att-history-${employee.id}`}
+            title={"Riwayat Kehadiran"}
+            subtitle={employee.name}
+            data={data.logs}
+            columns={ATTENDANCE_COLUMNS}
+            searchPlaceholder={"Cari tanggal, shift, status..."}
+            searchAccessor={(row) =>
+              `${row.dateLabel} ${row.shift} ${row.statusLabel} ${row.note ?? ""}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Presensi"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       <SubmenuSection title={"Tingkat Kehadiran Bulan Ini"}>
@@ -440,26 +457,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Riwayat Kehadiran Terbaru"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-att-history-${employee.id}`}
-            title={"Riwayat Kehadiran"}
-            subtitle={employee.name}
-            data={data.logs}
-            columns={ATTENDANCE_COLUMNS}
-            searchPlaceholder={"Cari tanggal, shift, status..."}
-            searchAccessor={(row) =>
-              `${row.dateLabel} ${row.shift} ${row.statusLabel} ${row.note ?? ""}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Riwayat Kehadiran Terbaru"}>
         <VStack gap={2} w={"full"}>
           {data.logs.slice(0, 5).map((log) => (
             <SubmenuListItem
@@ -518,26 +516,44 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Input Pengajuan Cuti Manual"}
-          fields={LEAVE_FORM_FIELDS}
-          isSubmitting={mutations.addLeaveRequest.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addLeaveRequest.mutateAsync({
-              type: String(v.type),
-              dateRange: String(v.dateRange),
-              days: Number(v.days),
-              reason: String(v.reason),
-            });
-            toast.success("Pengajuan cuti berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Input Cuti"}
-          </Button>
-        </MasterFormModal>
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Input Pengajuan Cuti Manual"}
+            fields={LEAVE_FORM_FIELDS}
+            isSubmitting={mutations.addLeaveRequest.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addLeaveRequest.mutateAsync({
+                type: String(v.type),
+                dateRange: String(v.dateRange),
+                days: Number(v.days),
+                reason: String(v.reason),
+              });
+              toast.success("Pengajuan cuti berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Input Cuti"}
+            </Button>
+          </MasterFormModal>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-leave-history-${employee.id}`}
+            title={"Riwayat Pengajuan Cuti"}
+            subtitle={employee.name}
+            data={data.requests}
+            columns={LEAVE_COLUMNS}
+            searchPlaceholder={"Cari jenis cuti, tanggal, alasan..."}
+            searchAccessor={(row) =>
+              `${row.type} ${row.dateRange} ${row.reason}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Riwayat Cuti"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       <SubmenuSection title={`Saldo Cuti ${data.year}`}>
@@ -576,26 +592,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Riwayat Pengajuan Cuti"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-leave-history-${employee.id}`}
-            title={"Riwayat Pengajuan Cuti"}
-            subtitle={employee.name}
-            data={data.requests}
-            columns={LEAVE_COLUMNS}
-            searchPlaceholder={"Cari jenis cuti, tanggal, alasan..."}
-            searchAccessor={(row) =>
-              `${row.type} ${row.dateRange} ${row.reason}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Riwayat Pengajuan Cuti"}>
         <VStack gap={2} w={"full"}>
           {[...data.requests]
             .sort((a, b) => {
@@ -685,27 +682,45 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Input Lembur / SPL Manual"}
-          fields={OVERTIME_FORM_FIELDS}
-          isSubmitting={mutations.addOvertime.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addOvertime.mutateAsync({
-              dateLabel: String(v.dateLabel),
-              timeRange: String(v.timeRange),
-              hours: Number(v.hours),
-              reason: String(v.reason),
-              estimatedPay: `Rp ${(Number(v.hours) * 70000).toLocaleString("id-ID")}`,
-            });
-            toast.success("SPL lembur berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Input SPL"}
-          </Button>
-        </MasterFormModal>
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Input Lembur / SPL Manual"}
+            fields={OVERTIME_FORM_FIELDS}
+            isSubmitting={mutations.addOvertime.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addOvertime.mutateAsync({
+                dateLabel: String(v.dateLabel),
+                timeRange: String(v.timeRange),
+                hours: Number(v.hours),
+                reason: String(v.reason),
+                estimatedPay: `Rp ${(Number(v.hours) * 70000).toLocaleString("id-ID")}`,
+              });
+              toast.success("SPL lembur berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Input SPL"}
+            </Button>
+          </MasterFormModal>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-ot-history-${employee.id}`}
+            title={"Riwayat SPL & Lembur"}
+            subtitle={employee.name}
+            data={data.items}
+            columns={OVERTIME_COLUMNS}
+            searchPlaceholder={"Cari nomor SPL, tanggal, kegiatan..."}
+            searchAccessor={(row) =>
+              `${row.splNumber} ${row.dateLabel} ${row.reason}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua SPL & Lembur"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       <SubmenuSection title={"Batas Jam Lembur Bulanan"}>
@@ -740,26 +755,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Daftar SPL & Lembur"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-ot-history-${employee.id}`}
-            title={"Riwayat SPL & Lembur"}
-            subtitle={employee.name}
-            data={data.items}
-            columns={OVERTIME_COLUMNS}
-            searchPlaceholder={"Cari nomor SPL, tanggal, kegiatan..."}
-            searchAccessor={(row) =>
-              `${row.splNumber} ${row.dateLabel} ${row.reason}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Daftar SPL & Lembur"}>
         <VStack gap={2} w={"full"}>
           {[...data.items]
             .sort((a, b) => {

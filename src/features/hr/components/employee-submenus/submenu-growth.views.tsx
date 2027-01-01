@@ -317,28 +317,46 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Catat Evaluasi / Pembinaan"}
-          fields={PERFORMANCE_FORM_FIELDS}
-          isSubmitting={mutations.addPerformanceNote.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addPerformanceNote.mutateAsync({
-              kind: String(v.kind) as EmployeePerformanceItem["kind"],
-              period: String(v.period),
-              score: Number(v.score),
-              grade: String(v.grade),
-              evaluator: String(v.evaluator),
-              note: String(v.note),
-            });
-            toast.success("Catatan kinerja berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Catat Evaluasi"}
-          </Button>
-        </MasterFormModal>
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Catat Evaluasi / Pembinaan"}
+            fields={PERFORMANCE_FORM_FIELDS}
+            isSubmitting={mutations.addPerformanceNote.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addPerformanceNote.mutateAsync({
+                kind: String(v.kind) as EmployeePerformanceItem["kind"],
+                period: String(v.period),
+                score: Number(v.score),
+                grade: String(v.grade),
+                evaluator: String(v.evaluator),
+                note: String(v.note),
+              });
+              toast.success("Catatan kinerja berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Catat Evaluasi"}
+            </Button>
+          </MasterFormModal>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-perf-history-${employee.id}`}
+            title={"Riwayat Evaluasi & Disiplin"}
+            subtitle={employee.name}
+            data={data.items}
+            columns={PERFORMANCE_COLUMNS}
+            searchPlaceholder={"Cari periode, penilai, catatan..."}
+            searchAccessor={(row) =>
+              `${row.period} ${row.evaluator} ${row.grade} ${row.note}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Evaluasi"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       <SubmenuSection title={"Ringkasan KPI Terbaru"}>
@@ -403,26 +421,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Riwayat Evaluasi & Disiplin"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-perf-history-${employee.id}`}
-            title={"Riwayat Evaluasi & Disiplin"}
-            subtitle={employee.name}
-            data={data.items}
-            columns={PERFORMANCE_COLUMNS}
-            searchPlaceholder={"Cari periode, penilai, catatan..."}
-            searchAccessor={(row) =>
-              `${row.period} ${row.evaluator} ${row.grade} ${row.note}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Riwayat Evaluasi & Disiplin"}>
         <VStack px={3} py={3} w={"full"}>
           <Timeline.Root>
             {data.items.slice(0, 4).map((item) => {
@@ -494,32 +493,29 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Tambah Riwayat Karir / Mutasi"}
-          fields={CAREER_FORM_FIELDS}
-          isSubmitting={mutations.addCareerMilestone.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addCareerMilestone.mutateAsync({
-              kind: String(v.kind) as EmployeeCareerItem["kind"],
-              title: String(v.title),
-              effectiveDate: String(v.effectiveDate),
-              unitLabel: String(v.unitLabel),
-              skNumber: String(v.skNumber),
-            });
-            toast.success("Riwayat karir berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Riwayat"}
-          </Button>
-        </MasterFormModal>
-      }
-    >
-      <SubmenuSection
-        title={"Jejak Karir & SK"}
-        action={
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Tambah Riwayat Karir / Mutasi"}
+            fields={CAREER_FORM_FIELDS}
+            isSubmitting={mutations.addCareerMilestone.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addCareerMilestone.mutateAsync({
+                kind: String(v.kind) as EmployeeCareerItem["kind"],
+                title: String(v.title),
+                effectiveDate: String(v.effectiveDate),
+                unitLabel: String(v.unitLabel),
+                skNumber: String(v.skNumber),
+              });
+              toast.success("Riwayat karir berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Riwayat"}
+            </Button>
+          </MasterFormModal>
+
           <SubmenuHistoryModal
             modalKey={`emp-career-history-${employee.id}`}
             title={"Jejak Karir & SK"}
@@ -531,12 +527,14 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
               `${row.title} ${row.unitLabel} ${row.skNumber} ${row.effectiveDate}`
             }
           >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Riwayat Karir"}
             </Button>
           </SubmenuHistoryModal>
-        }
-      >
+        </VStack>
+      }
+    >
+      <SubmenuSection title={"Jejak Karir & SK"}>
         <VStack px={3} py={3} w={"full"}>
           <Timeline.Root>
             {items.slice(0, 5).map((item) => {
@@ -600,31 +598,28 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Tambah Sertifikasi / Lisensi"}
-          fields={LICENSE_FORM_FIELDS}
-          isSubmitting={mutations.addLicense.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addLicense.mutateAsync({
-              name: String(v.name),
-              issuer: String(v.issuer),
-              licenseNumber: String(v.licenseNumber),
-              expiryLabel: String(v.expiryLabel),
-            });
-            toast.success("Sertifikasi berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Lisensi"}
-          </Button>
-        </MasterFormModal>
-      }
-    >
-      <SubmenuSection
-        title={"Daftar Sertifikasi & Lisensi"}
-        action={
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Tambah Sertifikasi / Lisensi"}
+            fields={LICENSE_FORM_FIELDS}
+            isSubmitting={mutations.addLicense.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addLicense.mutateAsync({
+                name: String(v.name),
+                issuer: String(v.issuer),
+                licenseNumber: String(v.licenseNumber),
+                expiryLabel: String(v.expiryLabel),
+              });
+              toast.success("Sertifikasi berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Lisensi"}
+            </Button>
+          </MasterFormModal>
+
           <SubmenuHistoryModal
             modalKey={`emp-license-history-${employee.id}`}
             title={"Daftar Sertifikasi & Lisensi"}
@@ -636,12 +631,14 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
               `${row.name} ${row.issuer} ${row.licenseNumber}`
             }
           >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Lisensi"}
             </Button>
           </SubmenuHistoryModal>
-        }
-      >
+        </VStack>
+      }
+    >
+      <SubmenuSection title={"Daftar Sertifikasi & Lisensi"}>
         <VStack gap={2} w={"full"}>
           {!isEmptyArray(alertItems) && (
             <Alert.Root status={"warning"}>

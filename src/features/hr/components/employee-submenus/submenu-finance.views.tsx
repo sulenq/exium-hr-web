@@ -380,21 +380,39 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <Button
-          variant={"outline"}
-          w={"full"}
-          onClick={() => {
-            exportRowsToCsv(
-              ["Komponen", "Tipe", "Nominal"],
-              data.lines.map((line) => [line.label, line.kind, line.amount]),
-              `slip-${employee.name.toLowerCase().replace(/\s+/g, "-")}.csv`,
-            );
-            toast.success("Slip gaji CSV berhasil diunduh.");
-          }}
-        >
-          <AppIcon icon={DownloadSimpleIcon} />
-          {"Unduh Slip Gaji (CSV)"}
-        </Button>
+        <VStack gap={2} w={"full"}>
+          <Button
+            primary={true}
+            w={"full"}
+            onClick={() => {
+              exportRowsToCsv(
+                ["Komponen", "Tipe", "Nominal"],
+                data.lines.map((line) => [line.label, line.kind, line.amount]),
+                `slip-${employee.name.toLowerCase().replace(/\s+/g, "-")}.csv`,
+              );
+              toast.success("Slip gaji CSV berhasil diunduh.");
+            }}
+          >
+            <AppIcon icon={DownloadSimpleIcon} />
+            {"Unduh Slip Gaji (CSV)"}
+          </Button>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-payroll-history-${employee.id}`}
+            title={"Riwayat Slip Gaji"}
+            subtitle={employee.name}
+            data={historyItems}
+            columns={PAYROLL_HISTORY_COLUMNS}
+            searchPlaceholder={"Cari periode, tanggal bayar..."}
+            searchAccessor={(row) =>
+              `${row.periodLabel} ${row.paidAtLabel} ${row.netAmount}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Slip Gaji"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       <SubmenuSection title={`Take Home Pay • ${data.periodLabel}`}>
@@ -437,26 +455,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
         ))}
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Riwayat Slip Gaji"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-payroll-history-${employee.id}`}
-            title={"Riwayat Slip Gaji"}
-            subtitle={employee.name}
-            data={historyItems}
-            columns={PAYROLL_HISTORY_COLUMNS}
-            searchPlaceholder={"Cari periode, tanggal bayar..."}
-            searchAccessor={(row) =>
-              `${row.periodLabel} ${row.paidAtLabel} ${row.netAmount}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Riwayat Slip Gaji"}>
         <VStack gap={2} w={"full"}>
           {historyItems.slice(0, 3).map((item) => (
             <SubmenuListItem
@@ -532,26 +531,44 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Unggah Dokumen Karyawan"}
-          fields={DOC_FORM_FIELDS}
-          isSubmitting={mutations.addDocument.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addDocument.mutateAsync({
-              slotName: String(v.slotName),
-              fileName: String(v.fileName),
-              isMandatory: Boolean(v.isMandatory),
-              note: String(v.note || ""),
-            });
-            toast.success("Dokumen berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={UploadSimpleIcon} />
-            {"Unggah Dokumen"}
-          </Button>
-        </MasterFormModal>
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Unggah Dokumen Karyawan"}
+            fields={DOC_FORM_FIELDS}
+            isSubmitting={mutations.addDocument.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addDocument.mutateAsync({
+                slotName: String(v.slotName),
+                fileName: String(v.fileName),
+                isMandatory: Boolean(v.isMandatory),
+                note: String(v.note || ""),
+              });
+              toast.success("Dokumen berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={UploadSimpleIcon} />
+              {"Unggah Dokumen"}
+            </Button>
+          </MasterFormModal>
+
+          <SubmenuHistoryModal
+            modalKey={`emp-doc-history-${employee.id}`}
+            title={"Arsip Berkas & Kontrak"}
+            subtitle={employee.name}
+            data={data.items}
+            columns={DOCUMENT_COLUMNS}
+            searchPlaceholder={"Cari jenis dokumen, nama file..."}
+            searchAccessor={(row) =>
+              `${row.slotName} ${row.fileName} ${row.updatedBy}`
+            }
+          >
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Dokumen"}
+            </Button>
+          </SubmenuHistoryModal>
+        </VStack>
       }
     >
       <SubmenuSection title={"Kelengkapan Dokumen Wajib"}>
@@ -602,26 +619,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Arsip Berkas & Kontrak"}
-        action={
-          <SubmenuHistoryModal
-            modalKey={`emp-doc-history-${employee.id}`}
-            title={"Arsip Berkas & Kontrak"}
-            subtitle={employee.name}
-            data={data.items}
-            columns={DOCUMENT_COLUMNS}
-            searchPlaceholder={"Cari jenis dokumen, nama file..."}
-            searchAccessor={(row) =>
-              `${row.slotName} ${row.fileName} ${row.updatedBy}`
-            }
-          >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
-            </Button>
-          </SubmenuHistoryModal>
-        }
-      >
+      <SubmenuSection title={"Arsip Berkas & Kontrak"}>
         <VStack gap={2} w={"full"}>
           {[...data.items]
             .sort((a, b) => {
@@ -728,32 +726,30 @@ export const ReimbursementsSubmenuView = (
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Catat Klaim / SPPD"}
-          fields={REIMB_FORM_FIELDS}
-          isSubmitting={mutations.addReimbursement.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addReimbursement.mutateAsync({
-              title: String(v.title),
-              category: String(v.category) as "Medis" | "Operasional" | "SPPD",
-              dateLabel: String(v.dateLabel),
-              amountLabel: String(v.amountLabel),
-              receiptFile: String(v.receiptFile),
-            });
-            toast.success("Klaim berhasil dicatat.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Catat Klaim"}
-          </Button>
-        </MasterFormModal>
-      }
-    >
-      <SubmenuSection
-        title={"Riwayat Klaim & SPPD"}
-        action={
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Catat Klaim / SPPD"}
+            fields={REIMB_FORM_FIELDS}
+            isSubmitting={mutations.addReimbursement.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addReimbursement.mutateAsync({
+                title: String(v.title),
+                category: String(v.category) as
+                  "Medis" | "Operasional" | "SPPD",
+                dateLabel: String(v.dateLabel),
+                amountLabel: String(v.amountLabel),
+                receiptFile: String(v.receiptFile),
+              });
+              toast.success("Klaim berhasil dicatat.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Catat Klaim"}
+            </Button>
+          </MasterFormModal>
+
           <SubmenuHistoryModal
             modalKey={`emp-reimb-history-${employee.id}`}
             title={"Riwayat Klaim & SPPD"}
@@ -765,12 +761,14 @@ export const ReimbursementsSubmenuView = (
               `${row.title} ${row.category} ${row.receiptFile} ${row.dateLabel}`
             }
           >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Klaim & SPPD"}
             </Button>
           </SubmenuHistoryModal>
-        }
-      >
+        </VStack>
+      }
+    >
+      <SubmenuSection title={"Riwayat Klaim & SPPD"}>
         <VStack gap={2} w={"full"}>
           <SimpleGrid columns={2} gap={2} w={"full"}>
             <SubmenuMetricTile
@@ -874,32 +872,29 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
       employee={employee}
       menu={menu}
       footer={
-        <MasterFormModal
-          modalKey={modalKey}
-          title={"Tambah Kas Bon / Pinjaman"}
-          fields={LOAN_FORM_FIELDS}
-          isSubmitting={mutations.addLoan.isPending}
-          onSubmitValues={async (v) => {
-            await mutations.addLoan.mutateAsync({
-              title: String(v.title),
-              principalLabel: String(v.principalLabel),
-              monthlyLabel: String(v.monthlyLabel),
-              totalInstallments: Number(v.totalInstallments),
-              remainingLabel: String(v.principalLabel),
-            });
-            toast.success("Kas bon baru berhasil ditambahkan.");
-          }}
-        >
-          <Button primary={true} w={"full"}>
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Kas Bon"}
-          </Button>
-        </MasterFormModal>
-      }
-    >
-      <SubmenuSection
-        title={"Pinjaman & Potongan Aktif"}
-        action={
+        <VStack gap={2} w={"full"}>
+          <MasterFormModal
+            modalKey={modalKey}
+            title={"Tambah Kas Bon / Pinjaman"}
+            fields={LOAN_FORM_FIELDS}
+            isSubmitting={mutations.addLoan.isPending}
+            onSubmitValues={async (v) => {
+              await mutations.addLoan.mutateAsync({
+                title: String(v.title),
+                principalLabel: String(v.principalLabel),
+                monthlyLabel: String(v.monthlyLabel),
+                totalInstallments: Number(v.totalInstallments),
+                remainingLabel: String(v.principalLabel),
+              });
+              toast.success("Kas bon baru berhasil ditambahkan.");
+            }}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PlusIcon} />
+              {"Tambah Kas Bon"}
+            </Button>
+          </MasterFormModal>
+
           <SubmenuHistoryModal
             modalKey={`emp-loan-history-${employee.id}`}
             title={"Riwayat Kas Bon & Pinjaman"}
@@ -909,12 +904,14 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
             searchPlaceholder={"Cari keterangan pinjaman..."}
             searchAccessor={(row) => `${row.title} ${row.principalLabel}`}
           >
-            <Button variant={"link"} primary={true} fontSize={"sm"}>
-              {"Lihat Semua"}
+            <Button variant={"outline"} w={"full"}>
+              {"Lihat Semua Pinjaman"}
             </Button>
           </SubmenuHistoryModal>
-        }
-      >
+        </VStack>
+      }
+    >
+      <SubmenuSection title={"Pinjaman & Potongan Aktif"}>
         <VStack gap={2} w={"full"}>
           {[...items]
             .sort((a, b) => {
