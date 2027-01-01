@@ -107,21 +107,27 @@ export function HrDashboardPage() {
           <>
             {/* Row 1 — Consistent StatCards (every card has a 36px footer slot) */}
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-              <StatCard.Root>
+              <StatCard.Root variant={"solid"} primary={true}>
                 <StatCard.Header>
-                  <StatCard.Label>{"Karyawan Aktif"}</StatCard.Label>
+                  <StatCard.Label color={"whiteAlpha.900"}>
+                    {"Karyawan Aktif"}
+                  </StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"green"}>
+                  <Badge
+                    variant={"subtle"}
+                    bg={"whiteAlpha.200"}
+                    color={"white"}
+                  >
                     {"+3 MoM"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value primary={true}>
+                  <StatCard.Value color={"white"}>
                     {String(summary.activeEmployees)}
                   </StatCard.Value>
 
-                  <StatCard.Helper>
+                  <StatCard.Helper color={"whiteAlpha.800"}>
                     {`Hadir ${summary.presentToday} • Telat ${summary.lateToday} • Alpha ${summary.absentToday}`}
                   </StatCard.Helper>
                 </StatCard.Body>
@@ -130,13 +136,17 @@ export function HrDashboardPage() {
                   <Sparkline
                     data={summary.headcountTrend}
                     dataKey={"value"}
+                    color={"white"}
                     width={"full"}
                     height={"36px"}
                   />
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root
+                variant={"tinted"}
+                colorPalette={attendanceRate >= 95 ? "green" : "orange"}
+              >
                 <StatCard.Header>
                   <StatCard.Label>{"Tingkat Kehadiran"}</StatCard.Label>
 
@@ -173,7 +183,10 @@ export function HrDashboardPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root
+                variant={"tinted"}
+                colorPalette={pendingCount > 0 ? "orange" : "green"}
+              >
                 <StatCard.Header>
                   <StatCard.Label>{"Menunggu Persetujuan"}</StatCard.Label>
 
@@ -218,7 +231,7 @@ export function HrDashboardPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root variant={"tinted"} colorPalette={"red"}>
                 <StatCard.Header>
                   <StatCard.Label>{"Kontrak Segera Habis"}</StatCard.Label>
 
@@ -259,6 +272,11 @@ export function HrDashboardPage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
+                bgImage={
+                  attendanceRate >= 95
+                    ? "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-green-subtle) 0%, transparent 55%)"
+                    : "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-orange-subtle) 0%, transparent 55%)"
+                }
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>

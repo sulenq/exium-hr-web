@@ -107,21 +107,27 @@ export function HrDashboardOperationsPage() {
           <>
             {/* Row 1 — Consistent StatCards (every card has a 36px footer slot) */}
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-              <StatCard.Root>
+              <StatCard.Root variant={"solid"} primary={true}>
                 <StatCard.Header>
-                  <StatCard.Label>{"Site Client Aktif"}</StatCard.Label>
+                  <StatCard.Label color={"whiteAlpha.900"}>
+                    {"Site Client Aktif"}
+                  </StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"green"}>
+                  <Badge
+                    variant={"subtle"}
+                    bg={"whiteAlpha.200"}
+                    color={"white"}
+                  >
                     {`${data.onlineSitesPercent}% Online`}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value primary={true}>
+                  <StatCard.Value color={"white"}>
                     {String(data.activeSites)}
                   </StatCard.Value>
 
-                  <StatCard.Helper>
+                  <StatCard.Helper color={"whiteAlpha.800"}>
                     {`${data.sitesOnSla} sesuai SLA • ${data.sitesNeedAttention} perlu cek`}
                   </StatCard.Helper>
                 </StatCard.Body>
@@ -130,14 +136,17 @@ export function HrDashboardOperationsPage() {
                   <Sparkline
                     data={data.siteTrend}
                     dataKey={"value"}
-                    color={"teal.solid"}
+                    color={"white"}
                     width={"full"}
                     height={"36px"}
                   />
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root
+                variant={"tinted"}
+                colorPalette={openSlots > 0 ? "orange" : "green"}
+              >
                 <StatCard.Header>
                   <StatCard.Label>{"Coverage Shift Hari Ini"}</StatCard.Label>
 
@@ -174,7 +183,7 @@ export function HrDashboardOperationsPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root variant={"tinted"} colorPalette={"blue"}>
                 <StatCard.Header>
                   <StatCard.Label>{"Progres Patroli"}</StatCard.Label>
 
@@ -204,7 +213,7 @@ export function HrDashboardOperationsPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root variant={"tinted"} colorPalette={"orange"}>
                 <StatCard.Header>
                   <StatCard.Label>{"Reliever Siaga"}</StatCard.Label>
 
@@ -242,6 +251,11 @@ export function HrDashboardOperationsPage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
+                bgImage={
+                  openSlots > 0
+                    ? "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-orange-subtle) 0%, transparent 55%)"
+                    : "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-green-subtle) 0%, transparent 55%)"
+                }
                 w={"full"}
               >
                 <VStack gap={1}>
@@ -268,6 +282,9 @@ export function HrDashboardOperationsPage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
+                bgImage={
+                  "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-blue-subtle) 0%, transparent 55%)"
+                }
                 w={"full"}
               >
                 <VStack gap={1}>

@@ -6,7 +6,13 @@ import type { StackProps } from "@/design-system/components/layout/flex-box/flex
 import type { HeadingProps } from "@/design-system/components/typography/heading/heading.type";
 import type { PProps } from "@/design-system/components/typography/p/p.type";
 
-export type StatCardRootProps = StackProps;
+export type StatCardVariant = "default" | "solid" | "tinted";
+
+export type StatCardRootProps = StackProps & {
+  variant?: StatCardVariant;
+  primary?: boolean;
+  colorPalette?: string;
+};
 
 export type StatCardHeaderProps = StackProps;
 

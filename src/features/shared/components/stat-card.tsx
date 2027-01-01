@@ -12,6 +12,7 @@ import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
+import { tintLight } from "@/shared/utils/style/color";
 import type {
   StatCardBodyProps,
   StatCardFooterProps,
@@ -25,17 +26,39 @@ import type {
 
 const StatCardRoot = (props: StatCardRootProps) => {
   // Props
-  const { children, ...restProps } = props;
+  const {
+    children,
+    variant = "default",
+    primary = false,
+    colorPalette,
+    ...restProps
+  } = props;
 
   // Stores
   const radii = useThemeRadii();
+  const themeColorPalette = useThemeColorPalette();
+
+  // Derived Values
+  const resolvedPalette = primary
+    ? themeColorPalette
+    : (colorPalette ?? themeColorPalette);
+  const isSolid = variant === "solid";
+  const isTinted = variant === "tinted";
+
+  const backgroundImage = isSolid
+    ? `radial-gradient(ellipse at 100% 0%, ${tintLight(`{colors.${resolvedPalette}.solid}`, 18)} 0%, {colors.${resolvedPalette}.solid} 72%)`
+    : isTinted
+      ? `radial-gradient(ellipse at 100% 0%, var(--chakra-colors-${resolvedPalette}-subtle) 0%, transparent 65%)`
+      : undefined;
 
   return (
     <VStack
       gap={3}
       p={4}
       rounded={radii.container}
-      bg={"bg.body"}
+      bg={isSolid ? `${resolvedPalette}.solid` : "bg.body"}
+      bgImage={backgroundImage}
+      color={isSolid ? `${resolvedPalette}.contrast` : undefined}
       w={"full"}
       h={"full"}
       transition={"background-color 150ms ease"}

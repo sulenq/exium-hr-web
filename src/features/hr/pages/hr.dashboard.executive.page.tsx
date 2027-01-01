@@ -102,21 +102,27 @@ export function HrDashboardExecutivePage() {
           <>
             {/* Row 1 — Consistent StatCards (every card has a 36px footer slot) */}
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-              <StatCard.Root>
+              <StatCard.Root variant={"solid"} primary={true}>
                 <StatCard.Header>
-                  <StatCard.Label>{"Total Biaya Payroll"}</StatCard.Label>
+                  <StatCard.Label color={"whiteAlpha.900"}>
+                    {"Total Biaya Payroll"}
+                  </StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"orange"}>
+                  <Badge
+                    variant={"subtle"}
+                    bg={"whiteAlpha.200"}
+                    color={"white"}
+                  >
                     {data.payrollMomPercent}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value primary={true}>
+                  <StatCard.Value color={"white"}>
                     {data.totalPayrollLabel}
                   </StatCard.Value>
 
-                  <StatCard.Helper>
+                  <StatCard.Helper color={"whiteAlpha.800"}>
                     {`Bruto ${data.totalPayrollGrossLabel} • ${data.periodLabel}`}
                   </StatCard.Helper>
                 </StatCard.Body>
@@ -125,14 +131,14 @@ export function HrDashboardExecutivePage() {
                   <Sparkline
                     data={data.payrollTrend}
                     dataKey={"value"}
-                    color={"blue.solid"}
+                    color={"white"}
                     width={"full"}
                     height={"36px"}
                   />
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root variant={"tinted"} colorPalette={"green"}>
                 <StatCard.Header>
                   <StatCard.Label>{"Headcount Aktif"}</StatCard.Label>
 
@@ -160,7 +166,10 @@ export function HrDashboardExecutivePage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root
+                variant={"tinted"}
+                colorPalette={data.turnoverRate < 3 ? "green" : "red"}
+              >
                 <StatCard.Header>
                   <StatCard.Label>{"Turnover Rate (Q4)"}</StatCard.Label>
 
@@ -195,7 +204,7 @@ export function HrDashboardExecutivePage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root>
+              <StatCard.Root variant={"tinted"} colorPalette={"blue"}>
                 <StatCard.Header>
                   <StatCard.Label>{"Rasio Karyawan Tetap"}</StatCard.Label>
 
@@ -233,6 +242,9 @@ export function HrDashboardExecutivePage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
+                bgImage={
+                  "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-blue-subtle) 0%, transparent 55%)"
+                }
                 w={"full"}
               >
                 <VStack gap={1}>
@@ -335,6 +347,9 @@ export function HrDashboardExecutivePage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
+                bgImage={
+                  "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-orange-subtle) 0%, transparent 55%)"
+                }
                 w={"full"}
               >
                 <VStack gap={1}>
