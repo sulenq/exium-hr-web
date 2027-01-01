@@ -6,10 +6,12 @@ import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
+import { Separator } from "@/design-system/components/layout/separator/separator";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { P } from "@/design-system/components/typography/p/p";
 import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import type {
+  SubmenuListItemProps,
   SubmenuMetricTileProps,
   SubmenuPanelLayoutProps,
   SubmenuSectionProps,
@@ -96,5 +98,62 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
         {value}
       </P>
     </VStack>
+  );
+};
+
+/**
+ * Compact standardized row item for Employee Detail ContextPanel submenus.
+ */
+export const SubmenuListItem = (props: SubmenuListItemProps) => {
+  // Props
+  const {
+    title,
+    meta,
+    description,
+    right,
+    actions,
+    showDivider = false,
+  } = props;
+
+  return (
+    <>
+      {showDivider && <Separator />}
+
+      <VStack gap={2} px={4} py={3} w={"full"}>
+        <HStack justify={"space-between"} align={"start"} gap={3} w={"full"}>
+          <VStack flex={1} minW={0} gap={1}>
+            {typeof title === "string" ? (
+              <P fontWeight={"medium"} lineClamp={2}>
+                {title}
+              </P>
+            ) : (
+              title
+            )}
+
+            {meta &&
+              (typeof meta === "string" ? (
+                <P fontSize={"sm"} color={"fg.subtle"} lineClamp={2}>
+                  {meta}
+                </P>
+              ) : (
+                meta
+              ))}
+
+            {description &&
+              (typeof description === "string" ? (
+                <P fontSize={"sm"} color={"fg.muted"} lineClamp={2}>
+                  {description}
+                </P>
+              ) : (
+                description
+              ))}
+          </VStack>
+
+          {right && <Box flexShrink={0}>{right}</Box>}
+        </HStack>
+
+        {actions}
+      </VStack>
+    </>
   );
 };

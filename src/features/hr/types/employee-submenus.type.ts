@@ -1,5 +1,7 @@
 // src/features/hr/types/employee-submenus.type.ts
 
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import type {
   HrEmployeeSubmenuItem,
   HrEmployeeSummary,
@@ -304,6 +306,30 @@ export type SubmenuMetricTileProps = {
   label: string;
   value: string;
   colorPalette?: string;
+};
+
+export type SubmenuListItemProps = {
+  title: ReactNode;
+  meta?: ReactNode;
+  description?: ReactNode;
+  right?: ReactNode;
+  actions?: ReactNode;
+  showDivider?: boolean;
+};
+
+export type SubmenuHistoryModalProps<T> = {
+  modalKey: string;
+  title: string;
+  subtitle?: string;
+  children: ReactNode;
+  data: T[];
+  columns: DataViewTableColumn<T>[];
+  itemActions?: DataViewItemActionsGenerator<T>[];
+  searchPlaceholder?: string;
+  searchAccessor?: (row: T) => string;
+  headerActions?: ReactNode;
+  emptyTitle?: string;
+  emptyDescription?: string;
 };
 
 export type SubmenuRowAction = {
