@@ -18,6 +18,7 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
+  SubmenuListItem,
   SubmenuMetricTile,
   SubmenuPanelLayout,
   SubmenuSection,
@@ -27,6 +28,9 @@ import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-su
 import type {
   DocumentsSubmenuViewProps,
   EmployeeDocumentItem,
+  EmployeeLoanItem,
+  EmployeePayrollHistoryItem,
+  EmployeeReimbursementItem,
   LoansSubmenuViewProps,
   PayrollSubmenuViewProps,
   ReimbursementsSubmenuViewProps,
@@ -181,9 +185,191 @@ const DOCUMENT_COLUMNS: DataViewTableColumn<EmployeeDocumentItem>[] = [
   },
 ];
 
+const PAYROLL_HISTORY_COLUMNS: DataViewTableColumn<EmployeePayrollHistoryItem>[] =
+  [
+    {
+      key: "periodLabel",
+      th: "Periode",
+      accessor: "periodLabel",
+      sortable: true,
+      width: "minmax(160px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.periodLabel}</P>,
+    },
+    {
+      key: "grossAmount",
+      th: "Bruto",
+      accessor: "grossAmount",
+      align: "end",
+      width: "150px",
+    },
+    {
+      key: "deductionAmount",
+      th: "Potongan",
+      accessor: "deductionAmount",
+      align: "end",
+      width: "140px",
+    },
+    {
+      key: "netAmount",
+      th: "Take Home Pay",
+      accessor: "netAmount",
+      align: "end",
+      width: "160px",
+      cell: (row) => (
+        <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+          {row.netAmount}
+        </P>
+      ),
+    },
+    {
+      key: "paidAtLabel",
+      th: "Tanggal Bayar",
+      accessor: "paidAtLabel",
+      width: "140px",
+    },
+    {
+      key: "status",
+      th: "Status",
+      accessor: "status",
+      align: "start",
+      width: "120px",
+      cell: (row) => (
+        <Badge
+          variant={"subtle"}
+          colorPalette={row.status === "paid" ? "green" : "orange"}
+        >
+          {row.status === "paid" ? "Dibayar" : "Diproses"}
+        </Badge>
+      ),
+    },
+  ];
+
+const REIMBURSEMENT_COLUMNS: DataViewTableColumn<EmployeeReimbursementItem>[] =
+  [
+    {
+      key: "dateLabel",
+      th: "Tanggal",
+      accessor: "dateLabel",
+      sortable: true,
+      width: "130px",
+    },
+    {
+      key: "title",
+      th: "Judul Klaim / SPPD",
+      accessor: "title",
+      width: "minmax(200px, 1fr)",
+      cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
+    },
+    {
+      key: "category",
+      th: "Kategori",
+      accessor: "category",
+      width: "130px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={"neutral"}>
+          {row.category}
+        </Badge>
+      ),
+    },
+    {
+      key: "amountLabel",
+      th: "Nominal",
+      accessor: "amountLabel",
+      align: "end",
+      width: "140px",
+    },
+    {
+      key: "receiptFile",
+      th: "Lampiran",
+      accessor: "receiptFile",
+      width: "160px",
+    },
+    {
+      key: "status",
+      th: "Status",
+      accessor: "status",
+      align: "start",
+      width: "120px",
+      cell: (row) => (
+        <Badge
+          variant={"subtle"}
+          colorPalette={
+            row.status === "approved"
+              ? "green"
+              : row.status === "rejected"
+                ? "red"
+                : "orange"
+          }
+        >
+          {row.status === "approved"
+            ? "Dicairkan"
+            : row.status === "rejected"
+              ? "Ditolak"
+              : "Menunggu"}
+        </Badge>
+      ),
+    },
+  ];
+
+const LOAN_COLUMNS: DataViewTableColumn<EmployeeLoanItem>[] = [
+  {
+    key: "title",
+    th: "Keterangan",
+    accessor: "title",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
+  },
+  {
+    key: "principalLabel",
+    th: "Total Pinjaman",
+    accessor: "principalLabel",
+    align: "end",
+    width: "150px",
+  },
+  {
+    key: "monthlyLabel",
+    th: "Cicilan / Bln",
+    accessor: "monthlyLabel",
+    align: "end",
+    width: "140px",
+  },
+  {
+    key: "progress",
+    th: "Tenor",
+    width: "120px",
+    cell: (row) => `${row.paidInstallments} / ${row.totalInstallments} bln`,
+  },
+  {
+    key: "remainingLabel",
+    th: "Sisa",
+    accessor: "remainingLabel",
+    align: "end",
+    width: "140px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "110px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={row.status === "paid" ? "green" : "orange"}
+      >
+        {row.status === "paid" ? "Lunas" : "Berjalan"}
+      </Badge>
+    ),
+  },
+];
+
 export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
+
+  // Derived Values
+  const historyItems = data.history ?? [];
 
   return (
     <SubmenuPanelLayout
@@ -238,6 +424,44 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
               </P>
             </HStack>
           </Fragment>
+        ))}
+      </SubmenuSection>
+
+      <SubmenuSection
+        title={"Riwayat Slip Gaji"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-payroll-history-${employee.id}`}
+            title={"Riwayat Slip Gaji"}
+            subtitle={employee.name}
+            data={historyItems}
+            columns={PAYROLL_HISTORY_COLUMNS}
+            searchPlaceholder={"Cari periode, tanggal bayar..."}
+            searchAccessor={(row) =>
+              `${row.periodLabel} ${row.paidAtLabel} ${row.netAmount}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {historyItems.slice(0, 3).map((item, idx) => (
+          <SubmenuListItem
+            key={item.id}
+            showDivider={idx > 0}
+            title={item.periodLabel}
+            meta={`Dibayar ${item.paidAtLabel} • ${item.netAmount}`}
+            right={
+              <Badge
+                variant={"subtle"}
+                colorPalette={item.status === "paid" ? "green" : "orange"}
+              >
+                {item.status === "paid" ? "Dibayar" : "Diproses"}
+              </Badge>
+            }
+          />
         ))}
       </SubmenuSection>
 
@@ -509,28 +733,45 @@ export const ReimbursementsSubmenuView = (
         />
       </SimpleGrid>
 
-      <SubmenuSection title={"Riwayat Klaim & SPPD"}>
-        {items.map((item, idx) => (
-          <Fragment key={item.id}>
-            {idx > 0 && <Separator />}
-
-            <VStack gap={3} px={4} py={3}>
-              <HStack justify={"space-between"} align={"start"} gap={2}>
-                <VStack flex={1} minW={0} gap={1}>
-                  <P fontWeight={"medium"}>{item.title}</P>
-
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`${item.category} • ${item.dateLabel}`}
-                  </P>
-
-                  <P
-                    fontWeight={"semibold"}
-                    fontVariantNumeric={"tabular-nums"}
-                  >
-                    {item.amountLabel}
-                  </P>
-                </VStack>
-
+      <SubmenuSection
+        title={"Riwayat Klaim & SPPD"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-reimb-history-${employee.id}`}
+            title={"Riwayat Klaim & SPPD"}
+            subtitle={employee.name}
+            data={items}
+            columns={REIMBURSEMENT_COLUMNS}
+            searchPlaceholder={"Cari judul, kategori, lampiran..."}
+            searchAccessor={(row) =>
+              `${row.title} ${row.category} ${row.receiptFile} ${row.dateLabel}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {[...items]
+          .sort((a, b) => {
+            const aPending = a.status === "pending" ? 0 : 1;
+            const bPending = b.status === "pending" ? 0 : 1;
+            return aPending - bPending;
+          })
+          .slice(0, 4)
+          .map((item, idx) => (
+            <SubmenuListItem
+              key={item.id}
+              showDivider={idx > 0}
+              title={item.title}
+              meta={`${item.category} • ${item.dateLabel}`}
+              description={
+                <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+                  {item.amountLabel}
+                </P>
+              }
+              right={
                 <Badge
                   variant={"subtle"}
                   colorPalette={
@@ -547,36 +788,37 @@ export const ReimbursementsSubmenuView = (
                       ? "Ditolak"
                       : "Menunggu"}
                 </Badge>
-              </HStack>
-
-              {item.status === "pending" && (
-                <VerificationActionModal
-                  modalKey={`emp-reimb-verify-${employee.id}-${item.id}`}
-                  title={"Verifikasi Klaim / SPPD"}
-                  approveLabel={"Setujui"}
-                  description={`${item.title} • ${item.amountLabel}`}
-                  isSubmitting={mutations.decideReimbursement.isPending}
-                  onConfirm={async (decision) => {
-                    await mutations.decideReimbursement.mutateAsync({
-                      id: item.id,
-                      status: decision === "approve" ? "approved" : "rejected",
-                    });
-                    if (decision === "approve") {
-                      toast.success("Klaim disetujui.");
-                    } else {
-                      toast.info("Klaim ditolak.");
-                    }
-                  }}
-                >
-                  <Button variant={"outline"} colorPalette={"green"}>
-                    <AppIcon icon={SealCheckIcon} />
-                    {"Verifikasi"}
-                  </Button>
-                </VerificationActionModal>
-              )}
-            </VStack>
-          </Fragment>
-        ))}
+              }
+              actions={
+                item.status === "pending" && (
+                  <VerificationActionModal
+                    modalKey={`emp-reimb-verify-${employee.id}-${item.id}`}
+                    title={"Verifikasi Klaim / SPPD"}
+                    approveLabel={"Setujui"}
+                    description={`${item.title} • ${item.amountLabel}`}
+                    isSubmitting={mutations.decideReimbursement.isPending}
+                    onConfirm={async (decision) => {
+                      await mutations.decideReimbursement.mutateAsync({
+                        id: item.id,
+                        status:
+                          decision === "approve" ? "approved" : "rejected",
+                      });
+                      if (decision === "approve") {
+                        toast.success("Klaim disetujui.");
+                      } else {
+                        toast.info("Klaim ditolak.");
+                      }
+                    }}
+                  >
+                    <Button variant={"outline"} colorPalette={"green"}>
+                      <AppIcon icon={SealCheckIcon} />
+                      {"Verifikasi"}
+                    </Button>
+                  </VerificationActionModal>
+                )
+              }
+            />
+          ))}
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -618,64 +860,85 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      <SubmenuSection title={"Pinjaman & Potongan Aktif"}>
-        {items.map((loan, idx) => {
-          const pct = Math.round(
-            (loan.paidInstallments / loan.totalInstallments) * 100,
-          );
-          return (
-            <Fragment key={loan.id}>
-              {idx > 0 && <Separator />}
-
-              <VStack gap={3} px={4} py={3}>
-                <HStack justify={"space-between"} align={"start"} gap={2}>
-                  <VStack flex={1} minW={0} gap={1}>
-                    <P fontWeight={"medium"}>{loan.title}</P>
-
-                    <P fontSize={"sm"} color={"fg.subtle"}>
-                      {`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
-                    </P>
-                  </VStack>
-
+      <SubmenuSection
+        title={"Pinjaman & Potongan Aktif"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-loan-history-${employee.id}`}
+            title={"Riwayat Kas Bon & Pinjaman"}
+            subtitle={employee.name}
+            data={items}
+            columns={LOAN_COLUMNS}
+            searchPlaceholder={"Cari keterangan pinjaman..."}
+            searchAccessor={(row) => `${row.title} ${row.principalLabel}`}
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {[...items]
+          .sort((a, b) => {
+            const aActive = a.status === "active" ? 0 : 1;
+            const bActive = b.status === "active" ? 0 : 1;
+            return aActive - bActive;
+          })
+          .slice(0, 4)
+          .map((loan, idx) => {
+            const pct = Math.round(
+              (loan.paidInstallments / loan.totalInstallments) * 100,
+            );
+            return (
+              <SubmenuListItem
+                key={loan.id}
+                showDivider={idx > 0}
+                title={loan.title}
+                meta={`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
+                right={
                   <Badge
                     variant={"subtle"}
                     colorPalette={loan.status === "paid" ? "green" : "orange"}
                   >
                     {loan.status === "paid" ? "Lunas" : "Berjalan"}
                   </Badge>
-                </HStack>
-
-                <Progress.Root
-                  value={pct}
-                  colorPalette={loan.status === "paid" ? "green" : "orange"}
-                >
-                  <Progress.Track>
-                    <Progress.Range />
-                  </Progress.Track>
-                </Progress.Root>
-
-                <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`${loan.paidInstallments} / ${loan.totalInstallments} bulan • Sisa ${loan.remainingLabel}`}
-                  </P>
-
-                  {loan.status === "active" && (
-                    <Button
-                      variant={"outline"}
-                      loading={mutations.payLoanInstallment.isPending}
-                      onClick={async () => {
-                        await mutations.payLoanInstallment.mutateAsync(loan.id);
-                        toast.success("1 cicilan berhasil dicatat.");
-                      }}
+                }
+                actions={
+                  <VStack gap={2} w={"full"}>
+                    <Progress.Root
+                      value={pct}
+                      colorPalette={loan.status === "paid" ? "green" : "orange"}
                     >
-                      {"Catat Cicilan"}
-                    </Button>
-                  )}
-                </HStack>
-              </VStack>
-            </Fragment>
-          );
-        })}
+                      <Progress.Track>
+                        <Progress.Range />
+                      </Progress.Track>
+                    </Progress.Root>
+
+                    <HStack justify={"space-between"} align={"center"} gap={2}>
+                      <P fontSize={"sm"} color={"fg.subtle"}>
+                        {`${loan.paidInstallments} / ${loan.totalInstallments} bulan • Sisa ${loan.remainingLabel}`}
+                      </P>
+
+                      {loan.status === "active" && (
+                        <Button
+                          variant={"outline"}
+                          loading={mutations.payLoanInstallment.isPending}
+                          onClick={async () => {
+                            await mutations.payLoanInstallment.mutateAsync(
+                              loan.id,
+                            );
+                            toast.success("1 cicilan berhasil dicatat.");
+                          }}
+                        >
+                          {"Catat Cicilan"}
+                        </Button>
+                      )}
+                    </HStack>
+                  </VStack>
+                }
+              />
+            );
+          })}
       </SubmenuSection>
     </SubmenuPanelLayout>
   );

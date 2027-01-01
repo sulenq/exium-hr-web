@@ -90,6 +90,16 @@ export type EmployeePayrollLine = {
   kind: "earning" | "deduction";
 };
 
+export type EmployeePayrollHistoryItem = {
+  id: string;
+  periodLabel: string;
+  paidAtLabel: string;
+  grossAmount: string;
+  deductionAmount: string;
+  netAmount: string;
+  status: "paid" | "processing";
+};
+
 export type EmployeePayrollData = {
   periodLabel: string;
   paidAtLabel: string;
@@ -103,6 +113,7 @@ export type EmployeePayrollData = {
   bankLabel: string;
   bankAccount: string;
   lines: EmployeePayrollLine[];
+  history?: EmployeePayrollHistoryItem[];
 };
 
 export type EmployeeDocumentItem = {
