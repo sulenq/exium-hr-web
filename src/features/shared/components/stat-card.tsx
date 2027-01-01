@@ -32,7 +32,6 @@ const StatCardRoot = (props: StatCardRootProps) => {
 
   return (
     <VStack
-      justify={"space-between"}
       gap={3}
       p={4}
       rounded={radii.container}
@@ -56,6 +55,7 @@ const StatCardHeader = (props: StatCardHeaderProps) => {
       justify={"space-between"}
       align={"center"}
       gap={2}
+      minH={"24px"}
       w={"full"}
       {...restProps}
     >
@@ -115,7 +115,7 @@ const StatCardBody = (props: StatCardBodyProps) => {
   const { children, ...restProps } = props;
 
   return (
-    <VStack gap={1} w={"full"} mt={"auto"} {...restProps}>
+    <VStack gap={1} w={"full"} {...restProps}>
       {children}
     </VStack>
   );
@@ -175,7 +175,15 @@ const StatCardFooter = (props: StatCardFooterProps) => {
   const { children, ...restProps } = props;
 
   return (
-    <HStack align={"center"} gap={2} w={"full"} {...restProps}>
+    <HStack
+      align={"center"}
+      justify={"center"}
+      gap={2}
+      minH={"36px"}
+      mt={"auto"}
+      w={"full"}
+      {...restProps}
+    >
       {children}
     </HStack>
   );
