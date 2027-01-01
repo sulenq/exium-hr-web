@@ -684,14 +684,9 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
                     onConfirm={async (decision) => {
                       await mutations.verifyDocument.mutateAsync({
                         docId: doc.id,
-                        status:
-                          decision === "approve" ? "verified" : "rejected",
+                        decision,
+                        label: doc.slotName,
                       });
-                      toast.success(
-                        decision === "approve"
-                          ? `${doc.slotName} diverifikasi.`
-                          : `${doc.slotName} ditolak.`,
-                      );
                     }}
                   >
                     <Button variant={"subtle"} colorPalette={"green"}>
@@ -833,14 +828,8 @@ export const ReimbursementsSubmenuView = (
                         onConfirm={async (decision) => {
                           await mutations.decideReimbursement.mutateAsync({
                             id: item.id,
-                            status:
-                              decision === "approve" ? "approved" : "rejected",
+                            decision,
                           });
-                          if (decision === "approve") {
-                            toast.success("Klaim disetujui.");
-                          } else {
-                            toast.info("Klaim ditolak.");
-                          }
                         }}
                       >
                         <Button variant={"subtle"} colorPalette={"green"}>

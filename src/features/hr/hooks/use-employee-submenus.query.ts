@@ -1,6 +1,8 @@
 // src/features/hr/hooks/use-employee-submenus.query.ts
 
+import { toast } from "@/design-system/components/toast";
 import { employeeSubmenusService } from "@/features/hr/services/employee-submenus.service";
+import type { VerificationDecision } from "@/features/shared/types/verification-action-modal.type";
 import { queryKeys } from "@/shared/libs/tanstack-query/query.keys";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -31,14 +33,21 @@ export function useEmployeeSubmenuMutations(employeeId: string) {
     decideLeaveRequest: useMutation({
       mutationFn: (args: {
         requestId: string;
-        status: "approved" | "rejected";
+        decision: VerificationDecision;
       }) =>
         employeeSubmenusService.decideLeaveRequest(
           employeeId,
           args.requestId,
-          args.status,
+          args.decision === "approve" ? "approved" : "rejected",
         ),
-      onSuccess: invalidate,
+      onSuccess: (_data, args) => {
+        invalidate();
+        if (args.decision === "approve") {
+          toast.success("Pengajuan cuti disetujui.");
+        } else {
+          toast.info("Pengajuan cuti ditolak.");
+        }
+      },
     }),
     addOvertime: useMutation({
       mutationFn: (
@@ -47,13 +56,20 @@ export function useEmployeeSubmenuMutations(employeeId: string) {
       onSuccess: invalidate,
     }),
     decideOvertime: useMutation({
-      mutationFn: (args: { itemId: string; status: "approved" | "rejected" }) =>
+      mutationFn: (args: { itemId: string; decision: VerificationDecision }) =>
         employeeSubmenusService.decideOvertime(
           employeeId,
           args.itemId,
-          args.status,
+          args.decision === "approve" ? "approved" : "rejected",
         ),
-      onSuccess: invalidate,
+      onSuccess: (_data, args) => {
+        invalidate();
+        if (args.decision === "approve") {
+          toast.success("SPL lembur disetujui.");
+        } else {
+          toast.info("SPL lembur ditolak.");
+        }
+      },
     }),
     addDocument: useMutation({
       mutationFn: (
@@ -62,13 +78,24 @@ export function useEmployeeSubmenuMutations(employeeId: string) {
       onSuccess: invalidate,
     }),
     verifyDocument: useMutation({
-      mutationFn: (args: { docId: string; status: "verified" | "rejected" }) =>
+      mutationFn: (args: {
+        docId: string;
+        decision: VerificationDecision;
+        label: string;
+      }) =>
         employeeSubmenusService.verifyDocument(
           employeeId,
           args.docId,
-          args.status,
+          args.decision === "approve" ? "verified" : "rejected",
         ),
-      onSuccess: invalidate,
+      onSuccess: (_data, args) => {
+        invalidate();
+        toast.success(
+          args.decision === "approve"
+            ? `${args.label} diverifikasi.`
+            : `${args.label} ditolak.`,
+        );
+      },
     }),
     addReimbursement: useMutation({
       mutationFn: (
@@ -77,13 +104,20 @@ export function useEmployeeSubmenuMutations(employeeId: string) {
       onSuccess: invalidate,
     }),
     decideReimbursement: useMutation({
-      mutationFn: (args: { id: string; status: "approved" | "rejected" }) =>
+      mutationFn: (args: { id: string; decision: VerificationDecision }) =>
         employeeSubmenusService.decideReimbursement(
           employeeId,
           args.id,
-          args.status,
+          args.decision === "approve" ? "approved" : "rejected",
         ),
-      onSuccess: invalidate,
+      onSuccess: (_data, args) => {
+        invalidate();
+        if (args.decision === "approve") {
+          toast.success("Klaim disetujui.");
+        } else {
+          toast.info("Klaim ditolak.");
+        }
+      },
     }),
     addLoan: useMutation({
       mutationFn: (
@@ -153,4 +187,3 @@ export function useEmployeeSubmenuMutations(employeeId: string) {
     }),
   };
 }
-

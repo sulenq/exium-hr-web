@@ -635,14 +635,8 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
                       onConfirm={async (decision) => {
                         await mutations.decideLeaveRequest.mutateAsync({
                           requestId: req.id,
-                          status:
-                            decision === "approve" ? "approved" : "rejected",
+                          decision,
                         });
-                        if (decision === "approve") {
-                          toast.success("Pengajuan cuti disetujui.");
-                        } else {
-                          toast.info("Pengajuan cuti ditolak.");
-                        }
                       }}
                     >
                       <Button variant={"subtle"} colorPalette={"green"}>
@@ -799,14 +793,8 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
                       onConfirm={async (decision) => {
                         await mutations.decideOvertime.mutateAsync({
                           itemId: item.id,
-                          status:
-                            decision === "approve" ? "approved" : "rejected",
+                          decision,
                         });
-                        if (decision === "approve") {
-                          toast.success("SPL lembur disetujui.");
-                        } else {
-                          toast.info("SPL lembur ditolak.");
-                        }
                       }}
                     >
                       <Button variant={"subtle"} colorPalette={"green"}>
