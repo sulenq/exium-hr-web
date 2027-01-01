@@ -68,6 +68,7 @@ const CHANGE_REQUEST_ACTIONS: DataViewItemActionsGenerator<
     key: "approve",
     label: "Setujui",
     icon: CheckIcon,
+    iconWeight: "regular",
     colorPalette: "green",
     hidden: (row) => row.status !== "Menunggu",
     onClick: (row) => {
@@ -78,6 +79,7 @@ const CHANGE_REQUEST_ACTIONS: DataViewItemActionsGenerator<
     key: "reject",
     label: "Tolak",
     icon: XIcon,
+    iconWeight: "regular",
     colorPalette: "red",
     hidden: (row) => row.status !== "Menunggu",
     onClick: (row) => {
@@ -97,7 +99,13 @@ export function HrEmployeesChangeRequestsPage() {
         description={"Tinjau pengajuan perubahan data pribadi dari karyawan."}
       />
 
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_CHANGE_REQUESTS}
           columns={CHANGE_REQUEST_COLUMNS}

@@ -22,11 +22,11 @@ import type {
   EmployeeDocumentRecord,
 } from "@/features/hr/types/employee-documents.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const STATUS_META: Record<
@@ -111,10 +111,7 @@ export function HrEmployeesDocumentsPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [target, setTarget] = useState<{
-    row: EmployeeDocumentRecord;
-    mode: "verify" | "reject";
-  } | null>(null);
+  const [target, setTarget] = useState<EmployeeDocumentRecord | null>(null);
 
   const uploadModal = usePopDisclosure({ modalKey: "hr-edoc-upload" });
   const verifyModal = usePopDisclosure({ modalKey: "hr-edoc-verify" });
@@ -138,24 +135,13 @@ export function HrEmployeesDocumentsPage() {
         {
           key: "verify",
           label: "Verifikasi",
-          icon: CheckIcon,
+          icon: SealCheckIcon,
+          iconWeight: "regular",
           colorPalette: "green",
           hidden: (row: EmployeeDocumentRecord) =>
             row.verificationStatus === "verified",
           onClick: (row: EmployeeDocumentRecord) => {
-            setTarget({ row, mode: "verify" });
-            verifyModal.open();
-          },
-        },
-        {
-          key: "reject",
-          label: "Tolak",
-          icon: XIcon,
-          colorPalette: "red",
-          hidden: (row: EmployeeDocumentRecord) =>
-            row.verificationStatus === "rejected",
-          onClick: (row: EmployeeDocumentRecord) => {
-            setTarget({ row, mode: "reject" });
+            setTarget(row);
             verifyModal.open();
           },
         },
@@ -236,28 +222,22 @@ export function HrEmployeesDocumentsPage() {
         }}
       />
 
-      <ApprovalActionModal
+      <VerificationActionModal
         modalKey={"hr-edoc-verify"}
-        mode={target?.mode === "reject" ? "reject" : "approve"}
-        title={
-          target?.mode === "reject" ? "Tolak Dokumen" : "Verifikasi Dokumen"
-        }
-        confirmLabel={target?.mode === "reject" ? "Tolak" : "Verifikasi"}
+        title={"Verifikasi Dokumen"}
         description={
-          target
-            ? `${target.row.documentName} • ${target.row.employeeName}`
-            : undefined
+          target ? `${target.documentName} • ${target.employeeName}` : undefined
         }
         isSubmitting={verifyMutation.isPending}
-        onConfirm={async (note) => {
+        onConfirm={async (decision, note) => {
           if (!target) return;
           await verifyMutation.mutateAsync({
-            id: target.row.id,
-            decision: target.mode,
+            id: target.id,
+            decision: decision === "reject" ? "reject" : "verify",
             note,
           });
           toast.success(
-            target.mode === "verify"
+            decision === "approve"
               ? "Dokumen berhasil diverifikasi."
               : "Dokumen ditolak.",
           );

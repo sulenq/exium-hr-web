@@ -70,6 +70,7 @@ const ACTIONS: DataViewItemActionsGenerator<
     key: "approve",
     label: "Setujui",
     icon: CheckIcon,
+    iconWeight: "regular",
     colorPalette: "green",
     hidden: (row) => row.status !== "Menunggu",
     onClick: (row) => {
@@ -80,6 +81,7 @@ const ACTIONS: DataViewItemActionsGenerator<
     key: "reject",
     label: "Tolak",
     icon: XIcon,
+    iconWeight: "regular",
     colorPalette: "red",
     hidden: (row) => row.status !== "Menunggu",
     onClick: (row) => {
@@ -96,7 +98,13 @@ export function HrReimbursementsPage() {
         title={"Reimbursement"}
         description={"Tinjau dan setujui pengajuan klaim biaya karyawan."}
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_HR_REIMBURSEMENTS_ITEMS}
           columns={COLUMNS}

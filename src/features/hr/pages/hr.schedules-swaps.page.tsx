@@ -18,12 +18,12 @@ import {
 } from "@/features/hr/hooks/use-schedules.query";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import type { ShiftSwapRecord } from "@/features/hr/types/schedules.type";
-import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { isConflictError } from "@/shared/utils/api/api-response.utils";
-import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const EMPLOYEE_OPTIONS = DUMMY_EMPLOYEE_ITEMS.map((e) => ({
@@ -89,10 +89,7 @@ export function HrSchedulesSwapsPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [target, setTarget] = useState<{
-    row: ShiftSwapRecord;
-    mode: "approve" | "reject";
-  } | null>(null);
+  const [target, setTarget] = useState<ShiftSwapRecord | null>(null);
 
   const createModal = usePopDisclosure({ modalKey: "hr-swap-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-swap-decide" });
@@ -113,24 +110,14 @@ export function HrSchedulesSwapsPage() {
       batchActions: [],
       itemActions: [
         {
-          key: "approve",
-          label: "Setujui",
-          icon: CheckIcon,
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
           colorPalette: "green",
           hidden: (row: ShiftSwapRecord) => row.status !== "pending",
           onClick: (row: ShiftSwapRecord) => {
-            setTarget({ row, mode: "approve" });
-            decideModal.open();
-          },
-        },
-        {
-          key: "reject",
-          label: "Tolak",
-          icon: XIcon,
-          colorPalette: "red",
-          hidden: (row: ShiftSwapRecord) => row.status !== "pending",
-          onClick: (row: ShiftSwapRecord) => {
-            setTarget({ row, mode: "reject" });
+            setTarget(row);
             decideModal.open();
           },
         },
@@ -208,30 +195,26 @@ export function HrSchedulesSwapsPage() {
           toast.success("Pengajuan tukar shift berhasil dibuat.");
         }}
       />
-      <ApprovalActionModal
+      <VerificationActionModal
         modalKey={"hr-swap-decide"}
-        mode={target?.mode ?? "approve"}
-        title={
-          target?.mode === "reject"
-            ? "Tolak Tukar Shift"
-            : "Setujui Tukar Shift"
-        }
+        title={"Verifikasi Tukar Shift"}
+        approveLabel={"Setujui"}
         description={
           target
-            ? `${target.row.requesterName} ↔ ${target.row.partnerName} (${target.row.date})`
+            ? `${target.requesterName} ↔ ${target.partnerName} (${target.date})`
             : undefined
         }
         isSubmitting={decideMutation.isPending}
-        onConfirm={async (note) => {
+        onConfirm={async (decision, note) => {
           if (!target) return;
           try {
             await decideMutation.mutateAsync({
-              id: target.row.id,
-              decision: target.mode,
+              id: target.id,
+              decision,
               note,
             });
             toast.success(
-              target.mode === "approve"
+              decision === "approve"
                 ? "Tukar shift disetujui."
                 : "Tukar shift ditolak.",
             );

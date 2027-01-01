@@ -30,11 +30,13 @@ import type {
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
 import {
   CheckIcon,
   DownloadSimpleIcon,
   PlusIcon,
+  SealCheckIcon,
   UploadSimpleIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -312,39 +314,28 @@ export const DocumentsSubmenuView = (props: {
               )}
 
               {doc.status === "pending_verification" && (
-                <HStack gap={2}>
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"green"}
-                    loading={mutations.verifyDocument.isPending}
-                    onClick={async () => {
-                      await mutations.verifyDocument.mutateAsync({
-                        docId: doc.id,
-                        status: "verified",
-                      });
-                      toast.success(`${doc.slotName} diverifikasi.`);
-                    }}
-                  >
-                    <AppIcon icon={CheckIcon} />
+                <VerificationActionModal
+                  modalKey={`emp-doc-verify-${employeeId}-${doc.id}`}
+                  title={"Verifikasi Dokumen"}
+                  description={`${doc.slotName} • ${doc.fileName}`}
+                  isSubmitting={mutations.verifyDocument.isPending}
+                  onConfirm={async (decision) => {
+                    await mutations.verifyDocument.mutateAsync({
+                      docId: doc.id,
+                      status: decision === "approve" ? "verified" : "rejected",
+                    });
+                    toast.success(
+                      decision === "approve"
+                        ? `${doc.slotName} diverifikasi.`
+                        : `${doc.slotName} ditolak.`,
+                    );
+                  }}
+                >
+                  <Button variant={"outline"} colorPalette={"green"}>
+                    <AppIcon icon={SealCheckIcon} />
                     {"Verifikasi"}
                   </Button>
-
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"red"}
-                    loading={mutations.verifyDocument.isPending}
-                    onClick={async () => {
-                      await mutations.verifyDocument.mutateAsync({
-                        docId: doc.id,
-                        status: "rejected",
-                      });
-                      toast.info(`${doc.slotName} ditolak.`);
-                    }}
-                  >
-                    <AppIcon icon={XIcon} />
-                    {"Tolak"}
-                  </Button>
-                </HStack>
+                </VerificationActionModal>
               )}
             </VStack>
           ))}

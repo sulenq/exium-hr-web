@@ -4,36 +4,11 @@ import type {
   EmployeeOnboardingFooterSurface,
   EmployeeOnboardingFormValues,
 } from "@/features/hr/types/employee-submenus.type";
-import type { StackProps } from "@/design-system/components/layout/flex-box/flex-box.type";
 import { z } from "zod";
 
-// Swap to "glass" | "frosted" | "solid" to test footer surface styles
+// Swap to "glass" | "rimlessGlass" | "solid" (uses DS layerStyle directly)
 export const ONBOARDING_FOOTER_SURFACE: EmployeeOnboardingFooterSurface =
   "glass";
-
-export const ONBOARDING_FOOTER_SURFACE_STYLES: Record<
-  EmployeeOnboardingFooterSurface,
-  StackProps
-> = {
-  glass: {
-    bg: "bg.bodyAlpha",
-    border: "1px solid",
-    borderColor: "#9b9b9b1a",
-    backdropFilter: "blur(16px) saturate(180%)",
-    css: { WebkitBackdropFilter: "blur(16px) saturate(180%)" },
-    shadow: "md",
-  },
-  frosted: {
-    bg: "bg.bodyAlpha",
-    backdropFilter: "blur(10px)",
-    css: { WebkitBackdropFilter: "blur(10px)" },
-    shadow: "md",
-  },
-  solid: {
-    bg: "bg.body",
-    shadow: "md",
-  },
-};
 
 export const ONBOARDING_FOOTER_BOTTOM_PX = 16;
 export const ONBOARDING_FOOTER_CARD_PAD_PX = 12;

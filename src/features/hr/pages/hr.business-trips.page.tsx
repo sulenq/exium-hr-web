@@ -53,6 +53,7 @@ const ACTIONS: DataViewItemActionsGenerator<
     key: "approve",
     label: "Setujui",
     icon: CheckIcon,
+    iconWeight: "regular",
     colorPalette: "green",
     hidden: (row) => row.status !== "Menunggu",
     onClick: (row) => {
@@ -63,6 +64,7 @@ const ACTIONS: DataViewItemActionsGenerator<
     key: "reject",
     label: "Tolak",
     icon: XIcon,
+    iconWeight: "regular",
     colorPalette: "red",
     hidden: (row) => row.status !== "Menunggu",
     onClick: (row) => {
@@ -81,7 +83,13 @@ export function HrBusinessTripsPage() {
           "Persetujuan SPPD dan monitoring perjalanan dinas karyawan."
         }
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_HR_BUSINESS_TRIPS_ITEMS}
           columns={COLUMNS}

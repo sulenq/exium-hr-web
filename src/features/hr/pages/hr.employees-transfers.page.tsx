@@ -17,12 +17,12 @@ import {
 } from "@/features/hr/hooks/use-employee-changes.query";
 import type { EmployeeTransferRecord } from "@/features/hr/types/employee-changes.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const TRANSFER_FIELDS: MasterFormFieldDef[] = [
@@ -74,10 +74,7 @@ export function HrEmployeesTransfersPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [target, setTarget] = useState<{
-    row: EmployeeTransferRecord;
-    mode: "approve" | "reject";
-  } | null>(null);
+  const [target, setTarget] = useState<EmployeeTransferRecord | null>(null);
 
   const createModal = usePopDisclosure({ modalKey: "hr-transfer-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-transfer-decide" });
@@ -99,24 +96,14 @@ export function HrEmployeesTransfersPage() {
       batchActions: [],
       itemActions: [
         {
-          key: "approve",
-          label: "Setujui",
-          icon: CheckIcon,
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
           colorPalette: "green",
           hidden: (row: EmployeeTransferRecord) => row.status !== "pending",
           onClick: (row: EmployeeTransferRecord) => {
-            setTarget({ row, mode: "approve" });
-            decideModal.open();
-          },
-        },
-        {
-          key: "reject",
-          label: "Tolak",
-          icon: XIcon,
-          colorPalette: "red",
-          hidden: (row: EmployeeTransferRecord) => row.status !== "pending",
-          onClick: (row: EmployeeTransferRecord) => {
-            setTarget({ row, mode: "reject" });
+            setTarget(row);
             decideModal.open();
           },
         },
@@ -197,25 +184,25 @@ export function HrEmployeesTransfersPage() {
         }}
       />
 
-      <ApprovalActionModal
+      <VerificationActionModal
         modalKey={"hr-transfer-decide"}
-        mode={target?.mode ?? "approve"}
-        title={target?.mode === "reject" ? "Tolak Mutasi" : "Setujui Mutasi"}
+        title={"Verifikasi Mutasi"}
+        approveLabel={"Setujui"}
         description={
           target
-            ? `${target.row.employeeName}: ${target.row.fromUnit} → ${target.row.toUnit}`
+            ? `${target.employeeName}: ${target.fromUnit} → ${target.toUnit}`
             : undefined
         }
         isSubmitting={decideMutation.isPending}
-        onConfirm={async (note) => {
+        onConfirm={async (decision, note) => {
           if (!target) return;
           await decideMutation.mutateAsync({
-            id: target.row.id,
-            decision: target.mode,
+            id: target.id,
+            decision,
             note,
           });
           toast.success(
-            target.mode === "approve"
+            decision === "approve"
               ? "Mutasi berhasil disetujui."
               : "Mutasi berhasil ditolak.",
           );

@@ -364,7 +364,8 @@ export type EmployeeOnboardingStepFormProps = {
   selectedStatus?: string;
 };
 
-export type EmployeeOnboardingFooterSurface = "glass" | "frosted" | "solid";
+export type EmployeeOnboardingFooterSurface =
+  "glass" | "rimlessGlass" | "solid";
 
 export type EmployeeOnboardingFooterProps = {
   isSmallViewport: boolean;

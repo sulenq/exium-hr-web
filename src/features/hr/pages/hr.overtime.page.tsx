@@ -17,12 +17,12 @@ import {
 } from "@/features/hr/hooks/use-overtime.query";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import type { OvertimeRecord } from "@/features/hr/types/overtime.type";
-import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const FIELDS: MasterFormFieldDef[] = [
@@ -92,10 +92,7 @@ export function HrOvertimePage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [target, setTarget] = useState<{
-    row: OvertimeRecord;
-    mode: "approve" | "reject";
-  } | null>(null);
+  const [target, setTarget] = useState<OvertimeRecord | null>(null);
 
   const createModal = usePopDisclosure({ modalKey: "hr-overtime-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-overtime-decide" });
@@ -116,24 +113,14 @@ export function HrOvertimePage() {
       batchActions: [],
       itemActions: [
         {
-          key: "approve",
-          label: "Setujui",
-          icon: CheckIcon,
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
           colorPalette: "green",
           hidden: (row: OvertimeRecord) => row.status !== "pending",
           onClick: (row: OvertimeRecord) => {
-            setTarget({ row, mode: "approve" });
-            decideModal.open();
-          },
-        },
-        {
-          key: "reject",
-          label: "Tolak",
-          icon: XIcon,
-          colorPalette: "red",
-          hidden: (row: OvertimeRecord) => row.status !== "pending",
-          onClick: (row: OvertimeRecord) => {
-            setTarget({ row, mode: "reject" });
+            setTarget(row);
             decideModal.open();
           },
         },
@@ -210,25 +197,25 @@ export function HrOvertimePage() {
           toast.success("Data lembur berhasil dicatat.");
         }}
       />
-      <ApprovalActionModal
+      <VerificationActionModal
         modalKey={"hr-overtime-decide"}
-        mode={target?.mode ?? "approve"}
-        title={target?.mode === "reject" ? "Tolak Lembur" : "Setujui Lembur"}
+        title={"Verifikasi Lembur"}
+        approveLabel={"Setujui"}
         description={
           target
-            ? `${target.row.employeeName} • ${target.row.date} (${target.row.hours} jam)`
+            ? `${target.employeeName} • ${target.date} (${target.hours} jam)`
             : undefined
         }
         isSubmitting={decideMutation.isPending}
-        onConfirm={async (note) => {
+        onConfirm={async (decision, note) => {
           if (!target) return;
           await decideMutation.mutateAsync({
-            id: target.row.id,
-            decision: target.mode,
+            id: target.id,
+            decision,
             note,
           });
           toast.success(
-            target.mode === "approve" ? "Lembur disetujui." : "Lembur ditolak.",
+            decision === "approve" ? "Lembur disetujui." : "Lembur ditolak.",
           );
           setTarget(null);
         }}

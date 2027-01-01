@@ -13,7 +13,6 @@ import {
 import {
   ONBOARDING_FOOTER_BOTTOM_PX,
   ONBOARDING_FOOTER_SURFACE,
-  ONBOARDING_FOOTER_SURFACE_STYLES,
 } from "@/features/hr/constants/employee-onboarding.constant";
 import type { EmployeeOnboardingFooterProps } from "@/features/hr/types/employee-submenus.type";
 import {
@@ -44,7 +43,7 @@ export const EmployeeOnboardingFooter = (
 
   // Derived Values
   const activeSurface = blurEnabled ? ONBOARDING_FOOTER_SURFACE : "solid";
-  const surfaceProps = ONBOARDING_FOOTER_SURFACE_STYLES[activeSurface];
+  const isSolid = activeSurface === "solid";
 
   return (
     <VStack
@@ -58,13 +57,13 @@ export const EmployeeOnboardingFooter = (
       pointerEvents={"none"}
     >
       <VStack
-        layerStyle={"glass"}
+        layerStyle={isSolid ? undefined : activeSurface}
+        bg={isSolid ? "bg.body" : undefined}
         w={"full"}
         p={3}
         rounded={radii.container}
         gap={2}
         pointerEvents={"auto"}
-        {...surfaceProps}
       >
         {/* Mobile stacked thumb-friendly footer */}
         {isSmallViewport && (

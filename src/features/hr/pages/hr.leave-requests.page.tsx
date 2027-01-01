@@ -17,12 +17,12 @@ import {
 } from "@/features/hr/hooks/use-leave.query";
 import type { LeaveRequestRecord } from "@/features/hr/types/leave.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const LEAVE_FIELDS: MasterFormFieldDef[] = [
@@ -91,10 +91,7 @@ export function HrLeaveRequestsPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [target, setTarget] = useState<{
-    row: LeaveRequestRecord;
-    mode: "approve" | "reject";
-  } | null>(null);
+  const [target, setTarget] = useState<LeaveRequestRecord | null>(null);
 
   const createModal = usePopDisclosure({ modalKey: "hr-leave-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-leave-decide" });
@@ -115,24 +112,14 @@ export function HrLeaveRequestsPage() {
       batchActions: [],
       itemActions: [
         {
-          key: "approve",
-          label: "Setujui",
-          icon: CheckIcon,
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
           colorPalette: "green",
           hidden: (row: LeaveRequestRecord) => row.status !== "pending",
           onClick: (row: LeaveRequestRecord) => {
-            setTarget({ row, mode: "approve" });
-            decideModal.open();
-          },
-        },
-        {
-          key: "reject",
-          label: "Tolak",
-          icon: XIcon,
-          colorPalette: "red",
-          hidden: (row: LeaveRequestRecord) => row.status !== "pending",
-          onClick: (row: LeaveRequestRecord) => {
-            setTarget({ row, mode: "reject" });
+            setTarget(row);
             decideModal.open();
           },
         },
@@ -208,25 +195,25 @@ export function HrLeaveRequestsPage() {
           toast.success("Pengajuan cuti berhasil dicatat.");
         }}
       />
-      <ApprovalActionModal
+      <VerificationActionModal
         modalKey={"hr-leave-decide"}
-        mode={target?.mode ?? "approve"}
-        title={target?.mode === "reject" ? "Tolak Cuti" : "Setujui Cuti"}
+        title={"Verifikasi Pengajuan Cuti"}
+        approveLabel={"Setujui"}
         description={
           target
-            ? `${target.row.employeeName} • ${target.row.type} (${target.row.days} hari)`
+            ? `${target.employeeName} • ${target.type} (${target.days} hari)`
             : undefined
         }
         isSubmitting={decideMutation.isPending}
-        onConfirm={async (note) => {
+        onConfirm={async (decision, note) => {
           if (!target) return;
           await decideMutation.mutateAsync({
-            id: target.row.id,
-            decision: target.mode,
+            id: target.id,
+            decision,
             note,
           });
           toast.success(
-            target.mode === "approve" ? "Cuti disetujui." : "Cuti ditolak.",
+            decision === "approve" ? "Cuti disetujui." : "Cuti ditolak.",
           );
           setTarget(null);
         }}

@@ -17,12 +17,12 @@ import {
 } from "@/features/hr/hooks/use-attendance.query";
 import type { AttendanceCorrectionRecord } from "@/features/hr/types/attendance.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { ApprovalActionModal } from "@/features/shared/components/approval-action.modal";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-import { CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { PlusIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const FIELDS: MasterFormFieldDef[] = [
@@ -78,10 +78,7 @@ export function HrAttendanceCorrectionsPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [target, setTarget] = useState<{
-    row: AttendanceCorrectionRecord;
-    mode: "approve" | "reject";
-  } | null>(null);
+  const [target, setTarget] = useState<AttendanceCorrectionRecord | null>(null);
 
   const createModal = usePopDisclosure({ modalKey: "hr-att-corr-create" });
   const decideModal = usePopDisclosure({ modalKey: "hr-att-corr-decide" });
@@ -102,24 +99,14 @@ export function HrAttendanceCorrectionsPage() {
       batchActions: [],
       itemActions: [
         {
-          key: "approve",
-          label: "Setujui",
-          icon: CheckIcon,
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
           colorPalette: "green",
           hidden: (row: AttendanceCorrectionRecord) => row.status !== "pending",
           onClick: (row: AttendanceCorrectionRecord) => {
-            setTarget({ row, mode: "approve" });
-            decideModal.open();
-          },
-        },
-        {
-          key: "reject",
-          label: "Tolak",
-          icon: XIcon,
-          colorPalette: "red",
-          hidden: (row: AttendanceCorrectionRecord) => row.status !== "pending",
-          onClick: (row: AttendanceCorrectionRecord) => {
-            setTarget({ row, mode: "reject" });
+            setTarget(row);
             decideModal.open();
           },
         },
@@ -193,25 +180,23 @@ export function HrAttendanceCorrectionsPage() {
           toast.success("Koreksi presensi berhasil diajukan.");
         }}
       />
-      <ApprovalActionModal
+      <VerificationActionModal
         modalKey={"hr-att-corr-decide"}
-        mode={target?.mode ?? "approve"}
-        title={target?.mode === "reject" ? "Tolak Koreksi" : "Setujui Koreksi"}
+        title={"Verifikasi Koreksi Presensi"}
+        approveLabel={"Setujui"}
         description={
-          target ? `${target.row.employeeName} • ${target.row.type}` : undefined
+          target ? `${target.employeeName} • ${target.type}` : undefined
         }
         isSubmitting={decideMutation.isPending}
-        onConfirm={async (note) => {
+        onConfirm={async (decision, note) => {
           if (!target) return;
           await decideMutation.mutateAsync({
-            id: target.row.id,
-            decision: target.mode,
+            id: target.id,
+            decision,
             note,
           });
           toast.success(
-            target.mode === "approve"
-              ? "Koreksi disetujui."
-              : "Koreksi ditolak.",
+            decision === "approve" ? "Koreksi disetujui." : "Koreksi ditolak.",
           );
           setTarget(null);
         }}
