@@ -1,12 +1,17 @@
 // src/features/hr/components/employee-select/employee-select.filters.tsx
 
+import { Button } from "@/design-system/components/button/button/button";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { FocusSelectInput } from "@/design-system/components/input/focus-select/focus-select";
 import type { FocusSelectOption } from "@/design-system/components/input/focus-select/focus-select.type";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
+import { HScrollContainer } from "@/design-system/components/layout/scroll-container/scroll-container";
+import { useThemeStore } from "@/design-system/stores/theme-store";
 import type {
   EmployeeSelectFacetOption,
+  EmployeeSelectFilters as EmployeeSelectFiltersState,
   EmployeeSelectFiltersProps,
 } from "@/features/hr/types/employee-select.type";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
 
 function toFocusOptions(
@@ -35,80 +40,92 @@ export const EmployeeSelectFilters = (props: EmployeeSelectFiltersProps) => {
     onFilterChange,
   } = props;
 
+  // Stores
+  const themeColorPalette = useThemeStore((s) => s.theme.colorPalette);
+
   // Derived Values
-  const departmentOptions = useMemo(
-    () => toFocusOptions(departmentFacets),
-    [departmentFacets],
-  );
-  const roleOptions = useMemo(() => toFocusOptions(roleFacets), [roleFacets]);
-  const branchOptions = useMemo(
-    () => toFocusOptions(branchFacets),
-    [branchFacets],
-  );
-  const statusOptions = useMemo(
-    () => toFocusOptions(statusFacets),
-    [statusFacets],
-  );
+  const filterItems = useMemo(() => {
+    const items: {
+      key: keyof EmployeeSelectFiltersState;
+      title: string;
+      defaultLabel: string;
+      value: string;
+      options: FocusSelectOption[];
+    }[] = [
+      {
+        key: "department",
+        title: "Filter Unit Kerja",
+        defaultLabel: "Unit Kerja",
+        value: filters.department,
+        options: toFocusOptions(departmentFacets),
+      },
+      {
+        key: "role",
+        title: "Filter Jabatan",
+        defaultLabel: "Jabatan",
+        value: filters.role,
+        options: toFocusOptions(roleFacets),
+      },
+      {
+        key: "branch",
+        title: "Filter Cabang",
+        defaultLabel: "Cabang",
+        value: filters.branch,
+        options: toFocusOptions(branchFacets),
+      },
+    ];
+
+    if (showStatusFilter) {
+      items.push({
+        key: "status",
+        title: "Filter Status",
+        defaultLabel: "Status",
+        value: filters.status,
+        options: toFocusOptions(statusFacets),
+      });
+    }
+
+    return items;
+  }, [
+    filters,
+    departmentFacets,
+    roleFacets,
+    branchFacets,
+    statusFacets,
+    showStatusFilter,
+  ]);
 
   return (
-    <SimpleGrid
-      columns={{ base: 2, md: showStatusFilter ? 4 : 3 }}
-      gap={2}
-      w={"full"}
-    >
-      <FocusSelectInput
-        modalKey={`${parentModalKey}.filter-department`}
-        title={"Filter Unit Kerja"}
-        placeholder={"Semua unit"}
-        options={departmentOptions}
-        value={filters.department}
-        onValueChange={(val) => onFilterChange("department", val)}
-        clearable={true}
-        floatingLabel={false}
-        size={"sm"}
-        w={"full"}
-      />
+    <HScrollContainer gap={2} w={"full"} showScrollButtons={false}>
+      {filterItems.map((item) => {
+        const isActive = Boolean(item.value);
+        const activeLabel = isActive
+          ? (item.options.find((opt) => opt.value === item.value)?.label ??
+            item.value)
+          : item.defaultLabel;
 
-      <FocusSelectInput
-        modalKey={`${parentModalKey}.filter-role`}
-        title={"Filter Jabatan"}
-        placeholder={"Semua jabatan"}
-        options={roleOptions}
-        value={filters.role}
-        onValueChange={(val) => onFilterChange("role", val)}
-        clearable={true}
-        floatingLabel={false}
-        size={"sm"}
-        w={"full"}
-      />
-
-      <FocusSelectInput
-        modalKey={`${parentModalKey}.filter-branch`}
-        title={"Filter Cabang"}
-        placeholder={"Semua cabang"}
-        options={branchOptions}
-        value={filters.branch}
-        onValueChange={(val) => onFilterChange("branch", val)}
-        clearable={true}
-        floatingLabel={false}
-        size={"sm"}
-        w={"full"}
-      />
-
-      {showStatusFilter && (
-        <FocusSelectInput
-          modalKey={`${parentModalKey}.filter-status`}
-          title={"Filter Status"}
-          placeholder={"Semua status"}
-          options={statusOptions}
-          value={filters.status}
-          onValueChange={(val) => onFilterChange("status", val)}
-          clearable={true}
-          floatingLabel={false}
-          size={"sm"}
-          w={"full"}
-        />
-      )}
-    </SimpleGrid>
+        return (
+          <FocusSelectInput
+            key={item.key}
+            modalKey={`${parentModalKey}.filter-${item.key}`}
+            title={item.title}
+            options={item.options}
+            value={item.value}
+            onValueChange={(val) => onFilterChange(item.key, val)}
+            clearable={true}
+            floatingLabel={false}
+          >
+            <Button
+              variant={isActive ? "subtle" : "outline"}
+              colorPalette={isActive ? themeColorPalette : "neutral"}
+              flexShrink={0}
+            >
+              {activeLabel}
+              <AppIcon icon={CaretDownIcon} size={"sm"} />
+            </Button>
+          </FocusSelectInput>
+        );
+      })}
+    </HScrollContainer>
   );
 };

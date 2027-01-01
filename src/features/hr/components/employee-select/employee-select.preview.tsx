@@ -93,7 +93,7 @@ export const EmployeeSelectPreviewTrigger = (
       opened={isOpen}
       open={open}
       close={close}
-      size={"xl"}
+      size={"md"}
     >
       <Modal.Trigger asChild={true}>
         <IconButton
@@ -138,10 +138,7 @@ export const EmployeeSelectPreviewTrigger = (
               {!isEmptyArray(filteredSelected) && (
                 <VStack gap={2} w={"full"}>
                   {filteredSelected.map((emp) => {
-                    const roleLine = [emp.role, emp.department]
-                      .filter(Boolean)
-                      .join(" · ");
-                    const metaLine = [emp.nip, emp.branch]
+                    const subtitle = [emp.role, emp.department, emp.branch]
                       .filter(Boolean)
                       .join(" · ");
 
@@ -161,7 +158,7 @@ export const EmployeeSelectPreviewTrigger = (
                           flexShrink={0}
                         />
 
-                        <VStack flex={1} minW={0} gap={0.5}>
+                        <VStack align={"start"} flex={1} minW={0} gap={0.5}>
                           <HStack gap={2} align={"center"} minW={0}>
                             <P fontWeight={"medium"} lineClamp={1} minW={0}>
                               {emp.name}
@@ -176,33 +173,16 @@ export const EmployeeSelectPreviewTrigger = (
                             </Badge>
                           </HStack>
 
-                          <HStack
-                            gap={2}
-                            justify={"space-between"}
-                            align={"center"}
-                            minW={0}
-                            w={"full"}
-                          >
+                          {subtitle && (
                             <P
-                              fontSize={"sm"}
+                              fontSize={"xs"}
                               color={"fg.subtle"}
                               lineClamp={1}
-                              minW={0}
+                              w={"full"}
                             >
-                              {roleLine}
+                              {subtitle}
                             </P>
-
-                            {metaLine && (
-                              <P
-                                fontSize={"xs"}
-                                color={"fg.muted"}
-                                lineClamp={1}
-                                flexShrink={0}
-                              >
-                                {metaLine}
-                              </P>
-                            )}
-                          </HStack>
+                          )}
                         </VStack>
                       </HStack>
                     );

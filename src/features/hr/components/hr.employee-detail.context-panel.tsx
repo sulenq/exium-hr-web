@@ -11,6 +11,7 @@ import {
   ContextPanel,
   useContextPanel,
 } from "@/design-system/components/overlay/context-panel/context-panel";
+import { Tooltip } from "@/design-system/components/overlay/tooltip/tooltip";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
@@ -93,73 +94,92 @@ export const HrEmployeeDetailContextPanel = (
 
               <VStack gap={1} w={"full"} p={2}>
                 {group.items.map((menu) => (
-                  <HStack
+                  <Tooltip
                     key={menu.key}
-                    as={"button"}
-                    gap={3}
-                    px={2}
-                    py={2}
-                    align={"center"}
-                    w={"full"}
-                    textAlign={"left"}
-                    rounded={radii.component}
-                    cursor={"pointer"}
-                    transition={"background-color 120ms ease"}
-                    _hover={{ bg: "bg.subtle" }}
-                    onClick={() => {
-                      if (onSelectMenu) {
-                        onSelectMenu(menu.key);
-                        return;
-                      }
-                      const urlParams = {
-                        employee: employee.id,
-                        section: menu.key,
-                      };
-                      if (menu.key === "profile") {
+                    positioning={{ placement: "right" }}
+                    content={
+                      <VStack gap={0.5} align={"start"} maxW={"240px"}>
+                        <P
+                          fontSize={"sm"}
+                          fontWeight={"semibold"}
+                          color={"inherit"}
+                        >
+                          {menu.title}
+                        </P>
+
+                        <P fontSize={"xs"} color={"inherit"} opacity={0.8}>
+                          {menu.description}
+                        </P>
+                      </VStack>
+                    }
+                  >
+                    <HStack
+                      as={"button"}
+                      gap={3}
+                      px={2}
+                      py={2}
+                      align={"center"}
+                      w={"full"}
+                      textAlign={"left"}
+                      rounded={radii.component}
+                      cursor={"pointer"}
+                      transition={"background-color 120ms ease"}
+                      _hover={{ bg: "bg.subtle" }}
+                      onClick={() => {
+                        if (onSelectMenu) {
+                          onSelectMenu(menu.key);
+                          return;
+                        }
+                        const urlParams = {
+                          employee: employee.id,
+                          section: menu.key,
+                        };
+                        if (menu.key === "profile") {
+                          push(
+                            <HrEmployeeDetailProfileContextPanel
+                              employee={employee}
+                              onEdit={onEdit}
+                            />,
+                            { urlParams },
+                          );
+                          return;
+                        }
                         push(
-                          <HrEmployeeDetailProfileContextPanel
+                          <HrEmployeeDetailSubmenuContextPanel
                             employee={employee}
-                            onEdit={onEdit}
+                            menu={menu}
                           />,
                           { urlParams },
                         );
-                        return;
-                      }
-                      push(
-                        <HrEmployeeDetailSubmenuContextPanel
-                          employee={employee}
-                          menu={menu}
-                        />,
-                        { urlParams },
-                      );
-                    }}
-                  >
-                    <Center
-                      boxSize={"36px"}
-                      rounded={"full"}
-                      // bg={`${menu.colorPalette}.subtle`}
-                      color={`${menu.colorPalette}.fg`}
-                      flexShrink={0}
+                      }}
                     >
-                      <AppIcon icon={menu.icon} weight={"fill"} />
-                    </Center>
+                      <Center
+                        boxSize={"36px"}
+                        rounded={"full"}
+                        // bg={`${menu.colorPalette}.subtle`}
+                        color={`${menu.colorPalette}.fg`}
+                        flexShrink={0}
+                      >
+                        <AppIcon icon={menu.icon} weight={"fill"} />
+                      </Center>
 
-                    <VStack flex={1} minW={0}>
-                      <P fontWeight={"medium"} lineClamp={1}>
+                      <P
+                        flex={1}
+                        minW={0}
+                        fontWeight={"medium"}
+                        lineClamp={1}
+                        noTooltip={true}
+                      >
                         {menu.title}
                       </P>
 
-                      <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-                        {menu.description}
-                      </P>
-                    </VStack>
-
-                    <AppIcon
-                      icon={CaretRightIcon}
-                      color={"fg.subtle"}
-                      flexShrink={0}
-                    />
-                  </HStack>
+                      <AppIcon
+                        icon={CaretRightIcon}
+                        color={"fg.subtle"}
+                        flexShrink={0}
+                      />
+                    </HStack>
+                  </Tooltip>
                 ))}
               </VStack>
             </VStack>

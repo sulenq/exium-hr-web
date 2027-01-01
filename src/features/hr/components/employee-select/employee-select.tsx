@@ -414,9 +414,6 @@ export const EmployeeSelect = (props: EmployeeSelectProps) => {
         ));
 
   const emptyQueryLabel = searchQuery.trim() || "filter saat ini";
-  const selectionSummaryText = maxSelection
-    ? `${draftIds.length} / ${maxSelection} dipilih`
-    : `${draftIds.length} karyawan dipilih`;
 
   const showPreviewAction =
     !children && !isSingle && !isEmptyArray(committedSelectedOptions);
@@ -433,11 +430,11 @@ export const EmployeeSelect = (props: EmployeeSelectProps) => {
       opened={isOpen}
       open={open}
       close={close}
-      size={"2xl"}
+      size={"md"}
     >
       {modalTrigger}
 
-      <Modal.Content maxH={{ base: "90dvh", md: "84vh" }}>
+      <Modal.Content maxH={{ base: "88dvh", md: "80vh" }}>
         <Modal.Header>
           <Modal.Title>{resolvedTitle}</Modal.Title>
 
@@ -642,53 +639,41 @@ export const EmployeeSelect = (props: EmployeeSelectProps) => {
 
         <Modal.Footer>
           {isSingle && (
-            <HStack
-              gap={2}
-              justify={"space-between"}
-              align={"center"}
-              w={"full"}
-            >
+            <VStack gap={2} w={"full"}>
               {clearable && !isEmptyArray(committedIds) && (
-                <Button variant={"ghost"} onClick={handleSingleClear}>
-                  Bersihkan
+                <Button
+                  variant={"ghost"}
+                  w={"full"}
+                  onClick={handleSingleClear}
+                >
+                  {"Reset"}
                 </Button>
               )}
 
-              <Button variant={"subtle"} ml={"auto"} onClick={close}>
-                Tutup
+              <Button variant={"subtle"} w={"full"} onClick={close}>
+                {"Tutup"}
               </Button>
-            </HStack>
+            </VStack>
           )}
 
           {!isSingle && (
-            <HStack
-              gap={3}
-              justify={"space-between"}
-              align={"center"}
-              flexWrap={"wrap"}
-              w={"full"}
-            >
-              <HStack gap={2} align={"center"}>
-                <P fontWeight={"medium"}>{selectionSummaryText}</P>
+            <VStack gap={2} w={"full"}>
+              <Button primary={true} w={"full"} onClick={handleConfirm}>
+                {"Pilih"}
+                {!isEmptyArray(draftIds) && ` (${draftIds.length})`}
+              </Button>
 
-                {!isEmptyArray(draftIds) && (
-                  <Button variant={"ghost"} onClick={() => setDraftIds([])}>
-                    Bersihkan
-                  </Button>
-                )}
-              </HStack>
-
-              <HStack gap={2} align={"center"}>
-                <Button variant={"subtle"} onClick={close}>
-                  Batal
+              {clearable && (
+                <Button
+                  variant={"ghost"}
+                  w={"full"}
+                  disabled={isEmptyArray(draftIds)}
+                  onClick={() => setDraftIds([])}
+                >
+                  {"Reset"}
                 </Button>
-
-                <Button primary={true} onClick={handleConfirm}>
-                  {"Pilih"}
-                  {!isEmptyArray(draftIds) && ` (${draftIds.length})`}
-                </Button>
-              </HStack>
-            </HStack>
+              )}
+            </VStack>
           )}
         </Modal.Footer>
       </Modal.Content>

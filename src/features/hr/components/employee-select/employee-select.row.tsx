@@ -22,10 +22,9 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
   const themeColorPalette = useThemeStore((s) => s.theme.colorPalette);
 
   // Derived Values
-  const roleLine = [employee.role, employee.department]
+  const subtitle = [employee.role, employee.department, employee.branch]
     .filter(Boolean)
     .join(" · ");
-  const metaLine = [employee.nip, employee.branch].filter(Boolean).join(" · ");
   const isInactiveRow = disabled && !isSelected;
 
   return (
@@ -76,34 +75,17 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
             </Badge>
           </HStack>
 
-          <HStack
-            gap={4}
-            justify={"space-between"}
-            align={"center"}
-            minW={0}
-            w={"full"}
-          >
+          {subtitle && (
             <P
               fontSize={"xs"}
               color={"fg.subtle"}
               lineClamp={1}
               textAlign={"start"}
-              minW={0}
+              w={"full"}
             >
-              {roleLine}
+              {subtitle}
             </P>
-
-            {metaLine && (
-              <P
-                fontSize={"xs"}
-                color={"fg.muted"}
-                lineClamp={1}
-                flexShrink={0}
-              >
-                {metaLine}
-              </P>
-            )}
-          </HStack>
+          )}
         </VStack>
       </HStack>
 
