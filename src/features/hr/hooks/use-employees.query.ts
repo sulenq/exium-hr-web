@@ -11,10 +11,14 @@ import type {
 import { queryKeys } from "@/shared/libs/tanstack-query/query.keys";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export function useEmployeesQuery(params?: EmployeeQueryParams) {
+export function useEmployeesQuery(
+  params?: EmployeeQueryParams,
+  options?: { enabled?: boolean },
+) {
   return useQuery({
     queryKey: queryKeys.hr.employees.list(params as Record<string, unknown>),
     queryFn: ({ signal }) => employeesService.list(params, signal),
+    enabled: options?.enabled,
   });
 }
 
