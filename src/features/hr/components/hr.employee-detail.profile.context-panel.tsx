@@ -13,22 +13,14 @@ import {
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   HrEmployeeDetailProfileContextPanelProps,
   HrEmployeeProfileSection,
 } from "@/features/hr/types/hr-employee-detail.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
-import {
-  BankIcon,
-  ClockUserIcon,
-  GraduationCapIcon,
-  IdentificationCardIcon,
-  MapPinIcon,
-  PencilSimpleIcon,
-  PhoneIcon,
-  UserIcon,
-} from "@phosphor-icons/react";
+import { PencilSimpleIcon, UserIcon } from "@phosphor-icons/react";
 
 const SENSITIVE_PROFILE_LABELS = new Set([
   "NIK (KTP)",
@@ -53,6 +45,9 @@ export const HrEmployeeDetailProfileContextPanel = (
   // Props
   const { employee, onEdit } = props;
 
+  // Stores
+  const radii = useThemeRadii();
+
   // Hooks
   const { data, isLoading, isError, refetch } = useEmployeeSectionQuery(
     employee.id,
@@ -62,48 +57,41 @@ export const HrEmployeeDetailProfileContextPanel = (
   // Derived Values
   const profile = data?.profile;
 
-  const sections: HrEmployeeProfileSection[] = profile
+  const sections: Omit<HrEmployeeProfileSection, "icon">[] = profile
     ? [
         {
           key: "personal",
           title: "Identitas Pribadi",
-          icon: UserIcon,
           fields: profile.personal,
         },
         {
           key: "identity",
           title: "Dokumen & Nomor Identitas",
-          icon: IdentificationCardIcon,
           fields: maskSensitiveFields(profile.identity),
         },
         {
           key: "contact",
           title: "Kontak & Komunikasi",
-          icon: PhoneIcon,
           fields: profile.contact,
         },
         {
           key: "address",
           title: "Alamat & Domisili",
-          icon: MapPinIcon,
           fields: profile.address,
         },
         {
           key: "bank",
           title: "Rekening Bank & Payroll",
-          icon: BankIcon,
           fields: maskSensitiveFields(profile.bank),
         },
         {
           key: "education",
           title: "Pendidikan & Fisik",
-          icon: GraduationCapIcon,
           fields: profile.educationAndPhysical,
         },
         {
           key: "metadata",
           title: "Informasi Sistem",
-          icon: ClockUserIcon,
           fields: profile.metadata,
         },
       ]
@@ -111,15 +99,22 @@ export const HrEmployeeDetailProfileContextPanel = (
 
   return (
     <>
-      <ContextPanel.Header>
+      <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
         <P fontWeight={"semibold"} lineClamp={1}>
           {"Profil & Biodata"}
         </P>
       </ContextPanel.Header>
 
-      <ContextPanel.Body>
+      <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
         <VStack gap={4} w={"full"}>
-          <HStack gap={3} align={"center"} w={"full"}>
+          <HStack
+            gap={3}
+            p={4}
+            align={"center"}
+            w={"full"}
+            bg={"bg.body"}
+            rounded={radii.container}
+          >
             <Center
               boxSize={"40px"}
               rounded={"full"}
@@ -183,7 +178,6 @@ export const HrEmployeeDetailProfileContextPanel = (
               <DetailSectionCard
                 key={section.key}
                 title={section.title}
-                icon={section.icon}
                 fields={section.fields}
               />
             ))}
@@ -191,7 +185,13 @@ export const HrEmployeeDetailProfileContextPanel = (
       </ContextPanel.Body>
 
       {onEdit && (
-        <ContextPanel.Footer>
+        <ContextPanel.Footer
+          borderTop={"none"}
+          pl={{ base: 4, md: 0 }}
+          pr={4}
+          pt={4}
+          pb={0}
+        >
           <Button primary={true} w={"full"} onClick={onEdit}>
             <AppIcon icon={PencilSimpleIcon} />
             {"Edit Biodata"}

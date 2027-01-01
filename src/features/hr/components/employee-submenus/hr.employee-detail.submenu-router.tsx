@@ -22,6 +22,7 @@ import {
   EducationSubmenuView,
   FamilySubmenuView,
 } from "@/features/hr/components/employee-submenus/submenu-personal.views";
+import { SubmenuPanelLayout } from "@/features/hr/components/employee-submenus/submenu-shared";
 import {
   AttendanceSubmenuView,
   EmploymentSubmenuView,
@@ -35,7 +36,7 @@ export const HrEmployeeDetailSubmenuRouter = (
   props: HrEmployeeDetailSubmenuRouterProps,
 ) => {
   // Props
-  const { employee, menuKey, menuTitle, menuDescription, menuIcon } = props;
+  const { employee, menu } = props;
 
   // Hooks
   const { data, isLoading, isError, refetch } = useEmployeeSubmenuBundleQuery(
@@ -44,102 +45,153 @@ export const HrEmployeeDetailSubmenuRouter = (
 
   if (isLoading) {
     return (
-      <VStack gap={3} w={"full"}>
-        <Skeleton h={"96px"} w={"full"} />
+      <SubmenuPanelLayout employee={employee} menu={menu}>
+        <VStack gap={3} w={"full"}>
+          <Skeleton h={"96px"} w={"full"} />
 
-        <Skeleton h={"220px"} w={"full"} />
-      </VStack>
+          <Skeleton h={"220px"} w={"full"} />
+        </VStack>
+      </SubmenuPanelLayout>
     );
   }
 
   if (isError || !data) {
     return (
-      <Center py={8} w={"full"}>
-        <StateRetry
-          title={`Gagal memuat ${menuTitle}`}
-          description={"Terjadi kendala saat mengambil data karyawan."}
-          onRetry={() => {
-            void refetch();
-          }}
-        />
-      </Center>
+      <SubmenuPanelLayout employee={employee} menu={menu}>
+        <Center py={8} w={"full"}>
+          <StateRetry
+            title={`Gagal memuat ${menu.title}`}
+            description={"Terjadi kendala saat mengambil data karyawan."}
+            onRetry={() => {
+              void refetch();
+            }}
+          />
+        </Center>
+      </SubmenuPanelLayout>
     );
   }
 
-  if (menuKey === "employment") {
-    return <EmploymentSubmenuView data={data.employment} />;
-  }
-  if (menuKey === "attendance") {
-    return <AttendanceSubmenuView data={data.attendance} />;
-  }
-  if (menuKey === "leave") {
-    return <LeaveSubmenuView employeeId={employee.id} data={data.leave} />;
-  }
-  if (menuKey === "overtime") {
+  if (menu.key === "employment") {
     return (
-      <OvertimeSubmenuView employeeId={employee.id} data={data.overtime} />
+      <EmploymentSubmenuView
+        employee={employee}
+        menu={menu}
+        data={data.employment}
+      />
     );
   }
-  if (menuKey === "payroll") {
+  if (menu.key === "attendance") {
     return (
-      <PayrollSubmenuView employeeName={employee.name} data={data.payroll} />
+      <AttendanceSubmenuView
+        employee={employee}
+        menu={menu}
+        data={data.attendance}
+      />
     );
   }
-  if (menuKey === "documents") {
+  if (menu.key === "leave") {
     return (
-      <DocumentsSubmenuView employeeId={employee.id} data={data.documents} />
+      <LeaveSubmenuView employee={employee} menu={menu} data={data.leave} />
     );
   }
-  if (menuKey === "reimbursements") {
+  if (menu.key === "overtime") {
+    return (
+      <OvertimeSubmenuView
+        employee={employee}
+        menu={menu}
+        data={data.overtime}
+      />
+    );
+  }
+  if (menu.key === "payroll") {
+    return (
+      <PayrollSubmenuView employee={employee} menu={menu} data={data.payroll} />
+    );
+  }
+  if (menu.key === "documents") {
+    return (
+      <DocumentsSubmenuView
+        employee={employee}
+        menu={menu}
+        data={data.documents}
+      />
+    );
+  }
+  if (menu.key === "reimbursements") {
     return (
       <ReimbursementsSubmenuView
-        employeeId={employee.id}
+        employee={employee}
+        menu={menu}
         items={data.reimbursements}
       />
     );
   }
-  if (menuKey === "loans") {
-    return <LoansSubmenuView employeeId={employee.id} items={data.loans} />;
+  if (menu.key === "loans") {
+    return (
+      <LoansSubmenuView employee={employee} menu={menu} items={data.loans} />
+    );
   }
-  if (menuKey === "performance") {
+  if (menu.key === "performance") {
     return (
       <PerformanceSubmenuView
-        employeeId={employee.id}
+        employee={employee}
+        menu={menu}
         data={data.performance}
       />
     );
   }
-  if (menuKey === "career") {
-    return <CareerSubmenuView employeeId={employee.id} items={data.career} />;
-  }
-  if (menuKey === "licenses") {
+  if (menu.key === "career") {
     return (
-      <LicensesSubmenuView employeeId={employee.id} items={data.licenses} />
+      <CareerSubmenuView employee={employee} menu={menu} items={data.career} />
     );
   }
-  if (menuKey === "family") {
-    return <FamilySubmenuView employeeId={employee.id} items={data.family} />;
-  }
-  if (menuKey === "education") {
+  if (menu.key === "licenses") {
     return (
-      <EducationSubmenuView employeeId={employee.id} data={data.education} />
+      <LicensesSubmenuView
+        employee={employee}
+        menu={menu}
+        items={data.licenses}
+      />
     );
   }
-  if (menuKey === "assets") {
-    return <AssetsSubmenuView employeeId={employee.id} items={data.assets} />;
+  if (menu.key === "family") {
+    return (
+      <FamilySubmenuView employee={employee} menu={menu} items={data.family} />
+    );
   }
-  if (menuKey === "activity") {
-    return <ActivitySubmenuView items={data.activity} />;
+  if (menu.key === "education") {
+    return (
+      <EducationSubmenuView
+        employee={employee}
+        menu={menu}
+        data={data.education}
+      />
+    );
+  }
+  if (menu.key === "assets") {
+    return (
+      <AssetsSubmenuView employee={employee} menu={menu} items={data.assets} />
+    );
+  }
+  if (menu.key === "activity") {
+    return (
+      <ActivitySubmenuView
+        employee={employee}
+        menu={menu}
+        items={data.activity}
+      />
+    );
   }
 
   return (
-    <Center py={8} w={"full"}>
-      <StateNoData
-        icon={menuIcon}
-        title={`Belum ada tampilan ${menuTitle}`}
-        description={menuDescription}
-      />
-    </Center>
+    <SubmenuPanelLayout employee={employee} menu={menu}>
+      <Center py={8} w={"full"}>
+        <StateNoData
+          icon={menu.icon}
+          title={`Belum ada tampilan ${menu.title}`}
+          description={menu.description}
+        />
+      </Center>
+    </SubmenuPanelLayout>
   );
 };
-

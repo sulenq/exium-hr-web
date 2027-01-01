@@ -18,7 +18,7 @@ import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
 import { HrEmployeeDetailSubmenuRouter } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-router";
 import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
-import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
+import { EMPLOYEE_SUBMENU_GROUPS } from "@/features/hr/constants/hr-employee-submenus.constant";
 import type {
   HrEmployeeDetailContextPanelProps,
   HrEmployeeDetailSubmenuContextPanelProps,
@@ -50,15 +50,15 @@ export const HrEmployeeDetailContextPanel = (
 
   return (
     <>
-      <ContextPanel.Header>
+      <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
         <Heading lineClamp={1}>{"Detail Karyawan"}</Heading>
       </ContextPanel.Header>
 
-      <ContextPanel.Body p={0}>
+      <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
         <VStack gap={4} w={"full"}>
-          <VStack align={"center"} gap={4} w={"full"} p={4}>
+          <VStack align={"center"} gap={4} w={"full"} pt={2} pb={2}>
             <UserIdCard
-              maxW={"200px"}
+              maxW={"220px"}
               user={idCardUser}
               subtitle={`${employee.role} • ${employee.department}`}
               badge={
@@ -80,79 +80,97 @@ export const HrEmployeeDetailContextPanel = (
             )}
           </VStack>
 
-          <VStack gap={1} w={"full"} p={2}>
-            <VStack gap={1} w={"full"}>
-              {EMPLOYEE_SUBMENUS.map((menu) => (
-                <HStack
-                  key={menu.key}
-                  as={"button"}
-                  gap={3}
-                  px={2}
-                  py={2}
-                  align={"center"}
-                  w={"full"}
-                  textAlign={"left"}
-                  rounded={radii.component}
-                  cursor={"pointer"}
-                  transition={"background-color 120ms ease"}
-                  _hover={{ bg: "bg.subtle" }}
-                  onClick={() => {
-                    if (onSelectMenu) {
-                      onSelectMenu(menu.key);
-                      return;
-                    }
-                    const urlParams = {
-                      employee: employee.id,
-                      section: menu.key,
-                    };
-                    if (menu.key === "profile") {
+          {EMPLOYEE_SUBMENU_GROUPS.map((group) => (
+            <VStack key={group.key} gap={2} w={"full"}>
+              <P
+                px={4}
+                fontSize={"sm"}
+                fontWeight={"semibold"}
+                color={"fg.muted"}
+                lineClamp={1}
+              >
+                {group.title}
+              </P>
+
+              <VStack
+                gap={1}
+                w={"full"}
+                p={2}
+                bg={"bg.body"}
+                rounded={radii.container}
+              >
+                {group.items.map((menu) => (
+                  <HStack
+                    key={menu.key}
+                    as={"button"}
+                    gap={3}
+                    px={2}
+                    py={2}
+                    align={"center"}
+                    w={"full"}
+                    textAlign={"left"}
+                    rounded={radii.component}
+                    cursor={"pointer"}
+                    transition={"background-color 120ms ease"}
+                    _hover={{ bg: "bg.subtle" }}
+                    onClick={() => {
+                      if (onSelectMenu) {
+                        onSelectMenu(menu.key);
+                        return;
+                      }
+                      const urlParams = {
+                        employee: employee.id,
+                        section: menu.key,
+                      };
+                      if (menu.key === "profile") {
+                        push(
+                          <HrEmployeeDetailProfileContextPanel
+                            employee={employee}
+                            onEdit={onEdit}
+                          />,
+                          { urlParams },
+                        );
+                        return;
+                      }
                       push(
-                        <HrEmployeeDetailProfileContextPanel
+                        <HrEmployeeDetailSubmenuContextPanel
                           employee={employee}
-                          onEdit={onEdit}
+                          menu={menu}
                         />,
                         { urlParams },
                       );
-                      return;
-                    }
-                    push(
-                      <HrEmployeeDetailSubmenuContextPanel
-                        employee={employee}
-                        menu={menu}
-                      />,
-                      { urlParams },
-                    );
-                  }}
-                >
-                  <Center
-                    boxSize={"36px"}
-                    rounded={"full"}
-                    bg={`${menu.colorPalette}.subtle`}
-                    color={`${menu.colorPalette}.fg`}
-                    flexShrink={0}
+                    }}
                   >
-                    <AppIcon icon={menu.icon} />
-                  </Center>
+                    <Center
+                      boxSize={"36px"}
+                      rounded={"full"}
+                      // bg={`${menu.colorPalette}.subtle`}
+                      color={`${menu.colorPalette}.fg`}
+                      flexShrink={0}
+                    >
+                      <AppIcon icon={menu.icon} weight={"fill"} />
+                    </Center>
 
-                  <VStack flex={1} minW={0}>
-                    <P fontWeight={"medium"} lineClamp={1}>
-                      {menu.title}
-                    </P>
+                    <VStack flex={1} minW={0}>
+                      <P fontWeight={"medium"} lineClamp={1}>
+                        {menu.title}
+                      </P>
 
-                    <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-                      {menu.description}
-                    </P>
-                  </VStack>
+                      <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+                        {menu.description}
+                      </P>
+                    </VStack>
 
-                  <AppIcon
-                    icon={CaretRightIcon}
-                    color={"fg.subtle"}
-                    flexShrink={0}
-                  />
-                </HStack>
-              ))}
+                    <AppIcon
+                      icon={CaretRightIcon}
+                      color={"fg.subtle"}
+                      flexShrink={0}
+                    />
+                  </HStack>
+                ))}
+              </VStack>
             </VStack>
-          </VStack>
+          ))}
         </VStack>
       </ContextPanel.Body>
     </>
@@ -167,45 +185,13 @@ export const HrEmployeeDetailSubmenuContextPanel = (
 
   return (
     <>
-      <ContextPanel.Header>
+      <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
         <P fontWeight={"semibold"} lineClamp={1}>
           {menu.title}
         </P>
       </ContextPanel.Header>
 
-      <ContextPanel.Body>
-        <VStack gap={4} w={"full"}>
-          <HStack gap={3} align={"center"} w={"full"}>
-            <Center
-              boxSize={"40px"}
-              rounded={"full"}
-              bg={`${menu.colorPalette}.subtle`}
-              color={`${menu.colorPalette}.fg`}
-              flexShrink={0}
-            >
-              <AppIcon icon={menu.icon} />
-            </Center>
-
-            <VStack flex={1} minW={0} gap={1}>
-              <P fontWeight={"medium"} lineClamp={1}>
-                {employee.name}
-              </P>
-
-              <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-                {`${employee.nip} • ${employee.department}`}
-              </P>
-            </VStack>
-          </HStack>
-
-          <HrEmployeeDetailSubmenuRouter
-            employee={employee}
-            menuKey={menu.key}
-            menuTitle={menu.title}
-            menuDescription={menu.description}
-            menuIcon={menu.icon}
-          />
-        </VStack>
-      </ContextPanel.Body>
+      <HrEmployeeDetailSubmenuRouter employee={employee} menu={menu} />
     </>
   );
 };

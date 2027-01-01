@@ -81,12 +81,12 @@ export function HrAttendancePatrolPage() {
           onClick: (row: PatrolSessionRecord) => {
             open(
               <>
-                <ContextPanel.Header>
+                <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
                   <P fontWeight={"semibold"} lineClamp={1}>
                     {`Patroli • ${row.guardName}`}
                   </P>
                 </ContextPanel.Header>
-                <ContextPanel.Body>
+                <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
                   <VStack gap={3} w={"full"}>
                     <P fontSize={"sm"} color={"fg.muted"}>
                       {`${row.siteName} • Progres ${row.progress}`}
@@ -95,7 +95,7 @@ export function HrAttendancePatrolPage() {
                       <VStack
                         key={cp.order}
                         p={3}
-                        bg={"bg.subtle"}
+                        bg={"bg.body"}
                         rounded={"md"}
                         gap={0.5}
                         w={"full"}

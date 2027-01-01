@@ -14,11 +14,13 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { SubmenuSection } from "@/features/hr/components/employee-submenus/submenu-shared";
+import {
+  SubmenuPanelLayout,
+  SubmenuSection,
+} from "@/features/hr/components/employee-submenus/submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
@@ -143,12 +145,11 @@ function getCareerColor(kind: EmployeeCareerItem["kind"]) {
 
 export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
   // Props
-  const { employeeId, data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
-  const modalKey = `emp-perf-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-perf-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const scoreColor =
@@ -159,7 +160,34 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
         : "orange";
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Catat Evaluasi / Pembinaan"}
+          fields={PERFORMANCE_FORM_FIELDS}
+          isSubmitting={mutations.addPerformanceNote.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addPerformanceNote.mutateAsync({
+              kind: String(v.kind) as EmployeePerformanceItem["kind"],
+              period: String(v.period),
+              score: Number(v.score),
+              grade: String(v.grade),
+              evaluator: String(v.evaluator),
+              note: String(v.note),
+            });
+            toast.success("Catatan kinerja berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={PlusIcon} />
+            {"Catat Evaluasi"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       {data.activeWarningCount > 0 && (
         <Alert.Root status={"error"}>
           <Alert.Indicator />
@@ -213,19 +241,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
         </HStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Riwayat Evaluasi & Disiplin"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={PlusIcon} />
-            {"Catat Evaluasi"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Riwayat Evaluasi & Disiplin"}>
         {data.items.map((item, idx) => {
           const meta = getPerformanceMeta(item.kind);
           return (
@@ -261,52 +277,47 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
           );
         })}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Catat Evaluasi / Pembinaan"}
-        fields={PERFORMANCE_FORM_FIELDS}
-        isSubmitting={mutations.addPerformanceNote.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addPerformanceNote.mutateAsync({
-            kind: String(v.kind) as EmployeePerformanceItem["kind"],
-            period: String(v.period),
-            score: Number(v.score),
-            grade: String(v.grade),
-            evaluator: String(v.evaluator),
-            note: String(v.note),
-          });
-          toast.success("Catatan kinerja berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
 export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
   // Props
-  const { employeeId, items } = props;
+  const { employee, menu, items } = props;
 
   // Hooks
-  const modalKey = `emp-career-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-career-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <VStack gap={4} w={"full"}>
-      <SubmenuSection
-        title={"Jejak Karir & SK"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Tambah Riwayat Karir / Mutasi"}
+          fields={CAREER_FORM_FIELDS}
+          isSubmitting={mutations.addCareerMilestone.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addCareerMilestone.mutateAsync({
+              kind: String(v.kind) as EmployeeCareerItem["kind"],
+              title: String(v.title),
+              effectiveDate: String(v.effectiveDate),
+              unitLabel: String(v.unitLabel),
+              skNumber: String(v.skNumber),
+            });
+            toast.success("Riwayat karir berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
             <AppIcon icon={PlusIcon} />
             {"Tambah Riwayat"}
           </Button>
-        }
-      >
+        </MasterFormModal>
+      }
+    >
+      <SubmenuSection title={"Jejak Karir & SK"}>
         <VStack p={4}>
           <Timeline.Root>
             {items.map((item) => {
@@ -348,35 +359,17 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
           </Timeline.Root>
         </VStack>
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Tambah Riwayat Karir / Mutasi"}
-        fields={CAREER_FORM_FIELDS}
-        isSubmitting={mutations.addCareerMilestone.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addCareerMilestone.mutateAsync({
-            kind: String(v.kind) as EmployeeCareerItem["kind"],
-            title: String(v.title),
-            effectiveDate: String(v.effectiveDate),
-            unitLabel: String(v.unitLabel),
-            skNumber: String(v.skNumber),
-          });
-          toast.success("Riwayat karir berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
 export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
   // Props
-  const { employeeId, items } = props;
+  const { employee, menu, items } = props;
 
   // Hooks
-  const modalKey = `emp-license-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-license-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const alertItems = items.filter(
@@ -384,7 +377,32 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
   );
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Tambah Sertifikasi / Lisensi"}
+          fields={LICENSE_FORM_FIELDS}
+          isSubmitting={mutations.addLicense.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addLicense.mutateAsync({
+              name: String(v.name),
+              issuer: String(v.issuer),
+              licenseNumber: String(v.licenseNumber),
+              expiryLabel: String(v.expiryLabel),
+            });
+            toast.success("Sertifikasi berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={PlusIcon} />
+            {"Tambah Lisensi"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       {!isEmptyArray(alertItems) && (
         <Alert.Root status={"warning"}>
           <Alert.Indicator />
@@ -399,19 +417,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
         </Alert.Root>
       )}
 
-      <SubmenuSection
-        title={"Daftar Sertifikasi & Lisensi"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={PlusIcon} />
-            {"Tambah Lisensi"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Daftar Sertifikasi & Lisensi"}>
         {items.map((item, idx) => (
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
@@ -478,22 +484,6 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Tambah Sertifikasi / Lisensi"}
-        fields={LICENSE_FORM_FIELDS}
-        isSubmitting={mutations.addLicense.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addLicense.mutateAsync({
-            name: String(v.name),
-            issuer: String(v.issuer),
-            licenseNumber: String(v.licenseNumber),
-            expiryLabel: String(v.expiryLabel),
-          });
-          toast.success("Sertifikasi berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };

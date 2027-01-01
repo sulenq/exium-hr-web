@@ -22,6 +22,12 @@ export type HrEmployeeSubmenuItem = {
   description: string;
 };
 
+export type HrEmployeeSubmenuGroup = {
+  key: string;
+  title: string;
+  items: readonly HrEmployeeSubmenuItem[];
+};
+
 export type HrEmployeeDetailContextPanelProps = {
   employee: HrEmployeeSummary;
   onSelectMenu?: (menuKey: string) => void;

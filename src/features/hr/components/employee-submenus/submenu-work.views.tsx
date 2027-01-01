@@ -10,21 +10,21 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Separator } from "@/design-system/components/layout/separator/separator";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import {
   SubmenuMetricTile,
+  SubmenuPanelLayout,
   SubmenuSection,
 } from "@/features/hr/components/employee-submenus/submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
-  EmployeeAttendanceData,
-  EmployeeEmploymentInfo,
-  EmployeeLeaveData,
-  EmployeeOvertimeData,
+  AttendanceSubmenuViewProps,
+  EmploymentSubmenuViewProps,
+  LeaveSubmenuViewProps,
+  OvertimeSubmenuViewProps,
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
@@ -66,17 +66,30 @@ const OVERTIME_FORM_FIELDS: MasterFormFieldDef[] = [
   { name: "reason", label: "Kegiatan", type: "textarea" },
 ];
 
-export const EmploymentSubmenuView = (props: {
-  data: EmployeeEmploymentInfo;
-}) => {
+export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
   // Props
-  const { data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
   const navigate = useNavigate();
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <Button
+          variant={"outline"}
+          w={"full"}
+          onClick={() => {
+            void navigate({ to: "/hr/employees/transfers" });
+          }}
+        >
+          <AppIcon icon={ArrowsLeftRightIcon} />
+          {"Buat Pengajuan Mutasi / Rotasi"}
+        </Button>
+      }
+    >
       {data.contractAlert && (
         <Alert.Root status={"warning"}>
           <Alert.Indicator />
@@ -141,26 +154,13 @@ export const EmploymentSubmenuView = (props: {
           { label: "Status PTKP", value: data.ptkpCode },
         ]}
       />
-
-      <Button
-        variant={"outline"}
-        w={"full"}
-        onClick={() => {
-          void navigate({ to: "/hr/employees/transfers" });
-        }}
-      >
-        <AppIcon icon={ArrowsLeftRightIcon} />
-        {"Buat Pengajuan Mutasi / Rotasi"}
-      </Button>
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
-export const AttendanceSubmenuView = (props: {
-  data: EmployeeAttendanceData;
-}) => {
+export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
   // Props
-  const { data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
   const navigate = useNavigate();
@@ -172,7 +172,22 @@ export const AttendanceSubmenuView = (props: {
       : 0;
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <Button
+          variant={"outline"}
+          w={"full"}
+          onClick={() => {
+            void navigate({ to: "/hr/attendance/corrections" });
+          }}
+        >
+          <AppIcon icon={PlusIcon} />
+          {"Ajukan Koreksi / Anulir Presensi"}
+        </Button>
+      }
+    >
       <SubmenuSection title={"Tingkat Kehadiran Bulan Ini"}>
         <VStack gap={3} p={4}>
           <HStack justify={"space-between"} align={"center"}>
@@ -259,32 +274,17 @@ export const AttendanceSubmenuView = (props: {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <Button
-        variant={"outline"}
-        w={"full"}
-        onClick={() => {
-          void navigate({ to: "/hr/attendance/corrections" });
-        }}
-      >
-        <AppIcon icon={PlusIcon} />
-        {"Ajukan Koreksi / Anulir Presensi"}
-      </Button>
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
-export const LeaveSubmenuView = (props: {
-  employeeId: string;
-  data: EmployeeLeaveData;
-}) => {
+export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
   // Props
-  const { employeeId, data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
-  const modalKey = `emp-leave-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-leave-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const available = data.totalQuota + data.carriedOver;
@@ -295,7 +295,32 @@ export const LeaveSubmenuView = (props: {
       : 0;
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Input Pengajuan Cuti Manual"}
+          fields={LEAVE_FORM_FIELDS}
+          isSubmitting={mutations.addLeaveRequest.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addLeaveRequest.mutateAsync({
+              type: String(v.type),
+              dateRange: String(v.dateRange),
+              days: Number(v.days),
+              reason: String(v.reason),
+            });
+            toast.success("Pengajuan cuti berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={PlusIcon} />
+            {"Input Cuti"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       <SubmenuSection title={`Saldo Cuti ${data.year}`}>
         <VStack gap={3} p={4}>
           <HStack justify={"space-between"} align={"center"}>
@@ -326,19 +351,7 @@ export const LeaveSubmenuView = (props: {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Riwayat Pengajuan Cuti"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={PlusIcon} />
-            {"Input Cuti"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Riwayat Pengajuan Cuti"}>
         {data.requests.map((req, idx) => (
           <Fragment key={req.id}>
             {idx > 0 && <Separator />}
@@ -412,37 +425,17 @@ export const LeaveSubmenuView = (props: {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Input Pengajuan Cuti Manual"}
-        fields={LEAVE_FORM_FIELDS}
-        isSubmitting={mutations.addLeaveRequest.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addLeaveRequest.mutateAsync({
-            type: String(v.type),
-            dateRange: String(v.dateRange),
-            days: Number(v.days),
-            reason: String(v.reason),
-          });
-          toast.success("Pengajuan cuti berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
-export const OvertimeSubmenuView = (props: {
-  employeeId: string;
-  data: EmployeeOvertimeData;
-}) => {
+export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
   // Props
-  const { employeeId, data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
-  const modalKey = `emp-ot-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-ot-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const capPct = Math.min(
@@ -451,7 +444,33 @@ export const OvertimeSubmenuView = (props: {
   );
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Input Lembur / SPL Manual"}
+          fields={OVERTIME_FORM_FIELDS}
+          isSubmitting={mutations.addOvertime.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addOvertime.mutateAsync({
+              dateLabel: String(v.dateLabel),
+              timeRange: String(v.timeRange),
+              hours: Number(v.hours),
+              reason: String(v.reason),
+              estimatedPay: `Rp ${(Number(v.hours) * 70000).toLocaleString("id-ID")}`,
+            });
+            toast.success("SPL lembur berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={PlusIcon} />
+            {"Input SPL"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       <SubmenuSection title={"Batas Jam Lembur Bulanan"}>
         <VStack gap={3} p={4}>
           <HStack justify={"space-between"} align={"center"}>
@@ -478,19 +497,7 @@ export const OvertimeSubmenuView = (props: {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Daftar SPL & Lembur"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={PlusIcon} />
-            {"Input SPL"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Daftar SPL & Lembur"}>
         {data.items.map((item, idx) => (
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
@@ -568,23 +575,6 @@ export const OvertimeSubmenuView = (props: {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Input Lembur / SPL Manual"}
-        fields={OVERTIME_FORM_FIELDS}
-        isSubmitting={mutations.addOvertime.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addOvertime.mutateAsync({
-            dateLabel: String(v.dateLabel),
-            timeRange: String(v.timeRange),
-            hours: Number(v.hours),
-            reason: String(v.reason),
-            estimatedPay: `Rp ${(Number(v.hours) * 70000).toLocaleString("id-ID")}`,
-          });
-          toast.success("SPL lembur berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };

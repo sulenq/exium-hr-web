@@ -1,6 +1,9 @@
 // src/features/hr/types/employee-submenus.type.ts
 
-import type { HrEmployeeSummary } from "@/features/hr/types/hr-employee-detail.type";
+import type {
+  HrEmployeeSubmenuItem,
+  HrEmployeeSummary,
+} from "@/features/hr/types/hr-employee-detail.type";
 import type { Icon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 
@@ -309,46 +312,81 @@ export type SubmenuRowAction = {
   onClick: () => void;
 };
 
-export type PerformanceSubmenuViewProps = {
-  employeeId: string;
+export type SubmenuPanelLayoutProps = {
+  employee: HrEmployeeSummary;
+  menu: HrEmployeeSubmenuItem;
+  footer?: ReactNode;
+  children: ReactNode;
+};
+
+export type SubmenuBaseViewProps = {
+  employee: HrEmployeeSummary;
+  menu: HrEmployeeSubmenuItem;
+};
+
+export type EmploymentSubmenuViewProps = SubmenuBaseViewProps & {
+  data: EmployeeEmploymentInfo;
+};
+
+export type AttendanceSubmenuViewProps = SubmenuBaseViewProps & {
+  data: EmployeeAttendanceData;
+};
+
+export type LeaveSubmenuViewProps = SubmenuBaseViewProps & {
+  data: EmployeeLeaveData;
+};
+
+export type OvertimeSubmenuViewProps = SubmenuBaseViewProps & {
+  data: EmployeeOvertimeData;
+};
+
+export type PayrollSubmenuViewProps = SubmenuBaseViewProps & {
+  data: EmployeePayrollData;
+};
+
+export type DocumentsSubmenuViewProps = SubmenuBaseViewProps & {
+  data: EmployeeDocumentsData;
+};
+
+export type ReimbursementsSubmenuViewProps = SubmenuBaseViewProps & {
+  items: EmployeeReimbursementItem[];
+};
+
+export type LoansSubmenuViewProps = SubmenuBaseViewProps & {
+  items: EmployeeLoanItem[];
+};
+
+export type PerformanceSubmenuViewProps = SubmenuBaseViewProps & {
   data: EmployeePerformanceData;
 };
 
-export type CareerSubmenuViewProps = {
-  employeeId: string;
+export type CareerSubmenuViewProps = SubmenuBaseViewProps & {
   items: EmployeeCareerItem[];
 };
 
-export type LicensesSubmenuViewProps = {
-  employeeId: string;
+export type LicensesSubmenuViewProps = SubmenuBaseViewProps & {
   items: EmployeeLicenseItem[];
 };
 
-export type FamilySubmenuViewProps = {
-  employeeId: string;
+export type FamilySubmenuViewProps = SubmenuBaseViewProps & {
   items: EmployeeFamilyMember[];
 };
 
-export type EducationSubmenuViewProps = {
-  employeeId: string;
+export type EducationSubmenuViewProps = SubmenuBaseViewProps & {
   data: EmployeeEducationData;
 };
 
-export type AssetsSubmenuViewProps = {
-  employeeId: string;
+export type AssetsSubmenuViewProps = SubmenuBaseViewProps & {
   items: EmployeeAssetItem[];
 };
 
-export type ActivitySubmenuViewProps = {
+export type ActivitySubmenuViewProps = SubmenuBaseViewProps & {
   items: EmployeeActivityItem[];
 };
 
 export type HrEmployeeDetailSubmenuRouterProps = {
   employee: HrEmployeeSummary;
-  menuKey: string;
-  menuTitle: string;
-  menuDescription: string;
-  menuIcon: Icon;
+  menu: HrEmployeeSubmenuItem;
 };
 
 export type EmployeeOnboardingSectionProps = {

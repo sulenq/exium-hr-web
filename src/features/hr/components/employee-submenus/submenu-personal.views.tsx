@@ -12,11 +12,13 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { SubmenuSection } from "@/features/hr/components/employee-submenus/submenu-shared";
+import {
+  SubmenuPanelLayout,
+  SubmenuSection,
+} from "@/features/hr/components/employee-submenus/submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
@@ -143,18 +145,44 @@ function getActivityMeta(category: EmployeeActivityItem["category"]) {
 
 export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
   // Props
-  const { employeeId, items } = props;
+  const { employee, menu, items } = props;
 
   // Hooks
-  const modalKey = `emp-family-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-family-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const emergencyContacts = items.filter((member) => member.isEmergencyContact);
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Tambah Anggota Keluarga"}
+          fields={FAMILY_FORM_FIELDS}
+          isSubmitting={mutations.addFamilyMember.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addFamilyMember.mutateAsync({
+              name: String(v.name),
+              relation: String(v.relation),
+              phone: String(v.phone || ""),
+              occupation: String(v.occupation || ""),
+              isEmergencyContact: Boolean(v.isEmergencyContact),
+              isBpjsCovered: Boolean(v.isBpjsCovered),
+            });
+            toast.success("Data keluarga berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={PlusIcon} />
+            {"Tambah Keluarga"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       {!isEmptyArray(emergencyContacts) && (
         <SubmenuSection title={"Kontak Darurat Prioritas"}>
           {emergencyContacts.map((contact, idx) => (
@@ -209,19 +237,7 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
         </SubmenuSection>
       )}
 
-      <SubmenuSection
-        title={"Anggota Keluarga & Tanggungan"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={PlusIcon} />
-            {"Tambah"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Anggota Keluarga & Tanggungan"}>
         {items.map((member, idx) => (
           <Fragment key={member.id}>
             {idx > 0 && <Separator />}
@@ -271,52 +287,48 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Tambah Anggota Keluarga"}
-        fields={FAMILY_FORM_FIELDS}
-        isSubmitting={mutations.addFamilyMember.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addFamilyMember.mutateAsync({
-            name: String(v.name),
-            relation: String(v.relation),
-            phone: String(v.phone || ""),
-            occupation: String(v.occupation || ""),
-            isEmergencyContact: Boolean(v.isEmergencyContact),
-            isBpjsCovered: Boolean(v.isBpjsCovered),
-          });
-          toast.success("Data keluarga berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
 export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
   // Props
-  const { employeeId, data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
-  const modalKey = `emp-edu-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-edu-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <VStack gap={4} w={"full"}>
-      <SubmenuSection
-        title={"Riwayat Pendidikan Formal"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Tambah Riwayat Pendidikan"}
+          fields={EDUCATION_FORM_FIELDS}
+          isSubmitting={mutations.addEducation.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addEducation.mutateAsync({
+              level: String(v.level),
+              institution: String(v.institution),
+              major: String(v.major),
+              periodLabel: String(v.periodLabel),
+              gpa: String(v.gpa || ""),
+              city: String(v.city || ""),
+            });
+            toast.success("Riwayat pendidikan berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
             <AppIcon icon={PlusIcon} />
-            {"Tambah"}
+            {"Tambah Pendidikan"}
           </Button>
-        }
-      >
+        </MasterFormModal>
+      }
+    >
+      <SubmenuSection title={"Riwayat Pendidikan Formal"}>
         {data.items.map((edu, idx) => (
           <Fragment key={edu.id}>
             {idx > 0 && <Separator />}
@@ -367,52 +379,47 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
           ))}
         </HStack>
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Tambah Riwayat Pendidikan"}
-        fields={EDUCATION_FORM_FIELDS}
-        isSubmitting={mutations.addEducation.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addEducation.mutateAsync({
-            level: String(v.level),
-            institution: String(v.institution),
-            major: String(v.major),
-            periodLabel: String(v.periodLabel),
-            gpa: String(v.gpa || ""),
-            city: String(v.city || ""),
-          });
-          toast.success("Riwayat pendidikan berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
 export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
   // Props
-  const { employeeId, items } = props;
+  const { employee, menu, items } = props;
 
   // Hooks
-  const modalKey = `emp-asset-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-asset-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <VStack gap={4} w={"full"}>
-      <SubmenuSection
-        title={"Inventaris & Aset Dipegang"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Catat Serah Terima Aset"}
+          fields={ASSET_FORM_FIELDS}
+          isSubmitting={mutations.addAsset.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addAsset.mutateAsync({
+              name: String(v.name),
+              assetCode: String(v.assetCode),
+              serialNumber: String(v.serialNumber),
+              handedOverAt: String(v.handedOverAt),
+              condition: String(v.condition) as "Baik" | "Perlu Servis",
+            });
+            toast.success("Aset berhasil dicatat.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
             <AppIcon icon={PlusIcon} />
             {"Catat Aset"}
           </Button>
-        }
-      >
+        </MasterFormModal>
+      }
+    >
+      <SubmenuSection title={"Inventaris & Aset Dipegang"}>
         {items.map((asset, idx) => (
           <Fragment key={asset.id}>
             {idx > 0 && <Separator />}
@@ -478,30 +485,13 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Catat Serah Terima Aset"}
-        fields={ASSET_FORM_FIELDS}
-        isSubmitting={mutations.addAsset.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addAsset.mutateAsync({
-            name: String(v.name),
-            assetCode: String(v.assetCode),
-            serialNumber: String(v.serialNumber),
-            handedOverAt: String(v.handedOverAt),
-            condition: String(v.condition) as "Baik" | "Perlu Servis",
-          });
-          toast.success("Aset berhasil dicatat.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
 export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
   // Props
-  const { items } = props;
+  const { employee, menu, items } = props;
 
   // States
   const [category, setCategory] = useState<
@@ -515,7 +505,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
       : items.filter((item) => item.category === category);
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout employee={employee} menu={menu}>
       <HStack gap={2} flexWrap={"wrap"} w={"full"}>
         {ACTIVITY_FILTERS.map((filter) => (
           <Button
@@ -571,7 +561,6 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
           )}
         </VStack>
       </SubmenuSection>
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
-

@@ -17,7 +17,7 @@ import { Fragment } from "react";
 
 export const DetailSectionCard = (props: DetailSectionCardProps) => {
   // Props
-  const { title, icon, badge, fields, bg = "bg.subtle" } = props;
+  const { title, icon, badge, fields, bg = "bg.body" } = props;
 
   // Stores
   const radii = useThemeRadii();

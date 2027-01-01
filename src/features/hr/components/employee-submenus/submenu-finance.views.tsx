@@ -12,21 +12,21 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Separator } from "@/design-system/components/layout/separator/separator";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import {
   SubmenuMetricTile,
+  SubmenuPanelLayout,
   SubmenuSection,
 } from "@/features/hr/components/employee-submenus/submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
-  EmployeeDocumentsData,
-  EmployeeLoanItem,
-  EmployeePayrollData,
-  EmployeeReimbursementItem,
+  DocumentsSubmenuViewProps,
+  LoansSubmenuViewProps,
+  PayrollSubmenuViewProps,
+  ReimbursementsSubmenuViewProps,
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
@@ -110,15 +110,32 @@ const LOAN_FORM_FIELDS: MasterFormFieldDef[] = [
   },
 ];
 
-export const PayrollSubmenuView = (props: {
-  employeeName: string;
-  data: EmployeePayrollData;
-}) => {
+export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
   // Props
-  const { employeeName, data } = props;
+  const { employee, menu, data } = props;
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <Button
+          variant={"outline"}
+          w={"full"}
+          onClick={() => {
+            exportRowsToCsv(
+              ["Komponen", "Tipe", "Nominal"],
+              data.lines.map((line) => [line.label, line.kind, line.amount]),
+              `slip-${employee.name.toLowerCase().replace(/\s+/g, "-")}.csv`,
+            );
+            toast.success("Slip gaji CSV berhasil diunduh.");
+          }}
+        >
+          <AppIcon icon={DownloadSimpleIcon} />
+          {"Unduh Slip Gaji (CSV)"}
+        </Button>
+      }
+    >
       <SubmenuSection title={`Take Home Pay • ${data.periodLabel}`}>
         <VStack gap={2} p={4}>
           <MaskedText
@@ -183,37 +200,17 @@ export const PayrollSubmenuView = (props: {
           },
         ]}
       />
-
-      <Button
-        variant={"outline"}
-        w={"full"}
-        onClick={() => {
-          exportRowsToCsv(
-            ["Komponen", "Tipe", "Nominal"],
-            data.lines.map((line) => [line.label, line.kind, line.amount]),
-            `slip-${employeeName.toLowerCase().replace(/\s+/g, "-")}.csv`,
-          );
-          toast.success("Slip gaji CSV berhasil diunduh.");
-        }}
-      >
-        <AppIcon icon={DownloadSimpleIcon} />
-        {"Unduh Slip Gaji (CSV)"}
-      </Button>
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
-export const DocumentsSubmenuView = (props: {
-  employeeId: string;
-  data: EmployeeDocumentsData;
-}) => {
+export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
   // Props
-  const { employeeId, data } = props;
+  const { employee, menu, data } = props;
 
   // Hooks
-  const modalKey = `emp-doc-upload-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-doc-upload-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const pct = Math.round((data.mandatoryCompleted / data.mandatoryTotal) * 100);
@@ -222,7 +219,32 @@ export const DocumentsSubmenuView = (props: {
   ).length;
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Unggah Dokumen Karyawan"}
+          fields={DOC_FORM_FIELDS}
+          isSubmitting={mutations.addDocument.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addDocument.mutateAsync({
+              slotName: String(v.slotName),
+              fileName: String(v.fileName),
+              isMandatory: Boolean(v.isMandatory),
+              note: String(v.note || ""),
+            });
+            toast.success("Dokumen berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={UploadSimpleIcon} />
+            {"Unggah Dokumen"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       {pendingCount > 0 && (
         <Alert.Root status={"warning"}>
           <Alert.Indicator />
@@ -263,19 +285,7 @@ export const DocumentsSubmenuView = (props: {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection
-        title={"Arsip Berkas & Kontrak"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={UploadSimpleIcon} />
-            {"Unggah"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Arsip Berkas & Kontrak"}>
         <VStack gap={3} p={3}>
           {data.items.map((doc) => (
             <VStack key={doc.id} gap={2} w={"full"}>
@@ -315,7 +325,7 @@ export const DocumentsSubmenuView = (props: {
 
               {doc.status === "pending_verification" && (
                 <VerificationActionModal
-                  modalKey={`emp-doc-verify-${employeeId}-${doc.id}`}
+                  modalKey={`emp-doc-verify-${employee.id}-${doc.id}`}
                   title={"Verifikasi Dokumen"}
                   description={`${doc.slotName} • ${doc.fileName}`}
                   isSubmitting={mutations.verifyDocument.isPending}
@@ -341,43 +351,51 @@ export const DocumentsSubmenuView = (props: {
           ))}
         </VStack>
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Unggah Dokumen Karyawan"}
-        fields={DOC_FORM_FIELDS}
-        isSubmitting={mutations.addDocument.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addDocument.mutateAsync({
-            slotName: String(v.slotName),
-            fileName: String(v.fileName),
-            isMandatory: Boolean(v.isMandatory),
-            note: String(v.note || ""),
-          });
-          toast.success("Dokumen berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
-export const ReimbursementsSubmenuView = (props: {
-  employeeId: string;
-  items: EmployeeReimbursementItem[];
-}) => {
+export const ReimbursementsSubmenuView = (
+  props: ReimbursementsSubmenuViewProps,
+) => {
   // Props
-  const { employeeId, items } = props;
+  const { employee, menu, items } = props;
 
   // Hooks
-  const modalKey = `emp-reimb-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-reimb-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   // Derived Values
   const pendingCount = items.filter((item) => item.status === "pending").length;
 
   return (
-    <VStack gap={4} w={"full"}>
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Catat Klaim / SPPD"}
+          fields={REIMB_FORM_FIELDS}
+          isSubmitting={mutations.addReimbursement.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addReimbursement.mutateAsync({
+              title: String(v.title),
+              category: String(v.category) as "Medis" | "Operasional" | "SPPD",
+              dateLabel: String(v.dateLabel),
+              amountLabel: String(v.amountLabel),
+              receiptFile: String(v.receiptFile),
+            });
+            toast.success("Klaim berhasil dicatat.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
+            <AppIcon icon={PlusIcon} />
+            {"Catat Klaim"}
+          </Button>
+        </MasterFormModal>
+      }
+    >
       <SimpleGrid columns={2} gap={2} w={"full"}>
         <SubmenuMetricTile
           label={"Total Klaim"}
@@ -391,19 +409,7 @@ export const ReimbursementsSubmenuView = (props: {
         />
       </SimpleGrid>
 
-      <SubmenuSection
-        title={"Riwayat Klaim & SPPD"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
-            <AppIcon icon={PlusIcon} />
-            {"Catat Klaim"}
-          </Button>
-        }
-      >
+      <SubmenuSection title={"Riwayat Klaim & SPPD"}>
         {items.map((item, idx) => (
           <Fragment key={item.id}>
             {idx > 0 && <Separator />}
@@ -480,54 +486,47 @@ export const ReimbursementsSubmenuView = (props: {
           </Fragment>
         ))}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Catat Klaim / SPPD"}
-        fields={REIMB_FORM_FIELDS}
-        isSubmitting={mutations.addReimbursement.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addReimbursement.mutateAsync({
-            title: String(v.title),
-            category: String(v.category) as "Medis" | "Operasional" | "SPPD",
-            dateLabel: String(v.dateLabel),
-            amountLabel: String(v.amountLabel),
-            receiptFile: String(v.receiptFile),
-          });
-          toast.success("Klaim berhasil dicatat.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
 
-export const LoansSubmenuView = (props: {
-  employeeId: string;
-  items: EmployeeLoanItem[];
-}) => {
+export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
   // Props
-  const { employeeId, items } = props;
+  const { employee, menu, items } = props;
 
   // Hooks
-  const modalKey = `emp-loan-create-${employeeId}`;
-  const addModal = usePopDisclosure({ modalKey });
-  const mutations = useEmployeeSubmenuMutations(employeeId);
+  const modalKey = `emp-loan-create-${employee.id}`;
+  const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <VStack gap={4} w={"full"}>
-      <SubmenuSection
-        title={"Pinjaman & Potongan Aktif"}
-        action={
-          <Button
-            primary={true}
-            variant={"ghost"}
-            onClick={() => addModal.open()}
-          >
+    <SubmenuPanelLayout
+      employee={employee}
+      menu={menu}
+      footer={
+        <MasterFormModal
+          modalKey={modalKey}
+          title={"Tambah Kas Bon / Pinjaman"}
+          fields={LOAN_FORM_FIELDS}
+          isSubmitting={mutations.addLoan.isPending}
+          onSubmitValues={async (v) => {
+            await mutations.addLoan.mutateAsync({
+              title: String(v.title),
+              principalLabel: String(v.principalLabel),
+              monthlyLabel: String(v.monthlyLabel),
+              totalInstallments: Number(v.totalInstallments),
+              remainingLabel: String(v.principalLabel),
+            });
+            toast.success("Kas bon baru berhasil ditambahkan.");
+          }}
+        >
+          <Button primary={true} w={"full"}>
             <AppIcon icon={PlusIcon} />
-            {"Tambah"}
+            {"Tambah Kas Bon"}
           </Button>
-        }
-      >
+        </MasterFormModal>
+      }
+    >
+      <SubmenuSection title={"Pinjaman & Potongan Aktif"}>
         {items.map((loan, idx) => {
           const pct = Math.round(
             (loan.paidInstallments / loan.totalInstallments) * 100,
@@ -586,23 +585,6 @@ export const LoansSubmenuView = (props: {
           );
         })}
       </SubmenuSection>
-
-      <MasterFormModal
-        modalKey={modalKey}
-        title={"Tambah Kas Bon / Pinjaman"}
-        fields={LOAN_FORM_FIELDS}
-        isSubmitting={mutations.addLoan.isPending}
-        onSubmitValues={async (v) => {
-          await mutations.addLoan.mutateAsync({
-            title: String(v.title),
-            principalLabel: String(v.principalLabel),
-            monthlyLabel: String(v.monthlyLabel),
-            totalInstallments: Number(v.totalInstallments),
-            remainingLabel: String(v.principalLabel),
-          });
-          toast.success("Kas bon baru berhasil ditambahkan.");
-        }}
-      />
-    </VStack>
+    </SubmenuPanelLayout>
   );
 };
