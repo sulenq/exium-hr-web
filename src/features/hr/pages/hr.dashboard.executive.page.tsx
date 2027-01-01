@@ -18,44 +18,79 @@ import { NavLink } from "@/design-system/components/navigation/link/link";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import {
+  useThemeColorPalette,
+  useThemeRadii,
+} from "@/design-system/stores/theme-store";
 import { useHrExecutiveDashboardQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 
-const PAYROLL_SERIES = [
-  { name: "pokok", color: "blue.solid", label: "Gaji Pokok", stackId: "cost" },
-  {
-    name: "tunjangan",
-    color: "teal.solid",
-    label: "Tunjangan & Lembur",
-    stackId: "cost",
-  },
-  {
-    name: "bpjs",
-    color: "purple.solid",
-    label: "BPJS & Pajak",
-    stackId: "cost",
-  },
-];
-
-const HEADCOUNT_SERIES = [
-  { name: "aktif", color: "blue.solid", label: "Total Aktif" },
-  { name: "masuk", color: "green.solid", label: "Masuk" },
-  { name: "keluar", color: "red.solid", label: "Keluar" },
-];
-
-const BRANCH_HEALTH_SERIES = [
-  { name: "kehadiran", color: "green.solid", label: "Kehadiran (%)" },
-  { name: "lembur", color: "orange.solid", label: "Lembur (jam)" },
-];
-
 export function HrDashboardExecutivePage() {
   // Stores
   const radii = useThemeRadii();
+  const themeColorPalette = useThemeColorPalette();
 
   // Hooks
   const { data, isLoading } = useHrExecutiveDashboardQuery();
+
+  // Derived Values
+  const payrollSeries = [
+    {
+      name: "pokok",
+      color: `${themeColorPalette}.solid`,
+      label: "Gaji Pokok",
+      stackId: "cost",
+    },
+    {
+      name: "tunjangan",
+      color: `${themeColorPalette}.400`,
+      label: "Tunjangan & Lembur",
+      stackId: "cost",
+    },
+    {
+      name: "bpjs",
+      color: `${themeColorPalette}.200`,
+      label: "BPJS & Pajak",
+      stackId: "cost",
+    },
+  ];
+
+  const headcountSeries = [
+    {
+      name: "aktif",
+      color: `${themeColorPalette}.solid`,
+      label: "Total Aktif",
+    },
+    { name: "masuk", color: `${themeColorPalette}.400`, label: "Masuk" },
+    { name: "keluar", color: "neutral.emphasized", label: "Keluar" },
+  ];
+
+  const branchHealthSeries = [
+    {
+      name: "kehadiran",
+      color: `${themeColorPalette}.solid`,
+      label: "Kehadiran (%)",
+    },
+    {
+      name: "lembur",
+      color: `${themeColorPalette}.300`,
+      label: "Lembur (jam)",
+    },
+  ];
+
+  const costBreakdownData = (data?.costBreakdown ?? []).map((seg, idx) => {
+    const tonalSteps = [
+      `${themeColorPalette}.solid`,
+      `${themeColorPalette}.400`,
+      `${themeColorPalette}.200`,
+      "neutral.emphasized",
+    ];
+    return {
+      ...seg,
+      color: tonalSteps[idx % tonalSteps.length],
+    };
+  });
 
   return (
     <AppContentContainer>
@@ -138,7 +173,7 @@ export function HrDashboardExecutivePage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root variant={"tinted"} colorPalette={"green"}>
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Headcount Aktif"}</StatCard.Label>
 
@@ -159,17 +194,14 @@ export function HrDashboardExecutivePage() {
                   <Sparkline
                     data={data.headcountTrend}
                     dataKey={"value"}
-                    color={"green.solid"}
+                    color={`${themeColorPalette}.solid`}
                     width={"full"}
                     height={"36px"}
                   />
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root
-                variant={"tinted"}
-                colorPalette={data.turnoverRate < 3 ? "green" : "red"}
-              >
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Turnover Rate (Q4)"}</StatCard.Label>
 
@@ -204,7 +236,7 @@ export function HrDashboardExecutivePage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root variant={"tinted"} colorPalette={"blue"}>
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Rasio Karyawan Tetap"}</StatCard.Label>
 
@@ -242,9 +274,6 @@ export function HrDashboardExecutivePage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
-                bgImage={
-                  "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-blue-subtle) 0%, transparent 55%)"
-                }
                 w={"full"}
               >
                 <VStack gap={1}>
@@ -259,7 +288,7 @@ export function HrDashboardExecutivePage() {
 
                 <BarChart
                   data={data.payrollSixMonths}
-                  series={PAYROLL_SERIES}
+                  series={payrollSeries}
                   xAxisKey={"month"}
                   height={"260px"}
                   showLegend={true}
@@ -285,7 +314,7 @@ export function HrDashboardExecutivePage() {
 
                 <LineChart
                   data={data.headcountVsTurnover}
-                  series={HEADCOUNT_SERIES}
+                  series={headcountSeries}
                   xAxisKey={"month"}
                   height={"260px"}
                   showLegend={true}
@@ -313,7 +342,7 @@ export function HrDashboardExecutivePage() {
                 </VStack>
 
                 <DonutChart
-                  data={data.costBreakdown}
+                  data={costBreakdownData}
                   height={"260px"}
                   showLegend={true}
                 />
@@ -336,7 +365,10 @@ export function HrDashboardExecutivePage() {
                   </P>
                 </VStack>
 
-                <BarList data={data.branchPayrollCost} colorPalette={"blue"} />
+                <BarList
+                  data={data.branchPayrollCost}
+                  colorPalette={themeColorPalette}
+                />
               </VStack>
             </SimpleGrid>
 
@@ -347,9 +379,6 @@ export function HrDashboardExecutivePage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
-                bgImage={
-                  "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-orange-subtle) 0%, transparent 55%)"
-                }
                 w={"full"}
               >
                 <VStack gap={1}>
@@ -364,7 +393,7 @@ export function HrDashboardExecutivePage() {
 
                 <BarChart
                   data={data.branchAttendanceVsOvertime}
-                  series={BRANCH_HEALTH_SERIES}
+                  series={branchHealthSeries}
                   xAxisKey={"branch"}
                   height={"260px"}
                   showLegend={true}

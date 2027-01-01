@@ -18,7 +18,10 @@ import { NavLink } from "@/design-system/components/navigation/link/link";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import {
+  useThemeColorPalette,
+  useThemeRadii,
+} from "@/design-system/stores/theme-store";
 import { useHrOperationsDashboardQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
@@ -29,25 +32,40 @@ import {
   WarningIcon,
 } from "@phosphor-icons/react";
 
-const SITE_ATTENDANCE_SERIES = [
-  { name: "hadir", color: "green.solid", label: "Hadir", stackId: "slot" },
-  { name: "telat", color: "orange.solid", label: "Terlambat", stackId: "slot" },
-  { name: "kosong", color: "red.solid", label: "Kosong", stackId: "slot" },
-];
-
-const PATROL_TREND_SERIES = [
-  { name: "terjadwal", color: "neutral.solid", label: "Terjadwal" },
-  { name: "selesai", color: "blue.solid", label: "Selesai" },
-];
-
 export function HrDashboardOperationsPage() {
   // Stores
   const radii = useThemeRadii();
+  const themeColorPalette = useThemeColorPalette();
 
   // Hooks
   const { data, isLoading } = useHrOperationsDashboardQuery();
 
   // Derived Values
+  const siteAttendanceSeries = [
+    {
+      name: "hadir",
+      color: `${themeColorPalette}.solid`,
+      label: "Hadir",
+      stackId: "slot",
+    },
+    {
+      name: "telat",
+      color: `${themeColorPalette}.300`,
+      label: "Terlambat",
+      stackId: "slot",
+    },
+    {
+      name: "kosong",
+      color: "neutral.emphasized",
+      label: "Kosong",
+      stackId: "slot",
+    },
+  ];
+
+  const patrolTrendSeries = [
+    { name: "terjadwal", color: "neutral.emphasized", label: "Terjadwal" },
+    { name: "selesai", color: `${themeColorPalette}.solid`, label: "Selesai" },
+  ];
   const coverageRate =
     data && data.totalShiftSlots > 0
       ? Math.round((data.filledShiftSlots / data.totalShiftSlots) * 1000) / 10
@@ -143,10 +161,7 @@ export function HrDashboardOperationsPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root
-                variant={"tinted"}
-                colorPalette={openSlots > 0 ? "orange" : "green"}
-              >
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Coverage Shift Hari Ini"}</StatCard.Label>
 
@@ -183,7 +198,7 @@ export function HrDashboardOperationsPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root variant={"tinted"} colorPalette={"blue"}>
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Progres Patroli"}</StatCard.Label>
 
@@ -213,7 +228,7 @@ export function HrDashboardOperationsPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root variant={"tinted"} colorPalette={"orange"}>
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Reliever Siaga"}</StatCard.Label>
 
@@ -251,11 +266,6 @@ export function HrDashboardOperationsPage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
-                bgImage={
-                  openSlots > 0
-                    ? "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-orange-subtle) 0%, transparent 55%)"
-                    : "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-green-subtle) 0%, transparent 55%)"
-                }
                 w={"full"}
               >
                 <VStack gap={1}>
@@ -270,7 +280,7 @@ export function HrDashboardOperationsPage() {
 
                 <BarChart
                   data={data.siteAttendanceBars}
-                  series={SITE_ATTENDANCE_SERIES}
+                  series={siteAttendanceSeries}
                   xAxisKey={"site"}
                   height={"260px"}
                   showLegend={true}
@@ -282,9 +292,6 @@ export function HrDashboardOperationsPage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
-                bgImage={
-                  "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-blue-subtle) 0%, transparent 55%)"
-                }
                 w={"full"}
               >
                 <VStack gap={1}>
@@ -299,7 +306,7 @@ export function HrDashboardOperationsPage() {
 
                 <AreaChart
                   data={data.patrolComplianceTrend}
-                  series={PATROL_TREND_SERIES}
+                  series={patrolTrendSeries}
                   xAxisKey={"day"}
                   height={"260px"}
                   showLegend={true}

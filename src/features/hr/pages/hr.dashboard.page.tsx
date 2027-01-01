@@ -19,7 +19,10 @@ import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import {
+  useThemeColorPalette,
+  useThemeRadii,
+} from "@/design-system/stores/theme-store";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { HR_OVERVIEW_ITEMS } from "@/features/hr/constants/hr-overview.constant";
 import { useHrDashboardSummaryQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
@@ -30,15 +33,10 @@ import { isEmptyArray } from "@/shared/utils/data/array";
 import { ArrowRightIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
-const ATTENDANCE_SERIES = [
-  { name: "hadir", color: "green.solid", label: "Hadir" },
-  { name: "terlambat", color: "orange.solid", label: "Terlambat" },
-  { name: "izin", color: "blue.solid", label: "Izin / Cuti" },
-];
-
 export function HrDashboardPage() {
   // Stores
   const radii = useThemeRadii();
+  const themeColorPalette = useThemeColorPalette();
 
   // Hooks
   const { data: summary, isLoading } = useHrDashboardSummaryQuery();
@@ -47,6 +45,30 @@ export function HrDashboardPage() {
   const [resolvedIds, setResolvedIds] = useState<string[]>([]);
 
   // Derived Values
+  const attendanceSeries = [
+    { name: "hadir", color: `${themeColorPalette}.solid`, label: "Hadir" },
+    {
+      name: "terlambat",
+      color: `${themeColorPalette}.300`,
+      label: "Terlambat",
+    },
+    { name: "izin", color: "neutral.emphasized", label: "Izin / Cuti" },
+  ];
+
+  const compositionData = (summary?.employmentComposition ?? []).map(
+    (seg, idx) => {
+      const tonalSteps = [
+        `${themeColorPalette}.solid`,
+        `${themeColorPalette}.400`,
+        `${themeColorPalette}.200`,
+        "neutral.emphasized",
+      ];
+      return {
+        ...seg,
+        color: tonalSteps[idx % tonalSteps.length],
+      };
+    },
+  );
   const attendanceRate =
     summary && summary.activeEmployees > 0
       ? Math.round((summary.presentToday / summary.activeEmployees) * 1000) / 10
@@ -143,10 +165,7 @@ export function HrDashboardPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root
-                variant={"tinted"}
-                colorPalette={attendanceRate >= 95 ? "green" : "orange"}
-              >
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Tingkat Kehadiran"}</StatCard.Label>
 
@@ -183,10 +202,7 @@ export function HrDashboardPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root
-                variant={"tinted"}
-                colorPalette={pendingCount > 0 ? "orange" : "green"}
-              >
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Menunggu Persetujuan"}</StatCard.Label>
 
@@ -231,7 +247,7 @@ export function HrDashboardPage() {
                 </StatCard.Footer>
               </StatCard.Root>
 
-              <StatCard.Root variant={"tinted"} colorPalette={"red"}>
+              <StatCard.Root>
                 <StatCard.Header>
                   <StatCard.Label>{"Kontrak Segera Habis"}</StatCard.Label>
 
@@ -272,11 +288,6 @@ export function HrDashboardPage() {
                 p={4}
                 rounded={radii.container}
                 bg={"bg.body"}
-                bgImage={
-                  attendanceRate >= 95
-                    ? "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-green-subtle) 0%, transparent 55%)"
-                    : "radial-gradient(ellipse at 100% 0%, var(--chakra-colors-orange-subtle) 0%, transparent 55%)"
-                }
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
@@ -303,7 +314,7 @@ export function HrDashboardPage() {
 
                 <AreaChart
                   data={summary.attendanceTrend}
-                  series={ATTENDANCE_SERIES}
+                  series={attendanceSeries}
                   xAxisKey={"day"}
                   height={"260px"}
                   showLegend={true}
@@ -326,7 +337,7 @@ export function HrDashboardPage() {
                 </VStack>
 
                 <DonutChart
-                  data={summary.employmentComposition}
+                  data={compositionData}
                   height={"260px"}
                   showLegend={true}
                 />
@@ -579,7 +590,7 @@ export function HrDashboardPage() {
 
                 <BarList
                   data={summary.departmentDistribution}
-                  colorPalette={"blue"}
+                  colorPalette={themeColorPalette}
                 />
               </VStack>
             </SimpleGrid>
