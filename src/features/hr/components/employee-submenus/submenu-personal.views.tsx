@@ -18,6 +18,7 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
+  SubmenuListItem,
   SubmenuPanelLayout,
   SubmenuSection,
 } from "@/features/hr/components/employee-submenus/submenu-shared";
@@ -28,6 +29,8 @@ import type {
   AssetsSubmenuViewProps,
   EducationSubmenuViewProps,
   EmployeeActivityItem,
+  EmployeeAssetItem,
+  EmployeeFamilyMember,
   FamilySubmenuViewProps,
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
@@ -188,6 +191,112 @@ const ACTIVITY_COLUMNS: DataViewTableColumn<EmployeeActivityItem>[] = [
   },
 ];
 
+const FAMILY_COLUMNS: DataViewTableColumn<EmployeeFamilyMember>[] = [
+  {
+    key: "name",
+    th: "Nama",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(180px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "relation",
+    th: "Hubungan",
+    accessor: "relation",
+    width: "130px",
+  },
+  {
+    key: "phone",
+    th: "No. Telepon",
+    accessor: "phone",
+    width: "150px",
+  },
+  {
+    key: "occupation",
+    th: "Pekerjaan",
+    accessor: "occupation",
+    width: "160px",
+  },
+  {
+    key: "isBpjsCovered",
+    th: "BPJS",
+    accessor: "isBpjsCovered",
+    width: "100px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={row.isBpjsCovered ? "green" : "neutral"}
+      >
+        {row.isBpjsCovered ? "Ya" : "Tidak"}
+      </Badge>
+    ),
+  },
+];
+
+const ASSET_COLUMNS: DataViewTableColumn<EmployeeAssetItem>[] = [
+  {
+    key: "assetCode",
+    th: "Kode Aset",
+    accessor: "assetCode",
+    width: "140px",
+    cell: (row) => (
+      <P fontSize={"sm"} fontFamily={"mono"}>
+        {row.assetCode}
+      </P>
+    ),
+  },
+  {
+    key: "name",
+    th: "Nama Aset",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(180px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "serialNumber",
+    th: "Serial Number",
+    accessor: "serialNumber",
+    width: "160px",
+  },
+  {
+    key: "handedOverAt",
+    th: "Serah Terima",
+    accessor: "handedOverAt",
+    width: "130px",
+  },
+  {
+    key: "condition",
+    th: "Kondisi",
+    accessor: "condition",
+    width: "120px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={row.condition === "Baik" ? "green" : "orange"}
+      >
+        {row.condition}
+      </Badge>
+    ),
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "120px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={row.status === "assigned" ? "blue" : "neutral"}
+      >
+        {row.status === "assigned" ? "Dipegang" : "Kembali"}
+      </Badge>
+    ),
+  },
+];
+
 export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
   // Props
   const { employee, menu, items } = props;
@@ -282,40 +391,50 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
         </SubmenuSection>
       )}
 
-      <SubmenuSection title={"Anggota Keluarga & Tanggungan"}>
-        {items.map((member, idx) => (
-          <Fragment key={member.id}>
-            {idx > 0 && <Separator />}
+      <SubmenuSection
+        title={"Anggota Keluarga & Tanggungan"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-family-history-${employee.id}`}
+            title={"Anggota Keluarga & Tanggungan"}
+            subtitle={employee.name}
+            data={items}
+            columns={FAMILY_COLUMNS}
+            searchPlaceholder={"Cari nama, hubungan, telepon..."}
+            searchAccessor={(row) =>
+              `${row.name} ${row.relation} ${row.phone ?? ""} ${row.occupation ?? ""}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {items.slice(0, 5).map((member, idx) => (
+          <SubmenuListItem
+            key={member.id}
+            showDivider={idx > 0}
+            title={
+              <HStack gap={2} align={"center"} flexWrap={"wrap"}>
+                <P fontWeight={"medium"}>{member.name}</P>
 
-            <HStack
-              justify={"space-between"}
-              align={"start"}
-              gap={3}
-              px={4}
-              py={3}
-            >
-              <VStack flex={1} minW={0} gap={1}>
-                <HStack gap={2} align={"center"} flexWrap={"wrap"}>
-                  <P fontWeight={"medium"}>{member.name}</P>
+                <Badge variant={"subtle"} colorPalette={"neutral"}>
+                  {member.relation}
+                </Badge>
 
-                  <Badge variant={"subtle"} colorPalette={"neutral"}>
-                    {member.relation}
+                {member.isBpjsCovered && (
+                  <Badge variant={"subtle"} colorPalette={"green"}>
+                    {"BPJS"}
                   </Badge>
-
-                  {member.isBpjsCovered && (
-                    <Badge variant={"subtle"} colorPalette={"green"}>
-                      {"BPJS"}
-                    </Badge>
-                  )}
-                </HStack>
-
-                <P fontSize={"sm"} color={"fg.subtle"}>
-                  {[member.occupation, member.phone]
-                    .filter(Boolean)
-                    .join(" • ") || "Tidak ada catatan tambahan"}
-                </P>
-              </VStack>
-
+                )}
+              </HStack>
+            }
+            meta={
+              [member.occupation, member.phone].filter(Boolean).join(" • ") ||
+              "Tidak ada catatan tambahan"
+            }
+            right={
               <IconButton
                 variant={"ghost"}
                 colorPalette={"red"}
@@ -328,8 +447,8 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
               >
                 <AppIcon icon={TrashIcon} />
               </IconButton>
-            </HStack>
-          </Fragment>
+            }
+          />
         ))}
       </SubmenuSection>
     </SubmenuPanelLayout>
@@ -375,33 +494,24 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
     >
       <SubmenuSection title={"Riwayat Pendidikan Formal"}>
         {data.items.map((edu, idx) => (
-          <Fragment key={edu.id}>
-            {idx > 0 && <Separator />}
-
-            <VStack gap={1} px={4} py={3}>
-              <HStack justify={"space-between"} align={"start"} gap={2}>
-                <P fontWeight={"medium"}>{edu.institution}</P>
-
-                <Badge variant={"subtle"} colorPalette={"cyan"}>
-                  {edu.level}
-                </Badge>
-              </HStack>
-
-              <P fontSize={"sm"} color={"fg.muted"}>
-                {edu.major}
-              </P>
-
-              <P fontSize={"sm"} color={"fg.subtle"}>
-                {[
-                  edu.periodLabel,
-                  edu.gpa ? `IPK ${edu.gpa}` : undefined,
-                  edu.city,
-                ]
-                  .filter(Boolean)
-                  .join(" • ")}
-              </P>
-            </VStack>
-          </Fragment>
+          <SubmenuListItem
+            key={edu.id}
+            showDivider={idx > 0}
+            title={edu.institution}
+            meta={edu.major}
+            description={[
+              edu.periodLabel,
+              edu.gpa ? `IPK ${edu.gpa}` : undefined,
+              edu.city,
+            ]
+              .filter(Boolean)
+              .join(" • ")}
+            right={
+              <Badge variant={"subtle"} colorPalette={"cyan"}>
+                {edu.level}
+              </Badge>
+            }
+          />
         ))}
       </SubmenuSection>
 
@@ -464,42 +574,52 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      <SubmenuSection title={"Inventaris & Aset Dipegang"}>
-        {items.map((asset, idx) => (
-          <Fragment key={asset.id}>
-            {idx > 0 && <Separator />}
+      <SubmenuSection
+        title={"Inventaris & Aset Dipegang"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-asset-history-${employee.id}`}
+            title={"Inventaris & Aset Karyawan"}
+            subtitle={employee.name}
+            data={items}
+            columns={ASSET_COLUMNS}
+            searchPlaceholder={"Cari nama aset, kode, serial number..."}
+            searchAccessor={(row) =>
+              `${row.name} ${row.assetCode} ${row.serialNumber}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {items.slice(0, 5).map((asset, idx) => (
+          <SubmenuListItem
+            key={asset.id}
+            showDivider={idx > 0}
+            title={asset.name}
+            meta={`SN: ${asset.serialNumber} • Diserahkan ${asset.handedOverAt}`}
+            right={
+              <HStack gap={1} flexShrink={0}>
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={asset.condition === "Baik" ? "green" : "orange"}
+                >
+                  {asset.condition}
+                </Badge>
 
-            <VStack gap={3} px={4} py={3}>
-              <HStack justify={"space-between"} align={"start"} gap={2}>
-                <VStack flex={1} minW={0} gap={1}>
-                  <P fontWeight={"medium"}>{asset.name}</P>
-
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`SN: ${asset.serialNumber} • Diserahkan ${asset.handedOverAt}`}
-                  </P>
-                </VStack>
-
-                <HStack gap={2} flexShrink={0}>
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={
-                      asset.condition === "Baik" ? "green" : "orange"
-                    }
-                  >
-                    {asset.condition}
-                  </Badge>
-
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={
-                      asset.status === "assigned" ? "blue" : "neutral"
-                    }
-                  >
-                    {asset.status === "assigned" ? "Dipegang" : "Kembali"}
-                  </Badge>
-                </HStack>
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={
+                    asset.status === "assigned" ? "blue" : "neutral"
+                  }
+                >
+                  {asset.status === "assigned" ? "Dipegang" : "Kembali"}
+                </Badge>
               </HStack>
-
+            }
+            actions={
               <HStack justify={"space-between"} align={"center"} gap={2}>
                 <HStack gap={2} align={"center"}>
                   <P fontSize={"sm"} fontFamily={"mono"} color={"fg.muted"}>
@@ -526,8 +646,8 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
                     : "Serahkan Kembali"}
                 </Button>
               </HStack>
-            </VStack>
-          </Fragment>
+            }
+          />
         ))}
       </SubmenuSection>
     </SubmenuPanelLayout>

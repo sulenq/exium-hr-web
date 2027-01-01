@@ -1,6 +1,7 @@
 // src/features/hr/components/employee-submenus/submenu-work.views.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { Alert } from "@/design-system/components/feedback/alert/alert";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
@@ -9,11 +10,12 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
+  SubmenuListItem,
   SubmenuMetricTile,
   SubmenuPanelLayout,
   SubmenuSection,
@@ -22,6 +24,9 @@ import { MasterFormModal } from "@/features/hr/components/master/master-form.mod
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
   AttendanceSubmenuViewProps,
+  EmployeeAttendanceDay,
+  EmployeeLeaveItem,
+  EmployeeOvertimeItem,
   EmploymentSubmenuViewProps,
   LeaveSubmenuViewProps,
   OvertimeSubmenuViewProps,
@@ -35,7 +40,6 @@ import {
   SealCheckIcon,
 } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
-import { Fragment } from "react";
 
 const LEAVE_FORM_FIELDS: MasterFormFieldDef[] = [
   {
@@ -64,6 +68,194 @@ const OVERTIME_FORM_FIELDS: MasterFormFieldDef[] = [
   },
   { name: "hours", label: "Durasi (Jam)", type: "number", min: 1, max: 12 },
   { name: "reason", label: "Kegiatan", type: "textarea" },
+];
+
+const ATTENDANCE_COLUMNS: DataViewTableColumn<EmployeeAttendanceDay>[] = [
+  {
+    key: "dateLabel",
+    th: "Tanggal",
+    accessor: "dateLabel",
+    sortable: true,
+    width: "160px",
+    cell: (row) => <P fontWeight={"medium"}>{row.dateLabel}</P>,
+  },
+  {
+    key: "shift",
+    th: "Shift",
+    accessor: "shift",
+    width: "140px",
+  },
+  {
+    key: "clockIn",
+    th: "Masuk",
+    accessor: "clockIn",
+    width: "100px",
+  },
+  {
+    key: "clockOut",
+    th: "Pulang",
+    accessor: "clockOut",
+    width: "100px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "statusLabel",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={
+          row.status === "present"
+            ? "green"
+            : row.status === "late"
+              ? "orange"
+              : row.status === "absent"
+                ? "red"
+                : "neutral"
+        }
+      >
+        {row.statusLabel}
+      </Badge>
+    ),
+  },
+  {
+    key: "note",
+    th: "Catatan",
+    accessor: "note",
+    width: "minmax(180px, 1fr)",
+  },
+];
+
+const LEAVE_COLUMNS: DataViewTableColumn<EmployeeLeaveItem>[] = [
+  {
+    key: "type",
+    th: "Jenis Cuti",
+    accessor: "type",
+    sortable: true,
+    width: "150px",
+    cell: (row) => <P fontWeight={"medium"}>{row.type}</P>,
+  },
+  {
+    key: "dateRange",
+    th: "Rentang Tanggal",
+    accessor: "dateRange",
+    width: "170px",
+  },
+  {
+    key: "days",
+    th: "Durasi",
+    accessor: "days",
+    align: "end",
+    width: "100px",
+    cell: (row) => `${row.days} hr`,
+  },
+  {
+    key: "reason",
+    th: "Alasan",
+    accessor: "reason",
+    width: "minmax(200px, 1fr)",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={
+          row.status === "approved"
+            ? "green"
+            : row.status === "rejected"
+              ? "red"
+              : "orange"
+        }
+      >
+        {row.status === "approved"
+          ? "Disetujui"
+          : row.status === "rejected"
+            ? "Ditolak"
+            : "Menunggu"}
+      </Badge>
+    ),
+  },
+];
+
+const OVERTIME_COLUMNS: DataViewTableColumn<EmployeeOvertimeItem>[] = [
+  {
+    key: "splNumber",
+    th: "No. SPL",
+    accessor: "splNumber",
+    width: "160px",
+    cell: (row) => (
+      <P fontSize={"sm"} fontFamily={"mono"}>
+        {row.splNumber}
+      </P>
+    ),
+  },
+  {
+    key: "dateLabel",
+    th: "Tanggal",
+    accessor: "dateLabel",
+    sortable: true,
+    width: "130px",
+    cell: (row) => <P fontWeight={"medium"}>{row.dateLabel}</P>,
+  },
+  {
+    key: "timeRange",
+    th: "Jam",
+    accessor: "timeRange",
+    width: "130px",
+  },
+  {
+    key: "hours",
+    th: "Durasi",
+    accessor: "hours",
+    align: "end",
+    width: "90px",
+    cell: (row) => `${row.hours} jam`,
+  },
+  {
+    key: "estimatedPay",
+    th: "Estimasi Upah",
+    accessor: "estimatedPay",
+    align: "end",
+    width: "130px",
+  },
+  {
+    key: "reason",
+    th: "Kegiatan",
+    accessor: "reason",
+    width: "minmax(180px, 1fr)",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "120px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={
+          row.status === "approved"
+            ? "green"
+            : row.status === "rejected"
+              ? "red"
+              : "orange"
+        }
+      >
+        {row.status === "approved"
+          ? "Disetujui"
+          : row.status === "rejected"
+            ? "Ditolak"
+            : "Menunggu"}
+      </Badge>
+    ),
+  },
 ];
 
 export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
@@ -236,28 +428,37 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
         />
       </SimpleGrid>
 
-      <SubmenuSection title={"Riwayat Kehadiran Terbaru"}>
-        {data.logs.map((log, idx) => (
-          <Fragment key={log.id}>
-            {idx > 0 && <Separator />}
-
-            <HStack
-              justify={"space-between"}
-              align={"center"}
-              gap={3}
-              px={4}
-              py={3}
-            >
-              <VStack flex={1} minW={0} gap={1}>
-                <P fontWeight={"medium"}>{log.dateLabel}</P>
-
-                <P fontSize={"sm"} color={"fg.subtle"}>
-                  {log.status === "off"
-                    ? "Hari libur terjadwal"
-                    : `${log.shift} • ${log.clockIn} – ${log.clockOut}`}
-                </P>
-              </VStack>
-
+      <SubmenuSection
+        title={"Riwayat Kehadiran Terbaru"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-att-history-${employee.id}`}
+            title={"Riwayat Kehadiran"}
+            subtitle={employee.name}
+            data={data.logs}
+            columns={ATTENDANCE_COLUMNS}
+            searchPlaceholder={"Cari tanggal, shift, status..."}
+            searchAccessor={(row) =>
+              `${row.dateLabel} ${row.shift} ${row.statusLabel} ${row.note ?? ""}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {data.logs.slice(0, 5).map((log, idx) => (
+          <SubmenuListItem
+            key={log.id}
+            showDivider={idx > 0}
+            title={log.dateLabel}
+            meta={
+              log.status === "off"
+                ? "Hari libur terjadwal"
+                : `${log.shift} • ${log.clockIn} – ${log.clockOut}`
+            }
+            right={
               <Badge
                 variant={"subtle"}
                 colorPalette={
@@ -272,8 +473,8 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
               >
                 {log.statusLabel}
               </Badge>
-            </HStack>
-          </Fragment>
+            }
+          />
         ))}
       </SubmenuSection>
     </SubmenuPanelLayout>
@@ -353,23 +554,40 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection title={"Riwayat Pengajuan Cuti"}>
-        {data.requests.map((req, idx) => (
-          <Fragment key={req.id}>
-            {idx > 0 && <Separator />}
-
-            <VStack gap={3} px={4} py={3}>
-              <HStack justify={"space-between"} align={"start"} gap={2}>
-                <VStack flex={1} minW={0} gap={1}>
-                  <P
-                    fontWeight={"medium"}
-                  >{`${req.type} • ${req.days} hari`}</P>
-
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`${req.dateRange} • ${req.reason}`}
-                  </P>
-                </VStack>
-
+      <SubmenuSection
+        title={"Riwayat Pengajuan Cuti"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-leave-history-${employee.id}`}
+            title={"Riwayat Pengajuan Cuti"}
+            subtitle={employee.name}
+            data={data.requests}
+            columns={LEAVE_COLUMNS}
+            searchPlaceholder={"Cari jenis cuti, tanggal, alasan..."}
+            searchAccessor={(row) =>
+              `${row.type} ${row.dateRange} ${row.reason}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {[...data.requests]
+          .sort((a, b) => {
+            const aPending = a.status === "pending" ? 0 : 1;
+            const bPending = b.status === "pending" ? 0 : 1;
+            return aPending - bPending;
+          })
+          .slice(0, 4)
+          .map((req, idx) => (
+            <SubmenuListItem
+              key={req.id}
+              showDivider={idx > 0}
+              title={`${req.type} • ${req.days} hari`}
+              meta={`${req.dateRange} • ${req.reason}`}
+              right={
                 <Badge
                   variant={"subtle"}
                   colorPalette={
@@ -386,36 +604,37 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
                       ? "Ditolak"
                       : "Menunggu"}
                 </Badge>
-              </HStack>
-
-              {req.status === "pending" && (
-                <VerificationActionModal
-                  modalKey={`emp-leave-verify-${employee.id}-${req.id}`}
-                  title={"Verifikasi Pengajuan Cuti"}
-                  approveLabel={"Setujui"}
-                  description={`${req.type} • ${req.dateRange} (${req.days} hari)`}
-                  isSubmitting={mutations.decideLeaveRequest.isPending}
-                  onConfirm={async (decision) => {
-                    await mutations.decideLeaveRequest.mutateAsync({
-                      requestId: req.id,
-                      status: decision === "approve" ? "approved" : "rejected",
-                    });
-                    if (decision === "approve") {
-                      toast.success("Pengajuan cuti disetujui.");
-                    } else {
-                      toast.info("Pengajuan cuti ditolak.");
-                    }
-                  }}
-                >
-                  <Button variant={"outline"} colorPalette={"green"}>
-                    <AppIcon icon={SealCheckIcon} />
-                    {"Verifikasi"}
-                  </Button>
-                </VerificationActionModal>
-              )}
-            </VStack>
-          </Fragment>
-        ))}
+              }
+              actions={
+                req.status === "pending" && (
+                  <VerificationActionModal
+                    modalKey={`emp-leave-verify-${employee.id}-${req.id}`}
+                    title={"Verifikasi Pengajuan Cuti"}
+                    approveLabel={"Setujui"}
+                    description={`${req.type} • ${req.dateRange} (${req.days} hari)`}
+                    isSubmitting={mutations.decideLeaveRequest.isPending}
+                    onConfirm={async (decision) => {
+                      await mutations.decideLeaveRequest.mutateAsync({
+                        requestId: req.id,
+                        status:
+                          decision === "approve" ? "approved" : "rejected",
+                      });
+                      if (decision === "approve") {
+                        toast.success("Pengajuan cuti disetujui.");
+                      } else {
+                        toast.info("Pengajuan cuti ditolak.");
+                      }
+                    }}
+                  >
+                    <Button variant={"outline"} colorPalette={"green"}>
+                      <AppIcon icon={SealCheckIcon} />
+                      {"Verifikasi"}
+                    </Button>
+                  </VerificationActionModal>
+                )
+              }
+            />
+          ))}
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -489,27 +708,41 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection title={"Daftar SPL & Lembur"}>
-        {data.items.map((item, idx) => (
-          <Fragment key={item.id}>
-            {idx > 0 && <Separator />}
-
-            <VStack gap={3} px={4} py={3}>
-              <HStack justify={"space-between"} align={"start"} gap={2}>
-                <VStack flex={1} minW={0} gap={1}>
-                  <P
-                    fontWeight={"medium"}
-                  >{`${item.dateLabel} • ${item.hours} jam`}</P>
-
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`${item.splNumber} • ${item.timeRange} • ${item.estimatedPay}`}
-                  </P>
-
-                  <P fontSize={"sm"} color={"fg.muted"}>
-                    {item.reason}
-                  </P>
-                </VStack>
-
+      <SubmenuSection
+        title={"Daftar SPL & Lembur"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-ot-history-${employee.id}`}
+            title={"Riwayat SPL & Lembur"}
+            subtitle={employee.name}
+            data={data.items}
+            columns={OVERTIME_COLUMNS}
+            searchPlaceholder={"Cari nomor SPL, tanggal, kegiatan..."}
+            searchAccessor={(row) =>
+              `${row.splNumber} ${row.dateLabel} ${row.reason}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {[...data.items]
+          .sort((a, b) => {
+            const aPending = a.status === "pending" ? 0 : 1;
+            const bPending = b.status === "pending" ? 0 : 1;
+            return aPending - bPending;
+          })
+          .slice(0, 4)
+          .map((item, idx) => (
+            <SubmenuListItem
+              key={item.id}
+              showDivider={idx > 0}
+              title={`${item.dateLabel} • ${item.hours} jam`}
+              meta={`${item.splNumber} • ${item.timeRange} • ${item.estimatedPay}`}
+              description={item.reason}
+              right={
                 <Badge
                   variant={"subtle"}
                   colorPalette={
@@ -526,36 +759,37 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
                       ? "Ditolak"
                       : "Menunggu"}
                 </Badge>
-              </HStack>
-
-              {item.status === "pending" && (
-                <VerificationActionModal
-                  modalKey={`emp-ot-verify-${employee.id}-${item.id}`}
-                  title={"Verifikasi SPL Lembur"}
-                  approveLabel={"Setujui"}
-                  description={`${item.dateLabel} • ${item.hours} jam`}
-                  isSubmitting={mutations.decideOvertime.isPending}
-                  onConfirm={async (decision) => {
-                    await mutations.decideOvertime.mutateAsync({
-                      itemId: item.id,
-                      status: decision === "approve" ? "approved" : "rejected",
-                    });
-                    if (decision === "approve") {
-                      toast.success("SPL lembur disetujui.");
-                    } else {
-                      toast.info("SPL lembur ditolak.");
-                    }
-                  }}
-                >
-                  <Button variant={"outline"} colorPalette={"green"}>
-                    <AppIcon icon={SealCheckIcon} />
-                    {"Verifikasi"}
-                  </Button>
-                </VerificationActionModal>
-              )}
-            </VStack>
-          </Fragment>
-        ))}
+              }
+              actions={
+                item.status === "pending" && (
+                  <VerificationActionModal
+                    modalKey={`emp-ot-verify-${employee.id}-${item.id}`}
+                    title={"Verifikasi SPL Lembur"}
+                    approveLabel={"Setujui"}
+                    description={`${item.dateLabel} • ${item.hours} jam`}
+                    isSubmitting={mutations.decideOvertime.isPending}
+                    onConfirm={async (decision) => {
+                      await mutations.decideOvertime.mutateAsync({
+                        itemId: item.id,
+                        status:
+                          decision === "approve" ? "approved" : "rejected",
+                      });
+                      if (decision === "approve") {
+                        toast.success("SPL lembur disetujui.");
+                      } else {
+                        toast.info("SPL lembur ditolak.");
+                      }
+                    }}
+                  >
+                    <Button variant={"outline"} colorPalette={"green"}>
+                      <AppIcon icon={SealCheckIcon} />
+                      {"Verifikasi"}
+                    </Button>
+                  </VerificationActionModal>
+                )
+              }
+            />
+          ))}
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
