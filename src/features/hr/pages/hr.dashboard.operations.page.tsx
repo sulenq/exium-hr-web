@@ -82,9 +82,9 @@ export function HrDashboardOperationsPage() {
         }
       />
 
-      <VStack flex={1} gap={4} w={"full"}>
+      <VStack flex={1} gap={2} w={"full"}>
         {isLoading && (
-          <VStack gap={4} w={"full"}>
+          <VStack gap={2} w={"full"}>
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
               <Skeleton h={"160px"} w={"full"} rounded={radii.container} />
 
