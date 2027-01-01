@@ -5,7 +5,15 @@ import type { NavGroup } from "@/shared/types/nav.type";
 
 export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
   {
-    items: [{ key: "hr_dashboard" }],
+    items: [
+      {
+        key: "hr_dashboard",
+        children: [
+          { key: "hr_dashboard_executive" },
+          { key: "hr_dashboard_operations" },
+        ],
+      },
+    ],
   },
 
   {

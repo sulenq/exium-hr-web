@@ -182,6 +182,10 @@ export const queryKeys = {
       all: ["hr", "dashboard"] as const,
       summary: (date?: string) =>
         [...queryKeys.hr.dashboard.all, "summary", date] as const,
+      executive: (period?: string) =>
+        [...queryKeys.hr.dashboard.all, "executive", period] as const,
+      operations: (date?: string) =>
+        [...queryKeys.hr.dashboard.all, "operations", date] as const,
     },
     master: {
       all: ["hr", "master"] as const,

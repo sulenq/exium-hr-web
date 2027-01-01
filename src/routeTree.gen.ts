@@ -26,7 +26,6 @@ import { Route as HrAnnouncementsRouteImport } from './routes/hr/announcements'
 import { Route as HrAssetsRouteImport } from './routes/hr/assets'
 import { Route as HrAuditLogsRouteImport } from './routes/hr/audit-logs'
 import { Route as HrBusinessTripsRouteImport } from './routes/hr/business-trips'
-import { Route as HrDashboardRouteImport } from './routes/hr/dashboard'
 import { Route as HrReimbursementsRouteImport } from './routes/hr/reimbursements'
 import { Route as AuthCallbackKeycloakRouteImport } from './routes/auth.callback.keycloak'
 import { Route as EssHomeIndexRouteImport } from './routes/ess/home/index'
@@ -44,6 +43,9 @@ import { Route as HrAttendanceIndexRouteImport } from './routes/hr/attendance/in
 import { Route as HrAttendanceCorrectionsRouteImport } from './routes/hr/attendance/corrections'
 import { Route as HrAttendanceLogsRouteImport } from './routes/hr/attendance/logs'
 import { Route as HrAttendancePatrolRouteImport } from './routes/hr/attendance/patrol'
+import { Route as HrDashboardIndexRouteImport } from './routes/hr/dashboard/index'
+import { Route as HrDashboardExecutiveRouteImport } from './routes/hr/dashboard/executive'
+import { Route as HrDashboardOperationsRouteImport } from './routes/hr/dashboard/operations'
 import { Route as HrDataTransferIndexRouteImport } from './routes/hr/data-transfer/index'
 import { Route as HrEmployeesIndexRouteImport } from './routes/hr/employees/index'
 import { Route as HrEmployeesChangeRequestsRouteImport } from './routes/hr/employees/change-requests'
@@ -185,11 +187,6 @@ const HrBusinessTripsRoute = HrBusinessTripsRouteImport.update({
   path: '/business-trips',
   getParentRoute: () => HrRouteRoute,
 } as any)
-const HrDashboardRoute = HrDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => HrRouteRoute,
-} as any)
 const HrReimbursementsRoute = HrReimbursementsRouteImport.update({
   id: '/reimbursements',
   path: '/reimbursements',
@@ -273,6 +270,21 @@ const HrAttendanceLogsRoute = HrAttendanceLogsRouteImport.update({
 const HrAttendancePatrolRoute = HrAttendancePatrolRouteImport.update({
   id: '/attendance/patrol',
   path: '/attendance/patrol',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrDashboardIndexRoute = HrDashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrDashboardExecutiveRoute = HrDashboardExecutiveRouteImport.update({
+  id: '/dashboard/executive',
+  path: '/dashboard/executive',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrDashboardOperationsRoute = HrDashboardOperationsRouteImport.update({
+  id: '/dashboard/operations',
+  path: '/dashboard/operations',
   getParentRoute: () => HrRouteRoute,
 } as any)
 const HrDataTransferIndexRoute = HrDataTransferIndexRouteImport.update({
@@ -573,7 +585,6 @@ export interface FileRoutesByFullPath {
   '/hr/assets': typeof HrAssetsRoute
   '/hr/audit-logs': typeof HrAuditLogsRoute
   '/hr/business-trips': typeof HrBusinessTripsRoute
-  '/hr/dashboard': typeof HrDashboardRoute
   '/hr/reimbursements': typeof HrReimbursementsRoute
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
@@ -591,6 +602,8 @@ export interface FileRoutesByFullPath {
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
+  '/hr/dashboard/executive': typeof HrDashboardExecutiveRoute
+  '/hr/dashboard/operations': typeof HrDashboardOperationsRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
@@ -636,6 +649,7 @@ export interface FileRoutesByFullPath {
   '/hr/training/internal': typeof HrTrainingInternalRoute
   '/ess/home/': typeof EssHomeIndexRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
+  '/hr/dashboard/': typeof HrDashboardIndexRoute
   '/hr/data-transfer/': typeof HrDataTransferIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
   '/hr/leave/': typeof HrLeaveIndexRoute
@@ -663,7 +677,6 @@ export interface FileRoutesByTo {
   '/hr/assets': typeof HrAssetsRoute
   '/hr/audit-logs': typeof HrAuditLogsRoute
   '/hr/business-trips': typeof HrBusinessTripsRoute
-  '/hr/dashboard': typeof HrDashboardRoute
   '/hr/reimbursements': typeof HrReimbursementsRoute
   '/ess': typeof EssIndexRoute
   '/hr': typeof HrIndexRoute
@@ -681,6 +694,8 @@ export interface FileRoutesByTo {
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
+  '/hr/dashboard/executive': typeof HrDashboardExecutiveRoute
+  '/hr/dashboard/operations': typeof HrDashboardOperationsRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
@@ -726,6 +741,7 @@ export interface FileRoutesByTo {
   '/hr/training/internal': typeof HrTrainingInternalRoute
   '/ess/home': typeof EssHomeIndexRoute
   '/hr/attendance': typeof HrAttendanceIndexRoute
+  '/hr/dashboard': typeof HrDashboardIndexRoute
   '/hr/data-transfer': typeof HrDataTransferIndexRoute
   '/hr/employees': typeof HrEmployeesIndexRoute
   '/hr/leave': typeof HrLeaveIndexRoute
@@ -756,7 +772,6 @@ export interface FileRoutesById {
   '/hr/assets': typeof HrAssetsRoute
   '/hr/audit-logs': typeof HrAuditLogsRoute
   '/hr/business-trips': typeof HrBusinessTripsRoute
-  '/hr/dashboard': typeof HrDashboardRoute
   '/hr/reimbursements': typeof HrReimbursementsRoute
   '/ess/': typeof EssIndexRoute
   '/hr/': typeof HrIndexRoute
@@ -774,6 +789,8 @@ export interface FileRoutesById {
   '/hr/attendance/corrections': typeof HrAttendanceCorrectionsRoute
   '/hr/attendance/logs': typeof HrAttendanceLogsRoute
   '/hr/attendance/patrol': typeof HrAttendancePatrolRoute
+  '/hr/dashboard/executive': typeof HrDashboardExecutiveRoute
+  '/hr/dashboard/operations': typeof HrDashboardOperationsRoute
   '/hr/employees/change-requests': typeof HrEmployeesChangeRequestsRoute
   '/hr/employees/changes': typeof HrEmployeesChangesRoute
   '/hr/employees/documents': typeof HrEmployeesDocumentsRoute
@@ -819,6 +836,7 @@ export interface FileRoutesById {
   '/hr/training/internal': typeof HrTrainingInternalRoute
   '/ess/home/': typeof EssHomeIndexRoute
   '/hr/attendance/': typeof HrAttendanceIndexRoute
+  '/hr/dashboard/': typeof HrDashboardIndexRoute
   '/hr/data-transfer/': typeof HrDataTransferIndexRoute
   '/hr/employees/': typeof HrEmployeesIndexRoute
   '/hr/leave/': typeof HrLeaveIndexRoute
@@ -850,7 +868,6 @@ export interface FileRouteTypes {
     | '/hr/assets'
     | '/hr/audit-logs'
     | '/hr/business-trips'
-    | '/hr/dashboard'
     | '/hr/reimbursements'
     | '/ess/'
     | '/hr/'
@@ -868,6 +885,8 @@ export interface FileRouteTypes {
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
     | '/hr/attendance/patrol'
+    | '/hr/dashboard/executive'
+    | '/hr/dashboard/operations'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
@@ -913,6 +932,7 @@ export interface FileRouteTypes {
     | '/hr/training/internal'
     | '/ess/home/'
     | '/hr/attendance/'
+    | '/hr/dashboard/'
     | '/hr/data-transfer/'
     | '/hr/employees/'
     | '/hr/leave/'
@@ -940,7 +960,6 @@ export interface FileRouteTypes {
     | '/hr/assets'
     | '/hr/audit-logs'
     | '/hr/business-trips'
-    | '/hr/dashboard'
     | '/hr/reimbursements'
     | '/ess'
     | '/hr'
@@ -958,6 +977,8 @@ export interface FileRouteTypes {
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
     | '/hr/attendance/patrol'
+    | '/hr/dashboard/executive'
+    | '/hr/dashboard/operations'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
@@ -1003,6 +1024,7 @@ export interface FileRouteTypes {
     | '/hr/training/internal'
     | '/ess/home'
     | '/hr/attendance'
+    | '/hr/dashboard'
     | '/hr/data-transfer'
     | '/hr/employees'
     | '/hr/leave'
@@ -1032,7 +1054,6 @@ export interface FileRouteTypes {
     | '/hr/assets'
     | '/hr/audit-logs'
     | '/hr/business-trips'
-    | '/hr/dashboard'
     | '/hr/reimbursements'
     | '/ess/'
     | '/hr/'
@@ -1050,6 +1071,8 @@ export interface FileRouteTypes {
     | '/hr/attendance/corrections'
     | '/hr/attendance/logs'
     | '/hr/attendance/patrol'
+    | '/hr/dashboard/executive'
+    | '/hr/dashboard/operations'
     | '/hr/employees/change-requests'
     | '/hr/employees/changes'
     | '/hr/employees/documents'
@@ -1095,6 +1118,7 @@ export interface FileRouteTypes {
     | '/hr/training/internal'
     | '/ess/home/'
     | '/hr/attendance/'
+    | '/hr/dashboard/'
     | '/hr/data-transfer/'
     | '/hr/employees/'
     | '/hr/leave/'
@@ -1241,13 +1265,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HrBusinessTripsRouteImport
       parentRoute: typeof HrRouteRoute
     }
-    '/hr/dashboard': {
-      id: '/hr/dashboard'
-      path: '/dashboard'
-      fullPath: '/hr/dashboard'
-      preLoaderRoute: typeof HrDashboardRouteImport
-      parentRoute: typeof HrRouteRoute
-    }
     '/hr/reimbursements': {
       id: '/hr/reimbursements'
       path: '/reimbursements'
@@ -1365,6 +1382,27 @@ declare module '@tanstack/react-router' {
       path: '/attendance/patrol'
       fullPath: '/hr/attendance/patrol'
       preLoaderRoute: typeof HrAttendancePatrolRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/dashboard/': {
+      id: '/hr/dashboard/'
+      path: '/dashboard'
+      fullPath: '/hr/dashboard/'
+      preLoaderRoute: typeof HrDashboardIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/dashboard/executive': {
+      id: '/hr/dashboard/executive'
+      path: '/dashboard/executive'
+      fullPath: '/hr/dashboard/executive'
+      preLoaderRoute: typeof HrDashboardExecutiveRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/dashboard/operations': {
+      id: '/hr/dashboard/operations'
+      path: '/dashboard/operations'
+      fullPath: '/hr/dashboard/operations'
+      preLoaderRoute: typeof HrDashboardOperationsRouteImport
       parentRoute: typeof HrRouteRoute
     }
     '/hr/data-transfer/': {
@@ -1807,12 +1845,13 @@ interface HrRouteRouteChildren {
   HrAssetsRoute: typeof HrAssetsRoute
   HrAuditLogsRoute: typeof HrAuditLogsRoute
   HrBusinessTripsRoute: typeof HrBusinessTripsRoute
-  HrDashboardRoute: typeof HrDashboardRoute
   HrReimbursementsRoute: typeof HrReimbursementsRoute
   HrIndexRoute: typeof HrIndexRoute
   HrAttendanceCorrectionsRoute: typeof HrAttendanceCorrectionsRoute
   HrAttendanceLogsRoute: typeof HrAttendanceLogsRoute
   HrAttendancePatrolRoute: typeof HrAttendancePatrolRoute
+  HrDashboardExecutiveRoute: typeof HrDashboardExecutiveRoute
+  HrDashboardOperationsRoute: typeof HrDashboardOperationsRoute
   HrEmployeesChangeRequestsRoute: typeof HrEmployeesChangeRequestsRoute
   HrEmployeesChangesRoute: typeof HrEmployeesChangesRoute
   HrEmployeesDocumentsRoute: typeof HrEmployeesDocumentsRoute
@@ -1857,6 +1896,7 @@ interface HrRouteRouteChildren {
   HrTrainingHistoryRoute: typeof HrTrainingHistoryRoute
   HrTrainingInternalRoute: typeof HrTrainingInternalRoute
   HrAttendanceIndexRoute: typeof HrAttendanceIndexRoute
+  HrDashboardIndexRoute: typeof HrDashboardIndexRoute
   HrDataTransferIndexRoute: typeof HrDataTransferIndexRoute
   HrEmployeesIndexRoute: typeof HrEmployeesIndexRoute
   HrLeaveIndexRoute: typeof HrLeaveIndexRoute
@@ -1874,12 +1914,13 @@ const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrAssetsRoute: HrAssetsRoute,
   HrAuditLogsRoute: HrAuditLogsRoute,
   HrBusinessTripsRoute: HrBusinessTripsRoute,
-  HrDashboardRoute: HrDashboardRoute,
   HrReimbursementsRoute: HrReimbursementsRoute,
   HrIndexRoute: HrIndexRoute,
   HrAttendanceCorrectionsRoute: HrAttendanceCorrectionsRoute,
   HrAttendanceLogsRoute: HrAttendanceLogsRoute,
   HrAttendancePatrolRoute: HrAttendancePatrolRoute,
+  HrDashboardExecutiveRoute: HrDashboardExecutiveRoute,
+  HrDashboardOperationsRoute: HrDashboardOperationsRoute,
   HrEmployeesChangeRequestsRoute: HrEmployeesChangeRequestsRoute,
   HrEmployeesChangesRoute: HrEmployeesChangesRoute,
   HrEmployeesDocumentsRoute: HrEmployeesDocumentsRoute,
@@ -1924,6 +1965,7 @@ const HrRouteRouteChildren: HrRouteRouteChildren = {
   HrTrainingHistoryRoute: HrTrainingHistoryRoute,
   HrTrainingInternalRoute: HrTrainingInternalRoute,
   HrAttendanceIndexRoute: HrAttendanceIndexRoute,
+  HrDashboardIndexRoute: HrDashboardIndexRoute,
   HrDataTransferIndexRoute: HrDataTransferIndexRoute,
   HrEmployeesIndexRoute: HrEmployeesIndexRoute,
   HrLeaveIndexRoute: HrLeaveIndexRoute,

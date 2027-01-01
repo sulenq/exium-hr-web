@@ -11,3 +11,16 @@ export function useHrDashboardSummaryQuery(date?: string) {
   });
 }
 
+export function useHrExecutiveDashboardQuery(period?: string) {
+  return useQuery({
+    queryKey: queryKeys.hr.dashboard.executive(period),
+    queryFn: ({ signal }) => hrDashboardService.getExecutive(period, signal),
+  });
+}
+
+export function useHrOperationsDashboardQuery(date?: string) {
+  return useQuery({
+    queryKey: queryKeys.hr.dashboard.operations(date),
+    queryFn: ({ signal }) => hrDashboardService.getOperations(date, signal),
+  });
+}

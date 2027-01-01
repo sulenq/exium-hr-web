@@ -1,14 +1,122 @@
 // src/features/hr/types/hr-dashboard.type.ts
 
+import type {
+  ChartDataRow,
+  PieChartSegment,
+} from "@/design-system/components/chart/chart.type";
+import type { BarListData } from "@chakra-ui/charts";
+
+export type HrDashboardApprovalItem = {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  category: "Cuti" | "Lembur" | "Koreksi" | "Mutasi" | "Klaim";
+  colorPalette: string;
+  title: string;
+  meta: string;
+  submittedAt: string;
+};
+
+export type HrDashboardReminderItem = {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  kind: "contract" | "document" | "probation";
+  label: string;
+  detail: string;
+  dueLabel: string;
+  colorPalette: string;
+};
+
 export type HrDashboardSummary = {
   activeEmployees: number;
   presentToday: number;
   lateToday: number;
+  absentToday: number;
   pendingApprovals: number;
   expiringContracts: number;
   patrolCompletedToday: number;
   patrolTotalToday: number;
   activePayrollPeriod: string;
   activePayrollStatus: string;
+  payrollProgressPercent: number;
+  payrollVerifiedCount: number;
+  payrollTotalCount: number;
+  headcountTrend: ChartDataRow[];
+  attendanceTrend: ChartDataRow[];
+  employmentComposition: PieChartSegment[];
+  departmentDistribution: BarListData[];
+  pendingApprovalItems: HrDashboardApprovalItem[];
+  reminders: HrDashboardReminderItem[];
 };
 
+export type HrExecutiveInsight = {
+  id: string;
+  severity: "info" | "warning" | "success";
+  title: string;
+  description: string;
+  metricLabel: string;
+};
+
+export type HrExecutiveDashboardData = {
+  periodLabel: string;
+  totalPayrollLabel: string;
+  totalPayrollGrossLabel: string;
+  payrollMomPercent: string;
+  payrollTrend: ChartDataRow[];
+  headcountTotal: number;
+  headcountYoyPercent: string;
+  newHires90d: number;
+  exits90d: number;
+  headcountTrend: ChartDataRow[];
+  turnoverRate: number;
+  permanentRatio: number;
+  permanentCount: number;
+  nonPermanentCount: number;
+  payrollSixMonths: ChartDataRow[];
+  headcountVsTurnover: ChartDataRow[];
+  costBreakdown: PieChartSegment[];
+  branchPayrollCost: BarListData[];
+  branchAttendanceVsOvertime: ChartDataRow[];
+  insights: HrExecutiveInsight[];
+};
+
+export type HrSiteStatusItem = {
+  id: string;
+  name: string;
+  branch: string;
+  filledSlots: number;
+  totalSlots: number;
+  slaStatus: "optimal" | "warning" | "critical";
+  slaLabel: string;
+  colorPalette: string;
+};
+
+export type HrPatrolFeedItem = {
+  id: string;
+  siteName: string;
+  officerName: string;
+  checkpoint: string;
+  timeLabel: string;
+  status: "done" | "pending" | "incident";
+  statusLabel: string;
+  colorPalette: string;
+};
+
+export type HrOperationsDashboardData = {
+  activeSites: number;
+  onlineSitesPercent: number;
+  sitesOnSla: number;
+  sitesNeedAttention: number;
+  siteTrend: ChartDataRow[];
+  filledShiftSlots: number;
+  totalShiftSlots: number;
+  patrolCompleted: number;
+  patrolTotal: number;
+  relieversTotal: number;
+  relieversAssigned: number;
+  siteAttendanceBars: ChartDataRow[];
+  patrolComplianceTrend: ChartDataRow[];
+  siteStatuses: HrSiteStatusItem[];
+  patrolFeed: HrPatrolFeedItem[];
+};
