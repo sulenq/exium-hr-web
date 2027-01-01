@@ -179,16 +179,29 @@ export function EssAttendancePage() {
 
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
           {DUMMY_ATTENDANCE_SUMMARY.map((item) => (
-            <StatCard
-              key={item.label}
-              label={item.label}
-              value={item.value}
-              helper={item.helper}
-            />
+            <StatCard.Root key={item.label}>
+              <StatCard.Header>
+                <StatCard.Label>{item.label}</StatCard.Label>
+              </StatCard.Header>
+
+              <StatCard.Body>
+                <StatCard.Value>{item.value}</StatCard.Value>
+
+                {item.helper && (
+                  <StatCard.Helper>{item.helper}</StatCard.Helper>
+                )}
+              </StatCard.Body>
+            </StatCard.Root>
           ))}
         </SimpleGrid>
 
-        <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+        <VStack
+          flex={1}
+          minH={0}
+          rounded={radii.container}
+          bg={"bg.body"}
+          overflow={"hidden"}
+        >
           <DataViewTable.Root
             data={DUMMY_ATTENDANCE_LOGS}
             columns={ATTENDANCE_COLUMNS}

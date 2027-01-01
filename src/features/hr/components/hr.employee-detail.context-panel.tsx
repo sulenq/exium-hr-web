@@ -50,13 +50,13 @@ export const HrEmployeeDetailContextPanel = (
 
   return (
     <>
-      <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
+      <ContextPanel.Header>
         <Heading lineClamp={1}>{"Detail Karyawan"}</Heading>
       </ContextPanel.Header>
 
-      <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
+      <ContextPanel.Body>
         <VStack gap={4} w={"full"}>
-          <VStack align={"center"} gap={4} w={"full"} pt={2} pb={2}>
+          <VStack align={"center"} gap={4} w={"full"} py={2}>
             <UserIdCard
               maxW={"220px"}
               user={idCardUser}
@@ -96,7 +96,8 @@ export const HrEmployeeDetailContextPanel = (
                 gap={1}
                 w={"full"}
                 p={2}
-                bg={"bg.body"}
+                borderWidth={"1px"}
+                borderColor={"border.subtle"}
                 rounded={radii.container}
               >
                 {group.items.map((menu) => (
@@ -185,7 +186,7 @@ export const HrEmployeeDetailSubmenuContextPanel = (
 
   return (
     <>
-      <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
+      <ContextPanel.Header>
         <P fontWeight={"semibold"} lineClamp={1}>
           {menu.title}
         </P>

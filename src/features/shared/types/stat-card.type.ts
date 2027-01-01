@@ -1,12 +1,31 @@
 // src/features/shared/types/stat-card.type.ts
 
-import type { Icon } from "@phosphor-icons/react";
+import type { AppIconProps } from "@/design-system/components/icon/app-icon/app-icon.type";
+import type { CenterProps } from "@/design-system/components/layout/center/center.type";
+import type { StackProps } from "@/design-system/components/layout/flex-box/flex-box.type";
+import type { HeadingProps } from "@/design-system/components/typography/heading/heading.type";
+import type { PProps } from "@/design-system/components/typography/p/p.type";
 
-export type StatCardProps = {
-  label: string;
-  value: string;
-  helper?: string;
-  icon?: Icon;
+export type StatCardRootProps = StackProps;
+
+export type StatCardHeaderProps = StackProps;
+
+export type StatCardLabelProps = PProps;
+
+export type StatCardIconProps = CenterProps & {
+  icon?: AppIconProps["icon"];
+  primary?: boolean;
+  colorPalette?: string;
+  iconProps?: Omit<AppIconProps, "icon">;
+};
+
+export type StatCardBodyProps = StackProps;
+
+export type StatCardValueProps = HeadingProps & {
+  primary?: boolean;
   colorPalette?: string;
 };
 
+export type StatCardHelperProps = PProps;
+
+export type StatCardFooterProps = StackProps;

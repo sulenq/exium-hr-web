@@ -30,21 +30,53 @@ export function HrDashboardPage() {
       <VStack flex={1} gap={4}>
         {summary && (
           <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-            <StatCard
-              label={"Karyawan Aktif"}
-              value={String(summary.activeEmployees)}
-              helper={`Hadir hari ini: ${summary.presentToday} • Telat: ${summary.lateToday}`}
-            />
-            <StatCard
-              label={"Menunggu Persetujuan"}
-              value={String(summary.pendingApprovals)}
-              helper={`Kontrak segera berakhir: ${summary.expiringContracts}`}
-            />
-            <StatCard
-              label={"Patroli Hari Ini"}
-              value={`${summary.patrolCompletedToday} / ${summary.patrolTotalToday}`}
-              helper={`Payroll ${summary.activePayrollPeriod}: ${summary.activePayrollStatus}`}
-            />
+            <StatCard.Root>
+              <StatCard.Header>
+                <StatCard.Label>{"Karyawan Aktif"}</StatCard.Label>
+              </StatCard.Header>
+
+              <StatCard.Body>
+                <StatCard.Value>
+                  {String(summary.activeEmployees)}
+                </StatCard.Value>
+
+                <StatCard.Helper>
+                  {`Hadir hari ini: ${summary.presentToday} • Telat: ${summary.lateToday}`}
+                </StatCard.Helper>
+              </StatCard.Body>
+            </StatCard.Root>
+
+            <StatCard.Root>
+              <StatCard.Header>
+                <StatCard.Label>{"Menunggu Persetujuan"}</StatCard.Label>
+              </StatCard.Header>
+
+              <StatCard.Body>
+                <StatCard.Value>
+                  {String(summary.pendingApprovals)}
+                </StatCard.Value>
+
+                <StatCard.Helper>
+                  {`Kontrak segera berakhir: ${summary.expiringContracts}`}
+                </StatCard.Helper>
+              </StatCard.Body>
+            </StatCard.Root>
+
+            <StatCard.Root>
+              <StatCard.Header>
+                <StatCard.Label>{"Patroli Hari Ini"}</StatCard.Label>
+              </StatCard.Header>
+
+              <StatCard.Body>
+                <StatCard.Value>
+                  {`${summary.patrolCompletedToday} / ${summary.patrolTotalToday}`}
+                </StatCard.Value>
+
+                <StatCard.Helper>
+                  {`Payroll ${summary.activePayrollPeriod}: ${summary.activePayrollStatus}`}
+                </StatCard.Helper>
+              </StatCard.Body>
+            </StatCard.Root>
           </SimpleGrid>
         )}
 

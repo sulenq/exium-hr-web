@@ -13,7 +13,6 @@ import {
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   HrEmployeeDetailProfileContextPanelProps,
@@ -44,9 +43,6 @@ export const HrEmployeeDetailProfileContextPanel = (
 ) => {
   // Props
   const { employee, onEdit } = props;
-
-  // Stores
-  const radii = useThemeRadii();
 
   // Hooks
   const { data, isLoading, isError, refetch } = useEmployeeSectionQuery(
@@ -99,22 +95,15 @@ export const HrEmployeeDetailProfileContextPanel = (
 
   return (
     <>
-      <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
+      <ContextPanel.Header>
         <P fontWeight={"semibold"} lineClamp={1}>
           {"Profil & Biodata"}
         </P>
       </ContextPanel.Header>
 
-      <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
+      <ContextPanel.Body>
         <VStack gap={4} w={"full"}>
-          <HStack
-            gap={3}
-            p={4}
-            align={"center"}
-            w={"full"}
-            bg={"bg.body"}
-            rounded={radii.container}
-          >
+          <HStack gap={3} align={"center"} w={"full"}>
             <Center
               boxSize={"40px"}
               rounded={"full"}
@@ -185,13 +174,7 @@ export const HrEmployeeDetailProfileContextPanel = (
       </ContextPanel.Body>
 
       {onEdit && (
-        <ContextPanel.Footer
-          borderTop={"none"}
-          pl={{ base: 4, md: 0 }}
-          pr={4}
-          pt={4}
-          pb={0}
-        >
+        <ContextPanel.Footer>
           <Button primary={true} w={"full"} onClick={onEdit}>
             <AppIcon icon={PencilSimpleIcon} />
             {"Edit Biodata"}

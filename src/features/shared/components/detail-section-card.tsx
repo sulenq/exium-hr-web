@@ -17,7 +17,7 @@ import { Fragment } from "react";
 
 export const DetailSectionCard = (props: DetailSectionCardProps) => {
   // Props
-  const { title, icon, badge, fields, bg = "bg.body" } = props;
+  const { title, icon, badge, fields, bg = "transparent" } = props;
 
   // Stores
   const radii = useThemeRadii();
@@ -55,10 +55,16 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
       </HStack>
 
       {!isEmptyArray([...fields]) && (
-        <Container.Body p={0} bg={bg} rounded={radii.container}>
+        <Container.Body
+          p={0}
+          bg={bg}
+          borderWidth={"1px"}
+          borderColor={"border.subtle"}
+          rounded={radii.container}
+        >
           {fields.map((field, idx) => (
             <Fragment key={`${title}-${field.label}`}>
-              {idx > 0 && <Separator />}
+              {idx > 0 && <Separator borderColor={"border.subtle"} />}
 
               <HStack
                 justify={"space-between"}

@@ -180,12 +180,12 @@ export function HrMasterClientSitesPage() {
           onClick: (row: MasterClientSite) => {
             openContextPanel(
               <>
-                <ContextPanel.Header pl={{ base: 4, md: 2 }} pr={4}>
+                <ContextPanel.Header>
                   <P fontWeight={"semibold"} lineClamp={1}>
                     {row.siteName}
                   </P>
                 </ContextPanel.Header>
-                <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
+                <ContextPanel.Body>
                   <VStack gap={3} w={"full"}>
                     <P fontSize={"sm"} color={"fg.muted"}>
                       {`${row.clientName} • PIC: ${row.picName ?? "-"}`}
@@ -197,7 +197,8 @@ export function HrMasterClientSitesPage() {
                       <VStack
                         key={cp.id}
                         p={3}
-                        bg={"bg.body"}
+                        borderWidth={"1px"}
+                        borderColor={"border.subtle"}
                         rounded={"md"}
                         gap={0.5}
                         w={"full"}

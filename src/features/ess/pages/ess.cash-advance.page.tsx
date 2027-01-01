@@ -116,12 +116,19 @@ export function EssCashAdvancePage() {
       <VStack flex={1} gap={4}>
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
           {DUMMY_ESS_CASH_ADVANCE_SUMMARY.map((item) => (
-            <StatCard
-              key={item.label}
-              label={item.label}
-              value={item.value}
-              helper={item.helper}
-            />
+            <StatCard.Root key={item.label}>
+              <StatCard.Header>
+                <StatCard.Label>{item.label}</StatCard.Label>
+              </StatCard.Header>
+
+              <StatCard.Body>
+                <StatCard.Value>{item.value}</StatCard.Value>
+
+                {item.helper && (
+                  <StatCard.Helper>{item.helper}</StatCard.Helper>
+                )}
+              </StatCard.Body>
+            </StatCard.Root>
           ))}
         </SimpleGrid>
 

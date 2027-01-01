@@ -23,21 +23,11 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   // Props
   const { employee, menu, footer, children } = props;
 
-  // Stores
-  const radii = useThemeRadii();
-
   return (
     <>
-      <ContextPanel.Body pl={{ base: 4, md: 0 }} pr={4} pt={2} pb={0}>
+      <ContextPanel.Body>
         <VStack gap={4} w={"full"}>
-          <HStack
-            gap={3}
-            p={4}
-            align={"center"}
-            w={"full"}
-            bg={"bg.body"}
-            rounded={radii.container}
-          >
+          <HStack gap={3} align={"center"} w={"full"}>
             <Center
               boxSize={"40px"}
               rounded={"full"}
@@ -63,24 +53,14 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
         </VStack>
       </ContextPanel.Body>
 
-      {footer && (
-        <ContextPanel.Footer
-          borderTop={"none"}
-          pl={{ base: 4, md: 0 }}
-          pr={4}
-          pt={4}
-          pb={0}
-        >
-          {footer}
-        </ContextPanel.Footer>
-      )}
+      {footer && <ContextPanel.Footer>{footer}</ContextPanel.Footer>}
     </>
   );
 };
 
 /**
  * Settings-style section wrapper: muted semibold single-line title outside card,
- * uniform rounded `bg.body` container below.
+ * hairline-bordered rounded container below (zero `bg.subtle` fill on `bg.body`).
  */
 export const SubmenuSection = (props: SubmenuSectionProps) => {
   // Props
@@ -110,7 +90,13 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
         {action}
       </HStack>
 
-      <Container.Body p={0} bg={"bg.body"} rounded={radii.container}>
+      <Container.Body
+        p={0}
+        bg={"transparent"}
+        borderWidth={"1px"}
+        borderColor={"border.subtle"}
+        rounded={radii.container}
+      >
         {children}
       </Container.Body>
     </Container.Root>
@@ -125,7 +111,13 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
   const radii = useThemeRadii();
 
   return (
-    <VStack gap={1} p={4} rounded={radii.container} bg={"bg.body"}>
+    <VStack
+      gap={1}
+      p={4}
+      borderWidth={"1px"}
+      borderColor={"border.subtle"}
+      rounded={radii.container}
+    >
       <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
         {label}
       </P>

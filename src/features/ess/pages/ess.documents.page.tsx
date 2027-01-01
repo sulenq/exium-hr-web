@@ -235,17 +235,33 @@ export function EssDocumentsPage() {
 
       <VStack flex={1} gap={4}>
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          <StatCard
-            label={"Dokumen Wajib"}
-            value={"6 / 9"}
-            helper={"1 perlu verifikasi • 1 ditolak • 1 kosong"}
-          />
+          <StatCard.Root>
+            <StatCard.Header>
+              <StatCard.Label>{"Dokumen Wajib"}</StatCard.Label>
+            </StatCard.Header>
 
-          <StatCard
-            label={"Penyimpanan Pribadi"}
-            value={"1,8 / 50 MB"}
-            helper={"Maks. 5 MB/file • PDF, JPG, PNG, DOCX"}
-          />
+            <StatCard.Body>
+              <StatCard.Value>{"6 / 9"}</StatCard.Value>
+
+              <StatCard.Helper>
+                {"1 perlu verifikasi • 1 ditolak • 1 kosong"}
+              </StatCard.Helper>
+            </StatCard.Body>
+          </StatCard.Root>
+
+          <StatCard.Root>
+            <StatCard.Header>
+              <StatCard.Label>{"Penyimpanan Pribadi"}</StatCard.Label>
+            </StatCard.Header>
+
+            <StatCard.Body>
+              <StatCard.Value>{"1,8 / 50 MB"}</StatCard.Value>
+
+              <StatCard.Helper>
+                {"Maks. 5 MB/file • PDF, JPG, PNG, DOCX"}
+              </StatCard.Helper>
+            </StatCard.Body>
+          </StatCard.Root>
         </SimpleGrid>
 
         <Tabs.Root

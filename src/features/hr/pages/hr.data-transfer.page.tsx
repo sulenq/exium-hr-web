@@ -137,16 +137,33 @@ export function HrDataTransferPage() {
       />
       <VStack flex={1} gap={4}>
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          <StatCard
-            label={"Entitas Didukung"}
-            value={String(entities.length)}
-            helper={"Karyawan, Site, Presensi, Cuti"}
-          />
-          <StatCard
-            label={"Total Aktivitas"}
-            value={String(pagination?.totalItems ?? items.length)}
-            helper={"Tercatat di Audit Log"}
-          />
+          <StatCard.Root>
+            <StatCard.Header>
+              <StatCard.Label>{"Entitas Didukung"}</StatCard.Label>
+            </StatCard.Header>
+
+            <StatCard.Body>
+              <StatCard.Value>{String(entities.length)}</StatCard.Value>
+
+              <StatCard.Helper>
+                {"Karyawan, Site, Presensi, Cuti"}
+              </StatCard.Helper>
+            </StatCard.Body>
+          </StatCard.Root>
+
+          <StatCard.Root>
+            <StatCard.Header>
+              <StatCard.Label>{"Total Aktivitas"}</StatCard.Label>
+            </StatCard.Header>
+
+            <StatCard.Body>
+              <StatCard.Value>
+                {String(pagination?.totalItems ?? items.length)}
+              </StatCard.Value>
+
+              <StatCard.Helper>{"Tercatat di Audit Log"}</StatCard.Helper>
+            </StatCard.Body>
+          </StatCard.Root>
         </SimpleGrid>
         <MasterTableShell
           search={search}
