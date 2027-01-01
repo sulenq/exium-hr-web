@@ -30,6 +30,7 @@ import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { isEmptyArray } from "@/shared/utils/data/array";
+import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 import { ArrowRightIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
@@ -45,29 +46,27 @@ export function HrDashboardPage() {
   const [resolvedIds, setResolvedIds] = useState<string[]>([]);
 
   // Derived Values
+  const [attPrimary, attSecondary, attTertiary] = pickChartSeriesColors(
+    themeColorPalette,
+    3,
+    ["orange", "teal"],
+  );
   const attendanceSeries = [
-    { name: "hadir", color: `${themeColorPalette}.solid`, label: "Hadir" },
-    {
-      name: "terlambat",
-      color: `${themeColorPalette}.300`,
-      label: "Terlambat",
-    },
-    { name: "izin", color: "neutral.emphasized", label: "Izin / Cuti" },
+    { name: "hadir", color: attPrimary, label: "Hadir" },
+    { name: "terlambat", color: attSecondary, label: "Terlambat" },
+    { name: "izin", color: attTertiary, label: "Izin / Cuti" },
   ];
 
+  const compositionPalette = pickChartSeriesColors(themeColorPalette, 4, [
+    "teal",
+    "orange",
+    "purple",
+  ]);
   const compositionData = (summary?.employmentComposition ?? []).map(
-    (seg, idx) => {
-      const tonalSteps = [
-        `${themeColorPalette}.solid`,
-        `${themeColorPalette}.400`,
-        `${themeColorPalette}.200`,
-        "neutral.emphasized",
-      ];
-      return {
-        ...seg,
-        color: tonalSteps[idx % tonalSteps.length],
-      };
-    },
+    (seg, idx) => ({
+      ...seg,
+      color: compositionPalette[idx % compositionPalette.length],
+    }),
   );
   const attendanceRate =
     summary && summary.activeEmployees > 0
@@ -88,17 +87,6 @@ export function HrDashboardPage() {
         title={"Operasional HR"}
         description={
           "Pusat pantauan kehadiran harian, antrean persetujuan, kontrak, dan payroll aktif."
-        }
-        actions={
-          <HStack gap={2} flexWrap={"wrap"}>
-            <NavLink to={"/hr/dashboard/executive"} asChild={true}>
-              <Button variant={"outline"}>{"Owner & Eksekutif"}</Button>
-            </NavLink>
-
-            <NavLink to={"/hr/dashboard/operations"} asChild={true}>
-              <Button variant={"outline"}>{"Site & Patroli"}</Button>
-            </NavLink>
-          </HStack>
         }
       />
 
@@ -169,20 +157,13 @@ export function HrDashboardPage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Tingkat Kehadiran"}</StatCard.Label>
 
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={attendanceRate >= 95 ? "green" : "orange"}
-                  >
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {"Target 95%"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value
-                    colorPalette={attendanceRate >= 95 ? "green" : "orange"}
-                  >
-                    {`${attendanceRate}%`}
-                  </StatCard.Value>
+                  <StatCard.Value>{`${attendanceRate}%`}</StatCard.Value>
 
                   <StatCard.Helper>
                     {`${summary.presentToday} dari ${summary.activeEmployees} karyawan hadir`}
@@ -192,7 +173,7 @@ export function HrDashboardPage() {
                 <StatCard.Footer>
                   <Progress.Root
                     value={Math.min(100, attendanceRate)}
-                    colorPalette={attendanceRate >= 95 ? "green" : "orange"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -206,20 +187,13 @@ export function HrDashboardPage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Menunggu Persetujuan"}</StatCard.Label>
 
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={pendingCount > 0 ? "orange" : "green"}
-                  >
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {pendingCount > 0 ? "Perlu Review" : "Tuntas"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value
-                    colorPalette={pendingCount > 0 ? "orange" : "green"}
-                  >
-                    {String(pendingCount)}
-                  </StatCard.Value>
+                  <StatCard.Value>{String(pendingCount)}</StatCard.Value>
 
                   <StatCard.Helper>
                     {"SLA respon target <24 jam kerja"}
@@ -237,7 +211,7 @@ export function HrDashboardPage() {
                           )
                         : 100
                     }
-                    colorPalette={pendingCount > 0 ? "orange" : "green"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -251,13 +225,13 @@ export function HrDashboardPage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Kontrak Segera Habis"}</StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"red"}>
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {"<30 Hari"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value colorPalette={"red"}>
+                  <StatCard.Value>
                     {String(summary.expiringContracts)}
                   </StatCard.Value>
 
@@ -269,7 +243,7 @@ export function HrDashboardPage() {
                 <StatCard.Footer>
                   <Progress.Root
                     value={Math.min(100, summary.payrollProgressPercent)}
-                    colorPalette={"blue"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -407,10 +381,7 @@ export function HrDashboardPage() {
                         </VStack>
 
                         <HStack gap={2} align={"center"} flexShrink={0}>
-                          <Badge
-                            variant={"subtle"}
-                            colorPalette={item.colorPalette}
-                          >
+                          <Badge variant={"subtle"} colorPalette={"neutral"}>
                             {item.category}
                           </Badge>
 
@@ -432,7 +403,7 @@ export function HrDashboardPage() {
                               }
                             }}
                           >
-                            <Button variant={"outline"} colorPalette={"green"}>
+                            <Button variant={"outline"}>
                               <AppIcon icon={SealCheckIcon} />
                               {"Verifikasi"}
                             </Button>
@@ -489,7 +460,7 @@ export function HrDashboardPage() {
 
                       <Badge
                         variant={"subtle"}
-                        colorPalette={rem.colorPalette}
+                        colorPalette={"neutral"}
                         flexShrink={0}
                       >
                         {rem.dueLabel}
@@ -520,7 +491,7 @@ export function HrDashboardPage() {
                     </P>
                   </VStack>
 
-                  <Badge variant={"subtle"} colorPalette={"blue"}>
+                  <Badge variant={"subtle"} colorPalette={themeColorPalette}>
                     {summary.activePayrollStatus}
                   </Badge>
                 </HStack>
@@ -547,7 +518,7 @@ export function HrDashboardPage() {
 
                   <Progress.Root
                     value={summary.payrollProgressPercent}
-                    colorPalette={"blue"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>

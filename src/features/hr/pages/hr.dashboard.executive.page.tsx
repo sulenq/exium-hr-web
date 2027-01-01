@@ -1,6 +1,5 @@
 // src/features/hr/pages/hr.dashboard.executive.page.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
 import { BarChart } from "@/design-system/components/chart/bar-chart/bar-chart";
 import { BarList } from "@/design-system/components/chart/bar-list/bar-list";
 import { DonutChart } from "@/design-system/components/chart/donut-chart/donut-chart";
@@ -14,7 +13,6 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { NavLink } from "@/design-system/components/navigation/link/link";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
@@ -25,6 +23,7 @@ import {
 import { useHrExecutiveDashboardQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
+import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 
 export function HrDashboardExecutivePage() {
   // Stores
@@ -35,62 +34,55 @@ export function HrDashboardExecutivePage() {
   const { data, isLoading } = useHrExecutiveDashboardQuery();
 
   // Derived Values
+  const [payPrimary, paySecondary, payTertiary] = pickChartSeriesColors(
+    themeColorPalette,
+    3,
+    ["teal", "purple"],
+  );
   const payrollSeries = [
-    {
-      name: "pokok",
-      color: `${themeColorPalette}.solid`,
-      label: "Gaji Pokok",
-      stackId: "cost",
-    },
+    { name: "pokok", color: payPrimary, label: "Gaji Pokok", stackId: "cost" },
     {
       name: "tunjangan",
-      color: `${themeColorPalette}.400`,
+      color: paySecondary,
       label: "Tunjangan & Lembur",
       stackId: "cost",
     },
     {
       name: "bpjs",
-      color: `${themeColorPalette}.200`,
+      color: payTertiary,
       label: "BPJS & Pajak",
       stackId: "cost",
     },
   ];
 
+  const [hcPrimary, hcSecondary, hcTertiary] = pickChartSeriesColors(
+    themeColorPalette,
+    3,
+    ["green", "red"],
+  );
   const headcountSeries = [
-    {
-      name: "aktif",
-      color: `${themeColorPalette}.solid`,
-      label: "Total Aktif",
-    },
-    { name: "masuk", color: `${themeColorPalette}.400`, label: "Masuk" },
-    { name: "keluar", color: "neutral.emphasized", label: "Keluar" },
+    { name: "aktif", color: hcPrimary, label: "Total Aktif" },
+    { name: "masuk", color: hcSecondary, label: "Masuk" },
+    { name: "keluar", color: hcTertiary, label: "Keluar" },
   ];
 
+  const [bhPrimary, bhSecondary] = pickChartSeriesColors(themeColorPalette, 2, [
+    "orange",
+  ]);
   const branchHealthSeries = [
-    {
-      name: "kehadiran",
-      color: `${themeColorPalette}.solid`,
-      label: "Kehadiran (%)",
-    },
-    {
-      name: "lembur",
-      color: `${themeColorPalette}.300`,
-      label: "Lembur (jam)",
-    },
+    { name: "kehadiran", color: bhPrimary, label: "Kehadiran (%)" },
+    { name: "lembur", color: bhSecondary, label: "Lembur (jam)" },
   ];
 
-  const costBreakdownData = (data?.costBreakdown ?? []).map((seg, idx) => {
-    const tonalSteps = [
-      `${themeColorPalette}.solid`,
-      `${themeColorPalette}.400`,
-      `${themeColorPalette}.200`,
-      "neutral.emphasized",
-    ];
-    return {
-      ...seg,
-      color: tonalSteps[idx % tonalSteps.length],
-    };
-  });
+  const costPalette = pickChartSeriesColors(themeColorPalette, 4, [
+    "teal",
+    "orange",
+    "purple",
+  ]);
+  const costBreakdownData = (data?.costBreakdown ?? []).map((seg, idx) => ({
+    ...seg,
+    color: costPalette[idx % costPalette.length],
+  }));
 
   return (
     <AppContentContainer>
@@ -98,17 +90,6 @@ export function HrDashboardExecutivePage() {
         title={"Owner & Eksekutif"}
         description={
           "Ringkasan biaya tenaga kerja, pertumbuhan organisasi, turnover, dan kesehatan cabang."
-        }
-        actions={
-          <HStack gap={2} flexWrap={"wrap"}>
-            <NavLink to={"/hr/dashboard"} asChild={true}>
-              <Button variant={"outline"}>{"Operasional HR"}</Button>
-            </NavLink>
-
-            <NavLink to={"/hr/dashboard/operations"} asChild={true}>
-              <Button variant={"outline"}>{"Site & Patroli"}</Button>
-            </NavLink>
-          </HStack>
         }
       />
 
@@ -177,7 +158,7 @@ export function HrDashboardExecutivePage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Headcount Aktif"}</StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"green"}>
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {data.headcountYoyPercent}
                   </Badge>
                 </StatCard.Header>
@@ -205,15 +186,13 @@ export function HrDashboardExecutivePage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Turnover Rate (Q4)"}</StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"green"}>
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {"Sehat <3%"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value colorPalette={"green"}>
-                    {`${data.turnoverRate}%`}
-                  </StatCard.Value>
+                  <StatCard.Value>{`${data.turnoverRate}%`}</StatCard.Value>
 
                   <StatCard.Helper>
                     {"Rata-rata industri sejenis 2,8%"}
@@ -226,7 +205,7 @@ export function HrDashboardExecutivePage() {
                       100,
                       Math.round((data.turnoverRate / 5) * 100),
                     )}
-                    colorPalette={"green"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -240,7 +219,7 @@ export function HrDashboardExecutivePage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Rasio Karyawan Tetap"}</StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"blue"}>
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {"Target 75%"}
                   </Badge>
                 </StatCard.Header>
@@ -256,7 +235,7 @@ export function HrDashboardExecutivePage() {
                 <StatCard.Footer>
                   <Progress.Root
                     value={Math.min(100, Math.round(data.permanentRatio))}
-                    colorPalette={"blue"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -434,13 +413,7 @@ export function HrDashboardExecutivePage() {
 
                         <Badge
                           variant={"subtle"}
-                          colorPalette={
-                            ins.severity === "warning"
-                              ? "orange"
-                              : ins.severity === "success"
-                                ? "green"
-                                : "blue"
-                          }
+                          colorPalette={"neutral"}
                           flexShrink={0}
                         >
                           {ins.metricLabel}

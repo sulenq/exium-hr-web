@@ -82,6 +82,12 @@ export const HR_NAVS = {
     pathname: "/hr/dashboard",
     permission: "hr.dashboard.view",
   },
+  hr_dashboard_hr: {
+    icon: ChartPieIcon,
+    title: "Operasional HR",
+    pathname: "/hr/dashboard",
+    permission: "hr.dashboard.view",
+  },
   hr_dashboard_executive: {
     icon: ChartLineIcon,
     title: "Owner & Eksekutif",

@@ -25,6 +25,7 @@ import {
 import { useHrOperationsDashboardQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
+import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -41,25 +42,20 @@ export function HrDashboardOperationsPage() {
   const { data, isLoading } = useHrOperationsDashboardQuery();
 
   // Derived Values
+  const [sitePrimary, siteSecondary, siteTertiary] = pickChartSeriesColors(
+    themeColorPalette,
+    3,
+    ["orange", "red"],
+  );
   const siteAttendanceSeries = [
-    {
-      name: "hadir",
-      color: `${themeColorPalette}.solid`,
-      label: "Hadir",
-      stackId: "slot",
-    },
+    { name: "hadir", color: sitePrimary, label: "Hadir", stackId: "slot" },
     {
       name: "telat",
-      color: `${themeColorPalette}.300`,
+      color: siteSecondary,
       label: "Terlambat",
       stackId: "slot",
     },
-    {
-      name: "kosong",
-      color: "neutral.emphasized",
-      label: "Kosong",
-      stackId: "slot",
-    },
+    { name: "kosong", color: siteTertiary, label: "Kosong", stackId: "slot" },
   ];
 
   const patrolTrendSeries = [
@@ -86,17 +82,6 @@ export function HrDashboardOperationsPage() {
         title={"Site & Patroli"}
         description={
           "Monitoring coverage shift per client site, kepatuhan patroli, dan kesiapan reliever."
-        }
-        actions={
-          <HStack gap={2} flexWrap={"wrap"}>
-            <NavLink to={"/hr/dashboard"} asChild={true}>
-              <Button variant={"outline"}>{"Operasional HR"}</Button>
-            </NavLink>
-
-            <NavLink to={"/hr/dashboard/executive"} asChild={true}>
-              <Button variant={"outline"}>{"Owner & Eksekutif"}</Button>
-            </NavLink>
-          </HStack>
         }
       />
 
@@ -165,20 +150,13 @@ export function HrDashboardOperationsPage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Coverage Shift Hari Ini"}</StatCard.Label>
 
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={openSlots > 0 ? "orange" : "green"}
-                  >
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {openSlots > 0 ? `${openSlots} Pos Kosong` : "Penuh"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value
-                    colorPalette={coverageRate >= 98 ? "green" : "orange"}
-                  >
-                    {`${coverageRate}%`}
-                  </StatCard.Value>
+                  <StatCard.Value>{`${coverageRate}%`}</StatCard.Value>
 
                   <StatCard.Helper>
                     {`${data.filledShiftSlots} / ${data.totalShiftSlots} slot shift terisi`}
@@ -188,7 +166,7 @@ export function HrDashboardOperationsPage() {
                 <StatCard.Footer>
                   <Progress.Root
                     value={Math.min(100, coverageRate)}
-                    colorPalette={coverageRate >= 98 ? "green" : "orange"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -202,7 +180,7 @@ export function HrDashboardOperationsPage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Progres Patroli"}</StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"blue"}>
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {`${data.patrolCompleted} / ${data.patrolTotal} Titik`}
                   </Badge>
                 </StatCard.Header>
@@ -218,7 +196,7 @@ export function HrDashboardOperationsPage() {
                 <StatCard.Footer>
                   <Progress.Root
                     value={patrolRate}
-                    colorPalette={"blue"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -232,7 +210,7 @@ export function HrDashboardOperationsPage() {
                 <StatCard.Header>
                   <StatCard.Label>{"Reliever Siaga"}</StatCard.Label>
 
-                  <Badge variant={"subtle"} colorPalette={"orange"}>
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
                     {`${data.relieversAssigned} Ditugaskan`}
                   </Badge>
                 </StatCard.Header>
@@ -248,7 +226,7 @@ export function HrDashboardOperationsPage() {
                 <StatCard.Footer>
                   <Progress.Root
                     value={relieverPct}
-                    colorPalette={"orange"}
+                    colorPalette={themeColorPalette}
                     w={"full"}
                   >
                     <Progress.Track>
@@ -373,7 +351,7 @@ export function HrDashboardOperationsPage() {
 
                           <Badge
                             variant={"subtle"}
-                            colorPalette={site.colorPalette}
+                            colorPalette={"neutral"}
                             flexShrink={0}
                           >
                             {site.slaLabel}
@@ -382,7 +360,7 @@ export function HrDashboardOperationsPage() {
 
                         <Progress.Root
                           value={pct}
-                          colorPalette={site.colorPalette}
+                          colorPalette={themeColorPalette}
                           w={"full"}
                         >
                           <Progress.Track>
