@@ -55,7 +55,7 @@ export const HrEmployeeDetailContextPanel = (
       </ContextPanel.Header>
 
       <ContextPanel.Body p={0}>
-        <VStack gap={6} w={"full"} pb={4}>
+        <VStack gap={6} w={"full"}>
           <VStack align={"center"} gap={4} w={"full"} px={4} pt={4}>
             <UserIdCard
               maxW={"220px"}
