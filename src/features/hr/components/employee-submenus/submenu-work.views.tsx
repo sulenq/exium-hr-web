@@ -645,7 +645,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
                         }
                       }}
                     >
-                      <Button variant={"outline"} colorPalette={"green"}>
+                      <Button variant={"subtle"} colorPalette={"green"}>
                         <AppIcon icon={SealCheckIcon} />
                         {"Verifikasi"}
                       </Button>
@@ -809,7 +809,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
                         }
                       }}
                     >
-                      <Button variant={"outline"} colorPalette={"green"}>
+                      <Button variant={"subtle"} colorPalette={"green"}>
                         <AppIcon icon={SealCheckIcon} />
                         {"Verifikasi"}
                       </Button>

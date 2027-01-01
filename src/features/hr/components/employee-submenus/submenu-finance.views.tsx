@@ -694,7 +694,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
                       );
                     }}
                   >
-                    <Button variant={"outline"} colorPalette={"green"}>
+                    <Button variant={"subtle"} colorPalette={"green"}>
                       <AppIcon icon={SealCheckIcon} />
                       {"Verifikasi"}
                     </Button>
@@ -843,7 +843,7 @@ export const ReimbursementsSubmenuView = (
                           }
                         }}
                       >
-                        <Button variant={"outline"} colorPalette={"green"}>
+                        <Button variant={"subtle"} colorPalette={"green"}>
                           <AppIcon icon={SealCheckIcon} />
                           {"Verifikasi"}
                         </Button>
