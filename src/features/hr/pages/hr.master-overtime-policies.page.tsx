@@ -1,7 +1,8 @@
 // src/features/hr/pages/hr.master-overtime-policies.page.tsx
 
+import { ActionHeaderScrollContainer } from "@/design-system/components/layout/action-header-scroll-container/action-header-scroll-container";
+import { SearchInput } from "@/design-system/components/input/search-input/search-input";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Center } from "@/design-system/components/layout/center/center";
 import { Box } from "@/design-system/components/layout/box/box";
@@ -204,22 +205,35 @@ export function HrMasterOvertimePoliciesPage() {
         overflow={"hidden"}
       >
         {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
-          <TableFilterBar
-            search={search}
-            onSearchChange={(v) => {
-              setSearch(v);
-              setPage(1);
-            }}
-            searchPlaceholder={"Cari data..."}
-            hasActiveFilters={Boolean(search.trim())}
-            onResetFilters={() => {
-              ((v) => {
-                setSearch(v);
-                setPage(1);
-              })("");
-              setPage(1);
-            }}
-          />
+          <ActionHeaderScrollContainer gap={2} p={4} flexShrink={0}>
+            <SearchInput
+              value={search}
+              onChange={(e) => {
+                ((v) => {
+                  setSearch(v);
+                  setPage(1);
+                })(e.target.value);
+              }}
+              placeholder={"Cari data..."}
+            />
+
+            {Boolean(search.trim()) && (
+              <Button
+                variant={"ghost"}
+                flexShrink={0}
+                onClick={() => {
+                  ((v) => {
+                    setSearch(v);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset"}
+              </Button>
+            )}
+          </ActionHeaderScrollContainer>
         )}
 
         {isLoading && (

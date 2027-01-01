@@ -1,7 +1,8 @@
 // src/features/hr/pages/hr.master-departments.page.tsx
 
+import { ActionHeaderScrollContainer } from "@/design-system/components/layout/action-header-scroll-container/action-header-scroll-container";
+import { SearchInput } from "@/design-system/components/input/search-input/search-input";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Center } from "@/design-system/components/layout/center/center";
 import { Box } from "@/design-system/components/layout/box/box";
@@ -184,22 +185,35 @@ export function HrMasterDepartmentsPage() {
         overflow={"hidden"}
       >
         {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
-          <TableFilterBar
-            search={search}
-            onSearchChange={(val) => {
-              setSearch(val);
-              setPage(1);
-            }}
-            searchPlaceholder={"Cari kode atau nama divisi..."}
-            hasActiveFilters={Boolean(search.trim())}
-            onResetFilters={() => {
-              ((val) => {
-                setSearch(val);
-                setPage(1);
-              })("");
-              setPage(1);
-            }}
-          />
+          <ActionHeaderScrollContainer gap={2} p={4} flexShrink={0}>
+            <SearchInput
+              value={search}
+              onChange={(e) => {
+                ((val) => {
+                  setSearch(val);
+                  setPage(1);
+                })(e.target.value);
+              }}
+              placeholder={"Cari kode atau nama divisi..."}
+            />
+
+            {Boolean(search.trim()) && (
+              <Button
+                variant={"ghost"}
+                flexShrink={0}
+                onClick={() => {
+                  ((val) => {
+                    setSearch(val);
+                    setPage(1);
+                  })("");
+                  setPage(1);
+                }}
+              >
+                <AppIcon icon={ArrowCounterClockwiseIcon} />
+                {"Reset"}
+              </Button>
+            )}
+          </ActionHeaderScrollContainer>
         )}
 
         {isLoading && (

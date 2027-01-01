@@ -1,6 +1,7 @@
 // src/features/hr/pages/hr.schedules-roster.page.tsx
 
-import { TableFilterBar } from "@/features/shared/components/table-filter-bar";
+import { ActionHeaderScrollContainer } from "@/design-system/components/layout/action-header-scroll-container/action-header-scroll-container";
+import { SearchInput } from "@/design-system/components/input/search-input/search-input";
 import { Center } from "@/design-system/components/layout/center/center";
 import { StateRetry } from "@/design-system/components/feedback/state-retry/state.retry";
 import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
@@ -392,88 +393,100 @@ export function HrSchedulesRosterPage() {
                 </Button>
               </HStack>,
             )) && (
-            <TableFilterBar
-              search={empSearch}
-              onSearchChange={(v) => {
-                setEmpSearch(v);
-                setEmpPage(1);
-              }}
-              searchPlaceholder={"Cari nama, NIP, divisi, atau cabang..."}
-              filters={
-                <HStack gap={2} align={"center"} flexShrink={0}>
-                  <IconButton
-                    variant={"outline"}
-                    aria-label={"Minggu sebelumnya"}
-                    onClick={() => {
-                      setStartDate((prev) => addDaysToIso(prev, -rangeDays));
-                      setEmpPage(1);
-                    }}
-                  >
-                    <AppIcon icon={CaretLeftIcon} />
-                  </IconButton>
+            <ActionHeaderScrollContainer gap={2} p={4} flexShrink={0}>
+              <SearchInput
+                value={empSearch}
+                onChange={(e) => {
+                  ((v) => {
+                    setEmpSearch(v);
+                    setEmpPage(1);
+                  })(e.target.value);
+                }}
+                placeholder={"Cari nama, NIP, divisi, atau cabang..."}
+              />
 
-                  <Box w={"168px"} flexShrink={0}>
-                    <DateInput
-                      modalKey={"hr-roster-start-date"}
-                      value={startDate}
-                      floatingLabel={false}
-                      onValueChange={(val) => {
-                        if (!val) return;
-                        setStartDate(val);
-                        setEmpPage(1);
-                      }}
-                    />
-                  </Box>
+              <HStack gap={2} align={"center"} flexShrink={0}>
+                <IconButton
+                  variant={"outline"}
+                  aria-label={"Minggu sebelumnya"}
+                  onClick={() => {
+                    setStartDate((prev) => addDaysToIso(prev, -rangeDays));
+                    setEmpPage(1);
+                  }}
+                >
+                  <AppIcon icon={CaretLeftIcon} />
+                </IconButton>
 
-                  <IconButton
-                    variant={"outline"}
-                    aria-label={"Minggu berikutnya"}
-                    onClick={() => {
-                      setStartDate((prev) => addDaysToIso(prev, rangeDays));
-                      setEmpPage(1);
-                    }}
-                  >
-                    <AppIcon icon={CaretRightIcon} />
-                  </IconButton>
-
-                  <Select
-                    modalKey={"hr-roster-range-days"}
-                    options={RANGE_OPTIONS}
-                    value={String(rangeDays)}
+                <Box w={"168px"} flexShrink={0}>
+                  <DateInput
+                    modalKey={"hr-roster-start-date"}
+                    value={startDate}
                     floatingLabel={false}
-                    clearable={false}
-                    w={"180px"}
-                    flexShrink={0}
                     onValueChange={(val) => {
-                      const parsed = Number(val);
-                      if (parsed === 7 || parsed === 14) {
-                        setRangeDays(parsed);
-                        setEmpPage(1);
-                      }
+                      if (!val) return;
+                      setStartDate(val);
+                      setEmpPage(1);
                     }}
                   />
+                </Box>
 
-                  <Button
-                    variant={"outline"}
-                    flexShrink={0}
-                    onClick={() => {
-                      setStartDate(getMondayIso());
+                <IconButton
+                  variant={"outline"}
+                  aria-label={"Minggu berikutnya"}
+                  onClick={() => {
+                    setStartDate((prev) => addDaysToIso(prev, rangeDays));
+                    setEmpPage(1);
+                  }}
+                >
+                  <AppIcon icon={CaretRightIcon} />
+                </IconButton>
+
+                <Select
+                  modalKey={"hr-roster-range-days"}
+                  options={RANGE_OPTIONS}
+                  value={String(rangeDays)}
+                  floatingLabel={false}
+                  clearable={false}
+                  w={"180px"}
+                  flexShrink={0}
+                  onValueChange={(val) => {
+                    const parsed = Number(val);
+                    if (parsed === 7 || parsed === 14) {
+                      setRangeDays(parsed);
                       setEmpPage(1);
-                    }}
-                  >
-                    {"Minggu Ini"}
-                  </Button>
-                </HStack>
-              }
-              hasActiveFilters={Boolean(empSearch.trim())}
-              onResetFilters={() => {
-                ((v) => {
-                  setEmpSearch(v);
-                  setEmpPage(1);
-                })("");
-                setEmpPage(1);
-              }}
-            />
+                    }
+                  }}
+                />
+
+                <Button
+                  variant={"outline"}
+                  flexShrink={0}
+                  onClick={() => {
+                    setStartDate(getMondayIso());
+                    setEmpPage(1);
+                  }}
+                >
+                  {"Minggu Ini"}
+                </Button>
+              </HStack>
+
+              {Boolean(empSearch.trim()) && (
+                <Button
+                  variant={"ghost"}
+                  flexShrink={0}
+                  onClick={() => {
+                    ((v) => {
+                      setEmpSearch(v);
+                      setEmpPage(1);
+                    })("");
+                    setEmpPage(1);
+                  }}
+                >
+                  <AppIcon icon={ArrowCounterClockwiseIcon} />
+                  {"Reset"}
+                </Button>
+              )}
+            </ActionHeaderScrollContainer>
           )}
 
           {employeeRosterQuery.isLoading && (
@@ -620,22 +633,35 @@ export function HrSchedulesRosterPage() {
             summaryItems.length === 0
           ) ||
             Boolean(summarySearch.trim())) && (
-            <TableFilterBar
-              search={summarySearch}
-              onSearchChange={(v) => {
-                setSummarySearch(v);
-                setSummaryPage(1);
-              }}
-              searchPlaceholder={"Cari tanggal..."}
-              hasActiveFilters={Boolean(summarySearch.trim())}
-              onResetFilters={() => {
-                ((v) => {
-                  setSummarySearch(v);
-                  setSummaryPage(1);
-                })("");
-                setSummaryPage(1);
-              }}
-            />
+            <ActionHeaderScrollContainer gap={2} p={4} flexShrink={0}>
+              <SearchInput
+                value={summarySearch}
+                onChange={(e) => {
+                  ((v) => {
+                    setSummarySearch(v);
+                    setSummaryPage(1);
+                  })(e.target.value);
+                }}
+                placeholder={"Cari tanggal..."}
+              />
+
+              {Boolean(summarySearch.trim()) && (
+                <Button
+                  variant={"ghost"}
+                  flexShrink={0}
+                  onClick={() => {
+                    ((v) => {
+                      setSummarySearch(v);
+                      setSummaryPage(1);
+                    })("");
+                    setSummaryPage(1);
+                  }}
+                >
+                  <AppIcon icon={ArrowCounterClockwiseIcon} />
+                  {"Reset"}
+                </Button>
+              )}
+            </ActionHeaderScrollContainer>
           )}
 
           {summaryRosterQuery.isLoading && (
