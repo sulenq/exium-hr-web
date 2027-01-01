@@ -8,6 +8,7 @@ import { Input } from "@/design-system/components/input/input/input";
 import { NumberInput } from "@/design-system/components/input/number-input/number-input";
 import { Switch } from "@/design-system/components/input/switch/switch";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
+import { TimeInput } from "@/design-system/components/input/time-input/time-input";
 import {
   HStack,
   VStack,
@@ -15,6 +16,7 @@ import {
 import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { Modal } from "@/design-system/components/overlay/modal/modal";
 import { P } from "@/design-system/components/typography/p/p";
+import { EmployeeSelect } from "@/features/hr/components/employee-select/employee-select";
 import type { MasterFormModalProps } from "@/features/hr/types/master/master-ui.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useId, useMemo } from "react";
@@ -166,6 +168,38 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
                 );
               }
 
+              if (field.type === "employee") {
+                return (
+                  <Field
+                    key={field.name}
+                    label={field.label}
+                    optional={field.optional}
+                    invalid={Boolean(errorMsg)}
+                    errorText={errorMsg}
+                    w={"full"}
+                  >
+                    <Controller
+                      name={field.name}
+                      control={control}
+                      render={({ field: ctrl }) => (
+                        <EmployeeSelect
+                          modalKey={`${modalKey}.${field.name}`}
+                          mode={"single"}
+                          title={field.label}
+                          value={String(ctrl.value ?? "")}
+                          onValueChange={(val) => ctrl.onChange(val)}
+                          placeholder={
+                            field.placeholder ?? `Pilih ${field.label}`
+                          }
+                          clearable={Boolean(field.optional)}
+                          w={"full"}
+                        />
+                      )}
+                    />
+                  </Field>
+                );
+              }
+
               if (field.type === "select") {
                 return (
                   <Field
@@ -188,6 +222,35 @@ export const MasterFormModal = (props: MasterFormModalProps) => {
                           placeholder={
                             field.placeholder ?? `Pilih ${field.label}`
                           }
+                        />
+                      )}
+                    />
+                  </Field>
+                );
+              }
+
+              if (field.type === "time") {
+                return (
+                  <Field
+                    key={field.name}
+                    label={field.label}
+                    optional={field.optional}
+                    invalid={Boolean(errorMsg)}
+                    errorText={errorMsg}
+                    w={"full"}
+                  >
+                    <Controller
+                      name={field.name}
+                      control={control}
+                      render={({ field: ctrl }) => (
+                        <TimeInput
+                          name={ctrl.name}
+                          value={ctrl.value ? String(ctrl.value) : null}
+                          withSeconds={false}
+                          title={field.label}
+                          placeholder={field.placeholder}
+                          onValueChange={(val) => ctrl.onChange(val ?? "")}
+                          onBlur={ctrl.onBlur}
                         />
                       )}
                     />

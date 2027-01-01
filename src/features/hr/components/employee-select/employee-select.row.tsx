@@ -26,14 +26,10 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
   const radii = useThemeStore((s) => s.theme.radii);
 
   // Derived Values
-  const subtitle = [
-    employee.nip,
-    employee.role,
-    employee.department,
-    employee.branch,
-  ]
+  const roleLine = [employee.role, employee.department]
     .filter(Boolean)
     .join(" · ");
+  const metaLine = [employee.nip, employee.branch].filter(Boolean).join(" · ");
   const isInactiveRow = disabled && !isSelected;
 
   return (
@@ -45,7 +41,7 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
       display={"flex"}
       alignItems={"center"}
       w={"full"}
-      px={3}
+      px={2}
       py={2.5}
       rounded={radii.component}
       textAlign={"start"}
@@ -64,8 +60,8 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
       }}
       cursor={isInactiveRow ? "not-allowed" : "pointer"}
       opacity={isInactiveRow ? 0.5 : 1}
-      transition={"background-color 140ms ease, opacity 140ms ease"}
       {...CLICKY_STYLE_PROPS}
+      transition={`${CLICKY_STYLE_PROPS.transition}, background-color 140ms ease, opacity 140ms ease`}
       onPointerDown={(e) => {
         if (!isInactiveRow) {
           applyClickyScale(e.currentTarget);
@@ -85,7 +81,7 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
         <Avatar
           name={employee.name}
           size={"sm"}
-          colorPalette={employee.colorPalette || themeColorPalette}
+          colorPalette={themeColorPalette}
           flexShrink={0}
         />
 
@@ -108,9 +104,28 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
             </Badge>
           </HStack>
 
-          <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-            {subtitle}
-          </P>
+          <HStack
+            gap={2}
+            justify={"space-between"}
+            align={"center"}
+            minW={0}
+            w={"full"}
+          >
+            <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1} minW={0}>
+              {roleLine}
+            </P>
+
+            {metaLine && (
+              <P
+                fontSize={"xs"}
+                color={"fg.muted"}
+                lineClamp={1}
+                flexShrink={0}
+              >
+                {metaLine}
+              </P>
+            )}
+          </HStack>
         </VStack>
 
         {mode === "multiple" && <CheckIndicator checked={isSelected} />}

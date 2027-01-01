@@ -35,23 +35,19 @@ const MANUAL_FIELDS: MasterFormFieldDef[] = [
   {
     name: "employeeId",
     label: "Karyawan",
-    type: "select",
-    options: DUMMY_EMPLOYEE_ITEMS.map((e) => ({
-      value: e.id,
-      label: `${e.name} (${e.nip})`,
-    })),
+    type: "employee",
   },
   { name: "date", label: "Tanggal", type: "date" },
   {
     name: "clockIn",
-    label: "Jam Masuk (HH:mm)",
-    type: "text",
+    label: "Jam Masuk",
+    type: "time",
     placeholder: "08:00",
   },
   {
     name: "clockOut",
-    label: "Jam Pulang (HH:mm)",
-    type: "text",
+    label: "Jam Pulang",
+    type: "time",
     placeholder: "17:00",
   },
   { name: "reason", label: "Alasan Input Manual", type: "textarea" },

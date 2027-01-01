@@ -10,7 +10,15 @@ export type MasterFormFieldOption = {
 export type MasterFormFieldDef = {
   name: string;
   label: string;
-  type: "text" | "number" | "textarea" | "select" | "switch" | "date";
+  type:
+    | "text"
+    | "number"
+    | "textarea"
+    | "select"
+    | "switch"
+    | "date"
+    | "time"
+    | "employee";
   placeholder?: string;
   optional?: boolean;
   options?: MasterFormFieldOption[];

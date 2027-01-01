@@ -7,7 +7,8 @@ export type EmployeeSelectMode = "single" | "multiple";
 
 export type EmployeeSelectTab = "all" | "selected";
 
-export type EmployeeSelectQuickGroupKind = "department" | "role";
+export type EmployeeSelectQuickGroupKind =
+  "department" | "role" | "branch" | "status";
 
 export type EmployeeSelectOption = {
   id: string;
@@ -55,7 +56,7 @@ export type EmployeeSelectTriggerContext = {
 };
 
 export type EmployeeSelectBaseProps = {
-  modalKey: string;
+  modalKey?: string;
   title?: string;
   placeholder?: string;
   options?: EmployeeSelectOption[];
@@ -73,12 +74,14 @@ export type EmployeeSelectBaseProps = {
   onRetry?: () => void;
   emptyTitle?: string;
   emptyDescription?: string;
+  floatingLabel?: boolean;
   children?:
     React.ReactNode | ((ctx: EmployeeSelectTriggerContext) => React.ReactNode);
 };
 
 export type EmployeeSelectSingleProps = EmployeeSelectBaseProps & {
-  mode: "single";
+  mode?: "single";
+  multiple?: false;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string, option?: EmployeeSelectOption) => void;
@@ -86,6 +89,7 @@ export type EmployeeSelectSingleProps = EmployeeSelectBaseProps & {
 
 export type EmployeeSelectMultipleProps = EmployeeSelectBaseProps & {
   mode?: "multiple";
+  multiple?: true;
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (value: string[], options: EmployeeSelectOption[]) => void;
@@ -104,6 +108,7 @@ export type EmployeeSelectTriggerProps = {
   size: "sm" | "md" | "lg";
   variant: "outline" | "ghost";
   w: string | number;
+  floatingLabel?: boolean;
   onClear: (e: React.MouseEvent) => void;
 };
 
@@ -116,12 +121,12 @@ export type EmployeeSelectFiltersProps = {
   statusFacets: EmployeeSelectFacetOption[];
   showStatusFilter: boolean;
   onFilterChange: (key: keyof EmployeeSelectFilters, value: string) => void;
-  onResetFilters: () => void;
 };
 
 export type EmployeeSelectQuickSelectProps = {
   kind: EmployeeSelectQuickGroupKind;
   groups: EmployeeSelectQuickGroup[];
+  showStatusFilter: boolean;
   onKindChange: (kind: EmployeeSelectQuickGroupKind) => void;
   onToggleGroup: (group: EmployeeSelectQuickGroup) => void;
   maxSelection?: number;
@@ -134,4 +139,11 @@ export type EmployeeSelectRowProps = {
   isSelected: boolean;
   disabled?: boolean;
   onSelect: (employee: EmployeeSelectOption) => void;
+};
+
+export type EmployeeSelectPreviewTriggerProps = {
+  modalKey: string;
+  selected: EmployeeSelectOption[];
+  size: "sm" | "md" | "lg";
+  floatingLabel: boolean;
 };

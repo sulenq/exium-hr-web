@@ -1,11 +1,14 @@
 // src/features/shared/types/hr-employee-select.type.ts
 
-import type { FocusSelectInputProps } from "@/design-system/components/input/focus-select/focus-select.type";
+import type {
+  EmployeeSelectMultipleProps,
+  EmployeeSelectSingleProps,
+} from "@/features/hr/types/employee-select.type";
 
-export type HrEmployeeSelectProps = Omit<
-  FocusSelectInputProps,
-  "options" | "modalKey"
-> & {
-  modalKey?: string;
-};
-
+export type HrEmployeeSelectProps =
+  | (Omit<EmployeeSelectSingleProps, "modalKey"> & {
+      modalKey?: string;
+    })
+  | (Omit<EmployeeSelectMultipleProps, "modalKey"> & {
+      modalKey?: string;
+    });

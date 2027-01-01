@@ -8,11 +8,6 @@ import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.ty
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { useMemo } from "react";
 
-const EMPLOYEE_OPTIONS = DUMMY_EMPLOYEE_ITEMS.map((emp) => ({
-  value: emp.id,
-  label: `${emp.name} (${emp.nip})`,
-}));
-
 const BASE_FIELDS: MasterFormFieldDef[] = [
   { name: "date", label: "Tanggal", type: "date" },
   {
@@ -53,8 +48,7 @@ export const CreateAttendanceCorrectionTrigger = (
       {
         name: "employeeId",
         label: "Karyawan",
-        type: "select",
-        options: EMPLOYEE_OPTIONS,
+        type: "employee",
         defaultValue: defaultEmployeeId,
       },
       ...BASE_FIELDS,

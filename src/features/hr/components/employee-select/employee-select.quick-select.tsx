@@ -8,7 +8,6 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { HScrollContainer } from "@/design-system/components/layout/scroll-container/scroll-container";
-import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeStore } from "@/design-system/stores/theme-store";
 import type {
@@ -17,11 +16,29 @@ import type {
 } from "@/features/hr/types/employee-select.type";
 import { isEmptyArray } from "@/shared/utils/data/array";
 import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
+import { useMemo } from "react";
 
-const QUICK_GROUP_OPTIONS = [
+const BASE_QUICK_GROUP_OPTIONS = [
   { value: "department", label: "Unit Kerja" },
   { value: "role", label: "Jabatan" },
+  { value: "branch", label: "Cabang" },
 ];
+
+const ALL_QUICK_GROUP_OPTIONS = [
+  ...BASE_QUICK_GROUP_OPTIONS,
+  { value: "status", label: "Status" },
+];
+
+function isQuickGroupKind(
+  value: string | null,
+): value is EmployeeSelectQuickGroupKind {
+  return (
+    value === "department" ||
+    value === "role" ||
+    value === "branch" ||
+    value === "status"
+  );
+}
 
 export const EmployeeSelectQuickSelect = (
   props: EmployeeSelectQuickSelectProps,
@@ -30,6 +47,7 @@ export const EmployeeSelectQuickSelect = (
   const {
     kind,
     groups,
+    showStatusFilter,
     onKindChange,
     onToggleGroup,
     maxSelection,
@@ -39,21 +57,34 @@ export const EmployeeSelectQuickSelect = (
   // Stores
   const themeColorPalette = useThemeStore((s) => s.theme.colorPalette);
 
+  // Derived Values
+  const segmentOptions = useMemo(
+    () =>
+      showStatusFilter ? ALL_QUICK_GROUP_OPTIONS : BASE_QUICK_GROUP_OPTIONS,
+    [showStatusFilter],
+  );
+
   if (isEmptyArray(groups)) return null;
 
   return (
     <VStack gap={2} w={"full"}>
-      <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
+      <HStack
+        justify={"space-between"}
+        align={"center"}
+        gap={2}
+        flexWrap={"wrap"}
+        w={"full"}
+      >
         <P fontSize={"sm"} fontWeight={"medium"} color={"fg.muted"}>
-          Pilih cepat
+          Pilih cepat per grup
         </P>
 
         <SegmentGroupInput
-          options={QUICK_GROUP_OPTIONS}
+          options={segmentOptions}
           value={kind}
           onValueChange={(details) => {
-            if (details.value === "department" || details.value === "role") {
-              onKindChange(details.value as EmployeeSelectQuickGroupKind);
+            if (isQuickGroupKind(details.value)) {
+              onKindChange(details.value);
             }
           }}
         />
@@ -65,6 +96,7 @@ export const EmployeeSelectQuickSelect = (
             group.count > 0 && group.selectedCount === group.count;
           const isPartialSelected =
             group.selectedCount > 0 && group.selectedCount < group.count;
+          const isActive = isAllSelected || isPartialSelected;
           const isLimitBlocked =
             !isAllSelected &&
             maxSelection !== undefined &&
@@ -73,19 +105,13 @@ export const EmployeeSelectQuickSelect = (
           const countLabel =
             group.selectedCount > 0
               ? `${group.selectedCount}/${group.count}`
-              : String(group.count);
+              : `${group.count}`;
 
           return (
             <Button
               key={group.key}
-              variant={
-                isAllSelected || isPartialSelected ? "subtle" : "outline"
-              }
-              colorPalette={
-                isAllSelected || isPartialSelected
-                  ? themeColorPalette
-                  : "neutral"
-              }
+              variant={isActive ? "subtle" : "outline"}
+              colorPalette={isActive ? themeColorPalette : "neutral"}
               flexShrink={0}
               disabled={isLimitBlocked}
               onClick={() => onToggleGroup(group)}
@@ -96,18 +122,7 @@ export const EmployeeSelectQuickSelect = (
                 <AppIcon icon={MinusIcon} weight={"bold"} />
               )}
 
-              {group.label}
-
-              <Badge
-                variant={"subtle"}
-                colorPalette={
-                  isAllSelected || isPartialSelected
-                    ? themeColorPalette
-                    : "neutral"
-                }
-              >
-                {countLabel}
-              </Badge>
+              {`${group.label} (${countLabel})`}
             </Button>
           );
         })}

@@ -36,11 +36,7 @@ const FIELDS: MasterFormFieldDef[] = [
   {
     name: "employeeId",
     label: "Karyawan",
-    type: "select",
-    options: DUMMY_EMPLOYEE_ITEMS.map((e) => ({
-      value: e.id,
-      label: `${e.name} (${e.nip})`,
-    })),
+    type: "employee",
   },
   {
     name: "type",

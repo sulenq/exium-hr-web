@@ -40,23 +40,16 @@ import {
 } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
-const EMPLOYEE_OPTIONS = DUMMY_EMPLOYEE_ITEMS.map((e) => ({
-  value: e.id,
-  label: `${e.name} (${e.nip})`,
-}));
-
 const SWAP_FIELDS: MasterFormFieldDef[] = [
   {
     name: "requesterId",
     label: "Pengaju",
-    type: "select",
-    options: EMPLOYEE_OPTIONS,
+    type: "employee",
   },
   {
     name: "partnerId",
     label: "Rekan Pengganti",
-    type: "select",
-    options: EMPLOYEE_OPTIONS,
+    type: "employee",
   },
   { name: "date", label: "Tanggal", type: "date" },
   {

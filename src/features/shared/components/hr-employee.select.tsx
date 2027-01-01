@@ -1,17 +1,11 @@
 // src/features/shared/components/hr-employee.select.tsx
 
-import { FocusSelectInput } from "@/design-system/components/input/focus-select/focus-select";
-import type { FocusSelectOption } from "@/design-system/components/input/focus-select/focus-select.type";
+import { EmployeeSelect } from "@/features/hr/components/employee-select/employee-select";
+import type {
+  EmployeeSelectMultipleProps,
+  EmployeeSelectSingleProps,
+} from "@/features/hr/types/employee-select.type";
 import type { HrEmployeeSelectProps } from "@/features/shared/types/hr-employee-select.type";
-import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
-
-const FALLBACK_EMPLOYEE_OPTIONS: FocusSelectOption[] = DUMMY_EMPLOYEE_ITEMS.map(
-  (emp) => ({
-    value: emp.id,
-    label: `${emp.name} (${emp.nip})`,
-    description: `${emp.role} • ${emp.department}`,
-  }),
-);
 
 export const HrEmployeeSelect = (props: HrEmployeeSelectProps) => {
   // Props
@@ -22,14 +16,29 @@ export const HrEmployeeSelect = (props: HrEmployeeSelectProps) => {
     ...restProps
   } = props;
 
+  const isSingle =
+    restProps.multiple === false ||
+    (restProps.multiple === undefined && restProps.mode === "single");
+
+  if (isSingle) {
+    return (
+      <EmployeeSelect
+        {...(restProps as Omit<EmployeeSelectSingleProps, "modalKey">)}
+        modalKey={modalKey}
+        placeholder={placeholder}
+        w={w}
+        multiple={false}
+      />
+    );
+  }
+
   return (
-    <FocusSelectInput
+    <EmployeeSelect
+      {...(restProps as Omit<EmployeeSelectMultipleProps, "modalKey">)}
       modalKey={modalKey}
       placeholder={placeholder}
-      options={FALLBACK_EMPLOYEE_OPTIONS}
       w={w}
-      {...restProps}
+      multiple={true}
     />
   );
 };
-

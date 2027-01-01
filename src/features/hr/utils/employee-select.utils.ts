@@ -134,7 +134,14 @@ export function buildQuickSelectGroups(
   const map = new Map<string, EmployeeSelectQuickGroup>();
 
   for (const emp of options) {
-    const label = kind === "department" ? emp.department : emp.role;
+    const label =
+      kind === "department"
+        ? emp.department
+        : kind === "role"
+          ? emp.role
+          : kind === "branch"
+            ? emp.branch
+            : emp.statusLabel;
     if (!label) continue;
     const key = `${kind}:${label}`;
     const existing = map.get(key);
@@ -226,14 +233,8 @@ export function toggleBulkIds(
 
 export function formatSelectedEmployeesSummary(
   selected: EmployeeSelectOption[],
-  mode: "single" | "multiple",
+  _mode?: "single" | "multiple",
 ): string {
   if (selected.length === 0) return "";
-  if (mode === "single" || selected.length === 1) {
-    return selected[0].name;
-  }
-  if (selected.length === 2) {
-    return `${selected[0].name}, ${selected[1].name}`;
-  }
-  return `${selected[0].name} +${selected.length - 1} lainnya`;
+  return selected.map((emp) => emp.name).join(", ");
 }
