@@ -121,6 +121,7 @@ export const VerificationActionModal = (
                   <SegmentGroupInput
                     w={"full"}
                     flexItem={true}
+                    variant={"theme"}
                     colorPalette={isReject ? "red" : "green"}
                     options={decisionOptions}
                     value={field.value}

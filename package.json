@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite --port 5173",
+    "dev:stop": "pkill -f '[v]ite(\\.js)? --port 5173' || true",
     "preview": "vite preview",
     "build": "pnpm run i18n:compile && vite build",
     "build:full": "pnpm run lint && pnpm run typecheck && pnpm run build",
