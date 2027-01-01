@@ -12,7 +12,6 @@ import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
@@ -45,7 +44,7 @@ import {
   TrashIcon,
   UserIcon,
 } from "@phosphor-icons/react";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 
 const FAMILY_FORM_FIELDS: MasterFormFieldDef[] = [
   { name: "name", label: "Nama Lengkap", type: "text" },
@@ -339,18 +338,11 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
     >
       {!isEmptyArray(emergencyContacts) && (
         <SubmenuSection title={"Kontak Darurat Prioritas"}>
-          {emergencyContacts.map((contact, idx) => (
-            <Fragment key={`ec-${contact.id}`}>
-              {idx > 0 && <Separator />}
-
-              <HStack
-                justify={"space-between"}
-                align={"center"}
-                gap={3}
-                px={4}
-                py={3}
-              >
-                <VStack flex={1} minW={0} gap={1}>
+          <VStack gap={2} w={"full"}>
+            {emergencyContacts.map((contact) => (
+              <SubmenuListItem
+                key={`ec-${contact.id}`}
+                title={
                   <HStack gap={2} align={"center"}>
                     <P fontWeight={"semibold"}>{contact.name}</P>
 
@@ -358,36 +350,38 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
                       {contact.relation}
                     </Badge>
                   </HStack>
-
-                  {contact.phone && (
+                }
+                meta={
+                  contact.phone && (
                     <P fontSize={"sm"} fontFamily={"mono"} color={"fg.muted"}>
                       {contact.phone}
                     </P>
-                  )}
-                </VStack>
+                  )
+                }
+                right={
+                  contact.phone && (
+                    <HStack gap={1} flexShrink={0}>
+                      <ClipboardButton
+                        value={contact.phone}
+                        aria-label={`Salin nomor darurat ${contact.name}`}
+                      />
 
-                {contact.phone && (
-                  <HStack gap={1} flexShrink={0}>
-                    <ClipboardButton
-                      value={contact.phone}
-                      aria-label={`Salin nomor darurat ${contact.name}`}
-                    />
-
-                    <IconButton
-                      asChild={true}
-                      variant={"outline"}
-                      colorPalette={"green"}
-                      aria-label={`Hubungi ${contact.name}`}
-                    >
-                      <a href={`tel:${contact.phone.replace(/\s|-/g, "")}`}>
-                        <AppIcon icon={PhoneCallIcon} />
-                      </a>
-                    </IconButton>
-                  </HStack>
-                )}
-              </HStack>
-            </Fragment>
-          ))}
+                      <IconButton
+                        asChild={true}
+                        variant={"outline"}
+                        colorPalette={"green"}
+                        aria-label={`Hubungi ${contact.name}`}
+                      >
+                        <a href={`tel:${contact.phone.replace(/\s|-/g, "")}`}>
+                          <AppIcon icon={PhoneCallIcon} />
+                        </a>
+                      </IconButton>
+                    </HStack>
+                  )
+                }
+              />
+            ))}
+          </VStack>
         </SubmenuSection>
       )}
 
@@ -405,51 +399,52 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
               `${row.name} ${row.relation} ${row.phone ?? ""} ${row.occupation ?? ""}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {items.slice(0, 5).map((member, idx) => (
-          <SubmenuListItem
-            key={member.id}
-            showDivider={idx > 0}
-            title={
-              <HStack gap={2} align={"center"} flexWrap={"wrap"}>
-                <P fontWeight={"medium"}>{member.name}</P>
+        <VStack gap={2} w={"full"}>
+          {items.slice(0, 5).map((member) => (
+            <SubmenuListItem
+              key={member.id}
+              title={
+                <HStack gap={2} align={"center"} flexWrap={"wrap"}>
+                  <P fontWeight={"medium"}>{member.name}</P>
 
-                <Badge variant={"subtle"} colorPalette={"neutral"}>
-                  {member.relation}
-                </Badge>
-
-                {member.isBpjsCovered && (
-                  <Badge variant={"subtle"} colorPalette={"green"}>
-                    {"BPJS"}
+                  <Badge variant={"subtle"} colorPalette={"neutral"}>
+                    {member.relation}
                   </Badge>
-                )}
-              </HStack>
-            }
-            meta={
-              [member.occupation, member.phone].filter(Boolean).join(" • ") ||
-              "Tidak ada catatan tambahan"
-            }
-            right={
-              <IconButton
-                variant={"ghost"}
-                colorPalette={"red"}
-                aria-label={`Hapus ${member.name}`}
-                loading={mutations.deleteFamilyMember.isPending}
-                onClick={async () => {
-                  await mutations.deleteFamilyMember.mutateAsync(member.id);
-                  toast.info(`${member.name} dihapus.`);
-                }}
-              >
-                <AppIcon icon={TrashIcon} />
-              </IconButton>
-            }
-          />
-        ))}
+
+                  {member.isBpjsCovered && (
+                    <Badge variant={"subtle"} colorPalette={"green"}>
+                      {"BPJS"}
+                    </Badge>
+                  )}
+                </HStack>
+              }
+              meta={
+                [member.occupation, member.phone].filter(Boolean).join(" • ") ||
+                "Tidak ada catatan tambahan"
+              }
+              right={
+                <IconButton
+                  variant={"ghost"}
+                  colorPalette={"red"}
+                  aria-label={`Hapus ${member.name}`}
+                  loading={mutations.deleteFamilyMember.isPending}
+                  onClick={async () => {
+                    await mutations.deleteFamilyMember.mutateAsync(member.id);
+                    toast.info(`${member.name} dihapus.`);
+                  }}
+                >
+                  <AppIcon icon={TrashIcon} />
+                </IconButton>
+              }
+            />
+          ))}
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -493,30 +488,31 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Riwayat Pendidikan Formal"}>
-        {data.items.map((edu, idx) => (
-          <SubmenuListItem
-            key={edu.id}
-            showDivider={idx > 0}
-            title={edu.institution}
-            meta={edu.major}
-            description={[
-              edu.periodLabel,
-              edu.gpa ? `IPK ${edu.gpa}` : undefined,
-              edu.city,
-            ]
-              .filter(Boolean)
-              .join(" • ")}
-            right={
-              <Badge variant={"subtle"} colorPalette={"cyan"}>
-                {edu.level}
-              </Badge>
-            }
-          />
-        ))}
+        <VStack gap={2} w={"full"}>
+          {data.items.map((edu) => (
+            <SubmenuListItem
+              key={edu.id}
+              title={edu.institution}
+              meta={edu.major}
+              description={[
+                edu.periodLabel,
+                edu.gpa ? `IPK ${edu.gpa}` : undefined,
+                edu.city,
+              ]
+                .filter(Boolean)
+                .join(" • ")}
+              right={
+                <Badge variant={"subtle"} colorPalette={"cyan"}>
+                  {edu.level}
+                </Badge>
+              }
+            />
+          ))}
+        </VStack>
       </SubmenuSection>
 
       <SubmenuSection title={"Keahlian & Kompetensi"}>
-        <HStack gap={2} px={4} py={3} flexWrap={"wrap"}>
+        <HStack gap={2} px={3} py={3} flexWrap={"wrap"}>
           {data.skills.map((skill) => (
             <Badge key={skill} variant={"subtle"} colorPalette={"blue"}>
               {skill}
@@ -526,7 +522,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
       </SubmenuSection>
 
       <SubmenuSection title={"Bahasa"}>
-        <HStack gap={2} px={4} py={3} flexWrap={"wrap"}>
+        <HStack gap={2} px={3} py={3} flexWrap={"wrap"}>
           {data.languages.map((lang) => (
             <Badge key={lang} variant={"subtle"} colorPalette={"neutral"}>
               {lang}
@@ -588,67 +584,70 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
               `${row.name} ${row.assetCode} ${row.serialNumber}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {items.slice(0, 5).map((asset, idx) => (
-          <SubmenuListItem
-            key={asset.id}
-            showDivider={idx > 0}
-            title={asset.name}
-            meta={`SN: ${asset.serialNumber} • Diserahkan ${asset.handedOverAt}`}
-            right={
-              <HStack gap={1} flexShrink={0}>
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={asset.condition === "Baik" ? "green" : "orange"}
-                >
-                  {asset.condition}
-                </Badge>
+        <VStack gap={2} w={"full"}>
+          {items.slice(0, 5).map((asset) => (
+            <SubmenuListItem
+              key={asset.id}
+              title={asset.name}
+              meta={`SN: ${asset.serialNumber} • Diserahkan ${asset.handedOverAt}`}
+              right={
+                <HStack gap={1} flexShrink={0}>
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={
+                      asset.condition === "Baik" ? "green" : "orange"
+                    }
+                  >
+                    {asset.condition}
+                  </Badge>
 
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={
-                    asset.status === "assigned" ? "blue" : "neutral"
-                  }
-                >
-                  {asset.status === "assigned" ? "Dipegang" : "Kembali"}
-                </Badge>
-              </HStack>
-            }
-            actions={
-              <HStack justify={"space-between"} align={"center"} gap={2}>
-                <HStack gap={2} align={"center"}>
-                  <P fontSize={"sm"} fontFamily={"mono"} color={"fg.muted"}>
-                    {asset.assetCode}
-                  </P>
-
-                  <ClipboardButton
-                    value={asset.assetCode}
-                    aria-label={`Salin kode aset ${asset.assetCode}`}
-                  />
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={
+                      asset.status === "assigned" ? "blue" : "neutral"
+                    }
+                  >
+                    {asset.status === "assigned" ? "Dipegang" : "Kembali"}
+                  </Badge>
                 </HStack>
+              }
+              actions={
+                <HStack justify={"space-between"} align={"center"} gap={2}>
+                  <HStack gap={2} align={"center"}>
+                    <P fontSize={"sm"} fontFamily={"mono"} color={"fg.muted"}>
+                      {asset.assetCode}
+                    </P>
 
-                <Button
-                  variant={"outline"}
-                  loading={mutations.toggleAssetStatus.isPending}
-                  onClick={async () => {
-                    await mutations.toggleAssetStatus.mutateAsync(asset.id);
-                    toast.success("Status aset berhasil diperbarui.");
-                  }}
-                >
-                  <AppIcon icon={ArrowsClockwiseIcon} />
-                  {asset.status === "assigned"
-                    ? "Tandai Dikembalikan"
-                    : "Serahkan Kembali"}
-                </Button>
-              </HStack>
-            }
-          />
-        ))}
+                    <ClipboardButton
+                      value={asset.assetCode}
+                      aria-label={`Salin kode aset ${asset.assetCode}`}
+                    />
+                  </HStack>
+
+                  <Button
+                    variant={"outline"}
+                    loading={mutations.toggleAssetStatus.isPending}
+                    onClick={async () => {
+                      await mutations.toggleAssetStatus.mutateAsync(asset.id);
+                      toast.success("Status aset berhasil diperbarui.");
+                    }}
+                  >
+                    <AppIcon icon={ArrowsClockwiseIcon} />
+                    {asset.status === "assigned"
+                      ? "Tandai Dikembalikan"
+                      : "Serahkan Kembali"}
+                  </Button>
+                </HStack>
+              }
+            />
+          ))}
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -671,18 +670,6 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
 
   return (
     <SubmenuPanelLayout employee={employee} menu={menu}>
-      <HStack gap={2} px={4} flexWrap={"wrap"} w={"full"}>
-        {ACTIVITY_FILTERS.map((filter) => (
-          <Button
-            key={filter.key}
-            variant={category === filter.key ? "solid" : "outline"}
-            onClick={() => setCategory(filter.key)}
-          >
-            {filter.label}
-          </Button>
-        ))}
-      </HStack>
-
       <SubmenuSection
         title={"Riwayat Audit & Aktivitas"}
         action={
@@ -697,52 +684,66 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
               `${row.title} ${row.description} ${row.actor} ${row.category}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        <VStack px={4} py={3} w={"full"}>
-          {isEmptyArray(filtered) && (
-            <P fontSize={"sm"} color={"fg.subtle"}>
-              {"Tidak ada aktivitas pada kategori ini."}
-            </P>
-          )}
+        <VStack gap={2} w={"full"}>
+          <HStack gap={2} px={3} flexWrap={"wrap"} w={"full"}>
+            {ACTIVITY_FILTERS.map((filter) => (
+              <Button
+                key={filter.key}
+                variant={category === filter.key ? "solid" : "outline"}
+                onClick={() => setCategory(filter.key)}
+              >
+                {filter.label}
+              </Button>
+            ))}
+          </HStack>
 
-          {!isEmptyArray(filtered) && (
-            <Timeline.Root>
-              {filtered.slice(0, 6).map((item) => {
-                const meta = getActivityMeta(item.category);
-                return (
-                  <Timeline.Item key={item.id}>
-                    <Timeline.Connector>
-                      <Timeline.Separator />
+          <VStack px={3} py={3} w={"full"}>
+            {isEmptyArray(filtered) && (
+              <P fontSize={"sm"} color={"fg.subtle"}>
+                {"Tidak ada aktivitas pada kategori ini."}
+              </P>
+            )}
 
-                      <Timeline.Indicator
-                        bg={`${meta.color}.subtle`}
-                        color={`${meta.color}.fg`}
-                      >
-                        <AppIcon icon={meta.icon} />
-                      </Timeline.Indicator>
-                    </Timeline.Connector>
+            {!isEmptyArray(filtered) && (
+              <Timeline.Root>
+                {filtered.slice(0, 6).map((item) => {
+                  const meta = getActivityMeta(item.category);
+                  return (
+                    <Timeline.Item key={item.id}>
+                      <Timeline.Connector>
+                        <Timeline.Separator />
 
-                    <Timeline.Content pb={4}>
-                      <Timeline.Title>{item.title}</Timeline.Title>
+                        <Timeline.Indicator
+                          bg={`${meta.color}.subtle`}
+                          color={`${meta.color}.fg`}
+                        >
+                          <AppIcon icon={meta.icon} />
+                        </Timeline.Indicator>
+                      </Timeline.Connector>
 
-                      <Timeline.Description>
-                        {item.description}
-                      </Timeline.Description>
+                      <Timeline.Content pb={4}>
+                        <Timeline.Title>{item.title}</Timeline.Title>
 
-                      <P fontSize={"sm"} color={"fg.subtle"} mt={1}>
-                        {`${item.actor} • ${item.timestampLabel}`}
-                      </P>
-                    </Timeline.Content>
-                  </Timeline.Item>
-                );
-              })}
-            </Timeline.Root>
-          )}
+                        <Timeline.Description>
+                          {item.description}
+                        </Timeline.Description>
+
+                        <P fontSize={"sm"} color={"fg.subtle"} mt={1}>
+                          {`${item.actor} • ${item.timestampLabel}`}
+                        </P>
+                      </Timeline.Content>
+                    </Timeline.Item>
+                  );
+                })}
+              </Timeline.Root>
+            )}
+          </VStack>
         </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>

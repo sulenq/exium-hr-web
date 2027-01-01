@@ -17,6 +17,7 @@ import {
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
   SubmenuListItem,
@@ -296,6 +297,9 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
 
+  // Stores
+  const radii = useThemeRadii();
+
   // Hooks
   const modalKey = `emp-perf-create-${employee.id}`;
   const mutations = useEmployeeSubmenuMutations(employee.id);
@@ -337,59 +341,66 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      {data.activeWarningCount > 0 && (
-        <VStack px={4} w={"full"}>
-          <Alert.Root status={"error"}>
-            <Alert.Indicator />
-
-            <Alert.Content>
-              <Alert.Title>{`${data.activeWarningCount} Surat Peringatan Aktif`}</Alert.Title>
-
-              <Alert.Description>
-                {
-                  "Perlu pemantauan pembinaan sebelum evaluasi periode berikutnya."
-                }
-              </Alert.Description>
-            </Alert.Content>
-          </Alert.Root>
-        </VStack>
-      )}
-
       <SubmenuSection title={"Ringkasan KPI Terbaru"}>
-        <HStack gap={4} px={4} py={3} align={"center"}>
-          <ProgressCircle.Root
-            value={data.latestScore}
-            size={"lg"}
-            colorPalette={scoreColor}
+        <VStack gap={2} w={"full"}>
+          {data.activeWarningCount > 0 && (
+            <Alert.Root status={"error"}>
+              <Alert.Indicator />
+
+              <Alert.Content>
+                <Alert.Title>{`${data.activeWarningCount} Surat Peringatan Aktif`}</Alert.Title>
+
+                <Alert.Description>
+                  {
+                    "Perlu pemantauan pembinaan sebelum evaluasi periode berikutnya."
+                  }
+                </Alert.Description>
+              </Alert.Content>
+            </Alert.Root>
+          )}
+
+          <HStack
+            gap={4}
+            px={3}
+            py={3}
+            align={"center"}
+            bg={"bg.subtle"}
+            rounded={radii.component}
           >
-            <ProgressCircle.Circle>
-              <ProgressCircle.Track />
+            <ProgressCircle.Root
+              value={data.latestScore}
+              size={"lg"}
+              colorPalette={scoreColor}
+            >
+              <ProgressCircle.Circle>
+                <ProgressCircle.Track />
 
-              <ProgressCircle.Range />
-            </ProgressCircle.Circle>
+                <ProgressCircle.Range />
+              </ProgressCircle.Circle>
 
-            <ProgressCircle.ValueText />
-          </ProgressCircle.Root>
+              <ProgressCircle.ValueText />
+            </ProgressCircle.Root>
 
-          <VStack flex={1} minW={0} gap={1}>
-            <HStack gap={2} align={"center"} flexWrap={"wrap"}>
-              <P fontWeight={"semibold"}>{`Predikat ${data.latestGrade}`}</P>
+            <VStack flex={1} minW={0} gap={1}>
+              <HStack gap={2} align={"center"} flexWrap={"wrap"}>
+                <P fontWeight={"semibold"}>{`Predikat ${data.latestGrade}`}</P>
 
-              <Badge
-                variant={"subtle"}
-                colorPalette={data.activeWarningCount > 0 ? "red" : "green"}
-              >
-                {data.activeWarningCount > 0
-                  ? `${data.activeWarningCount} SP Aktif`
-                  : "Bebas SP"}
-              </Badge>
-            </HStack>
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={data.activeWarningCount > 0 ? "red" : "green"}
+                >
+                  {data.activeWarningCount > 0
+                    ? `${data.activeWarningCount} SP Aktif`
+                    : "Bebas SP"}
+                </Badge>
+              </HStack>
 
-            <P fontSize={"sm"} color={"fg.subtle"}>
-              {"Skor kumulatif dari evaluasi kinerja terakhir."}
-            </P>
-          </VStack>
-        </HStack>
+              <P fontSize={"sm"} color={"fg.subtle"}>
+                {"Skor kumulatif dari evaluasi kinerja terakhir."}
+              </P>
+            </VStack>
+          </HStack>
+        </VStack>
       </SubmenuSection>
 
       <SubmenuSection
@@ -406,13 +417,13 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
               `${row.period} ${row.evaluator} ${row.grade} ${row.note}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        <VStack px={4} py={3} w={"full"}>
+        <VStack px={3} py={3} w={"full"}>
           <Timeline.Root>
             {data.items.slice(0, 4).map((item) => {
               const meta = getPerformanceMeta(item.kind);
@@ -520,13 +531,13 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
               `${row.title} ${row.unitLabel} ${row.skNumber} ${row.effectiveDate}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        <VStack px={4} py={3} w={"full"}>
+        <VStack px={3} py={3} w={"full"}>
           <Timeline.Root>
             {items.slice(0, 5).map((item) => {
               const color = getCareerColor(item.kind);
@@ -611,22 +622,6 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      {!isEmptyArray(alertItems) && (
-        <VStack px={4} w={"full"}>
-          <Alert.Root status={"warning"}>
-            <Alert.Indicator />
-
-            <Alert.Content>
-              <Alert.Title>{`${alertItems.length} Sertifikat Perlu Pembaruan`}</Alert.Title>
-
-              <Alert.Description>
-                {"Segera jadwalkan perpanjangan sebelum masa berlaku habis."}
-              </Alert.Description>
-            </Alert.Content>
-          </Alert.Root>
-        </VStack>
-      )}
-
       <SubmenuSection
         title={"Daftar Sertifikasi & Lisensi"}
         action={
@@ -641,70 +636,87 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
               `${row.name} ${row.issuer} ${row.licenseNumber}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {items.slice(0, 5).map((item, idx) => (
-          <SubmenuListItem
-            key={item.id}
-            showDivider={idx > 0}
-            title={item.name}
-            meta={`${item.issuer} • Berlaku s/d ${item.expiryLabel}`}
-            right={
-              <Badge
-                variant={"subtle"}
-                colorPalette={
-                  item.status === "active"
-                    ? "green"
-                    : item.status === "expiring_soon"
-                      ? "orange"
-                      : "red"
-                }
-              >
-                {item.status === "active"
-                  ? "Aktif"
-                  : item.status === "expiring_soon"
-                    ? "Segera Habis"
-                    : "Expired"}
-              </Badge>
-            }
-            actions={
-              <HStack justify={"space-between"} align={"center"} gap={2}>
-                <HStack gap={2} align={"center"} minW={0}>
-                  <P
-                    fontSize={"sm"}
-                    fontFamily={"mono"}
-                    color={"fg.muted"}
-                    lineClamp={1}
+        <VStack gap={2} w={"full"}>
+          {!isEmptyArray(alertItems) && (
+            <Alert.Root status={"warning"}>
+              <Alert.Indicator />
+
+              <Alert.Content>
+                <Alert.Title>{`${alertItems.length} Sertifikat Perlu Pembaruan`}</Alert.Title>
+
+                <Alert.Description>
+                  {"Segera jadwalkan perpanjangan sebelum masa berlaku habis."}
+                </Alert.Description>
+              </Alert.Content>
+            </Alert.Root>
+          )}
+
+          <VStack gap={2} w={"full"}>
+            {items.slice(0, 5).map((item) => (
+              <SubmenuListItem
+                key={item.id}
+                title={item.name}
+                meta={`${item.issuer} • Berlaku s/d ${item.expiryLabel}`}
+                right={
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={
+                      item.status === "active"
+                        ? "green"
+                        : item.status === "expiring_soon"
+                          ? "orange"
+                          : "red"
+                    }
                   >
-                    {item.licenseNumber}
-                  </P>
+                    {item.status === "active"
+                      ? "Aktif"
+                      : item.status === "expiring_soon"
+                        ? "Segera Habis"
+                        : "Expired"}
+                  </Badge>
+                }
+                actions={
+                  <HStack justify={"space-between"} align={"center"} gap={2}>
+                    <HStack gap={2} align={"center"} minW={0}>
+                      <P
+                        fontSize={"sm"}
+                        fontFamily={"mono"}
+                        color={"fg.muted"}
+                        lineClamp={1}
+                      >
+                        {item.licenseNumber}
+                      </P>
 
-                  <ClipboardButton
-                    value={item.licenseNumber}
-                    aria-label={`Salin nomor ${item.name}`}
-                  />
-                </HStack>
+                      <ClipboardButton
+                        value={item.licenseNumber}
+                        aria-label={`Salin nomor ${item.name}`}
+                      />
+                    </HStack>
 
-                <IconButton
-                  variant={"ghost"}
-                  colorPalette={"red"}
-                  aria-label={`Hapus ${item.name}`}
-                  loading={mutations.deleteLicense.isPending}
-                  onClick={async () => {
-                    await mutations.deleteLicense.mutateAsync(item.id);
-                    toast.info(`${item.name} dihapus.`);
-                  }}
-                >
-                  <AppIcon icon={TrashIcon} />
-                </IconButton>
-              </HStack>
-            }
-          />
-        ))}
+                    <IconButton
+                      variant={"ghost"}
+                      colorPalette={"red"}
+                      aria-label={`Hapus ${item.name}`}
+                      loading={mutations.deleteLicense.isPending}
+                      onClick={async () => {
+                        await mutations.deleteLicense.mutateAsync(item.id);
+                        toast.info(`${item.name} dihapus.`);
+                      }}
+                    >
+                      <AppIcon icon={TrashIcon} />
+                    </IconButton>
+                  </HStack>
+                }
+              />
+            ))}
+          </VStack>
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );

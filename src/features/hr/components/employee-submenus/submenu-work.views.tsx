@@ -13,6 +13,7 @@ import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
   SubmenuListItem,
@@ -282,8 +283,8 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
         </Button>
       }
     >
-      {data.contractAlert && (
-        <VStack px={4} w={"full"}>
+      <VStack gap={2} px={4} w={"full"}>
+        {data.contractAlert && (
           <Alert.Root status={"warning"}>
             <Alert.Indicator />
 
@@ -293,18 +294,18 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
               <Alert.Description>{data.contractAlert}</Alert.Description>
             </Alert.Content>
           </Alert.Root>
-        </VStack>
-      )}
+        )}
 
-      <SimpleGrid columns={2} gap={2} px={4} w={"full"}>
-        <SubmenuMetricTile
-          label={"Status Kerja"}
-          value={data.statusCode}
-          colorPalette={"green"}
-        />
+        <SimpleGrid columns={2} gap={2} w={"full"}>
+          <SubmenuMetricTile
+            label={"Status Kerja"}
+            value={data.statusCode}
+            colorPalette={"green"}
+          />
 
-        <SubmenuMetricTile label={"Masa Kerja"} value={data.tenureLabel} />
-      </SimpleGrid>
+          <SubmenuMetricTile label={"Masa Kerja"} value={data.tenureLabel} />
+        </SimpleGrid>
+      </VStack>
 
       <DetailSectionCard
         title={"Penempatan Aktif"}
@@ -356,6 +357,9 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
 
+  // Stores
+  const radii = useThemeRadii();
+
   // Hooks
   const navigate = useNavigate();
 
@@ -383,50 +387,58 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Tingkat Kehadiran Bulan Ini"}>
-        <VStack gap={3} px={4} py={3}>
-          <HStack justify={"space-between"} align={"center"}>
-            <P
-              fontWeight={"semibold"}
-            >{`${data.presentDays} / ${data.workDays} hari hadir`}</P>
+        <VStack gap={2} w={"full"}>
+          <VStack
+            gap={3}
+            px={3}
+            py={3}
+            bg={"bg.subtle"}
+            rounded={radii.component}
+          >
+            <HStack justify={"space-between"} align={"center"}>
+              <P
+                fontWeight={"semibold"}
+              >{`${data.presentDays} / ${data.workDays} hari hadir`}</P>
 
-            <Badge
-              variant={"subtle"}
+              <Badge
+                variant={"subtle"}
+                colorPalette={rate >= 95 ? "green" : "orange"}
+              >
+                {`${rate}%`}
+              </Badge>
+            </HStack>
+
+            <Progress.Root
+              value={rate}
               colorPalette={rate >= 95 ? "green" : "orange"}
             >
-              {`${rate}%`}
-            </Badge>
-          </HStack>
+              <Progress.Track>
+                <Progress.Range />
+              </Progress.Track>
+            </Progress.Root>
+          </VStack>
 
-          <Progress.Root
-            value={rate}
-            colorPalette={rate >= 95 ? "green" : "orange"}
-          >
-            <Progress.Track>
-              <Progress.Range />
-            </Progress.Track>
-          </Progress.Root>
+          <SimpleGrid columns={3} gap={2} w={"full"}>
+            <SubmenuMetricTile
+              label={"Hadir"}
+              value={String(data.presentDays)}
+              colorPalette={"green"}
+            />
+
+            <SubmenuMetricTile
+              label={"Terlambat"}
+              value={String(data.lateCount)}
+              colorPalette={data.lateCount > 0 ? "orange" : undefined}
+            />
+
+            <SubmenuMetricTile
+              label={"Alpha"}
+              value={String(data.absentCount)}
+              colorPalette={data.absentCount > 0 ? "red" : undefined}
+            />
+          </SimpleGrid>
         </VStack>
       </SubmenuSection>
-
-      <SimpleGrid columns={3} gap={2} px={4} w={"full"}>
-        <SubmenuMetricTile
-          label={"Hadir"}
-          value={String(data.presentDays)}
-          colorPalette={"green"}
-        />
-
-        <SubmenuMetricTile
-          label={"Terlambat"}
-          value={String(data.lateCount)}
-          colorPalette={data.lateCount > 0 ? "orange" : undefined}
-        />
-
-        <SubmenuMetricTile
-          label={"Alpha"}
-          value={String(data.absentCount)}
-          colorPalette={data.absentCount > 0 ? "red" : undefined}
-        />
-      </SimpleGrid>
 
       <SubmenuSection
         title={"Riwayat Kehadiran Terbaru"}
@@ -442,40 +454,41 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
               `${row.dateLabel} ${row.shift} ${row.statusLabel} ${row.note ?? ""}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {data.logs.slice(0, 5).map((log, idx) => (
-          <SubmenuListItem
-            key={log.id}
-            showDivider={idx > 0}
-            title={log.dateLabel}
-            meta={
-              log.status === "off"
-                ? "Hari libur terjadwal"
-                : `${log.shift} • ${log.clockIn} – ${log.clockOut}`
-            }
-            right={
-              <Badge
-                variant={"subtle"}
-                colorPalette={
-                  log.status === "present"
-                    ? "green"
-                    : log.status === "late"
-                      ? "orange"
-                      : log.status === "absent"
-                        ? "red"
-                        : "neutral"
-                }
-              >
-                {log.statusLabel}
-              </Badge>
-            }
-          />
-        ))}
+        <VStack gap={2} w={"full"}>
+          {data.logs.slice(0, 5).map((log) => (
+            <SubmenuListItem
+              key={log.id}
+              title={log.dateLabel}
+              meta={
+                log.status === "off"
+                  ? "Hari libur terjadwal"
+                  : `${log.shift} • ${log.clockIn} – ${log.clockOut}`
+              }
+              right={
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={
+                    log.status === "present"
+                      ? "green"
+                      : log.status === "late"
+                        ? "orange"
+                        : log.status === "absent"
+                          ? "red"
+                          : "neutral"
+                  }
+                >
+                  {log.statusLabel}
+                </Badge>
+              }
+            />
+          ))}
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -484,6 +497,9 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
 export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
+
+  // Stores
+  const radii = useThemeRadii();
 
   // Hooks
   const modalKey = `emp-leave-create-${employee.id}`;
@@ -525,7 +541,13 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={`Saldo Cuti ${data.year}`}>
-        <VStack gap={3} px={4} py={3}>
+        <VStack
+          gap={3}
+          px={3}
+          py={3}
+          bg={"bg.subtle"}
+          rounded={radii.component}
+        >
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -568,73 +590,74 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
               `${row.type} ${row.dateRange} ${row.reason}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {[...data.requests]
-          .sort((a, b) => {
-            const aPending = a.status === "pending" ? 0 : 1;
-            const bPending = b.status === "pending" ? 0 : 1;
-            return aPending - bPending;
-          })
-          .slice(0, 4)
-          .map((req, idx) => (
-            <SubmenuListItem
-              key={req.id}
-              showDivider={idx > 0}
-              title={`${req.type} • ${req.days} hari`}
-              meta={`${req.dateRange} • ${req.reason}`}
-              right={
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={
-                    req.status === "approved"
-                      ? "green"
-                      : req.status === "rejected"
-                        ? "red"
-                        : "orange"
-                  }
-                >
-                  {req.status === "approved"
-                    ? "Disetujui"
-                    : req.status === "rejected"
-                      ? "Ditolak"
-                      : "Menunggu"}
-                </Badge>
-              }
-              actions={
-                req.status === "pending" && (
-                  <VerificationActionModal
-                    modalKey={`emp-leave-verify-${employee.id}-${req.id}`}
-                    title={"Verifikasi Pengajuan Cuti"}
-                    approveLabel={"Setujui"}
-                    description={`${req.type} • ${req.dateRange} (${req.days} hari)`}
-                    isSubmitting={mutations.decideLeaveRequest.isPending}
-                    onConfirm={async (decision) => {
-                      await mutations.decideLeaveRequest.mutateAsync({
-                        requestId: req.id,
-                        status:
-                          decision === "approve" ? "approved" : "rejected",
-                      });
-                      if (decision === "approve") {
-                        toast.success("Pengajuan cuti disetujui.");
-                      } else {
-                        toast.info("Pengajuan cuti ditolak.");
-                      }
-                    }}
+        <VStack gap={2} w={"full"}>
+          {[...data.requests]
+            .sort((a, b) => {
+              const aPending = a.status === "pending" ? 0 : 1;
+              const bPending = b.status === "pending" ? 0 : 1;
+              return aPending - bPending;
+            })
+            .slice(0, 4)
+            .map((req) => (
+              <SubmenuListItem
+                key={req.id}
+                title={`${req.type} • ${req.days} hari`}
+                meta={`${req.dateRange} • ${req.reason}`}
+                right={
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={
+                      req.status === "approved"
+                        ? "green"
+                        : req.status === "rejected"
+                          ? "red"
+                          : "orange"
+                    }
                   >
-                    <Button variant={"outline"} colorPalette={"green"}>
-                      <AppIcon icon={SealCheckIcon} />
-                      {"Verifikasi"}
-                    </Button>
-                  </VerificationActionModal>
-                )
-              }
-            />
-          ))}
+                    {req.status === "approved"
+                      ? "Disetujui"
+                      : req.status === "rejected"
+                        ? "Ditolak"
+                        : "Menunggu"}
+                  </Badge>
+                }
+                actions={
+                  req.status === "pending" && (
+                    <VerificationActionModal
+                      modalKey={`emp-leave-verify-${employee.id}-${req.id}`}
+                      title={"Verifikasi Pengajuan Cuti"}
+                      approveLabel={"Setujui"}
+                      description={`${req.type} • ${req.dateRange} (${req.days} hari)`}
+                      isSubmitting={mutations.decideLeaveRequest.isPending}
+                      onConfirm={async (decision) => {
+                        await mutations.decideLeaveRequest.mutateAsync({
+                          requestId: req.id,
+                          status:
+                            decision === "approve" ? "approved" : "rejected",
+                        });
+                        if (decision === "approve") {
+                          toast.success("Pengajuan cuti disetujui.");
+                        } else {
+                          toast.info("Pengajuan cuti ditolak.");
+                        }
+                      }}
+                    >
+                      <Button variant={"outline"} colorPalette={"green"}>
+                        <AppIcon icon={SealCheckIcon} />
+                        {"Verifikasi"}
+                      </Button>
+                    </VerificationActionModal>
+                  )
+                }
+              />
+            ))}
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -643,6 +666,9 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
 export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
+
+  // Stores
+  const radii = useThemeRadii();
 
   // Hooks
   const modalKey = `emp-ot-create-${employee.id}`;
@@ -683,7 +709,13 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={"Batas Jam Lembur Bulanan"}>
-        <VStack gap={3} px={4} py={3}>
+        <VStack
+          gap={3}
+          px={3}
+          py={3}
+          bg={"bg.subtle"}
+          rounded={radii.component}
+        >
           <HStack justify={"space-between"} align={"center"}>
             <P
               fontWeight={"semibold"}
@@ -722,74 +754,75 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
               `${row.splNumber} ${row.dateLabel} ${row.reason}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {[...data.items]
-          .sort((a, b) => {
-            const aPending = a.status === "pending" ? 0 : 1;
-            const bPending = b.status === "pending" ? 0 : 1;
-            return aPending - bPending;
-          })
-          .slice(0, 4)
-          .map((item, idx) => (
-            <SubmenuListItem
-              key={item.id}
-              showDivider={idx > 0}
-              title={`${item.dateLabel} • ${item.hours} jam`}
-              meta={`${item.splNumber} • ${item.timeRange} • ${item.estimatedPay}`}
-              description={item.reason}
-              right={
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={
-                    item.status === "approved"
-                      ? "green"
-                      : item.status === "rejected"
-                        ? "red"
-                        : "orange"
-                  }
-                >
-                  {item.status === "approved"
-                    ? "Disetujui"
-                    : item.status === "rejected"
-                      ? "Ditolak"
-                      : "Menunggu"}
-                </Badge>
-              }
-              actions={
-                item.status === "pending" && (
-                  <VerificationActionModal
-                    modalKey={`emp-ot-verify-${employee.id}-${item.id}`}
-                    title={"Verifikasi SPL Lembur"}
-                    approveLabel={"Setujui"}
-                    description={`${item.dateLabel} • ${item.hours} jam`}
-                    isSubmitting={mutations.decideOvertime.isPending}
-                    onConfirm={async (decision) => {
-                      await mutations.decideOvertime.mutateAsync({
-                        itemId: item.id,
-                        status:
-                          decision === "approve" ? "approved" : "rejected",
-                      });
-                      if (decision === "approve") {
-                        toast.success("SPL lembur disetujui.");
-                      } else {
-                        toast.info("SPL lembur ditolak.");
-                      }
-                    }}
+        <VStack gap={2} w={"full"}>
+          {[...data.items]
+            .sort((a, b) => {
+              const aPending = a.status === "pending" ? 0 : 1;
+              const bPending = b.status === "pending" ? 0 : 1;
+              return aPending - bPending;
+            })
+            .slice(0, 4)
+            .map((item) => (
+              <SubmenuListItem
+                key={item.id}
+                title={`${item.dateLabel} • ${item.hours} jam`}
+                meta={`${item.splNumber} • ${item.timeRange} • ${item.estimatedPay}`}
+                description={item.reason}
+                right={
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={
+                      item.status === "approved"
+                        ? "green"
+                        : item.status === "rejected"
+                          ? "red"
+                          : "orange"
+                    }
                   >
-                    <Button variant={"outline"} colorPalette={"green"}>
-                      <AppIcon icon={SealCheckIcon} />
-                      {"Verifikasi"}
-                    </Button>
-                  </VerificationActionModal>
-                )
-              }
-            />
-          ))}
+                    {item.status === "approved"
+                      ? "Disetujui"
+                      : item.status === "rejected"
+                        ? "Ditolak"
+                        : "Menunggu"}
+                  </Badge>
+                }
+                actions={
+                  item.status === "pending" && (
+                    <VerificationActionModal
+                      modalKey={`emp-ot-verify-${employee.id}-${item.id}`}
+                      title={"Verifikasi SPL Lembur"}
+                      approveLabel={"Setujui"}
+                      description={`${item.dateLabel} • ${item.hours} jam`}
+                      isSubmitting={mutations.decideOvertime.isPending}
+                      onConfirm={async (decision) => {
+                        await mutations.decideOvertime.mutateAsync({
+                          itemId: item.id,
+                          status:
+                            decision === "approve" ? "approved" : "rejected",
+                        });
+                        if (decision === "approve") {
+                          toast.success("SPL lembur disetujui.");
+                        } else {
+                          toast.info("SPL lembur ditolak.");
+                        }
+                      }}
+                    >
+                      <Button variant={"outline"} colorPalette={"green"}>
+                        <AppIcon icon={SealCheckIcon} />
+                        {"Verifikasi"}
+                      </Button>
+                    </VerificationActionModal>
+                  )
+                }
+              />
+            ))}
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );

@@ -16,6 +16,7 @@ import { Separator } from "@/design-system/components/layout/separator/separator
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
   SubmenuListItem,
@@ -368,6 +369,9 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
 
+  // Stores
+  const radii = useThemeRadii();
+
   // Derived Values
   const historyItems = data.history ?? [];
 
@@ -394,7 +398,13 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
       }
     >
       <SubmenuSection title={`Take Home Pay • ${data.periodLabel}`}>
-        <VStack gap={2} px={4} py={3}>
+        <VStack
+          gap={2}
+          px={3}
+          py={3}
+          bg={"bg.subtle"}
+          rounded={radii.component}
+        >
           <MaskedText
             value={data.netAmount}
             maskLength={14}
@@ -412,7 +422,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
           <Fragment key={line.label}>
             {idx > 0 && <Separator />}
 
-            <HStack justify={"space-between"} px={4} py={3} gap={3}>
+            <HStack justify={"space-between"} px={3} py={3} gap={3}>
               <P color={"fg.muted"}>{line.label}</P>
 
               <P
@@ -441,28 +451,29 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
               `${row.periodLabel} ${row.paidAtLabel} ${row.netAmount}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {historyItems.slice(0, 3).map((item, idx) => (
-          <SubmenuListItem
-            key={item.id}
-            showDivider={idx > 0}
-            title={item.periodLabel}
-            meta={`Dibayar ${item.paidAtLabel} • ${item.netAmount}`}
-            right={
-              <Badge
-                variant={"subtle"}
-                colorPalette={item.status === "paid" ? "green" : "orange"}
-              >
-                {item.status === "paid" ? "Dibayar" : "Diproses"}
-              </Badge>
-            }
-          />
-        ))}
+        <VStack gap={2} w={"full"}>
+          {historyItems.slice(0, 3).map((item) => (
+            <SubmenuListItem
+              key={item.id}
+              title={item.periodLabel}
+              meta={`Dibayar ${item.paidAtLabel} • ${item.netAmount}`}
+              right={
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={item.status === "paid" ? "green" : "orange"}
+                >
+                  {item.status === "paid" ? "Dibayar" : "Diproses"}
+                </Badge>
+              }
+            />
+          ))}
+        </VStack>
       </SubmenuSection>
 
       <DetailSectionCard
@@ -503,6 +514,9 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
 
+  // Stores
+  const radii = useThemeRadii();
+
   // Hooks
   const modalKey = `emp-doc-upload-${employee.id}`;
   const mutations = useEmployeeSubmenuMutations(employee.id);
@@ -540,45 +554,51 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      {pendingCount > 0 && (
-        <VStack px={4} w={"full"}>
-          <Alert.Root status={"warning"}>
-            <Alert.Indicator />
-
-            <Alert.Content>
-              <Alert.Title>{`${pendingCount} Dokumen Menunggu Verifikasi`}</Alert.Title>
-
-              <Alert.Description>
-                {"Periksa kesesuaian berkas terbaru sebelum menyetujui."}
-              </Alert.Description>
-            </Alert.Content>
-          </Alert.Root>
-        </VStack>
-      )}
-
       <SubmenuSection title={"Kelengkapan Dokumen Wajib"}>
-        <VStack gap={3} px={4} py={3}>
-          <HStack justify={"space-between"} align={"center"}>
-            <P
-              fontWeight={"semibold"}
-            >{`${data.mandatoryCompleted} / ${data.mandatoryTotal} lengkap`}</P>
+        <VStack gap={2} w={"full"}>
+          {pendingCount > 0 && (
+            <Alert.Root status={"warning"}>
+              <Alert.Indicator />
 
-            <Badge
-              variant={"subtle"}
+              <Alert.Content>
+                <Alert.Title>{`${pendingCount} Dokumen Menunggu Verifikasi`}</Alert.Title>
+
+                <Alert.Description>
+                  {"Periksa kesesuaian berkas terbaru sebelum menyetujui."}
+                </Alert.Description>
+              </Alert.Content>
+            </Alert.Root>
+          )}
+
+          <VStack
+            gap={3}
+            px={3}
+            py={3}
+            bg={"bg.subtle"}
+            rounded={radii.component}
+          >
+            <HStack justify={"space-between"} align={"center"}>
+              <P
+                fontWeight={"semibold"}
+              >{`${data.mandatoryCompleted} / ${data.mandatoryTotal} lengkap`}</P>
+
+              <Badge
+                variant={"subtle"}
+                colorPalette={pct === 100 ? "green" : "orange"}
+              >
+                {`${pct}%`}
+              </Badge>
+            </HStack>
+
+            <Progress.Root
+              value={pct}
               colorPalette={pct === 100 ? "green" : "orange"}
             >
-              {`${pct}%`}
-            </Badge>
-          </HStack>
-
-          <Progress.Root
-            value={pct}
-            colorPalette={pct === 100 ? "green" : "orange"}
-          >
-            <Progress.Track>
-              <Progress.Range />
-            </Progress.Track>
-          </Progress.Root>
+              <Progress.Track>
+                <Progress.Range />
+              </Progress.Track>
+            </Progress.Root>
+          </VStack>
         </VStack>
       </SubmenuSection>
 
@@ -596,13 +616,13 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
               `${row.slotName} ${row.fileName} ${row.updatedBy}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        <VStack gap={3} p={3}>
+        <VStack gap={2} w={"full"}>
           {[...data.items]
             .sort((a, b) => {
               const aPending = a.status === "pending_verification" ? 0 : 1;
@@ -611,7 +631,17 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
             })
             .slice(0, 4)
             .map((doc) => (
-              <VStack key={doc.id} gap={2} w={"full"}>
+              <VStack
+                key={doc.id}
+                gap={2}
+                px={3}
+                py={3}
+                w={"full"}
+                bg={"bg.body"}
+                border={"1px solid"}
+                borderColor={"border.subtle"}
+                rounded={radii.component}
+              >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
                   <P fontSize={"sm"} fontWeight={"medium"}>
                     {doc.slotName}
@@ -642,6 +672,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
                     name={doc.fileName}
                     mimeType={doc.mimeType}
                     sizeLabel={doc.sizeLabel}
+                    bg={"bg.subtle"}
                     border={"none"}
                   />
                 )}
@@ -720,19 +751,6 @@ export const ReimbursementsSubmenuView = (
         </MasterFormModal>
       }
     >
-      <SimpleGrid columns={2} gap={2} px={4} w={"full"}>
-        <SubmenuMetricTile
-          label={"Total Klaim"}
-          value={`${items.length} item`}
-        />
-
-        <SubmenuMetricTile
-          label={"Menunggu Proses"}
-          value={String(pendingCount)}
-          colorPalette={pendingCount > 0 ? "orange" : "green"}
-        />
-      </SimpleGrid>
-
       <SubmenuSection
         title={"Riwayat Klaim & SPPD"}
         action={
@@ -747,78 +765,97 @@ export const ReimbursementsSubmenuView = (
               `${row.title} ${row.category} ${row.receiptFile} ${row.dateLabel}`
             }
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {[...items]
-          .sort((a, b) => {
-            const aPending = a.status === "pending" ? 0 : 1;
-            const bPending = b.status === "pending" ? 0 : 1;
-            return aPending - bPending;
-          })
-          .slice(0, 4)
-          .map((item, idx) => (
-            <SubmenuListItem
-              key={item.id}
-              showDivider={idx > 0}
-              title={item.title}
-              meta={`${item.category} • ${item.dateLabel}`}
-              description={
-                <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-                  {item.amountLabel}
-                </P>
-              }
-              right={
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={
-                    item.status === "approved"
-                      ? "green"
-                      : item.status === "rejected"
-                        ? "red"
-                        : "orange"
-                  }
-                >
-                  {item.status === "approved"
-                    ? "Dicairkan"
-                    : item.status === "rejected"
-                      ? "Ditolak"
-                      : "Menunggu"}
-                </Badge>
-              }
-              actions={
-                item.status === "pending" && (
-                  <VerificationActionModal
-                    modalKey={`emp-reimb-verify-${employee.id}-${item.id}`}
-                    title={"Verifikasi Klaim / SPPD"}
-                    approveLabel={"Setujui"}
-                    description={`${item.title} • ${item.amountLabel}`}
-                    isSubmitting={mutations.decideReimbursement.isPending}
-                    onConfirm={async (decision) => {
-                      await mutations.decideReimbursement.mutateAsync({
-                        id: item.id,
-                        status:
-                          decision === "approve" ? "approved" : "rejected",
-                      });
-                      if (decision === "approve") {
-                        toast.success("Klaim disetujui.");
-                      } else {
-                        toast.info("Klaim ditolak.");
-                      }
-                    }}
-                  >
-                    <Button variant={"outline"} colorPalette={"green"}>
-                      <AppIcon icon={SealCheckIcon} />
-                      {"Verifikasi"}
-                    </Button>
-                  </VerificationActionModal>
-                )
-              }
+        <VStack gap={2} w={"full"}>
+          <SimpleGrid columns={2} gap={2} w={"full"}>
+            <SubmenuMetricTile
+              label={"Total Klaim"}
+              value={`${items.length} item`}
             />
-          ))}
+
+            <SubmenuMetricTile
+              label={"Menunggu Proses"}
+              value={String(pendingCount)}
+              colorPalette={pendingCount > 0 ? "orange" : "green"}
+            />
+          </SimpleGrid>
+
+          <VStack gap={2} w={"full"}>
+            {[...items]
+              .sort((a, b) => {
+                const aPending = a.status === "pending" ? 0 : 1;
+                const bPending = b.status === "pending" ? 0 : 1;
+                return aPending - bPending;
+              })
+              .slice(0, 4)
+              .map((item) => (
+                <SubmenuListItem
+                  key={item.id}
+                  title={item.title}
+                  meta={`${item.category} • ${item.dateLabel}`}
+                  description={
+                    <P
+                      fontWeight={"semibold"}
+                      fontVariantNumeric={"tabular-nums"}
+                    >
+                      {item.amountLabel}
+                    </P>
+                  }
+                  right={
+                    <Badge
+                      variant={"subtle"}
+                      colorPalette={
+                        item.status === "approved"
+                          ? "green"
+                          : item.status === "rejected"
+                            ? "red"
+                            : "orange"
+                      }
+                    >
+                      {item.status === "approved"
+                        ? "Dicairkan"
+                        : item.status === "rejected"
+                          ? "Ditolak"
+                          : "Menunggu"}
+                    </Badge>
+                  }
+                  actions={
+                    item.status === "pending" && (
+                      <VerificationActionModal
+                        modalKey={`emp-reimb-verify-${employee.id}-${item.id}`}
+                        title={"Verifikasi Klaim / SPPD"}
+                        approveLabel={"Setujui"}
+                        description={`${item.title} • ${item.amountLabel}`}
+                        isSubmitting={mutations.decideReimbursement.isPending}
+                        onConfirm={async (decision) => {
+                          await mutations.decideReimbursement.mutateAsync({
+                            id: item.id,
+                            status:
+                              decision === "approve" ? "approved" : "rejected",
+                          });
+                          if (decision === "approve") {
+                            toast.success("Klaim disetujui.");
+                          } else {
+                            toast.info("Klaim ditolak.");
+                          }
+                        }}
+                      >
+                        <Button variant={"outline"} colorPalette={"green"}>
+                          <AppIcon icon={SealCheckIcon} />
+                          {"Verifikasi"}
+                        </Button>
+                      </VerificationActionModal>
+                    )
+                  }
+                />
+              ))}
+          </VStack>
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -872,73 +909,80 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
             searchPlaceholder={"Cari keterangan pinjaman..."}
             searchAccessor={(row) => `${row.title} ${row.principalLabel}`}
           >
-            <Button variant={"ghost"} primary={true}>
+            <Button variant={"link"} primary={true} fontSize={"sm"}>
               {"Lihat Semua"}
             </Button>
           </SubmenuHistoryModal>
         }
       >
-        {[...items]
-          .sort((a, b) => {
-            const aActive = a.status === "active" ? 0 : 1;
-            const bActive = b.status === "active" ? 0 : 1;
-            return aActive - bActive;
-          })
-          .slice(0, 4)
-          .map((loan, idx) => {
-            const pct = Math.round(
-              (loan.paidInstallments / loan.totalInstallments) * 100,
-            );
-            return (
-              <SubmenuListItem
-                key={loan.id}
-                showDivider={idx > 0}
-                title={loan.title}
-                meta={`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
-                right={
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={loan.status === "paid" ? "green" : "orange"}
-                  >
-                    {loan.status === "paid" ? "Lunas" : "Berjalan"}
-                  </Badge>
-                }
-                actions={
-                  <VStack gap={2} w={"full"}>
-                    <Progress.Root
-                      value={pct}
+        <VStack gap={2} w={"full"}>
+          {[...items]
+            .sort((a, b) => {
+              const aActive = a.status === "active" ? 0 : 1;
+              const bActive = b.status === "active" ? 0 : 1;
+              return aActive - bActive;
+            })
+            .slice(0, 4)
+            .map((loan) => {
+              const pct = Math.round(
+                (loan.paidInstallments / loan.totalInstallments) * 100,
+              );
+              return (
+                <SubmenuListItem
+                  key={loan.id}
+                  title={loan.title}
+                  meta={`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
+                  right={
+                    <Badge
+                      variant={"subtle"}
                       colorPalette={loan.status === "paid" ? "green" : "orange"}
                     >
-                      <Progress.Track>
-                        <Progress.Range />
-                      </Progress.Track>
-                    </Progress.Root>
+                      {loan.status === "paid" ? "Lunas" : "Berjalan"}
+                    </Badge>
+                  }
+                  actions={
+                    <VStack gap={2} w={"full"}>
+                      <Progress.Root
+                        value={pct}
+                        colorPalette={
+                          loan.status === "paid" ? "green" : "orange"
+                        }
+                      >
+                        <Progress.Track>
+                          <Progress.Range />
+                        </Progress.Track>
+                      </Progress.Root>
 
-                    <HStack justify={"space-between"} align={"center"} gap={2}>
-                      <P fontSize={"sm"} color={"fg.subtle"}>
-                        {`${loan.paidInstallments} / ${loan.totalInstallments} bulan • Sisa ${loan.remainingLabel}`}
-                      </P>
+                      <HStack
+                        justify={"space-between"}
+                        align={"center"}
+                        gap={2}
+                      >
+                        <P fontSize={"sm"} color={"fg.subtle"}>
+                          {`${loan.paidInstallments} / ${loan.totalInstallments} bulan • Sisa ${loan.remainingLabel}`}
+                        </P>
 
-                      {loan.status === "active" && (
-                        <Button
-                          variant={"outline"}
-                          loading={mutations.payLoanInstallment.isPending}
-                          onClick={async () => {
-                            await mutations.payLoanInstallment.mutateAsync(
-                              loan.id,
-                            );
-                            toast.success("1 cicilan berhasil dicatat.");
-                          }}
-                        >
-                          {"Catat Cicilan"}
-                        </Button>
-                      )}
-                    </HStack>
-                  </VStack>
-                }
-              />
-            );
-          })}
+                        {loan.status === "active" && (
+                          <Button
+                            variant={"outline"}
+                            loading={mutations.payLoanInstallment.isPending}
+                            onClick={async () => {
+                              await mutations.payLoanInstallment.mutateAsync(
+                                loan.id,
+                              );
+                              toast.success("1 cicilan berhasil dicatat.");
+                            }}
+                          >
+                            {"Catat Cicilan"}
+                          </Button>
+                        )}
+                      </HStack>
+                    </VStack>
+                  }
+                />
+              );
+            })}
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );

@@ -104,12 +104,17 @@ export const SubmenuHistoryModal = <T,>(props: SubmenuHistoryModalProps<T>) => {
       <Modal.Trigger asChild={true}>{children}</Modal.Trigger>
 
       <Modal.Content>
-        <Modal.Header>
-          <VStack flex={1} minW={0} align={"center"}>
+        <Modal.Header py={3}>
+          <VStack align={"center"} gap={1} w={"full"}>
             <Modal.Title>{title}</Modal.Title>
 
             {subtitle && (
-              <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+              <P
+                fontSize={"sm"}
+                fontWeight={"normal"}
+                color={"fg.subtle"}
+                textAlign={"center"}
+              >
                 {subtitle}
               </P>
             )}

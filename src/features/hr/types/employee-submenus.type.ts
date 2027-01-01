@@ -325,7 +325,6 @@ export type SubmenuListItemProps = {
   description?: ReactNode;
   right?: ReactNode;
   actions?: ReactNode;
-  showDivider?: boolean;
 };
 
 export type SubmenuHistoryModalProps<T> = {

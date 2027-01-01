@@ -6,9 +6,9 @@ import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { P } from "@/design-system/components/typography/p/p";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import type {
   SubmenuListItemProps,
@@ -52,10 +52,10 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
   const { title, action, children } = props;
 
   return (
-    <Container.Root gap={2}>
+    <Container.Root px={4} gap={2}>
       <HStack
         gap={2}
-        px={4}
+        px={3}
         align={"center"}
         justify={"space-between"}
         w={"full"}
@@ -83,8 +83,18 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
   // Props
   const { label, value, colorPalette } = props;
 
+  // Stores
+  const radii = useThemeRadii();
+
   return (
-    <VStack gap={1} py={2}>
+    <VStack
+      gap={1}
+      px={3}
+      py={3}
+      bg={"bg.subtle"}
+      rounded={radii.component}
+      minW={0}
+    >
       <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
         {label}
       </P>
@@ -102,58 +112,60 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
 };
 
 /**
- * Compact standardized row item for Employee Detail ContextPanel submenus.
+ * Compact outlined card item for Employee Detail ContextPanel submenus.
+ * Rendered inside `SubmenuSection` (px={4}); inner px={3} matches the section title.
  */
 export const SubmenuListItem = (props: SubmenuListItemProps) => {
   // Props
-  const {
-    title,
-    meta,
-    description,
-    right,
-    actions,
-    showDivider = false,
-  } = props;
+  const { title, meta, description, right, actions } = props;
+
+  // Stores
+  const radii = useThemeRadii();
 
   return (
-    <>
-      {showDivider && <Separator />}
+    <VStack
+      gap={2}
+      px={3}
+      py={3}
+      w={"full"}
+      bg={"bg.body"}
+      border={"1px solid"}
+      borderColor={"border.subtle"}
+      rounded={radii.component}
+    >
+      <HStack justify={"space-between"} align={"start"} gap={3} w={"full"}>
+        <VStack flex={1} minW={0} gap={1}>
+          {typeof title === "string" ? (
+            <P fontWeight={"medium"} lineClamp={2}>
+              {title}
+            </P>
+          ) : (
+            title
+          )}
 
-      <VStack gap={2} px={4} py={3} w={"full"}>
-        <HStack justify={"space-between"} align={"start"} gap={3} w={"full"}>
-          <VStack flex={1} minW={0} gap={1}>
-            {typeof title === "string" ? (
-              <P fontWeight={"medium"} lineClamp={2}>
-                {title}
+          {meta &&
+            (typeof meta === "string" ? (
+              <P fontSize={"sm"} color={"fg.subtle"} lineClamp={2}>
+                {meta}
               </P>
             ) : (
-              title
-            )}
+              meta
+            ))}
 
-            {meta &&
-              (typeof meta === "string" ? (
-                <P fontSize={"sm"} color={"fg.subtle"} lineClamp={2}>
-                  {meta}
-                </P>
-              ) : (
-                meta
-              ))}
+          {description &&
+            (typeof description === "string" ? (
+              <P fontSize={"sm"} color={"fg.muted"} lineClamp={2}>
+                {description}
+              </P>
+            ) : (
+              description
+            ))}
+        </VStack>
 
-            {description &&
-              (typeof description === "string" ? (
-                <P fontSize={"sm"} color={"fg.muted"} lineClamp={2}>
-                  {description}
-                </P>
-              ) : (
-                description
-              ))}
-          </VStack>
+        {right && <Box flexShrink={0}>{right}</Box>}
+      </HStack>
 
-          {right && <Box flexShrink={0}>{right}</Box>}
-        </HStack>
-
-        {actions}
-      </VStack>
-    </>
+      {actions}
+    </VStack>
   );
 };
