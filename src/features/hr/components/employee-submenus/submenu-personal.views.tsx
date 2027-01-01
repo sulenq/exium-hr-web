@@ -5,6 +5,7 @@ import {
   IconButton,
 } from "@/design-system/components/button/button/button";
 import { ClipboardButton } from "@/design-system/components/data-display/clipboard/clipboard-button";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { Timeline } from "@/design-system/components/data-display/timeline/timeline";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
@@ -15,6 +16,7 @@ import { Separator } from "@/design-system/components/layout/separator/separator
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
   SubmenuPanelLayout,
   SubmenuSection,
@@ -142,6 +144,49 @@ function getActivityMeta(category: EmployeeActivityItem["category"]) {
   }
   return { icon: UserIcon, color: "neutral" };
 }
+
+const ACTIVITY_COLUMNS: DataViewTableColumn<EmployeeActivityItem>[] = [
+  {
+    key: "timestampLabel",
+    th: "Waktu",
+    accessor: "timestampLabel",
+    sortable: true,
+    width: "160px",
+  },
+  {
+    key: "category",
+    th: "Kategori",
+    accessor: "category",
+    width: "120px",
+    cell: (row) => {
+      const meta = getActivityMeta(row.category);
+      return (
+        <Badge variant={"subtle"} colorPalette={meta.color}>
+          {row.category}
+        </Badge>
+      );
+    },
+  },
+  {
+    key: "title",
+    th: "Aktivitas",
+    accessor: "title",
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
+  },
+  {
+    key: "description",
+    th: "Detail",
+    accessor: "description",
+    width: "minmax(220px, 1fr)",
+  },
+  {
+    key: "actor",
+    th: "Oleh",
+    accessor: "actor",
+    width: "160px",
+  },
+];
 
 export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
   // Props
@@ -506,7 +551,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
 
   return (
     <SubmenuPanelLayout employee={employee} menu={menu}>
-      <HStack gap={2} flexWrap={"wrap"} w={"full"}>
+      <HStack gap={2} px={4} flexWrap={"wrap"} w={"full"}>
         {ACTIVITY_FILTERS.map((filter) => (
           <Button
             key={filter.key}
@@ -518,8 +563,27 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
         ))}
       </HStack>
 
-      <SubmenuSection title={"Riwayat Audit & Aktivitas"}>
-        <VStack px={4} py={3}>
+      <SubmenuSection
+        title={"Riwayat Audit & Aktivitas"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-activity-history-${employee.id}`}
+            title={"Riwayat Audit & Aktivitas"}
+            subtitle={employee.name}
+            data={items}
+            columns={ACTIVITY_COLUMNS}
+            searchPlaceholder={"Cari aktivitas, aktor, kategori..."}
+            searchAccessor={(row) =>
+              `${row.title} ${row.description} ${row.actor} ${row.category}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        <VStack px={4} py={3} w={"full"}>
           {isEmptyArray(filtered) && (
             <P fontSize={"sm"} color={"fg.subtle"}>
               {"Tidak ada aktivitas pada kategori ini."}
@@ -528,7 +592,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
 
           {!isEmptyArray(filtered) && (
             <Timeline.Root>
-              {filtered.map((item) => {
+              {filtered.slice(0, 6).map((item) => {
                 const meta = getActivityMeta(item.category);
                 return (
                   <Timeline.Item key={item.id}>

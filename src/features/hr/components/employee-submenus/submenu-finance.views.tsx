@@ -1,6 +1,7 @@
 // src/features/hr/components/employee-submenus/submenu-finance.views.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { FileItem } from "@/design-system/components/data-display/file-item/file-item";
 import { MaskedText } from "@/design-system/components/data-display/masked-text/masked-text";
 import { Alert } from "@/design-system/components/feedback/alert/alert";
@@ -15,6 +16,7 @@ import { Separator } from "@/design-system/components/layout/separator/separator
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
   SubmenuMetricTile,
   SubmenuPanelLayout,
@@ -24,6 +26,7 @@ import { MasterFormModal } from "@/features/hr/components/master/master-form.mod
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
   DocumentsSubmenuViewProps,
+  EmployeeDocumentItem,
   LoansSubmenuViewProps,
   PayrollSubmenuViewProps,
   ReimbursementsSubmenuViewProps,
@@ -105,6 +108,76 @@ const LOAN_FORM_FIELDS: MasterFormFieldDef[] = [
     type: "number",
     min: 1,
     max: 36,
+  },
+];
+
+const DOCUMENT_COLUMNS: DataViewTableColumn<EmployeeDocumentItem>[] = [
+  {
+    key: "slotName",
+    th: "Jenis Dokumen",
+    accessor: "slotName",
+    sortable: true,
+    width: "minmax(180px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.slotName}</P>,
+  },
+  {
+    key: "fileName",
+    th: "File",
+    accessor: "fileName",
+    width: "minmax(180px, 1fr)",
+  },
+  {
+    key: "isMandatory",
+    th: "Wajib",
+    accessor: "isMandatory",
+    width: "90px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={row.isMandatory ? "blue" : "neutral"}
+      >
+        {row.isMandatory ? "Wajib" : "Opsional"}
+      </Badge>
+    ),
+  },
+  {
+    key: "updatedAtLabel",
+    th: "Diperbarui",
+    accessor: "updatedAtLabel",
+    width: "130px",
+  },
+  {
+    key: "updatedBy",
+    th: "Oleh",
+    accessor: "updatedBy",
+    width: "150px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "150px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={
+          row.status === "verified"
+            ? "green"
+            : row.status === "pending_verification"
+              ? "orange"
+              : "red"
+        }
+      >
+        {row.status === "verified"
+          ? "Terverifikasi"
+          : row.status === "pending_verification"
+            ? "Perlu Verifikasi"
+            : row.status === "missing"
+              ? "Belum Ada"
+              : "Ditolak"}
+      </Badge>
+    ),
   },
 ];
 
@@ -285,70 +358,97 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
         </VStack>
       </SubmenuSection>
 
-      <SubmenuSection title={"Arsip Berkas & Kontrak"}>
+      <SubmenuSection
+        title={"Arsip Berkas & Kontrak"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-doc-history-${employee.id}`}
+            title={"Arsip Berkas & Kontrak"}
+            subtitle={employee.name}
+            data={data.items}
+            columns={DOCUMENT_COLUMNS}
+            searchPlaceholder={"Cari jenis dokumen, nama file..."}
+            searchAccessor={(row) =>
+              `${row.slotName} ${row.fileName} ${row.updatedBy}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
         <VStack gap={3} p={3}>
-          {data.items.map((doc) => (
-            <VStack key={doc.id} gap={2} w={"full"}>
-              <HStack justify={"space-between"} align={"center"} gap={2}>
-                <P fontSize={"sm"} fontWeight={"medium"}>
-                  {doc.slotName}
-                </P>
+          {[...data.items]
+            .sort((a, b) => {
+              const aPending = a.status === "pending_verification" ? 0 : 1;
+              const bPending = b.status === "pending_verification" ? 0 : 1;
+              return aPending - bPending;
+            })
+            .slice(0, 4)
+            .map((doc) => (
+              <VStack key={doc.id} gap={2} w={"full"}>
+                <HStack justify={"space-between"} align={"center"} gap={2}>
+                  <P fontSize={"sm"} fontWeight={"medium"}>
+                    {doc.slotName}
+                  </P>
 
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={
-                    doc.status === "verified"
-                      ? "green"
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={
+                      doc.status === "verified"
+                        ? "green"
+                        : doc.status === "pending_verification"
+                          ? "orange"
+                          : "red"
+                    }
+                  >
+                    {doc.status === "verified"
+                      ? "Terverifikasi"
                       : doc.status === "pending_verification"
-                        ? "orange"
-                        : "red"
-                  }
-                >
-                  {doc.status === "verified"
-                    ? "Terverifikasi"
-                    : doc.status === "pending_verification"
-                      ? "Perlu Verifikasi"
-                      : doc.status === "missing"
-                        ? "Belum Ada"
-                        : "Ditolak"}
-                </Badge>
-              </HStack>
+                        ? "Perlu Verifikasi"
+                        : doc.status === "missing"
+                          ? "Belum Ada"
+                          : "Ditolak"}
+                  </Badge>
+                </HStack>
 
-              {doc.status !== "missing" && (
-                <FileItem
-                  name={doc.fileName}
-                  mimeType={doc.mimeType}
-                  sizeLabel={doc.sizeLabel}
-                  border={"none"}
-                />
-              )}
+                {doc.status !== "missing" && (
+                  <FileItem
+                    name={doc.fileName}
+                    mimeType={doc.mimeType}
+                    sizeLabel={doc.sizeLabel}
+                    border={"none"}
+                  />
+                )}
 
-              {doc.status === "pending_verification" && (
-                <VerificationActionModal
-                  modalKey={`emp-doc-verify-${employee.id}-${doc.id}`}
-                  title={"Verifikasi Dokumen"}
-                  description={`${doc.slotName} • ${doc.fileName}`}
-                  isSubmitting={mutations.verifyDocument.isPending}
-                  onConfirm={async (decision) => {
-                    await mutations.verifyDocument.mutateAsync({
-                      docId: doc.id,
-                      status: decision === "approve" ? "verified" : "rejected",
-                    });
-                    toast.success(
-                      decision === "approve"
-                        ? `${doc.slotName} diverifikasi.`
-                        : `${doc.slotName} ditolak.`,
-                    );
-                  }}
-                >
-                  <Button variant={"outline"} colorPalette={"green"}>
-                    <AppIcon icon={SealCheckIcon} />
-                    {"Verifikasi"}
-                  </Button>
-                </VerificationActionModal>
-              )}
-            </VStack>
-          ))}
+                {doc.status === "pending_verification" && (
+                  <VerificationActionModal
+                    modalKey={`emp-doc-verify-${employee.id}-${doc.id}`}
+                    title={"Verifikasi Dokumen"}
+                    description={`${doc.slotName} • ${doc.fileName}`}
+                    isSubmitting={mutations.verifyDocument.isPending}
+                    onConfirm={async (decision) => {
+                      await mutations.verifyDocument.mutateAsync({
+                        docId: doc.id,
+                        status:
+                          decision === "approve" ? "verified" : "rejected",
+                      });
+                      toast.success(
+                        decision === "approve"
+                          ? `${doc.slotName} diverifikasi.`
+                          : `${doc.slotName} ditolak.`,
+                      );
+                    }}
+                  >
+                    <Button variant={"outline"} colorPalette={"green"}>
+                      <AppIcon icon={SealCheckIcon} />
+                      {"Verifikasi"}
+                    </Button>
+                  </VerificationActionModal>
+                )}
+              </VStack>
+            ))}
         </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>

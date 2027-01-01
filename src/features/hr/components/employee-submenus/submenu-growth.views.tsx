@@ -5,6 +5,7 @@ import {
   IconButton,
 } from "@/design-system/components/button/button/button";
 import { ClipboardButton } from "@/design-system/components/data-display/clipboard/clipboard-button";
+import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { Timeline } from "@/design-system/components/data-display/timeline/timeline";
 import { Alert } from "@/design-system/components/feedback/alert/alert";
 import { ProgressCircle } from "@/design-system/components/feedback/progress/progress";
@@ -13,11 +14,12 @@ import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { Separator } from "@/design-system/components/layout/separator/separator";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
+import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
+  SubmenuListItem,
   SubmenuPanelLayout,
   SubmenuSection,
 } from "@/features/hr/components/employee-submenus/submenu-shared";
@@ -26,6 +28,7 @@ import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-su
 import type {
   CareerSubmenuViewProps,
   EmployeeCareerItem,
+  EmployeeLicenseItem,
   EmployeePerformanceItem,
   LicensesSubmenuViewProps,
   PerformanceSubmenuViewProps,
@@ -41,7 +44,6 @@ import {
   TrendUpIcon,
   WarningIcon,
 } from "@phosphor-icons/react";
-import { Fragment } from "react";
 
 const PERFORMANCE_FORM_FIELDS: MasterFormFieldDef[] = [
   {
@@ -143,6 +145,153 @@ function getCareerColor(kind: EmployeeCareerItem["kind"]) {
   return "neutral";
 }
 
+const PERFORMANCE_COLUMNS: DataViewTableColumn<EmployeePerformanceItem>[] = [
+  {
+    key: "period",
+    th: "Periode",
+    accessor: "period",
+    sortable: true,
+    width: "140px",
+    cell: (row) => <P fontWeight={"medium"}>{row.period}</P>,
+  },
+  {
+    key: "kind",
+    th: "Jenis",
+    accessor: "kind",
+    width: "140px",
+    cell: (row) => {
+      const meta = getPerformanceMeta(row.kind);
+      return (
+        <Badge variant={"subtle"} colorPalette={meta.colorPalette}>
+          {meta.label}
+        </Badge>
+      );
+    },
+  },
+  {
+    key: "score",
+    th: "Skor",
+    accessor: "score",
+    sortable: true,
+    align: "end",
+    width: "110px",
+    cell: (row) => `${row.score} (${row.grade})`,
+  },
+  {
+    key: "evaluator",
+    th: "Penilai",
+    accessor: "evaluator",
+    width: "180px",
+  },
+  {
+    key: "note",
+    th: "Catatan",
+    accessor: "note",
+    width: "minmax(220px, 1fr)",
+  },
+];
+
+const CAREER_COLUMNS: DataViewTableColumn<EmployeeCareerItem>[] = [
+  {
+    key: "effectiveDate",
+    th: "Tanggal Efektif",
+    accessor: "effectiveDate",
+    sortable: true,
+    width: "150px",
+  },
+  {
+    key: "title",
+    th: "Jabatan / Perubahan",
+    accessor: "title",
+    sortable: true,
+    width: "minmax(200px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.title}</P>,
+  },
+  {
+    key: "unitLabel",
+    th: "Unit / Lokasi",
+    accessor: "unitLabel",
+    width: "180px",
+  },
+  {
+    key: "skNumber",
+    th: "Nomor SK",
+    accessor: "skNumber",
+    width: "180px",
+    cell: (row) => (
+      <HStack gap={2} align={"center"}>
+        <P fontSize={"sm"} fontFamily={"mono"}>
+          {row.skNumber}
+        </P>
+
+        <ClipboardButton
+          value={row.skNumber}
+          aria-label={`Salin nomor SK ${row.skNumber}`}
+        />
+      </HStack>
+    ),
+  },
+];
+
+const LICENSE_COLUMNS: DataViewTableColumn<EmployeeLicenseItem>[] = [
+  {
+    key: "name",
+    th: "Sertifikasi / Lisensi",
+    accessor: "name",
+    sortable: true,
+    width: "minmax(220px, 1fr)",
+    cell: (row) => <P fontWeight={"medium"}>{row.name}</P>,
+  },
+  {
+    key: "issuer",
+    th: "Penerbit",
+    accessor: "issuer",
+    width: "180px",
+  },
+  {
+    key: "licenseNumber",
+    th: "Nomor Sertifikat",
+    accessor: "licenseNumber",
+    width: "180px",
+    cell: (row) => (
+      <P fontSize={"sm"} fontFamily={"mono"}>
+        {row.licenseNumber}
+      </P>
+    ),
+  },
+  {
+    key: "expiryLabel",
+    th: "Berlaku s/d",
+    accessor: "expiryLabel",
+    width: "130px",
+  },
+  {
+    key: "status",
+    th: "Status",
+    accessor: "status",
+    align: "start",
+    width: "130px",
+    cell: (row) => (
+      <Badge
+        variant={"subtle"}
+        colorPalette={
+          row.status === "active"
+            ? "green"
+            : row.status === "expiring_soon"
+              ? "orange"
+              : "red"
+        }
+      >
+        {row.status === "active"
+          ? "Aktif"
+          : row.status === "expiring_soon"
+            ? "Segera Habis"
+            : "Expired"}
+      </Badge>
+    ),
+  },
+];
+
 export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
   // Props
   const { employee, menu, data } = props;
@@ -243,41 +392,79 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
         </HStack>
       </SubmenuSection>
 
-      <SubmenuSection title={"Riwayat Evaluasi & Disiplin"}>
-        {data.items.map((item, idx) => {
-          const meta = getPerformanceMeta(item.kind);
-          return (
-            <Fragment key={item.id}>
-              {idx > 0 && <Separator />}
+      <SubmenuSection
+        title={"Riwayat Evaluasi & Disiplin"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-perf-history-${employee.id}`}
+            title={"Riwayat Evaluasi & Disiplin"}
+            subtitle={employee.name}
+            data={data.items}
+            columns={PERFORMANCE_COLUMNS}
+            searchPlaceholder={"Cari periode, penilai, catatan..."}
+            searchAccessor={(row) =>
+              `${row.period} ${row.evaluator} ${row.grade} ${row.note}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        <VStack px={4} py={3} w={"full"}>
+          <Timeline.Root>
+            {data.items.slice(0, 4).map((item) => {
+              const meta = getPerformanceMeta(item.kind);
+              return (
+                <Timeline.Item key={item.id}>
+                  <Timeline.Connector>
+                    <Timeline.Separator />
 
-              <VStack gap={2} px={4} py={3}>
-                <HStack justify={"space-between"} align={"start"} gap={2}>
-                  <VStack flex={1} minW={0} gap={1}>
-                    <P fontWeight={"medium"}>{item.period}</P>
+                    <Timeline.Indicator
+                      bg={`${meta.colorPalette}.subtle`}
+                      color={`${meta.colorPalette}.fg`}
+                    >
+                      <AppIcon icon={meta.icon} />
+                    </Timeline.Indicator>
+                  </Timeline.Connector>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                  <Timeline.Content pb={4}>
+                    <HStack
+                      justify={"space-between"}
+                      align={"center"}
+                      gap={2}
+                      flexWrap={"wrap"}
+                    >
+                      <Timeline.Title>{item.period}</Timeline.Title>
+
+                      <HStack gap={1} flexShrink={0}>
+                        <Badge
+                          variant={"subtle"}
+                          colorPalette={meta.colorPalette}
+                        >
+                          {meta.label}
+                        </Badge>
+
+                        <Badge variant={"subtle"} colorPalette={"neutral"}>
+                          {`${item.score} (${item.grade})`}
+                        </Badge>
+                      </HStack>
+                    </HStack>
+
+                    <Timeline.Description>
                       {`Penilai: ${item.evaluator}`}
+                    </Timeline.Description>
+
+                    <P fontSize={"sm"} color={"fg.muted"} mt={1}>
+                      {item.note}
                     </P>
-                  </VStack>
-
-                  <HStack gap={2} flexShrink={0}>
-                    <Badge variant={"subtle"} colorPalette={meta.colorPalette}>
-                      {meta.label}
-                    </Badge>
-
-                    <Badge variant={"subtle"} colorPalette={"neutral"}>
-                      {`${item.score} (${item.grade})`}
-                    </Badge>
-                  </HStack>
-                </HStack>
-
-                <P fontSize={"sm"} color={"fg.muted"}>
-                  {item.note}
-                </P>
-              </VStack>
-            </Fragment>
-          );
-        })}
+                  </Timeline.Content>
+                </Timeline.Item>
+              );
+            })}
+          </Timeline.Root>
+        </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>
   );
@@ -319,10 +506,29 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      <SubmenuSection title={"Jejak Karir & SK"}>
-        <VStack px={4} py={3}>
+      <SubmenuSection
+        title={"Jejak Karir & SK"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-career-history-${employee.id}`}
+            title={"Jejak Karir & SK"}
+            subtitle={employee.name}
+            data={items}
+            columns={CAREER_COLUMNS}
+            searchPlaceholder={"Cari jabatan, unit, nomor SK..."}
+            searchAccessor={(row) =>
+              `${row.title} ${row.unitLabel} ${row.skNumber} ${row.effectiveDate}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        <VStack px={4} py={3} w={"full"}>
           <Timeline.Root>
-            {items.map((item) => {
+            {items.slice(0, 5).map((item) => {
               const color = getCareerColor(item.kind);
               return (
                 <Timeline.Item key={item.id}>
@@ -421,39 +627,51 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
         </VStack>
       )}
 
-      <SubmenuSection title={"Daftar Sertifikasi & Lisensi"}>
-        {items.map((item, idx) => (
-          <Fragment key={item.id}>
-            {idx > 0 && <Separator />}
-
-            <VStack gap={2} px={4} py={3}>
-              <HStack justify={"space-between"} align={"start"} gap={2}>
-                <VStack flex={1} minW={0} gap={1}>
-                  <P fontWeight={"medium"}>{item.name}</P>
-
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {`${item.issuer} • Berlaku s/d ${item.expiryLabel}`}
-                  </P>
-                </VStack>
-
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={
-                    item.status === "active"
-                      ? "green"
-                      : item.status === "expiring_soon"
-                        ? "orange"
-                        : "red"
-                  }
-                >
-                  {item.status === "active"
-                    ? "Aktif"
+      <SubmenuSection
+        title={"Daftar Sertifikasi & Lisensi"}
+        action={
+          <SubmenuHistoryModal
+            modalKey={`emp-license-history-${employee.id}`}
+            title={"Daftar Sertifikasi & Lisensi"}
+            subtitle={employee.name}
+            data={items}
+            columns={LICENSE_COLUMNS}
+            searchPlaceholder={"Cari sertifikat, penerbit, nomor..."}
+            searchAccessor={(row) =>
+              `${row.name} ${row.issuer} ${row.licenseNumber}`
+            }
+          >
+            <Button variant={"ghost"} primary={true}>
+              {"Lihat Semua"}
+            </Button>
+          </SubmenuHistoryModal>
+        }
+      >
+        {items.slice(0, 5).map((item, idx) => (
+          <SubmenuListItem
+            key={item.id}
+            showDivider={idx > 0}
+            title={item.name}
+            meta={`${item.issuer} • Berlaku s/d ${item.expiryLabel}`}
+            right={
+              <Badge
+                variant={"subtle"}
+                colorPalette={
+                  item.status === "active"
+                    ? "green"
                     : item.status === "expiring_soon"
-                      ? "Segera Habis"
-                      : "Expired"}
-                </Badge>
-              </HStack>
-
+                      ? "orange"
+                      : "red"
+                }
+              >
+                {item.status === "active"
+                  ? "Aktif"
+                  : item.status === "expiring_soon"
+                    ? "Segera Habis"
+                    : "Expired"}
+              </Badge>
+            }
+            actions={
               <HStack justify={"space-between"} align={"center"} gap={2}>
                 <HStack gap={2} align={"center"} minW={0}>
                   <P
@@ -484,8 +702,8 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
                   <AppIcon icon={TrashIcon} />
                 </IconButton>
               </HStack>
-            </VStack>
-          </Fragment>
+            }
+          />
         ))}
       </SubmenuSection>
     </SubmenuPanelLayout>
