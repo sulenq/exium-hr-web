@@ -337,6 +337,7 @@ export function HrEmployeesTransfersPage() {
 
       <VerificationActionModal
         modalKey={"hr-transfer-decide"}
+        hideTrigger={true}
         title={"Verifikasi Mutasi"}
         approveLabel={"Setujui"}
         description={

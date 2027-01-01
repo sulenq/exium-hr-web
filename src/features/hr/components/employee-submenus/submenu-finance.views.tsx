@@ -43,7 +43,6 @@ import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
 import {
   DownloadSimpleIcon,
   PlusIcon,
-  SealCheckIcon,
   UploadSimpleIcon,
 } from "@phosphor-icons/react";
 import { Fragment } from "react";
@@ -688,12 +687,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
                         label: doc.slotName,
                       });
                     }}
-                  >
-                    <Button variant={"subtle"} colorPalette={"green"}>
-                      <AppIcon icon={SealCheckIcon} />
-                      {"Verifikasi"}
-                    </Button>
-                  </VerificationActionModal>
+                  />
                 )}
               </VStack>
             ))}
@@ -831,12 +825,7 @@ export const ReimbursementsSubmenuView = (
                             decision,
                           });
                         }}
-                      >
-                        <Button variant={"subtle"} colorPalette={"green"}>
-                          <AppIcon icon={SealCheckIcon} />
-                          {"Verifikasi"}
-                        </Button>
-                      </VerificationActionModal>
+                      />
                     )
                   }
                 />

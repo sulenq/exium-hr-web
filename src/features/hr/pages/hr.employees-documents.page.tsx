@@ -379,6 +379,7 @@ export function HrEmployeesDocumentsPage() {
 
       <VerificationActionModal
         modalKey={"hr-edoc-verify"}
+        hideTrigger={true}
         title={"Verifikasi Dokumen"}
         description={
           target ? `${target.documentName} • ${target.employeeName}` : undefined

@@ -349,6 +349,7 @@ export function HrLeaveRequestsPage() {
       </VStack>
       <VerificationActionModal
         modalKey={"hr-leave-decide"}
+        hideTrigger={true}
         title={"Verifikasi Pengajuan Cuti"}
         approveLabel={"Setujui"}
         description={

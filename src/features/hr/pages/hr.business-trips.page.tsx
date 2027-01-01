@@ -125,6 +125,7 @@ export function HrBusinessTripsPage() {
 
       <VerificationActionModal
         modalKey={"hr-business-trip-verify"}
+        hideTrigger={true}
         title={"Verifikasi Perjalanan Dinas"}
         approveLabel={"Setujui"}
         description={

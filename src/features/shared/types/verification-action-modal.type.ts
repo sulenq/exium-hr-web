@@ -12,6 +12,8 @@ export type VerificationActionFormValues = {
 export type VerificationActionModalProps = {
   modalKey: string;
   children?: ReactNode;
+  triggerLabel?: string;
+  hideTrigger?: boolean;
   title: string;
   description?: string;
   approveLabel?: string;

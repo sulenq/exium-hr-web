@@ -138,6 +138,7 @@ export function HrEmployeesChangeRequestsPage() {
 
       <VerificationActionModal
         modalKey={"hr-change-request-verify"}
+        hideTrigger={true}
         title={"Verifikasi Ubah Data"}
         approveLabel={"Setujui"}
         description={

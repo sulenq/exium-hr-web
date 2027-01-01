@@ -36,11 +36,7 @@ import type {
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
-import {
-  ArrowsLeftRightIcon,
-  PlusIcon,
-  SealCheckIcon,
-} from "@phosphor-icons/react";
+import { ArrowsLeftRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
 const LEAVE_FORM_FIELDS: MasterFormFieldDef[] = [
@@ -638,12 +634,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
                           decision,
                         });
                       }}
-                    >
-                      <Button variant={"subtle"} colorPalette={"green"}>
-                        <AppIcon icon={SealCheckIcon} />
-                        {"Verifikasi"}
-                      </Button>
-                    </VerificationActionModal>
+                    />
                   )
                 }
               />
@@ -796,12 +787,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
                           decision,
                         });
                       }}
-                    >
-                      <Button variant={"subtle"} colorPalette={"green"}>
-                        <AppIcon icon={SealCheckIcon} />
-                        {"Verifikasi"}
-                      </Button>
-                    </VerificationActionModal>
+                    />
                   )
                 }
               />

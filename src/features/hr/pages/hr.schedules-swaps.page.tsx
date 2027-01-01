@@ -352,6 +352,7 @@ export function HrSchedulesSwapsPage() {
       </VStack>
       <VerificationActionModal
         modalKey={"hr-swap-decide"}
+        hideTrigger={true}
         title={"Verifikasi Tukar Shift"}
         approveLabel={"Setujui"}
         description={

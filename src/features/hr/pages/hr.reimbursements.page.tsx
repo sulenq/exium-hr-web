@@ -140,6 +140,7 @@ export function HrReimbursementsPage() {
 
       <VerificationActionModal
         modalKey={"hr-reimbursement-verify"}
+        hideTrigger={true}
         title={"Verifikasi Reimbursement"}
         approveLabel={"Setujui"}
         description={

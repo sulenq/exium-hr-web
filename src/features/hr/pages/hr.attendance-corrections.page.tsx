@@ -280,6 +280,7 @@ export function HrAttendanceCorrectionsPage() {
       </VStack>
       <VerificationActionModal
         modalKey={"hr-att-corr-decide"}
+        hideTrigger={true}
         title={"Verifikasi Koreksi Presensi"}
         approveLabel={"Setujui"}
         description={

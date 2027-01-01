@@ -1,6 +1,7 @@
 // src/features/shared/components/verification-action.modal.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { Field } from "@/design-system/components/input/field/field";
 import { SegmentGroupInput } from "@/design-system/components/input/segment-group/segment-group-input";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
@@ -14,6 +15,7 @@ import type {
   VerificationDecision,
 } from "@/features/shared/types/verification-action-modal.type";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { SealCheckIcon } from "@phosphor-icons/react";
 import { useId } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
@@ -35,6 +37,8 @@ export const VerificationActionModal = (
   const {
     modalKey,
     children,
+    triggerLabel = "Verifikasi",
+    hideTrigger = false,
     title,
     description,
     approveLabel = "Verifikasi",
@@ -82,6 +86,15 @@ export const VerificationActionModal = (
     close();
   });
 
+  const triggerNode =
+    children ??
+    (!hideTrigger ? (
+      <Button variant={"subtle"} colorPalette={"green"}>
+        <AppIcon icon={SealCheckIcon} />
+        {triggerLabel}
+      </Button>
+    ) : null);
+
   return (
     <Modal.Root
       modalKey={modalKey}
@@ -90,7 +103,9 @@ export const VerificationActionModal = (
       close={handleClose}
       size={"sm"}
     >
-      {children && <Modal.Trigger asChild={true}>{children}</Modal.Trigger>}
+      {triggerNode && (
+        <Modal.Trigger asChild={true}>{triggerNode}</Modal.Trigger>
+      )}
 
       <Modal.Content>
         <Modal.Header>

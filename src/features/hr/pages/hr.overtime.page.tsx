@@ -352,6 +352,7 @@ export function HrOvertimePage() {
       </VStack>
       <VerificationActionModal
         modalKey={"hr-overtime-decide"}
+        hideTrigger={true}
         title={"Verifikasi Lembur"}
         approveLabel={"Setujui"}
         description={

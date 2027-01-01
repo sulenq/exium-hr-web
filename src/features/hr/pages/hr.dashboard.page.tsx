@@ -31,7 +31,7 @@ import { StatCard } from "@/features/shared/components/stat-card";
 import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { isEmptyArray } from "@/shared/utils/data/array";
 import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
-import { ArrowRightIcon, SealCheckIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 export function HrDashboardPage() {
@@ -402,12 +402,7 @@ export function HrDashboardPage() {
                                 );
                               }
                             }}
-                          >
-                            <Button variant={"outline"}>
-                              <AppIcon icon={SealCheckIcon} />
-                              {"Verifikasi"}
-                            </Button>
-                          </VerificationActionModal>
+                          />
                         </HStack>
                       </HStack>
                     ))}
