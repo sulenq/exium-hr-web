@@ -1,10 +1,41 @@
 // src/shared/constants/dummy-data/hr/attendance/index.dummy.ts
 
 export const DUMMY_HR_ATTENDANCE_STATS = [
-  { label: "Hadir Hari Ini", value: "118", helper: "Dari 128 karyawan" },
-  { label: "Terlambat", value: "6", helper: "Melewati batas toleransi" },
-  { label: "Cuti / Izin", value: "4", helper: "Tercatat di sistem" },
-] as const;
+  {
+    label: "Hadir Hari Ini",
+    value: "118",
+    helper: "Dari 128 karyawan",
+    primary: true,
+    badge: "92%",
+    badgeColorPalette: "green",
+    progress: 92,
+    progressColorPalette: "green",
+    trend: [
+      { value: 112 },
+      { value: 115 },
+      { value: 114 },
+      { value: 119 },
+      { value: 117 },
+      { value: 116 },
+      { value: 118 },
+    ],
+    trendColor: "green.solid",
+  },
+  {
+    label: "Terlambat",
+    value: "6",
+    helper: "Melewati batas toleransi",
+    valueColorPalette: "orange",
+    badge: "-2 vs kemarin",
+    badgeColorPalette: "green",
+  },
+  {
+    label: "Cuti / Izin",
+    value: "4",
+    helper: "Tercatat di sistem",
+    valueColorPalette: "blue",
+  },
+];
 
 export const DUMMY_HR_ATTENDANCE_ITEMS = [
   {

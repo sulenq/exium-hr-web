@@ -6,13 +6,16 @@ import type { DataViewTableColumn } from "@/design-system/components/data-displa
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { CheckIcon, XIcon } from "@phosphor-icons/react";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { DUMMY_HR_REIMBURSEMENTS_ITEMS } from "@/shared/constants/dummy-data/hr/reimbursements.dummy";
+import { SealCheckIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
 const COLUMNS: DataViewTableColumn<
   (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]
@@ -63,41 +66,54 @@ const COLUMNS: DataViewTableColumn<
   },
 ];
 
-const ACTIONS: DataViewItemActionsGenerator<
-  (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]
->[] = [
-  {
-    key: "approve",
-    label: "Setujui",
-    icon: CheckIcon,
-    iconWeight: "regular",
-    colorPalette: "green",
-    hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => {
-      toast.success(`Menyetujui klaim ${row.employee} (demo)`);
-    },
-  },
-  {
-    key: "reject",
-    label: "Tolak",
-    icon: XIcon,
-    iconWeight: "regular",
-    colorPalette: "red",
-    hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => {
-      toast.info(`Menolak klaim ${row.employee} (demo)`);
-    },
-  },
-];
-
 export function HrReimbursementsPage() {
+  // Stores
   const radii = useThemeRadii();
+
+  // States
+  const [target, setTarget] = useState<
+    (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number] | null
+  >(null);
+
+  // Hooks
+  const verifyModal = usePopDisclosure({
+    modalKey: "hr-reimbursement-verify",
+  });
+
+  // Derived Values
+  const dataList = useMemo(
+    () => ({
+      columns: COLUMNS,
+      data: DUMMY_HR_REIMBURSEMENTS_ITEMS,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
+          colorPalette: "green",
+          hidden: (row: (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]) =>
+            row.status !== "Menunggu",
+          onClick: (row: (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]) => {
+            setTarget(row);
+            verifyModal.open();
+          },
+        },
+      ] as DataViewItemActionsGenerator<
+        (typeof DUMMY_HR_REIMBURSEMENTS_ITEMS)[number]
+      >[],
+    }),
+    [verifyModal],
+  );
+
   return (
     <AppContentContainer>
       <PageTitle
         title={"Reimbursement"}
         description={"Tinjau dan setujui pengajuan klaim biaya karyawan."}
       />
+
       <VStack
         flex={1}
         minH={0}
@@ -106,13 +122,14 @@ export function HrReimbursementsPage() {
         overflow={"hidden"}
       >
         <DataViewTable.Root
-          data={DUMMY_HR_REIMBURSEMENTS_ITEMS}
-          columns={COLUMNS}
-          itemActions={ACTIONS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
         </DataViewTable.Root>
+
         <DataViewFooter
           page={1}
           pageSize={20}
@@ -120,6 +137,26 @@ export function HrReimbursementsPage() {
           totalData={DUMMY_HR_REIMBURSEMENTS_ITEMS.length}
         />
       </VStack>
+
+      <VerificationActionModal
+        modalKey={"hr-reimbursement-verify"}
+        title={"Verifikasi Reimbursement"}
+        approveLabel={"Setujui"}
+        description={
+          target
+            ? `${target.employee} • ${target.category} (${target.amountLabel})`
+            : undefined
+        }
+        onConfirm={async (decision) => {
+          if (!target) return;
+          if (decision === "approve") {
+            toast.success(`Menyetujui klaim ${target.employee} (demo)`);
+          } else {
+            toast.info(`Menolak klaim ${target.employee} (demo)`);
+          }
+          setTarget(null);
+        }}
+      />
     </AppContentContainer>
   );
 }

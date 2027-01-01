@@ -5,6 +5,7 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
+import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { Tabs } from "@/design-system/components/disclosure/tabs/tabs";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
@@ -238,20 +239,36 @@ export function EssDocumentsPage() {
           <StatCard.Root>
             <StatCard.Header>
               <StatCard.Label>{"Dokumen Wajib"}</StatCard.Label>
+
+              <Badge variant={"subtle"} colorPalette={"orange"}>
+                {"1 perlu verifikasi"}
+              </Badge>
             </StatCard.Header>
 
             <StatCard.Body>
-              <StatCard.Value>{"6 / 9"}</StatCard.Value>
+              <StatCard.Value primary={true}>{"6 / 9"}</StatCard.Value>
 
               <StatCard.Helper>
                 {"1 perlu verifikasi • 1 ditolak • 1 kosong"}
               </StatCard.Helper>
             </StatCard.Body>
+
+            <StatCard.Footer>
+              <Progress.Root value={67} colorPalette={"orange"} w={"full"}>
+                <Progress.Track>
+                  <Progress.Range />
+                </Progress.Track>
+              </Progress.Root>
+            </StatCard.Footer>
           </StatCard.Root>
 
           <StatCard.Root>
             <StatCard.Header>
               <StatCard.Label>{"Penyimpanan Pribadi"}</StatCard.Label>
+
+              <Badge variant={"subtle"} colorPalette={"green"}>
+                {"3,6%"}
+              </Badge>
             </StatCard.Header>
 
             <StatCard.Body>
@@ -261,6 +278,14 @@ export function EssDocumentsPage() {
                 {"Maks. 5 MB/file • PDF, JPG, PNG, DOCX"}
               </StatCard.Helper>
             </StatCard.Body>
+
+            <StatCard.Footer>
+              <Progress.Root value={4} colorPalette={"green"} w={"full"}>
+                <Progress.Track>
+                  <Progress.Range />
+                </Progress.Track>
+              </Progress.Root>
+            </StatCard.Footer>
           </StatCard.Root>
         </SimpleGrid>
 

@@ -1,22 +1,33 @@
 // src/shared/constants/dummy-data/ess/cash-advance.dummy.ts
 
-export const DUMMY_ESS_CASH_ADVANCE_SUMMARY = [
+import type { StatSummaryItem } from "@/features/shared/types/stat-card.type";
+
+export const DUMMY_ESS_CASH_ADVANCE_SUMMARY: StatSummaryItem[] = [
   {
     label: "Sisa Pinjaman Aktif",
     value: "Rp 1.500.000",
-    helper: "Dipotong otomatis saat payroll",
+    helper: "Terbayar Rp 500rb dari Rp 2.000.000",
+    primary: true,
+    badge: "25% lunas",
+    badgeColorPalette: "blue",
+    progress: 25,
+    progressColorPalette: "blue",
   },
   {
     label: "Cicilan Bulan Ini",
     value: "Rp 500.000",
     helper: "Periode gajian Jan 2027",
+    badge: "Potong tgl 25",
+    badgeColorPalette: "neutral",
   },
   {
     label: "Limit Tersedia",
     value: "Rp 3.500.000",
     helper: "Maks. 50% gaji pokok",
+    progress: 70,
+    progressColorPalette: "green",
   },
-] as const;
+];
 
 export const DUMMY_ESS_CASH_ADVANCE_ITEMS = [
   {
@@ -65,4 +76,3 @@ export const DUMMY_ESS_CASH_ADVANCE_ITEMS = [
     colorPalette: "green",
   },
 ];
-

@@ -33,12 +33,10 @@ import { DetailSectionCard } from "@/features/shared/components/detail-section-c
 import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
 import {
-  CheckIcon,
   DownloadSimpleIcon,
   PlusIcon,
   SealCheckIcon,
   UploadSimpleIcon,
-  XIcon,
 } from "@phosphor-icons/react";
 import { Fragment } from "react";
 
@@ -452,37 +450,29 @@ export const ReimbursementsSubmenuView = (
               </HStack>
 
               {item.status === "pending" && (
-                <HStack gap={2}>
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"green"}
-                    onClick={async () => {
-                      await mutations.decideReimbursement.mutateAsync({
-                        id: item.id,
-                        status: "approved",
-                      });
+                <VerificationActionModal
+                  modalKey={`emp-reimb-verify-${employee.id}-${item.id}`}
+                  title={"Verifikasi Klaim / SPPD"}
+                  approveLabel={"Setujui"}
+                  description={`${item.title} • ${item.amountLabel}`}
+                  isSubmitting={mutations.decideReimbursement.isPending}
+                  onConfirm={async (decision) => {
+                    await mutations.decideReimbursement.mutateAsync({
+                      id: item.id,
+                      status: decision === "approve" ? "approved" : "rejected",
+                    });
+                    if (decision === "approve") {
                       toast.success("Klaim disetujui.");
-                    }}
-                  >
-                    <AppIcon icon={CheckIcon} />
-                    {"Setujui"}
-                  </Button>
-
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"red"}
-                    onClick={async () => {
-                      await mutations.decideReimbursement.mutateAsync({
-                        id: item.id,
-                        status: "rejected",
-                      });
+                    } else {
                       toast.info("Klaim ditolak.");
-                    }}
-                  >
-                    <AppIcon icon={XIcon} />
-                    {"Tolak"}
+                    }
+                  }}
+                >
+                  <Button variant={"outline"} colorPalette={"green"}>
+                    <AppIcon icon={SealCheckIcon} />
+                    {"Verifikasi"}
                   </Button>
-                </HStack>
+                </VerificationActionModal>
               )}
             </VStack>
           </Fragment>

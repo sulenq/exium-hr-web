@@ -5,14 +5,17 @@ import { DataViewTable } from "@/design-system/components/data-display/data-view
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import { DUMMY_CHANGE_REQUESTS } from "@/shared/constants/dummy-data/hr/employees/change-requests.dummy";
+import { SealCheckIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 
 const CHANGE_REQUEST_COLUMNS: DataViewTableColumn<
   (typeof DUMMY_CHANGE_REQUESTS)[number]
@@ -61,36 +64,46 @@ const CHANGE_REQUEST_COLUMNS: DataViewTableColumn<
   },
 ];
 
-const CHANGE_REQUEST_ACTIONS: DataViewItemActionsGenerator<
-  (typeof DUMMY_CHANGE_REQUESTS)[number]
->[] = [
-  {
-    key: "approve",
-    label: "Setujui",
-    icon: CheckIcon,
-    iconWeight: "regular",
-    colorPalette: "green",
-    hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => {
-      toast.success(`Menyetujui perubahan ${row.employee} (demo)`);
-    },
-  },
-  {
-    key: "reject",
-    label: "Tolak",
-    icon: XIcon,
-    iconWeight: "regular",
-    colorPalette: "red",
-    hidden: (row) => row.status !== "Menunggu",
-    onClick: (row) => {
-      toast.info(`Menolak perubahan ${row.employee} (demo)`);
-    },
-  },
-];
-
 export function HrEmployeesChangeRequestsPage() {
   // Stores
   const radii = useThemeRadii();
+
+  // States
+  const [target, setTarget] = useState<
+    (typeof DUMMY_CHANGE_REQUESTS)[number] | null
+  >(null);
+
+  // Hooks
+  const verifyModal = usePopDisclosure({
+    modalKey: "hr-change-request-verify",
+  });
+
+  // Derived Values
+  const dataList = useMemo(
+    () => ({
+      columns: CHANGE_REQUEST_COLUMNS,
+      data: DUMMY_CHANGE_REQUESTS,
+      batchActions: [],
+      itemActions: [
+        {
+          key: "verify",
+          label: "Verifikasi",
+          icon: SealCheckIcon,
+          iconWeight: "regular",
+          colorPalette: "green",
+          hidden: (row: (typeof DUMMY_CHANGE_REQUESTS)[number]) =>
+            row.status !== "Menunggu",
+          onClick: (row: (typeof DUMMY_CHANGE_REQUESTS)[number]) => {
+            setTarget(row);
+            verifyModal.open();
+          },
+        },
+      ] as DataViewItemActionsGenerator<
+        (typeof DUMMY_CHANGE_REQUESTS)[number]
+      >[],
+    }),
+    [verifyModal],
+  );
 
   return (
     <AppContentContainer>
@@ -107,9 +120,9 @@ export function HrEmployeesChangeRequestsPage() {
         overflow={"hidden"}
       >
         <DataViewTable.Root
-          data={DUMMY_CHANGE_REQUESTS}
-          columns={CHANGE_REQUEST_COLUMNS}
-          itemActions={CHANGE_REQUEST_ACTIONS}
+          data={dataList.data}
+          columns={dataList.columns}
+          itemActions={dataList.itemActions}
         >
           <DataViewTable.Header />
           <DataViewTable.Body />
@@ -122,6 +135,24 @@ export function HrEmployeesChangeRequestsPage() {
           totalData={DUMMY_CHANGE_REQUESTS.length}
         />
       </VStack>
+
+      <VerificationActionModal
+        modalKey={"hr-change-request-verify"}
+        title={"Verifikasi Ubah Data"}
+        approveLabel={"Setujui"}
+        description={
+          target ? `${target.employee} • ${target.field}` : undefined
+        }
+        onConfirm={async (decision) => {
+          if (!target) return;
+          if (decision === "approve") {
+            toast.success(`Menyetujui perubahan ${target.employee} (demo)`);
+          } else {
+            toast.info(`Menolak perubahan ${target.employee} (demo)`);
+          }
+          setTarget(null);
+        }}
+      />
     </AppContentContainer>
   );
 }

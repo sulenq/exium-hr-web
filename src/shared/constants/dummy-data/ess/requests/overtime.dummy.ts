@@ -1,10 +1,35 @@
 // src/shared/constants/dummy-data/ess/requests/overtime.dummy.ts
 
-export const DUMMY_OVERTIME_SUMMARY = [
-  { label: "Total Bulan Ini", value: "6 jam", helper: "3 pengajuan" },
-  { label: "Disetujui", value: "4 jam", helper: "Siap masuk payroll" },
-  { label: "Menunggu", value: "2 jam", helper: "Review atasan" },
-] as const;
+import type { StatSummaryItem } from "@/features/shared/types/stat-card.type";
+
+export const DUMMY_OVERTIME_SUMMARY: StatSummaryItem[] = [
+  {
+    label: "Total Bulan Ini",
+    value: "6 jam",
+    helper: "3 pengajuan",
+    primary: true,
+    badge: "+2j MoM",
+    badgeColorPalette: "blue",
+    trend: [{ value: 1 }, { value: 2 }, { value: 1 }, { value: 2 }],
+    trendColor: "blue.solid",
+  },
+  {
+    label: "Disetujui",
+    value: "4 jam",
+    helper: "Siap masuk payroll",
+    valueColorPalette: "green",
+    badge: "67%",
+    badgeColorPalette: "green",
+  },
+  {
+    label: "Menunggu",
+    value: "2 jam",
+    helper: "Review atasan",
+    valueColorPalette: "orange",
+    badge: "Pending",
+    badgeColorPalette: "orange",
+  },
+];
 
 export const DUMMY_OVERTIME_REQUESTS = [
   {

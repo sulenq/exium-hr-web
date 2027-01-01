@@ -28,11 +28,11 @@ import type {
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
+import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
 import {
   ArrowsLeftRightIcon,
-  CheckIcon,
   PlusIcon,
-  XIcon,
+  SealCheckIcon,
 } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 import { Fragment } from "react";
@@ -389,39 +389,29 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
               </HStack>
 
               {req.status === "pending" && (
-                <HStack gap={2}>
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"green"}
-                    loading={mutations.decideLeaveRequest.isPending}
-                    onClick={async () => {
-                      await mutations.decideLeaveRequest.mutateAsync({
-                        requestId: req.id,
-                        status: "approved",
-                      });
+                <VerificationActionModal
+                  modalKey={`emp-leave-verify-${employee.id}-${req.id}`}
+                  title={"Verifikasi Pengajuan Cuti"}
+                  approveLabel={"Setujui"}
+                  description={`${req.type} • ${req.dateRange} (${req.days} hari)`}
+                  isSubmitting={mutations.decideLeaveRequest.isPending}
+                  onConfirm={async (decision) => {
+                    await mutations.decideLeaveRequest.mutateAsync({
+                      requestId: req.id,
+                      status: decision === "approve" ? "approved" : "rejected",
+                    });
+                    if (decision === "approve") {
                       toast.success("Pengajuan cuti disetujui.");
-                    }}
-                  >
-                    <AppIcon icon={CheckIcon} />
-                    {"Setujui"}
-                  </Button>
-
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"red"}
-                    loading={mutations.decideLeaveRequest.isPending}
-                    onClick={async () => {
-                      await mutations.decideLeaveRequest.mutateAsync({
-                        requestId: req.id,
-                        status: "rejected",
-                      });
+                    } else {
                       toast.info("Pengajuan cuti ditolak.");
-                    }}
-                  >
-                    <AppIcon icon={XIcon} />
-                    {"Tolak"}
+                    }
+                  }}
+                >
+                  <Button variant={"outline"} colorPalette={"green"}>
+                    <AppIcon icon={SealCheckIcon} />
+                    {"Verifikasi"}
                   </Button>
-                </HStack>
+                </VerificationActionModal>
               )}
             </VStack>
           </Fragment>
@@ -539,39 +529,29 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
               </HStack>
 
               {item.status === "pending" && (
-                <HStack gap={2}>
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"green"}
-                    loading={mutations.decideOvertime.isPending}
-                    onClick={async () => {
-                      await mutations.decideOvertime.mutateAsync({
-                        itemId: item.id,
-                        status: "approved",
-                      });
+                <VerificationActionModal
+                  modalKey={`emp-ot-verify-${employee.id}-${item.id}`}
+                  title={"Verifikasi SPL Lembur"}
+                  approveLabel={"Setujui"}
+                  description={`${item.dateLabel} • ${item.hours} jam`}
+                  isSubmitting={mutations.decideOvertime.isPending}
+                  onConfirm={async (decision) => {
+                    await mutations.decideOvertime.mutateAsync({
+                      itemId: item.id,
+                      status: decision === "approve" ? "approved" : "rejected",
+                    });
+                    if (decision === "approve") {
                       toast.success("SPL lembur disetujui.");
-                    }}
-                  >
-                    <AppIcon icon={CheckIcon} />
-                    {"Setujui"}
-                  </Button>
-
-                  <Button
-                    variant={"outline"}
-                    colorPalette={"red"}
-                    loading={mutations.decideOvertime.isPending}
-                    onClick={async () => {
-                      await mutations.decideOvertime.mutateAsync({
-                        itemId: item.id,
-                        status: "rejected",
-                      });
+                    } else {
                       toast.info("SPL lembur ditolak.");
-                    }}
-                  >
-                    <AppIcon icon={XIcon} />
-                    {"Tolak"}
+                    }
+                  }}
+                >
+                  <Button variant={"outline"} colorPalette={"green"}>
+                    <AppIcon icon={SealCheckIcon} />
+                    {"Verifikasi"}
                   </Button>
-                </HStack>
+                </VerificationActionModal>
               )}
             </VStack>
           </Fragment>

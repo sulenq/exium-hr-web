@@ -1,10 +1,43 @@
 // src/shared/constants/dummy-data/hr/employees/index.dummy.ts
 
-export const DUMMY_EMPLOYEE_STATS = [
-  { label: "Total Karyawan", value: "128", helper: "Aktif di seluruh cabang" },
-  { label: "Karyawan Tetap", value: "94", helper: "PKWTT" },
-  { label: "Kontrak & Magang", value: "34", helper: "PKWT & Internship" },
-] as const;
+import type { StatSummaryItem } from "@/features/shared/types/stat-card.type";
+
+export const DUMMY_EMPLOYEE_STATS: StatSummaryItem[] = [
+  {
+    label: "Total Karyawan",
+    value: "128",
+    helper: "Aktif di seluruh cabang",
+    primary: true,
+    badge: "+4% MoM",
+    badgeColorPalette: "green",
+    trend: [
+      { value: 118 },
+      { value: 120 },
+      { value: 122 },
+      { value: 123 },
+      { value: 125 },
+      { value: 128 },
+    ],
+  },
+  {
+    label: "Karyawan Tetap",
+    value: "94",
+    helper: "PKWTT dari total 128",
+    badge: "73%",
+    badgeColorPalette: "blue",
+    progress: 73,
+    progressColorPalette: "blue",
+  },
+  {
+    label: "Kontrak & Magang",
+    value: "34",
+    helper: "PKWT & Internship",
+    badge: "2 habis <30hr",
+    badgeColorPalette: "orange",
+    progress: 27,
+    progressColorPalette: "orange",
+  },
+];
 
 export const DUMMY_EMPLOYEE_ITEMS = [
   {

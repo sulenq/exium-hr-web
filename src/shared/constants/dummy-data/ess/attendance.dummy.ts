@@ -1,14 +1,44 @@
 // src/shared/constants/dummy-data/ess/attendance.dummy.ts
 
-export const DUMMY_ATTENDANCE_SUMMARY = [
+import type { StatSummaryItem } from "@/features/shared/types/stat-card.type";
+
+export const DUMMY_ATTENDANCE_SUMMARY: StatSummaryItem[] = [
   {
     label: "Hadir Bulan Ini",
     value: "18 hari",
     helper: "Target 22 hari kerja",
+    primary: true,
+    badge: "82%",
+    badgeColorPalette: "green",
+    progress: 82,
+    progressColorPalette: "green",
   },
-  { label: "Terlambat", value: "1 kali", helper: "Toleransi 3 kali / bulan" },
-  { label: "Rata-rata Durasi", value: "8j 12m", helper: "Normal 8 jam / hari" },
-] as const;
+  {
+    label: "Terlambat",
+    value: "1 kali",
+    helper: "Toleransi 3 kali / bulan",
+    valueColorPalette: "orange",
+    badge: "2 tersisa",
+    badgeColorPalette: "orange",
+  },
+  {
+    label: "Rata-rata Durasi",
+    value: "8j 12m",
+    helper: "Normal 8 jam / hari",
+    badge: "+12m / hari",
+    badgeColorPalette: "green",
+    trend: [
+      { value: 482 },
+      { value: 495 },
+      { value: 488 },
+      { value: 502 },
+      { value: 490 },
+      { value: 496 },
+      { value: 492 },
+    ],
+    trendColor: "blue.solid",
+  },
+];
 
 export const DUMMY_ATTENDANCE_LOGS = [
   {

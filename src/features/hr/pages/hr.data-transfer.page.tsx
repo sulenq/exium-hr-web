@@ -23,7 +23,12 @@ import type { DataTransferJobRecord } from "@/features/hr/types/data-transfer.ty
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
-import { DownloadSimpleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import {
+  ClockCounterClockwiseIcon,
+  DatabaseIcon,
+  DownloadSimpleIcon,
+  UploadSimpleIcon,
+} from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
 const COLUMNS: DataViewTableColumn<DataTransferJobRecord>[] = [
@@ -140,6 +145,8 @@ export function HrDataTransferPage() {
           <StatCard.Root>
             <StatCard.Header>
               <StatCard.Label>{"Entitas Didukung"}</StatCard.Label>
+
+              <StatCard.Icon icon={DatabaseIcon} primary={true} />
             </StatCard.Header>
 
             <StatCard.Body>
@@ -154,6 +161,8 @@ export function HrDataTransferPage() {
           <StatCard.Root>
             <StatCard.Header>
               <StatCard.Label>{"Total Aktivitas"}</StatCard.Label>
+
+              <StatCard.Icon icon={ClockCounterClockwiseIcon} />
             </StatCard.Header>
 
             <StatCard.Body>

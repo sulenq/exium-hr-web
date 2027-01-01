@@ -5,14 +5,32 @@ export const DUMMY_HR_PAYROLL_STATS = [
     label: "Total Payroll Des 2026",
     value: "Rp 1.08M",
     helper: "128 karyawan",
+    primary: true,
+    badge: "+2,1% MoM",
+    badgeColorPalette: "green",
+    trend: [
+      { value: 1020 },
+      { value: 1035 },
+      { value: 1042 },
+      { value: 1055 },
+      { value: 1061 },
+      { value: 1085 },
+    ],
   },
-  { label: "Status Periode", value: "Selesai", helper: "Dibayar 25 Des 2026" },
+  {
+    label: "Status Periode",
+    value: "Selesai",
+    helper: "Dibayar 25 Des 2026",
+    valueColorPalette: "green",
+    badge: "Lunas",
+    badgeColorPalette: "green",
+  },
   {
     label: "Periode Berikutnya",
     value: "Jan 2027",
     helper: "Cut-off 20 Jan 2027",
   },
-] as const;
+];
 
 export const DUMMY_HR_PAYROLL_ITEMS = [
   {

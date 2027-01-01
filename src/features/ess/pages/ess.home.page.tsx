@@ -1,5 +1,7 @@
 // src/features/ess/pages/ess.home.page.tsx
 
+import { Sparkline } from "@/design-system/components/chart/sparkline/sparkline";
+import { Progress } from "@/design-system/components/feedback/progress/progress";
 import {
   AStack,
   VStack,
@@ -8,6 +10,7 @@ import { AnimatedGrid } from "@/design-system/components/layout/grid/animated-gr
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { NavFlagBadge } from "@/design-system/components/navigation/nav/nav-flag-badge";
+import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
@@ -42,13 +45,53 @@ export function EssHomePage() {
           <StatCard.Root key={item.label}>
             <StatCard.Header>
               <StatCard.Label>{item.label}</StatCard.Label>
+
+              {item.badge && (
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={item.badgeColorPalette ?? "neutral"}
+                >
+                  {item.badge}
+                </Badge>
+              )}
             </StatCard.Header>
 
             <StatCard.Body>
-              <StatCard.Value>{item.value}</StatCard.Value>
+              <StatCard.Value
+                primary={item.primary}
+                colorPalette={item.valueColorPalette}
+              >
+                {item.value}
+              </StatCard.Value>
 
               {item.helper && <StatCard.Helper>{item.helper}</StatCard.Helper>}
             </StatCard.Body>
+
+            {(item.progress !== undefined || item.trend) && (
+              <StatCard.Footer flexDir={"column"} align={"stretch"} gap={2}>
+                {item.progress !== undefined && (
+                  <Progress.Root
+                    value={item.progress}
+                    colorPalette={item.progressColorPalette ?? "blue"}
+                    w={"full"}
+                  >
+                    <Progress.Track>
+                      <Progress.Range />
+                    </Progress.Track>
+                  </Progress.Root>
+                )}
+
+                {item.trend && (
+                  <Sparkline
+                    data={[...item.trend]}
+                    dataKey={"value"}
+                    color={item.trendColor}
+                    width={"full"}
+                    height={"36px"}
+                  />
+                )}
+              </StatCard.Footer>
+            )}
           </StatCard.Root>
         ))}
       </SimpleGrid>

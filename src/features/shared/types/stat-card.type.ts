@@ -29,3 +29,24 @@ export type StatCardValueProps = HeadingProps & {
 export type StatCardHelperProps = PProps;
 
 export type StatCardFooterProps = StackProps;
+
+export type StatSummaryTrendPoint = {
+  value: number;
+};
+
+export type StatSummaryVisual = {
+  primary?: boolean;
+  valueColorPalette?: string;
+  badge?: string;
+  badgeColorPalette?: string;
+  progress?: number;
+  progressColorPalette?: string;
+  trend?: readonly StatSummaryTrendPoint[];
+  trendColor?: string;
+};
+
+export type StatSummaryItem = StatSummaryVisual & {
+  label: string;
+  value: string;
+  helper?: string;
+};

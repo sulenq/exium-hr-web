@@ -1,5 +1,6 @@
 // src/features/hr/types/payroll.type.ts
 
+import type { StatSummaryVisual } from "@/features/shared/types/stat-card.type";
 import type {
   AuditFields,
   EffectivePeriod,
@@ -52,7 +53,7 @@ export type PayrollDeductionRecord = AuditFields & {
   colorPalette: string;
 };
 
-export type PayrollSummaryStat = {
+export type PayrollSummaryStat = StatSummaryVisual & {
   label: string;
   value: string;
   helper: string;

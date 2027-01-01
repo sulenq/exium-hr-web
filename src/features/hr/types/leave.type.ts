@@ -1,5 +1,6 @@
 // src/features/hr/types/leave.type.ts
 
+import type { StatSummaryVisual } from "@/features/shared/types/stat-card.type";
 import type {
   ApprovalStatus,
   ApprovalSummary,
@@ -10,7 +11,11 @@ import type {
   ReviewFields,
 } from "@/shared/types/common-response.type";
 
-export type LeaveSummaryStat = { label: string; value: string; helper: string };
+export type LeaveSummaryStat = StatSummaryVisual & {
+  label: string;
+  value: string;
+  helper: string;
+};
 
 export type LeaveRequestRecord = AuditFields &
   ReviewFields & {

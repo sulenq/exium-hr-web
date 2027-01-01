@@ -1,13 +1,10 @@
 // src/features/ess/types/ess-api.type.ts
 
 import type { AttendanceTodayState } from "@/features/ess/types/ess-attendance-card.type";
+import type { StatSummaryItem } from "@/features/shared/types/stat-card.type";
 import type { PaginatedParams } from "@/shared/types/common-response.type";
 
-export type EssStatItem = {
-  label: string;
-  value: string;
-  helper: string;
-};
+export type EssStatItem = StatSummaryItem;
 
 export type EssAttendanceLogItem = {
   id: string;
@@ -139,4 +136,3 @@ export type EssScheduleQueryParams = {
   startDate?: string;
   endDate?: string;
 };
-
