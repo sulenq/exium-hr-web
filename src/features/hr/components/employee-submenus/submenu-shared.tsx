@@ -1,7 +1,6 @@
 // src/features/hr/components/employee-submenus/submenu-shared.tsx
 
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { Center } from "@/design-system/components/layout/center/center";
+import { Box } from "@/design-system/components/layout/box/box";
 import { Container } from "@/design-system/components/layout/container/container";
 import {
   HStack,
@@ -9,6 +8,7 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { P } from "@/design-system/components/typography/p/p";
+import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import type {
   SubmenuMetricTileProps,
   SubmenuPanelLayoutProps,
@@ -20,33 +20,18 @@ import type {
  */
 export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   // Props
-  const { employee, menu, footer, children } = props;
+  const { employee, footer, children } = props;
 
   return (
     <>
       <ContextPanel.Body p={0}>
         <VStack gap={6} w={"full"} pb={4}>
-          <HStack gap={3} px={4} pt={4} align={"center"} w={"full"}>
-            <Center
-              boxSize={"40px"}
-              rounded={"full"}
-              bg={`${menu.colorPalette}.subtle`}
-              color={`${menu.colorPalette}.fg`}
-              flexShrink={0}
-            >
-              <AppIcon icon={menu.icon} />
-            </Center>
-
-            <VStack flex={1} minW={0} gap={1}>
-              <P fontWeight={"medium"} lineClamp={1}>
-                {employee.name}
-              </P>
-
-              <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-                {`${employee.nip} • ${employee.department}`}
-              </P>
-            </VStack>
-          </HStack>
+          <Box px={4} pt={4} w={"full"}>
+            <HrEmployeeIdentity
+              name={employee.name}
+              subtitle={`${employee.nip} • ${employee.department}`}
+            />
+          </Box>
 
           {children}
         </VStack>

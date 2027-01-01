@@ -5,14 +5,12 @@ import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton"
 import { StateNoData } from "@/design-system/components/feedback/state-no-data/state.no-data";
 import { StateRetry } from "@/design-system/components/feedback/state-retry/state.retry";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { Box } from "@/design-system/components/layout/box/box";
 import { Center } from "@/design-system/components/layout/center/center";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { P } from "@/design-system/components/typography/p/p";
+import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   HrEmployeeDetailProfileContextPanelProps,
@@ -101,33 +99,17 @@ export const HrEmployeeDetailProfileContextPanel = (
 
       <ContextPanel.Body p={0}>
         <VStack gap={6} w={"full"} pb={4}>
-          <HStack gap={3} px={4} pt={4} align={"center"} w={"full"}>
-            <Center
-              boxSize={"40px"}
-              rounded={"full"}
-              bg={"blue.subtle"}
-              color={"blue.fg"}
-              flexShrink={0}
-            >
-              <AppIcon icon={UserIcon} />
-            </Center>
-
-            <VStack flex={1} minW={0} gap={1}>
-              <HStack gap={2} align={"center"} flexWrap={"wrap"}>
-                <P fontWeight={"medium"} lineClamp={1}>
-                  {employee.name}
-                </P>
-
+          <Box px={4} pt={4} w={"full"}>
+            <HrEmployeeIdentity
+              name={employee.name}
+              subtitle={`${employee.nip} • ${employee.role}`}
+              badge={
                 <Badge variant={"subtle"} colorPalette={employee.colorPalette}>
                   {employee.status}
                 </Badge>
-              </HStack>
-
-              <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
-                {`${employee.nip} • ${employee.role}`}
-              </P>
-            </VStack>
-          </HStack>
+              }
+            />
+          </Box>
 
           {isLoading && (
             <VStack gap={3} px={4} w={"full"}>
