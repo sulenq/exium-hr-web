@@ -29,15 +29,21 @@ export const RosterCellEditModal = (props: RosterCellEditModalProps) => {
   const { isOpen, open, close } = usePopDisclosure({ modalKey });
 
   // States
-  const targetKey = target ? `${target.employeeId}-${target.date}` : "";
+  const targetKey = target
+    ? `${target.employeeId}-${target.date}-${target.shiftId ?? OFF_VALUE}`
+    : "";
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const [prevTargetKey, setPrevTargetKey] = useState(targetKey);
   const [selectedShift, setSelectedShift] = useState<string>(
     target?.shiftId ?? OFF_VALUE,
   );
 
-  if (targetKey !== prevTargetKey) {
+  if (targetKey !== prevTargetKey || (isOpen && !prevIsOpen)) {
     setPrevTargetKey(targetKey);
+    setPrevIsOpen(isOpen);
     setSelectedShift(target?.shiftId ?? OFF_VALUE);
+  } else if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
   }
 
   // Derived Values
@@ -60,7 +66,7 @@ export const RosterCellEditModal = (props: RosterCellEditModalProps) => {
   // Handlers
   const handleClose = () => {
     close();
-    onCloseComplete();
+    onCloseComplete?.();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -72,7 +78,7 @@ export const RosterCellEditModal = (props: RosterCellEditModalProps) => {
       shiftId: selectedShift === OFF_VALUE ? null : selectedShift,
     });
     close();
-    onCloseComplete();
+    onCloseComplete?.();
   };
 
   return (

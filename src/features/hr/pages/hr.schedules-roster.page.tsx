@@ -27,7 +27,6 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
@@ -40,7 +39,6 @@ import {
   useUpsertRosterCellsMutation,
 } from "@/features/hr/hooks/use-schedules.query";
 import type {
-  RosterCellEditTarget,
   RosterDaySummary,
   RosterEmployeeRow,
   RosterShiftOption,
@@ -146,9 +144,6 @@ export function HrSchedulesRosterPage() {
   const [empSearch, setEmpSearch] = useState("");
   const [empPage, setEmpPage] = useState(1);
   const [empPageSize, setEmpPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [editTarget, setEditTarget] = useState<RosterCellEditTarget | null>(
-    null,
-  );
 
   // States — Daily Summary Matrix (1–31)
   const [summarySearch, setSummarySearch] = useState("");
@@ -163,8 +158,6 @@ export function HrSchedulesRosterPage() {
   const endDate = dateColumns[dateColumns.length - 1]?.date ?? startDate;
 
   // Hooks
-  const editCellModal = usePopDisclosure({ modalKey: "hr-roster-cell-edit" });
-  const { open: openEditCellModal } = editCellModal;
   const employeeRosterQuery = useEmployeeRosterQuery({
     startDate,
     endDate,
@@ -224,37 +217,50 @@ export function HrSchedulesRosterPage() {
         cell: (row: RosterEmployeeRow) => {
           const shiftId = row.shifts[day.date] ?? null;
           const shift = shiftId ? SHIFT_MAP.get(shiftId) : undefined;
+          const dateLabel = `${day.weekdayLabel}, ${day.dayMonthLabel}`;
           return (
-            <Button
-              variant={"ghost"}
-              px={2}
-              py={1}
-              h={"auto"}
-              rounded={radii.component}
-              justifyContent={"flex-start"}
-              onClick={() => {
-                setEditTarget({
-                  employeeId: row.employeeId,
-                  employeeName: row.employeeName,
-                  date: day.date,
-                  dateLabel: `${day.weekdayLabel}, ${day.dayMonthLabel}`,
-                  shiftId,
-                });
-                openEditCellModal();
+            <RosterCellEditModal
+              modalKey={`hr-roster-cell-edit-${row.employeeId}-${day.date}`}
+              target={{
+                employeeId: row.employeeId,
+                employeeName: row.employeeName,
+                date: day.date,
+                dateLabel,
+                shiftId,
+              }}
+              shiftOptions={SHIFT_OPTIONS}
+              isSubmitting={upsertCellsMutation.isPending}
+              onConfirm={async (payload) => {
+                await upsertCellsMutation.mutateAsync({ entries: [payload] });
+                const label = payload.shiftId
+                  ? (SHIFT_MAP.get(payload.shiftId)?.label ?? "Shift")
+                  : "Libur / Off";
+                toast.success(
+                  `Shift ${row.employeeName} tanggal ${dateLabel} diubah menjadi ${label}.`,
+                );
               }}
             >
-              <Badge
-                variant={"subtle"}
-                colorPalette={shift ? shift.colorPalette : "neutral"}
+              <Button
+                variant={"ghost"}
+                px={2}
+                py={1}
+                h={"auto"}
+                rounded={radii.component}
+                justifyContent={"flex-start"}
               >
-                {shift ? shift.shortLabel : "Off"}
-              </Badge>
-            </Button>
+                <Badge
+                  variant={"subtle"}
+                  colorPalette={shift ? shift.colorPalette : "neutral"}
+                >
+                  {shift ? shift.shortLabel : "Off"}
+                </Badge>
+              </Button>
+            </RosterCellEditModal>
           );
         },
       })),
     ],
-    [dateColumns, openEditCellModal, radii.component],
+    [dateColumns, radii.component, upsertCellsMutation],
   );
 
   const employeeDataList = useMemo(
@@ -715,23 +721,6 @@ export function HrSchedulesRosterPage() {
             )}
         </VStack>
       )}
-
-      <RosterCellEditModal
-        modalKey={"hr-roster-cell-edit"}
-        target={editTarget}
-        shiftOptions={SHIFT_OPTIONS}
-        isSubmitting={upsertCellsMutation.isPending}
-        onConfirm={async (payload) => {
-          await upsertCellsMutation.mutateAsync({ entries: [payload] });
-          const label = payload.shiftId
-            ? (SHIFT_MAP.get(payload.shiftId)?.label ?? "Shift")
-            : "Libur / Off";
-          toast.success(
-            `Shift ${editTarget?.employeeName ?? "karyawan"} tanggal ${editTarget?.dateLabel ?? payload.date} diubah menjadi ${label}.`,
-          );
-        }}
-        onCloseComplete={() => setEditTarget(null)}
-      />
     </AppContentContainer>
   );
 }

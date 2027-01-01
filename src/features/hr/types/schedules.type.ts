@@ -122,5 +122,5 @@ export type RosterCellEditModalProps = {
     date: string;
     shiftId: string | null;
   }) => Promise<void> | void;
-  onCloseComplete: () => void;
+  onCloseComplete?: () => void;
 };
