@@ -82,7 +82,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
     >
       <VStack gap={3} px={4} w={"full"}>
         {!isEmptyArray(alertItems) && (
-          <Alert.Root status={"warning"} alignItems={"center"}>
+          <Alert.Root status={"warning"}>
             <Alert.Indicator />
 
             <Alert.Content>

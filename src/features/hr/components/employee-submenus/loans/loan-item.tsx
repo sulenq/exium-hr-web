@@ -25,7 +25,6 @@ export const LoanItem = (props: LoanItemProps) => {
           <SegmentedProgress
             value={loan.paidInstallments}
             max={loan.totalInstallments}
-            colorPalette={loan.status === "paid" ? "green" : "orange"}
           />
 
           <HStack justify={"space-between"} align={"center"} gap={2}>

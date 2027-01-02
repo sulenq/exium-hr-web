@@ -18,7 +18,6 @@ export const LeaveOverview = (props: LeaveOverviewProps) => {
   // Derived Values
   const available = data.totalQuota + data.carriedOver;
   const remaining = available - data.usedDays;
-  const isLow = remaining <= 2;
 
   return (
     <SubmenuOverviewCard>
@@ -36,11 +35,11 @@ export const LeaveOverview = (props: LeaveOverviewProps) => {
 
       <VStack gap={3} w={"full"}>
         <SubmenuOverviewRow label={"Terpakai"} value={`${data.usedDays} hr`}>
-          <SegmentedProgress
-            value={data.usedDays}
-            max={available}
-            colorPalette={isLow ? "orange" : "green"}
-          />
+          <SegmentedProgress.Root value={data.usedDays} max={available}>
+            <SegmentedProgress.Range />
+
+            <SegmentedProgress.Track bg={"bg.emphasized"} />
+          </SegmentedProgress.Root>
         </SubmenuOverviewRow>
 
         <SubmenuOverviewRow

@@ -88,7 +88,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
     >
       <VStack gap={3} px={4} w={"full"}>
         {pendingCount > 0 && (
-          <Alert.Root status={"warning"} alignItems={"center"}>
+          <Alert.Root status={"warning"}>
             <Alert.Indicator />
 
             <Alert.Content>

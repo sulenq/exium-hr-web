@@ -5,7 +5,16 @@ import type { StackProps } from "@/design-system/components/layout/flex-box/flex
 
 export type SegmentedProgressSize = "xs" | "sm" | "md" | "lg" | "xl";
 
-export type SegmentedProgressProps = Omit<
+export type SegmentedProgressContextValue = {
+  activeCount: number;
+  emptyCount: number;
+  safeMax: number;
+  colorPalette: string;
+  barHeight: BoxProps["h"];
+  barRounded: BoxProps["rounded"];
+};
+
+export type SegmentedProgressRootProps = Omit<
   StackProps,
   "value" | "max" | "size" | "gap" | "rounded"
 > & {
@@ -15,6 +24,13 @@ export type SegmentedProgressProps = Omit<
   size?: SegmentedProgressSize;
   gap?: StackProps["gap"];
   rounded?: BoxProps["rounded"];
-  trackColor?: BoxProps["bg"];
+};
+
+export type SegmentedProgressRangeProps = BoxProps;
+
+export type SegmentedProgressTrackProps = BoxProps;
+
+export type SegmentedProgressProps = SegmentedProgressRootProps & {
   activeColor?: BoxProps["bg"];
+  trackColor?: BoxProps["bg"];
 };

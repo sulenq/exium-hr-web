@@ -37,7 +37,7 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
     >
       <VStack gap={3} px={4} w={"full"}>
         {data.contractAlert && (
-          <Alert.Root status={"warning"} alignItems={"center"}>
+          <Alert.Root status={"warning"}>
             <Alert.Indicator />
 
             <Alert.Content>

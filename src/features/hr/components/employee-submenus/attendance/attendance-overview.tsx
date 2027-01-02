@@ -21,7 +21,6 @@ export const AttendanceOverview = (props: AttendanceOverviewProps) => {
     data.workDays > 0
       ? Math.round((data.presentDays / data.workDays) * 100)
       : 0;
-  const isHealthy = rate >= 95;
 
   return (
     <SubmenuOverviewCard>
@@ -41,11 +40,11 @@ export const AttendanceOverview = (props: AttendanceOverviewProps) => {
         label={"Hari hadir"}
         value={`${data.presentDays} / ${data.workDays}`}
       >
-        <SegmentedProgress
-          value={data.presentDays}
-          max={data.workDays}
-          colorPalette={isHealthy ? "green" : "orange"}
-        />
+        <SegmentedProgress.Root value={data.presentDays} max={data.workDays}>
+          <SegmentedProgress.Range />
+
+          <SegmentedProgress.Track bg={"bg.emphasized"} />
+        </SegmentedProgress.Root>
       </SubmenuOverviewRow>
 
       <Separator />

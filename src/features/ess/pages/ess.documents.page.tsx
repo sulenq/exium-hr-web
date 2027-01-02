@@ -255,7 +255,7 @@ export function EssDocumentsPage() {
             </StatCard.Body>
 
             <StatCard.Footer>
-              <SegmentedProgress value={6} max={9} colorPalette={"orange"} />
+              <SegmentedProgress value={6} max={9} />
             </StatCard.Footer>
           </StatCard.Root>
 

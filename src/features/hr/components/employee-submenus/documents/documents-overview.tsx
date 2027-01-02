@@ -17,7 +17,6 @@ export const DocumentsOverview = (props: DocumentsOverviewProps) => {
 
   // Derived Values
   const pct = Math.round((data.mandatoryCompleted / data.mandatoryTotal) * 100);
-  const isComplete = pct === 100;
   const pendingCount = data.items.filter(
     (item) => item.status === "pending_verification",
   ).length;
@@ -41,11 +40,14 @@ export const DocumentsOverview = (props: DocumentsOverviewProps) => {
       <Separator />
 
       <SubmenuOverviewRow label={"Kelengkapan"} value={`${pct}%`}>
-        <SegmentedProgress
+        <SegmentedProgress.Root
           value={data.mandatoryCompleted}
           max={data.mandatoryTotal}
-          colorPalette={isComplete ? "green" : "orange"}
-        />
+        >
+          <SegmentedProgress.Range />
+
+          <SegmentedProgress.Track bg={"bg.emphasized"} />
+        </SegmentedProgress.Root>
       </SubmenuOverviewRow>
     </SubmenuOverviewCard>
   );

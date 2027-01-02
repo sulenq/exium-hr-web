@@ -82,7 +82,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
     >
       <VStack gap={3} px={4} w={"full"}>
         {data.activeWarningCount > 0 && (
-          <Alert.Root status={"error"} alignItems={"center"}>
+          <Alert.Root status={"error"}>
             <Alert.Indicator />
 
             <Alert.Content>
