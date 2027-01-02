@@ -113,25 +113,21 @@ export function HrDashboardOperationsPage() {
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
               <StatCard.Root variant={"solid"} primary={true}>
                 <StatCard.Header>
-                  <StatCard.Label color={"whiteAlpha.900"}>
-                    {"Site Client Aktif"}
-                  </StatCard.Label>
+                  <StatCard.Label>{"Site Client Aktif"}</StatCard.Label>
 
                   <Badge
                     variant={"subtle"}
-                    bg={"whiteAlpha.200"}
-                    color={"white"}
+                    bg={`color-mix(in srgb, var(--chakra-colors-${themeColorPalette}-contrast) 18%, transparent)`}
+                    color={`${themeColorPalette}.contrast`}
                   >
                     {`${data.onlineSitesPercent}% Online`}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value color={"white"}>
-                    {String(data.activeSites)}
-                  </StatCard.Value>
+                  <StatCard.Value>{String(data.activeSites)}</StatCard.Value>
 
-                  <StatCard.Helper color={"whiteAlpha.800"}>
+                  <StatCard.Helper>
                     {`${data.sitesOnSla} sesuai SLA • ${data.sitesNeedAttention} perlu cek`}
                   </StatCard.Helper>
                 </StatCard.Body>
@@ -140,7 +136,7 @@ export function HrDashboardOperationsPage() {
                   <Sparkline
                     data={data.siteTrend}
                     dataKey={"value"}
-                    color={"white"}
+                    color={`${themeColorPalette}.contrast`}
                     width={"full"}
                     height={"36px"}
                   />

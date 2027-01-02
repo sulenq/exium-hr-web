@@ -15,6 +15,8 @@ import type {
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
 import { DUMMY_EMPLOYEE_PROFILES } from "@/shared/constants/dummy-data/hr/employees/profiles.dummy";
 import { DUMMY_EMPLOYEE_SECTIONS } from "@/shared/constants/dummy-data/hr/employees/sections.dummy";
+import { DUMMY_HR_MASTER_BRANCHES_ITEMS } from "@/shared/constants/dummy-data/hr/master/branches.dummy";
+import { DUMMY_HR_MASTER_DEPARTMENTS_ITEMS } from "@/shared/constants/dummy-data/hr/master/departments.dummy";
 import { apiClient } from "@/shared/libs/api-client/api-client";
 import type {
   ApiResponse,
@@ -40,6 +42,13 @@ const STATUS_LABEL_MAP: Record<
   inactive: { label: "Nonaktif", colorPalette: "neutral" },
 };
 
+const BRANCH_ID_BY_NAME = new Map(
+  DUMMY_HR_MASTER_BRANCHES_ITEMS.map((item) => [item.name, item.id]),
+);
+const DEPARTMENT_ID_BY_NAME = new Map(
+  DUMMY_HR_MASTER_DEPARTMENTS_ITEMS.map((item) => [item.name, item.id]),
+);
+
 let localEmployees: EmployeeRecord[] = DUMMY_EMPLOYEE_ITEMS.map((item) => {
   const status: EmployeeStatus =
     item.status === "Cuti"
@@ -56,7 +65,9 @@ let localEmployees: EmployeeRecord[] = DUMMY_EMPLOYEE_ITEMS.map((item) => {
     name: item.name,
     role: item.role,
     department: item.department,
+    departmentId: DEPARTMENT_ID_BY_NAME.get(item.department) ?? null,
     branch: item.branch,
+    branchId: BRANCH_ID_BY_NAME.get(item.branch) ?? null,
     status,
     statusLabel: item.status,
     colorPalette: item.colorPalette,
@@ -86,14 +97,35 @@ export const employeesApi = {
     if (isDummyDataEnabled()) {
       const filtered = localEmployees.filter((item) => {
         if (params?.status && item.status !== params.status) return false;
+        if (params?.statusId && item.employmentStatusId !== params.statusId) {
+          return false;
+        }
+        if (params?.departmentId && item.departmentId !== params.departmentId) {
+          return false;
+        }
+        if (params?.positionId && item.positionId !== params.positionId) {
+          return false;
+        }
         if (params?.branchId && item.branchId !== params.branchId) return false;
         if (params?.clientSiteId && item.clientSiteId !== params.clientSiteId) {
           return false;
         }
         return true;
       });
+
+      const sortKey = params?.sortBy as keyof EmployeeRecord | undefined;
+      const sorted =
+        sortKey && filtered.length > 1
+          ? [...filtered].sort((a, b) => {
+              const av = String(a[sortKey] ?? "");
+              const bv = String(b[sortKey] ?? "");
+              const cmp = av.localeCompare(bv, "id", { sensitivity: "base" });
+              return params?.sortDir === "desc" ? -cmp : cmp;
+            })
+          : filtered;
+
       return buildDummyPaginatedResponse(
-        filtered,
+        sorted,
         params,
         (item, q) =>
           item.name.toLowerCase().includes(q) ||
@@ -226,6 +258,7 @@ export const employeesApi = {
         ...createClientAuditStamp(),
         id: generateTempId("emp"),
         nip: payload.nip,
+        nik: payload.nik ?? null,
         name: payload.name,
         avatarUrl: payload.avatarUrl ?? null,
         role: payload.role,

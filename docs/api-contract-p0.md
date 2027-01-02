@@ -64,6 +64,234 @@ Semua resource berikut mendukung pola CRUD standar:
 | `GET`        | `/api/v1/hr/employees/documents/:id/versions`          | Riwayat versi dokumen                |
 | `POST`       | `/api/v1/hr/employees/documents/:id/{verify\|reject}`  | Non-destructive versioning           |
 
+### `GET /api/v1/hr/employees`
+
+Query params:
+
+- `page?: number` (default `1`)
+- `pageSize?: number` (default `20`)
+- `search?: string` (cocokkan `name`, `nip`, `role`, `department`, `branch`)
+- `sortBy?: "name" | "role" | "department" | "branch" | "status"` (whitelist di BE)
+- `sortDir?: "asc" | "desc"`
+- `status?: "active" | "on_leave" | "probation" | "inactive"`
+- `statusId?: string` (filter master `employmentStatusId`)
+- `departmentId?: string`
+- `positionId?: string`
+- `branchId?: string`
+- `clientSiteId?: string`
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "string",
+  "data": {
+    "items": [
+      {
+        "id": "string",
+        "nip": "string",
+        "nik": "string | null",
+        "name": "string",
+        "avatarUrl": "string | null",
+        "role": "string",
+        "department": "string",
+        "branch": "string",
+        "clientSiteId": "string | null",
+        "branchId": "string | null",
+        "departmentId": "string | null",
+        "positionId": "string | null",
+        "employmentStatusId": "string | null",
+        "lastEducationId": "string | null",
+        "lastEducationInstitution": "string | null",
+        "lastEducationMajor": "string | null",
+        "supervisorId": "string | null",
+        "ptkpId": "string | null",
+        "payrollStructureId": "string | null",
+        "overtimePolicyId": "string | null",
+        "payrollScheduleId": "string | null",
+        "email": "string | null",
+        "phone": "string | null",
+        "joinDate": "string | null",
+        "contractEndDate": "string | null",
+        "status": "active | on_leave | probation | inactive",
+        "statusLabel": "string",
+        "colorPalette": "string",
+        "createdBy": "string",
+        "createdByName": "string",
+        "createdAt": "string",
+        "updatedBy": "string",
+        "updatedByName": "string",
+        "updatedAt": "string"
+      }
+    ],
+    "pagination": {
+      "totalItems": 0,
+      "totalPages": 1,
+      "currentPage": 1,
+      "itemsPerPage": 20,
+      "hasNextPage": false,
+      "hasPrevPage": false
+    }
+  },
+  "timestamp": "string"
+}
+```
+
+### `POST /api/v1/hr/employees`
+
+Request body:
+
+```json
+{
+  "nip": "string (required)",
+  "nik": "string | null (optional, 16 digit)",
+  "name": "string (required)",
+  "avatarUrl": "string | null (optional)",
+  "role": "string (required)",
+  "department": "string (required)",
+  "branch": "string (required)",
+  "email": "string | null (optional)",
+  "phone": "string | null (optional)",
+  "branchId": "string | null (optional)",
+  "clientSiteId": "string | null (optional)",
+  "departmentId": "string | null (optional)",
+  "positionId": "string | null (optional)",
+  "employmentStatusId": "string | null (optional)",
+  "lastEducationId": "string | null (optional)",
+  "lastEducationInstitution": "string | null (optional)",
+  "lastEducationMajor": "string | null (optional)",
+  "supervisorId": "string | null (optional)",
+  "ptkpId": "string | null (optional)",
+  "joinDate": "string | null (optional, ISO date)",
+  "contractEndDate": "string | null (optional, ISO date)",
+  "status": "active | on_leave | probation | inactive (default: active)"
+}
+```
+
+Response (`201`): envelope single dengan objek karyawan lengkap (sama seperti elemen `items[]` di atas).
+
+### `GET /api/v1/hr/employees/:id`
+
+Response (`200`): envelope single dengan objek karyawan lengkap (sama seperti elemen `items[]` di atas).
+
+### `PATCH /api/v1/hr/employees/:id`
+
+Request body: seluruh field dari `POST /api/v1/hr/employees` bersifat opsional (partial update), termasuk `nip`, `nik`, `name`, `avatarUrl`, `role`, `department`, `branch`, `email`, `phone`, `joinDate`, `contractEndDate`, dan `status`.
+
+Response (`200`): envelope single dengan objek karyawan terbaru (sama seperti elemen `items[]` di atas).
+
+### `GET /api/v1/hr/employees/:id/sections/:section`
+
+Path param `section`: `"profile" | "employment" | "attendance" | "leave" | "overtime" | "payroll" | "documents" | "reimbursements" | "loans" | "performance" | "career" | "licenses" | "family" | "education" | "assets" | "activity"`.
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "string",
+  "data": {
+    "employeeId": "string",
+    "section": "string",
+    "summary": [
+      {
+        "label": "string",
+        "value": "string",
+        "colorPalette": "string (optional)"
+      }
+    ],
+    "items": [
+      {
+        "id": "string",
+        "title": "string",
+        "subtitle": "string (optional)",
+        "badgeLabel": "string (optional)",
+        "badgeColorPalette": "string (optional)",
+        "fields": [
+          {
+            "label": "string",
+            "value": "string",
+            "mono": false,
+            "copyable": false,
+            "masked": false
+          }
+        ]
+      }
+    ],
+    "profile": {
+      "personal": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ],
+      "identity": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ],
+      "contact": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ],
+      "address": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ],
+      "bank": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ],
+      "educationAndPhysical": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ],
+      "metadata": [
+        {
+          "label": "string",
+          "value": "string",
+          "mono": false,
+          "copyable": false,
+          "masked": false
+        }
+      ]
+    },
+    "updatedAt": "string"
+  },
+  "timestamp": "string"
+}
+```
+
+Catatan: field `profile` hanya dikembalikan ketika `section === "profile"` (opsional pada section lain).
+
 ---
 
 ## 5. HR Waktu, Kehadiran, Roster & Patroli

@@ -29,11 +29,11 @@ function areSimilarHues(a: string, b: string): boolean {
 }
 
 /**
- * Returns `count` distinct Chakra color tokens anchored on `themePalette.solid`,
+ * Returns `count` distinct Chakra palette names anchored on `themePalette`,
  * never duplicating the user's chosen theme palette or picking near-identical hues
  * when high-contrast alternatives exist.
  */
-export function pickChartSeriesColors(
+export function pickChartPalettes(
   themePalette: string,
   count: number,
   preferred: readonly string[] = [],
@@ -60,5 +60,20 @@ export function pickChartSeriesColors(
   for (const p of preferred) tryAdd(p, false);
   for (const p of DEFAULT_PALETTE_POOL) tryAdd(p, false);
 
-  return chosen.slice(0, count).map((palette) => `${palette}.solid`);
+  return chosen.slice(0, count);
+}
+
+/**
+ * Returns `count` distinct Chakra color tokens anchored on `themePalette.solid`,
+ * never duplicating the user's chosen theme palette or picking near-identical hues
+ * when high-contrast alternatives exist.
+ */
+export function pickChartSeriesColors(
+  themePalette: string,
+  count: number,
+  preferred: readonly string[] = [],
+): string[] {
+  return pickChartPalettes(themePalette, count, preferred).map(
+    (palette) => `${palette}.solid`,
+  );
 }

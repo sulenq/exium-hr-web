@@ -121,25 +121,21 @@ export function HrDashboardExecutivePage() {
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
               <StatCard.Root variant={"solid"} primary={true}>
                 <StatCard.Header>
-                  <StatCard.Label color={"whiteAlpha.900"}>
-                    {"Total Biaya Payroll"}
-                  </StatCard.Label>
+                  <StatCard.Label>{"Total Biaya Payroll"}</StatCard.Label>
 
                   <Badge
                     variant={"subtle"}
-                    bg={"whiteAlpha.200"}
-                    color={"white"}
+                    bg={`color-mix(in srgb, var(--chakra-colors-${themeColorPalette}-contrast) 18%, transparent)`}
+                    color={`${themeColorPalette}.contrast`}
                   >
                     {data.payrollMomPercent}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value color={"white"}>
-                    {data.totalPayrollLabel}
-                  </StatCard.Value>
+                  <StatCard.Value>{data.totalPayrollLabel}</StatCard.Value>
 
-                  <StatCard.Helper color={"whiteAlpha.800"}>
+                  <StatCard.Helper>
                     {`Bruto ${data.totalPayrollGrossLabel} • ${data.periodLabel}`}
                   </StatCard.Helper>
                 </StatCard.Body>
@@ -148,7 +144,7 @@ export function HrDashboardExecutivePage() {
                   <Sparkline
                     data={data.payrollTrend}
                     dataKey={"value"}
-                    color={"white"}
+                    color={`${themeColorPalette}.contrast`}
                     width={"full"}
                     height={"36px"}
                   />

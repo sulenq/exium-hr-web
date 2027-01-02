@@ -18,9 +18,13 @@ import { AppContentContainer } from "@/design-system/components/layout/page-cont
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import {
+  useThemeColorPalette,
+  useThemeRadii,
+} from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
+import { pickChartPalettes } from "@/shared/utils/style/chart-palette.utils";
 import {
   DUMMY_DOCUMENT_ITEMS,
   DUMMY_MANDATORY_DOCUMENT_ITEMS,
@@ -157,8 +161,10 @@ const OTHER_DOCUMENT_COLUMNS: DataViewTableColumn<
 export function EssDocumentsPage() {
   // Stores
   const radii = useThemeRadii();
+  const themeColorPalette = useThemeColorPalette();
 
   // Derived Values
+  const [, secondaryPalette] = pickChartPalettes(themeColorPalette, 2);
   const mandatoryActions = useMemo<
     DataViewItemActionsGenerator<
       (typeof DUMMY_MANDATORY_DOCUMENT_ITEMS)[number]
@@ -237,17 +243,21 @@ export function EssDocumentsPage() {
 
       <VStack flex={1} gap={4}>
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          <StatCard.Root>
+          <StatCard.Root variant={"solid"} primary={true}>
             <StatCard.Header>
               <StatCard.Label>{"Dokumen Wajib"}</StatCard.Label>
 
-              <Badge variant={"subtle"} colorPalette={"orange"}>
+              <Badge
+                variant={"subtle"}
+                bg={`color-mix(in srgb, var(--chakra-colors-${themeColorPalette}-contrast) 18%, transparent)`}
+                color={`${themeColorPalette}.contrast`}
+              >
                 {"1 perlu verifikasi"}
               </Badge>
             </StatCard.Header>
 
             <StatCard.Body>
-              <StatCard.Value primary={true}>{"6 / 9"}</StatCard.Value>
+              <StatCard.Value>{"6 / 9"}</StatCard.Value>
 
               <StatCard.Helper>
                 {"1 perlu verifikasi • 1 ditolak • 1 kosong"}
@@ -255,7 +265,12 @@ export function EssDocumentsPage() {
             </StatCard.Body>
 
             <StatCard.Footer>
-              <SegmentedProgress value={6} max={9} />
+              <SegmentedProgress
+                value={6}
+                max={9}
+                activeColor={`${themeColorPalette}.contrast`}
+                trackColor={`color-mix(in srgb, var(--chakra-colors-${themeColorPalette}-contrast) 22%, transparent)`}
+              />
             </StatCard.Footer>
           </StatCard.Root>
 
@@ -263,7 +278,7 @@ export function EssDocumentsPage() {
             <StatCard.Header>
               <StatCard.Label>{"Penyimpanan Pribadi"}</StatCard.Label>
 
-              <Badge variant={"subtle"} colorPalette={"green"}>
+              <Badge variant={"subtle"} colorPalette={"neutral"}>
                 {"3,6%"}
               </Badge>
             </StatCard.Header>
@@ -277,7 +292,11 @@ export function EssDocumentsPage() {
             </StatCard.Body>
 
             <StatCard.Footer>
-              <Progress.Root value={4} colorPalette={"green"} w={"full"}>
+              <Progress.Root
+                value={4}
+                colorPalette={secondaryPalette}
+                w={"full"}
+              >
                 <Progress.Track>
                   <Progress.Range />
                 </Progress.Track>

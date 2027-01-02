@@ -2,7 +2,10 @@
 
 import { ActionHeaderScrollContainer } from "@/design-system/components/layout/action-header-scroll-container/action-header-scroll-container";
 import { SearchInput } from "@/design-system/components/input/search-input/search-input";
-import { useThemeRadii } from "@/design-system/stores/theme-store";
+import {
+  useThemeColorPalette,
+  useThemeRadii,
+} from "@/design-system/stores/theme-store";
 import { Center } from "@/design-system/components/layout/center/center";
 import { Box } from "@/design-system/components/layout/box/box";
 import { StateNoResult } from "@/design-system/components/feedback/state-no-result/state.no-result";
@@ -32,6 +35,7 @@ import type { DataTransferJobRecord } from "@/features/hr/types/data-transfer.ty
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
+import { pickChartPalettes } from "@/shared/utils/style/chart-palette.utils";
 import {
   ClockCounterClockwiseIcon,
   DatabaseIcon,
@@ -88,6 +92,8 @@ const COLUMNS: DataViewTableColumn<DataTransferJobRecord>[] = [
 export function HrDataTransferPage() {
   // Stores
   const radii = useThemeRadii();
+  const themeColorPalette = useThemeColorPalette();
+  const [, secondaryPalette] = pickChartPalettes(themeColorPalette, 2);
 
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -155,11 +161,11 @@ export function HrDataTransferPage() {
       />
       <VStack flex={1} gap={4}>
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          <StatCard.Root>
+          <StatCard.Root variant={"solid"} primary={true}>
             <StatCard.Header>
               <StatCard.Label>{"Entitas Didukung"}</StatCard.Label>
 
-              <StatCard.Icon icon={DatabaseIcon} primary={true} />
+              <StatCard.Icon icon={DatabaseIcon} />
             </StatCard.Header>
 
             <StatCard.Body>
@@ -175,7 +181,10 @@ export function HrDataTransferPage() {
             <StatCard.Header>
               <StatCard.Label>{"Total Aktivitas"}</StatCard.Label>
 
-              <StatCard.Icon icon={ClockCounterClockwiseIcon} />
+              <StatCard.Icon
+                icon={ClockCounterClockwiseIcon}
+                colorPalette={secondaryPalette}
+              />
             </StatCard.Header>
 
             <StatCard.Body>

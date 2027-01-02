@@ -120,25 +120,23 @@ export function HrDashboardPage() {
             <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
               <StatCard.Root variant={"solid"} primary={true}>
                 <StatCard.Header>
-                  <StatCard.Label color={"whiteAlpha.900"}>
-                    {"Karyawan Aktif"}
-                  </StatCard.Label>
+                  <StatCard.Label>{"Karyawan Aktif"}</StatCard.Label>
 
                   <Badge
                     variant={"subtle"}
-                    bg={"whiteAlpha.200"}
-                    color={"white"}
+                    bg={`color-mix(in srgb, var(--chakra-colors-${themeColorPalette}-contrast) 18%, transparent)`}
+                    color={`${themeColorPalette}.contrast`}
                   >
                     {"+3 MoM"}
                   </Badge>
                 </StatCard.Header>
 
                 <StatCard.Body>
-                  <StatCard.Value color={"white"}>
+                  <StatCard.Value>
                     {String(summary.activeEmployees)}
                   </StatCard.Value>
 
-                  <StatCard.Helper color={"whiteAlpha.800"}>
+                  <StatCard.Helper>
                     {`Hadir ${summary.presentToday} • Telat ${summary.lateToday} • Alpha ${summary.absentToday}`}
                   </StatCard.Helper>
                 </StatCard.Body>
@@ -147,7 +145,7 @@ export function HrDashboardPage() {
                   <Sparkline
                     data={summary.headcountTrend}
                     dataKey={"value"}
-                    color={"white"}
+                    color={`${themeColorPalette}.contrast`}
                     width={"full"}
                     height={"36px"}
                   />

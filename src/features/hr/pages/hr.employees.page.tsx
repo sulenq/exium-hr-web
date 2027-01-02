@@ -1,6 +1,7 @@
 // src/features/hr/pages/hr.employees.page.tsx
 
 import { ActionHeaderScrollContainer } from "@/design-system/components/layout/action-header-scroll-container/action-header-scroll-container";
+import { FocusSelectInput } from "@/design-system/components/input/focus-select/focus-select";
 import { SearchInput } from "@/design-system/components/input/search-input/search-input";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { Center } from "@/design-system/components/layout/center/center";
@@ -11,14 +12,15 @@ import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton"
 import { Loader } from "@/design-system/components/feedback/loader/loader";
 import { DataViewFooter } from "@/design-system/components/data-display/data-view/data-view-footer";
 import { Button } from "@/design-system/components/button/button/button";
-import { Sparkline } from "@/design-system/components/chart/sparkline/sparkline";
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
-import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
+import type {
+  DataViewTableColumn,
+  DataViewTableSortConfig,
+  DataViewTableSortDirection,
+} from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
-import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { useContextPanelDisclosure } from "@/design-system/components/overlay/hooks/use-context-panel-disclosure";
 import { toast } from "@/design-system/components/toast";
@@ -26,6 +28,8 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { EmployeeEditModal } from "@/features/hr/components/employee-edit.modal";
 import { EmployeeCreateModal } from "@/features/hr/components/employee.create.modal";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
+import { useMasterBranchesQuery } from "@/features/hr/hooks/master/use-master-branches.query";
+import { useMasterDepartmentsQuery } from "@/features/hr/hooks/master/use-master-departments.query";
 import {
   useCreateEmployeeMutation,
   useEmployeesQuery,
@@ -35,66 +39,78 @@ import type {
   EmployeeStatus,
 } from "@/features/hr/types/employees.type";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { StatCard } from "@/features/shared/components/stat-card";
+import { StatSummaryGrid } from "@/features/shared/components/stat-summary-grid";
 import { DUMMY_EMPLOYEE_STATS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
+import { t } from "@/shared/libs/i18n";
+import { isEmptyArray } from "@/shared/utils/data/array";
 import {
+  ArrowCounterClockwiseIcon,
   EyeIcon,
   PencilSimpleIcon,
   PlusIcon,
-  ArrowCounterClockwiseIcon,
 } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
-const COLUMNS: DataViewTableColumn<EmployeeRecord>[] = [
-  {
-    key: "employee",
-    th: "Karyawan",
-    accessor: "name",
-    sortable: true,
-    width: "minmax(240px, 1fr)",
-    cell: (row) => (
-      <HrEmployeeUserCell
-        employeeId={row.id}
-        name={row.name}
-        subtitle={row.nip}
-      />
-    ),
-  },
-  {
-    key: "role",
-    th: "Jabatan",
-    accessor: "role",
-    sortable: true,
-    width: "190px",
-  },
-  {
-    key: "department",
-    th: "Divisi / Unit",
-    accessor: "department",
-    sortable: true,
-    width: "170px",
-  },
-  {
-    key: "branch",
-    th: "Cabang",
-    accessor: "branch",
-    sortable: true,
-    width: "150px",
-  },
-  {
-    key: "status",
-    th: "Status",
-    accessor: "statusLabel",
-    sortable: true,
-    align: "start",
-    width: "150px",
-    cell: (row) => (
-      <Badge variant={"subtle"} colorPalette={row.colorPalette}>
-        {row.statusLabel}
-      </Badge>
-    ),
-  },
-];
+const SORT_FIELD_MAP: Record<string, string> = {
+  employee: "name",
+  role: "role",
+  department: "department",
+  branch: "branch",
+  status: "status",
+};
+
+function getEmployeeColumns(): DataViewTableColumn<EmployeeRecord>[] {
+  return [
+    {
+      key: "employee",
+      th: t["hr.employees.columns.employee"](),
+      accessor: "name",
+      sortable: true,
+      width: "minmax(240px, 1fr)",
+      cell: (row) => (
+        <HrEmployeeUserCell
+          employeeId={row.id}
+          name={row.name}
+          subtitle={row.nip}
+        />
+      ),
+    },
+    {
+      key: "role",
+      th: t["hr.employees.columns.role"](),
+      accessor: "role",
+      sortable: true,
+      width: "190px",
+    },
+    {
+      key: "department",
+      th: t["hr.employees.columns.department"](),
+      accessor: "department",
+      sortable: true,
+      width: "170px",
+    },
+    {
+      key: "branch",
+      th: t["hr.employees.columns.branch"](),
+      accessor: "branch",
+      sortable: true,
+      width: "150px",
+    },
+    {
+      key: "status",
+      th: t["hr.employees.columns.status"](),
+      accessor: "statusLabel",
+      sortable: true,
+      align: "start",
+      width: "150px",
+      cell: (row) => (
+        <Badge variant={"subtle"} colorPalette={row.colorPalette}>
+          {row.statusLabel}
+        </Badge>
+      ),
+    },
+  ];
+}
 
 export function HrEmployeesPage() {
   // Stores
@@ -102,6 +118,13 @@ export function HrEmployeesPage() {
 
   // States
   const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("");
+  const [departmentId, setDepartmentId] = useState("");
+  const [branchId, setBranchId] = useState("");
+  const [sortBy, setSortBy] = useState<string | undefined>(undefined);
+  const [sortDir, setSortDir] = useState<
+    DataViewTableSortDirection | undefined
+  >(undefined);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
 
@@ -109,26 +132,94 @@ export function HrEmployeesPage() {
   const { open: openPanel } = useContextPanelDisclosure({
     panelKey: "employee",
   });
+  const { data: departmentsData, isLoading: isDepartmentsLoading } =
+    useMasterDepartmentsQuery({ page: 1, pageSize: 100 });
+  const { data: branchesData, isLoading: isBranchesLoading } =
+    useMasterBranchesQuery({ page: 1, pageSize: 100 });
   const { data, isLoading, isFetching } = useEmployeesQuery({
     page,
     pageSize,
     search,
+    status: (status || undefined) as EmployeeStatus | undefined,
+    departmentId: departmentId || undefined,
+    branchId: branchId || undefined,
+    sortBy,
+    sortDir,
   });
   const createMutation = useCreateEmployeeMutation();
 
   // Derived Values
   const items = useMemo(() => data?.items ?? [], [data]);
   const pagination = data?.pagination;
+  const hasActiveFilter = Boolean(
+    search.trim() || status || departmentId || branchId,
+  );
+  const isEmpty = !isLoading && isEmptyArray(items);
+
+  const statusOptions = [
+    {
+      value: "active",
+      label: t["hr.employees.filters.status.active"](),
+    },
+    {
+      value: "probation",
+      label: t["hr.employees.filters.status.probation"](),
+    },
+    {
+      value: "on_leave",
+      label: t["hr.employees.filters.status.on_leave"](),
+    },
+    {
+      value: "inactive",
+      label: t["hr.employees.filters.status.inactive"](),
+    },
+  ];
+
+  const departmentOptions = useMemo(
+    () =>
+      (departmentsData?.items ?? []).map((item) => ({
+        value: item.id,
+        label: item.name,
+      })),
+    [departmentsData],
+  );
+
+  const branchOptions = useMemo(
+    () =>
+      (branchesData?.items ?? []).map((item) => ({
+        value: item.id,
+        label: item.name,
+      })),
+    [branchesData],
+  );
+
+  // Handlers
+  const handleResetFilters = () => {
+    setSearch("");
+    setStatus("");
+    setDepartmentId("");
+    setBranchId("");
+    setPage(1);
+  };
+
+  const handleSortChange = (sort: DataViewTableSortConfig) => {
+    const nextSortBy = sort.columnKey
+      ? SORT_FIELD_MAP[sort.columnKey]
+      : undefined;
+    setSortBy(nextSortBy);
+    setSortDir(nextSortBy ? sort.direction : undefined);
+    setPage(1);
+  };
 
   const dataList = useMemo(
     () => ({
-      columns: COLUMNS,
+      columns: getEmployeeColumns(),
       data: items,
       batchActions: [],
       itemActions: [
         {
           key: "view",
-          label: "Detail",
+          label: t["hr.employees.actions.view"](),
           icon: EyeIcon,
           onClick: (row: EmployeeRecord) => {
             openPanel(row.id);
@@ -136,7 +227,7 @@ export function HrEmployeesPage() {
         },
         {
           key: "edit",
-          label: "Edit",
+          label: t["hr.employees.actions.edit"](),
           icon: PencilSimpleIcon,
           modal: {
             triggerComponent: (row: EmployeeRecord) => (
@@ -155,10 +246,8 @@ export function HrEmployeesPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"Direktori Karyawan"}
-        description={
-          "Kelola data induk, jabatan, divisi, dan status kepegawaian."
-        }
+        title={t["hr.employees.title"]()}
+        description={t["hr.employees.description"]()}
         actions={
           <EmployeeCreateModal
             modalKey={"hr-employee-create"}
@@ -166,6 +255,7 @@ export function HrEmployeesPage() {
             onSubmitCreate={async (v) => {
               await createMutation.mutateAsync({
                 nip: v.nip,
+                nik: v.nik || undefined,
                 name: v.name,
                 avatarUrl: v.avatarUrl || undefined,
                 role: v.role,
@@ -180,78 +270,20 @@ export function HrEmployeesPage() {
                 lastEducationMajor: v.lastEducationMajor || undefined,
                 status: v.employmentStatus as EmployeeStatus,
               });
-              toast.success(
-                `Karyawan ${v.name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.`,
-              );
+              toast.success(t["hr.employees.created_toast"]({ name: v.name }));
             }}
           >
             <Button primary={true} variant={"ghost"}>
               <AppIcon icon={PlusIcon} />
 
-              {"Tambah Karyawan"}
+              {t["hr.employees.actions.add"]()}
             </Button>
           </EmployeeCreateModal>
         }
       />
 
       <VStack flex={1} gap={4}>
-        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          {DUMMY_EMPLOYEE_STATS.map((item) => (
-            <StatCard.Root key={item.label}>
-              <StatCard.Header>
-                <StatCard.Label>{item.label}</StatCard.Label>
-
-                {item.badge && (
-                  <Badge
-                    variant={"subtle"}
-                    colorPalette={item.badgeColorPalette ?? "neutral"}
-                  >
-                    {item.badge}
-                  </Badge>
-                )}
-              </StatCard.Header>
-
-              <StatCard.Body>
-                <StatCard.Value
-                  primary={item.primary}
-                  colorPalette={item.valueColorPalette}
-                >
-                  {item.value}
-                </StatCard.Value>
-
-                {item.helper && (
-                  <StatCard.Helper>{item.helper}</StatCard.Helper>
-                )}
-              </StatCard.Body>
-
-              {(item.progress !== undefined || item.trend) && (
-                <StatCard.Footer flexDir={"column"} align={"stretch"} gap={2}>
-                  {item.progress !== undefined && (
-                    <Progress.Root
-                      value={item.progress}
-                      colorPalette={item.progressColorPalette ?? "blue"}
-                      w={"full"}
-                    >
-                      <Progress.Track>
-                        <Progress.Range />
-                      </Progress.Track>
-                    </Progress.Root>
-                  )}
-
-                  {item.trend && (
-                    <Sparkline
-                      data={[...item.trend]}
-                      dataKey={"value"}
-                      color={item.trendColor}
-                      width={"full"}
-                      height={"36px"}
-                    />
-                  )}
-                </StatCard.Footer>
-              )}
-            </StatCard.Root>
-          ))}
-        </SimpleGrid>
+        <StatSummaryGrid items={DUMMY_EMPLOYEE_STATS} />
 
         <VStack
           flex={1}
@@ -261,33 +293,74 @@ export function HrEmployeesPage() {
           bg={"bg.body"}
           overflow={"hidden"}
         >
-          {(!(!isLoading && items.length === 0) || Boolean(search.trim())) && (
+          {(!isEmpty || hasActiveFilter) && (
             <ActionHeaderScrollContainer gap={2} p={4} flexShrink={0}>
               <SearchInput
+                flex={1}
+                minW={"220px"}
                 value={search}
                 onChange={(e) => {
-                  ((val) => {
-                    setSearch(val);
-                    setPage(1);
-                  })(e.target.value);
+                  setSearch(e.target.value);
+                  setPage(1);
                 }}
-                placeholder={"Cari nama, NIP, jabatan, atau cabang..."}
+                placeholder={t["hr.employees.search_placeholder"]()}
               />
 
-              {Boolean(search.trim()) && (
+              <FocusSelectInput
+                modalKey={"hr-employees-filter-status"}
+                title={t["hr.employees.columns.status"]()}
+                placeholder={t["hr.employees.filters.status_placeholder"]()}
+                options={statusOptions}
+                value={status}
+                floatingLabel={false}
+                w={"160px"}
+                flexShrink={0}
+                onValueChange={(val) => {
+                  setStatus(val);
+                  setPage(1);
+                }}
+              />
+
+              <FocusSelectInput
+                modalKey={"hr-employees-filter-department"}
+                title={t["hr.employees.columns.department"]()}
+                placeholder={t["hr.employees.filters.department_placeholder"]()}
+                options={departmentOptions}
+                value={departmentId}
+                isLoading={isDepartmentsLoading}
+                floatingLabel={false}
+                w={"180px"}
+                flexShrink={0}
+                onValueChange={(val) => {
+                  setDepartmentId(val);
+                  setPage(1);
+                }}
+              />
+
+              <FocusSelectInput
+                modalKey={"hr-employees-filter-branch"}
+                title={t["hr.employees.columns.branch"]()}
+                placeholder={t["hr.employees.filters.branch_placeholder"]()}
+                options={branchOptions}
+                value={branchId}
+                isLoading={isBranchesLoading}
+                floatingLabel={false}
+                w={"180px"}
+                flexShrink={0}
+                onValueChange={(val) => {
+                  setBranchId(val);
+                  setPage(1);
+                }}
+              />
+
+              {hasActiveFilter && (
                 <Button
                   variant={"ghost"}
                   flexShrink={0}
-                  onClick={() => {
-                    ((val) => {
-                      setSearch(val);
-                      setPage(1);
-                    })("");
-                    setPage(1);
-                  }}
+                  onClick={handleResetFilters}
                 >
                   <AppIcon icon={ArrowCounterClockwiseIcon} />
-                  {"Reset"}
+                  {t["hr.employees.actions.reset"]()}
                 </Button>
               )}
             </ActionHeaderScrollContainer>
@@ -299,21 +372,16 @@ export function HrEmployeesPage() {
             </VStack>
           )}
 
-          {!isLoading && items.length === 0 && Boolean(search.trim()) && (
+          {isEmpty && hasActiveFilter && (
             <Center flex={1} pos={"relative"} p={8} w={"full"}>
-              <StateNoResult query={search.trim() || "filter"}>
-                <Button
-                  variant={"ghost"}
-                  onClick={() => {
-                    ((val) => {
-                      setSearch(val);
-                      setPage(1);
-                    })("");
-                    setPage(1);
-                  }}
-                >
+              <StateNoResult
+                query={
+                  search.trim() || t["hr.employees.filter_query_fallback"]()
+                }
+              >
+                <Button variant={"ghost"} onClick={handleResetFilters}>
                   <AppIcon icon={ArrowCounterClockwiseIcon} />
-                  {"Reset Pencarian"}
+                  {t["hr.employees.actions.reset_filter"]()}
                 </Button>
               </StateNoResult>
 
@@ -333,13 +401,11 @@ export function HrEmployeesPage() {
             </Center>
           )}
 
-          {!isLoading && items.length === 0 && !search.trim() && (
+          {isEmpty && !hasActiveFilter && (
             <Center flex={1} pos={"relative"} p={8} w={"full"}>
               <StateNoData
-                title={"Belum ada data karyawan"}
-                description={
-                  "Tambahkan karyawan pertama untuk mulai mengelola direktori, jadwal, dan penggajian."
-                }
+                title={t["hr.employees.empty.title"]()}
+                description={t["hr.employees.empty.description"]()}
               >
                 <EmployeeCreateModal
                   modalKey={"hr-employee-create-empty"}
@@ -347,6 +413,7 @@ export function HrEmployeesPage() {
                   onSubmitCreate={async (v) => {
                     await createMutation.mutateAsync({
                       nip: v.nip,
+                      nik: v.nik || undefined,
                       name: v.name,
                       avatarUrl: v.avatarUrl || undefined,
                       role: v.role,
@@ -362,13 +429,13 @@ export function HrEmployeesPage() {
                       status: v.employmentStatus as EmployeeStatus,
                     });
                     toast.success(
-                      `Karyawan ${v.name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.`,
+                      t["hr.employees.created_toast"]({ name: v.name }),
                     );
                   }}
                 >
                   <Button primary={true}>
                     <AppIcon icon={PlusIcon} />
-                    {"Tambah Karyawan"}
+                    {t["hr.employees.actions.add"]()}
                   </Button>
                 </EmployeeCreateModal>
               </StateNoData>
@@ -389,7 +456,7 @@ export function HrEmployeesPage() {
             </Center>
           )}
 
-          {!isLoading && items.length > 0 && (
+          {!isLoading && !isEmptyArray(items) && (
             <>
               <VStack flex={1} minH={0} pos={"relative"} w={"full"}>
                 <DataViewTable.Root
@@ -397,6 +464,7 @@ export function HrEmployeesPage() {
                   columns={dataList.columns}
                   itemActions={dataList.itemActions}
                   withStickyMenu={true}
+                  onSortChange={handleSortChange}
                 >
                   <DataViewTable.Header />
                   <DataViewTable.Body />

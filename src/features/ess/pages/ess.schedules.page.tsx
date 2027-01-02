@@ -4,12 +4,11 @@ import { DataViewFooter } from "@/design-system/components/data-display/data-vie
 import { DataViewTable } from "@/design-system/components/data-display/data-view/data-view-table";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { StatCard } from "@/features/shared/components/stat-card";
+import { StatSummaryGrid } from "@/features/shared/components/stat-summary-grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import {
   DUMMY_SCHEDULE_SUMMARY,
@@ -74,23 +73,7 @@ export function EssSchedulesPage() {
       />
 
       <VStack flex={1} gap={4}>
-        <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-          {DUMMY_SCHEDULE_SUMMARY.map((item) => (
-            <StatCard.Root key={item.label}>
-              <StatCard.Header>
-                <StatCard.Label>{item.label}</StatCard.Label>
-              </StatCard.Header>
-
-              <StatCard.Body>
-                <StatCard.Value>{item.value}</StatCard.Value>
-
-                {item.helper && (
-                  <StatCard.Helper>{item.helper}</StatCard.Helper>
-                )}
-              </StatCard.Body>
-            </StatCard.Root>
-          ))}
-        </SimpleGrid>
+        <StatSummaryGrid items={DUMMY_SCHEDULE_SUMMARY} />
 
         <VStack
           flex={1}

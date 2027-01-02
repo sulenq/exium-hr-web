@@ -163,6 +163,42 @@
           "success_toast": "{name} has been deactivated."
         }
       }
+    },
+    "employees": {
+      "title": "Employee Directory",
+      "description": "Manage master data, job titles, departments, and employment status.",
+      "search_placeholder": "Search name, NIP, job title, or branch...",
+      "columns": {
+        "employee": "Employee",
+        "role": "Job Title",
+        "department": "Department / Unit",
+        "branch": "Branch",
+        "status": "Status"
+      },
+      "filters": {
+        "status_placeholder": "All Statuses",
+        "department_placeholder": "All Departments",
+        "branch_placeholder": "All Branches",
+        "status": {
+          "active": "Active",
+          "probation": "Probation",
+          "on_leave": "On Leave",
+          "inactive": "Inactive"
+        }
+      },
+      "actions": {
+        "add": "Add Employee",
+        "view": "Details",
+        "edit": "Edit",
+        "reset": "Reset",
+        "reset_filter": "Reset Filters"
+      },
+      "empty": {
+        "title": "No employees yet",
+        "description": "Add your first employee to start managing directory, schedules, and payroll."
+      },
+      "created_toast": "{name} has been registered. Optional fields can be completed anytime.",
+      "filter_query_fallback": "filters"
     }
   }
 }

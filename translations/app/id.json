@@ -163,6 +163,42 @@
           "success_toast": "{name} berhasil dinonaktifkan."
         }
       }
+    },
+    "employees": {
+      "title": "Direktori Karyawan",
+      "description": "Kelola data induk, jabatan, divisi, dan status kepegawaian.",
+      "search_placeholder": "Cari nama, NIP, jabatan, atau cabang...",
+      "columns": {
+        "employee": "Karyawan",
+        "role": "Jabatan",
+        "department": "Divisi / Unit",
+        "branch": "Cabang",
+        "status": "Status"
+      },
+      "filters": {
+        "status_placeholder": "Semua Status",
+        "department_placeholder": "Semua Divisi",
+        "branch_placeholder": "Semua Cabang",
+        "status": {
+          "active": "Aktif",
+          "probation": "Masa Percobaan",
+          "on_leave": "Cuti",
+          "inactive": "Nonaktif"
+        }
+      },
+      "actions": {
+        "add": "Tambah Karyawan",
+        "view": "Detail",
+        "edit": "Edit",
+        "reset": "Reset",
+        "reset_filter": "Reset Filter"
+      },
+      "empty": {
+        "title": "Belum ada data karyawan",
+        "description": "Tambahkan karyawan pertama untuk mulai mengelola direktori, jadwal, dan penggajian."
+      },
+      "created_toast": "Karyawan {name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.",
+      "filter_query_fallback": "filter"
     }
   }
 }

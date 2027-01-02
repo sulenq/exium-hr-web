@@ -1,16 +1,12 @@
 // src/features/ess/pages/ess.home.page.tsx
 
-import { Sparkline } from "@/design-system/components/chart/sparkline/sparkline";
-import { Progress } from "@/design-system/components/feedback/progress/progress";
 import {
   AStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { AnimatedGrid } from "@/design-system/components/layout/grid/animated-grid";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { NavFlagBadge } from "@/design-system/components/navigation/nav/nav-flag-badge";
-import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
@@ -18,7 +14,7 @@ import { EssAttendanceCard } from "@/features/ess/components/ess-attendance-card
 import { EssAnnouncementsCard } from "@/features/ess/components/ess-announcements-card";
 import { ESS_SERVICES } from "@/features/ess/constants/ess-services.constant";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { StatCard } from "@/features/shared/components/stat-card";
+import { StatSummaryGrid } from "@/features/shared/components/stat-summary-grid";
 import { DUMMY_ESS_HOME_STATS } from "@/shared/constants/dummy-data/ess/home-stats.dummy";
 import { isNavFlagBlocked } from "@/shared/utils/navigation/nav-flag.utils";
 import { useNavigate } from "@tanstack/react-router";
@@ -40,61 +36,7 @@ export function EssHomePage() {
 
       <EssAttendanceCard />
 
-      <SimpleGrid minChildWidth={"200px"} gap={2} w={"full"}>
-        {DUMMY_ESS_HOME_STATS.map((item) => (
-          <StatCard.Root key={item.label}>
-            <StatCard.Header>
-              <StatCard.Label>{item.label}</StatCard.Label>
-
-              {item.badge && (
-                <Badge
-                  variant={"subtle"}
-                  colorPalette={item.badgeColorPalette ?? "neutral"}
-                >
-                  {item.badge}
-                </Badge>
-              )}
-            </StatCard.Header>
-
-            <StatCard.Body>
-              <StatCard.Value
-                primary={item.primary}
-                colorPalette={item.valueColorPalette}
-              >
-                {item.value}
-              </StatCard.Value>
-
-              {item.helper && <StatCard.Helper>{item.helper}</StatCard.Helper>}
-            </StatCard.Body>
-
-            {(item.progress !== undefined || item.trend) && (
-              <StatCard.Footer flexDir={"column"} align={"stretch"} gap={2}>
-                {item.progress !== undefined && (
-                  <Progress.Root
-                    value={item.progress}
-                    colorPalette={item.progressColorPalette ?? "blue"}
-                    w={"full"}
-                  >
-                    <Progress.Track>
-                      <Progress.Range />
-                    </Progress.Track>
-                  </Progress.Root>
-                )}
-
-                {item.trend && (
-                  <Sparkline
-                    data={[...item.trend]}
-                    dataKey={"value"}
-                    color={item.trendColor}
-                    width={"full"}
-                    height={"36px"}
-                  />
-                )}
-              </StatCard.Footer>
-            )}
-          </StatCard.Root>
-        ))}
-      </SimpleGrid>
+      <StatSummaryGrid items={DUMMY_ESS_HOME_STATS} minChildWidth={"200px"} />
 
       <AStack align={"start"} gap={4} w={"full"}>
         <VStack flex={1} minW={0} w={"full"} gap={2}>

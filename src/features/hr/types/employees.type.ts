@@ -12,6 +12,7 @@ export type EmployeeStatus = "active" | "on_leave" | "probation" | "inactive";
 export type EmployeeRecord = AuditFields & {
   id: string;
   nip: string;
+  nik?: string | null;
   name: string;
   avatarUrl?: string | null;
   role: string;
@@ -50,6 +51,7 @@ export type EmployeeQueryParams = PaginatedParams & {
 
 export type CreateEmployeePayload = {
   nip: string;
+  nik?: string | null;
   name: string;
   avatarUrl?: string | null;
   role: string;

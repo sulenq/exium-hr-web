@@ -23,6 +23,11 @@ import type {
   StatCardRootProps,
   StatCardValueProps,
 } from "@/features/shared/types/stat-card.type";
+import { createContext, useContext } from "react";
+
+const StatCardVariantContext = createContext<{ isSolid: boolean }>({
+  isSolid: false,
+});
 
 const StatCardRoot = (props: StatCardRootProps) => {
   // Props
@@ -52,20 +57,22 @@ const StatCardRoot = (props: StatCardRootProps) => {
       : undefined;
 
   return (
-    <VStack
-      gap={3}
-      p={4}
-      rounded={radii.container}
-      bg={isSolid ? `${resolvedPalette}.solid` : "bg.body"}
-      bgImage={backgroundImage}
-      color={isSolid ? `${resolvedPalette}.contrast` : undefined}
-      w={"full"}
-      h={"full"}
-      transition={"background-color 150ms ease"}
-      {...restProps}
-    >
-      {children}
-    </VStack>
+    <StatCardVariantContext.Provider value={{ isSolid }}>
+      <VStack
+        gap={3}
+        p={4}
+        rounded={radii.container}
+        bg={isSolid ? `${resolvedPalette}.solid` : "bg.body"}
+        bgImage={backgroundImage}
+        color={isSolid ? `${resolvedPalette}.contrast` : undefined}
+        w={"full"}
+        h={"full"}
+        transition={"background-color 150ms ease"}
+        {...restProps}
+      >
+        {children}
+      </VStack>
+    </StatCardVariantContext.Provider>
   );
 };
 
@@ -89,10 +96,18 @@ const StatCardHeader = (props: StatCardHeaderProps) => {
 
 const StatCardLabel = (props: StatCardLabelProps) => {
   // Props
-  const { children, ...restProps } = props;
+  const { children, color, opacity, ...restProps } = props;
+
+  // Contexts
+  const { isSolid } = useContext(StatCardVariantContext);
 
   return (
-    <P color={"fg.subtle"} lineClamp={1} {...restProps}>
+    <P
+      color={color ?? (isSolid ? undefined : "fg.subtle")}
+      opacity={opacity ?? (isSolid ? 0.9 : undefined)}
+      lineClamp={1}
+      {...restProps}
+    >
       {children}
     </P>
   );
@@ -109,19 +124,30 @@ const StatCardIcon = (props: StatCardIconProps) => {
     ...restProps
   } = props;
 
+  // Contexts
+  const { isSolid } = useContext(StatCardVariantContext);
+
   // Stores
   const radii = useThemeRadii();
   const themeColorPalette = useThemeColorPalette();
 
   // Derived Values
-  const resolvedPalette = primary ? themeColorPalette : colorPalette;
+  const resolvedPalette = isSolid
+    ? themeColorPalette
+    : primary
+      ? themeColorPalette
+      : colorPalette;
 
   return (
     <Center
       boxSize={8}
       rounded={radii.component}
-      bg={`${resolvedPalette}.subtle`}
-      color={`${resolvedPalette}.fg`}
+      bg={
+        isSolid
+          ? `color-mix(in srgb, var(--chakra-colors-${resolvedPalette}-contrast) 18%, transparent)`
+          : `${resolvedPalette}.subtle`
+      }
+      color={isSolid ? `${resolvedPalette}.contrast` : `${resolvedPalette}.fg`}
       flexShrink={0}
       {...restProps}
     >
@@ -154,17 +180,22 @@ const StatCardValue = (props: StatCardValueProps) => {
     ...restProps
   } = props;
 
+  // Contexts
+  const { isSolid } = useContext(StatCardVariantContext);
+
   // Stores
   const themeColorPalette = useThemeColorPalette();
 
   // Derived Values
   const resolvedColor =
     color ??
-    (primary
-      ? `${themeColorPalette}.fg`
-      : colorPalette
-        ? `${colorPalette}.fg`
-        : undefined);
+    (isSolid
+      ? undefined
+      : primary
+        ? `${themeColorPalette}.fg`
+        : colorPalette
+          ? `${colorPalette}.fg`
+          : undefined);
 
   return (
     <Heading
@@ -184,10 +215,19 @@ const StatCardValue = (props: StatCardValueProps) => {
 
 const StatCardHelper = (props: StatCardHelperProps) => {
   // Props
-  const { children, ...restProps } = props;
+  const { children, color, opacity, ...restProps } = props;
+
+  // Contexts
+  const { isSolid } = useContext(StatCardVariantContext);
 
   return (
-    <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1} {...restProps}>
+    <P
+      fontSize={"sm"}
+      color={color ?? (isSolid ? undefined : "fg.subtle")}
+      opacity={opacity ?? (isSolid ? 0.8 : undefined)}
+      lineClamp={1}
+      {...restProps}
+    >
       {children}
     </P>
   );
