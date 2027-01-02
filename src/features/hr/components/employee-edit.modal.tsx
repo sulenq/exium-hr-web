@@ -20,6 +20,7 @@ import {
   EditIdentityWorkStep,
   EditPayrollBpjsStep,
 } from "@/features/hr/components/employee-edit/employee-edit.steps";
+import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import {
   EDIT_DESKTOP_FOOTER_SCROLL_PB_PX,
   EDIT_MOBILE_FOOTER_SCROLL_PB_PX,
@@ -119,12 +120,18 @@ const EmployeeEditModalInner = (
     <NavModal.Content h={isSmallViewport ? "full" : "min(680px, 85vh)"}>
       <NavModal.Sidebar display={{ base: "none", lg: "flex" }}>
         <NavModal.SidebarHeader justify={"center"}>
-          <P textAlign={"center"} lineClamp={1}>
+          <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
             {"Edit Karyawan"}
           </P>
         </NavModal.SidebarHeader>
 
-        <NavModal.SidebarBody p={4} pt={2}>
+        <NavModal.SidebarBody p={4} pt={2} gap={4}>
+          <HrEmployeeIdentity
+            name={employee.name}
+            subtitle={`${employee.nip} • ${employee.role}`}
+            colorPalette={employee.colorPalette}
+          />
+
           <VStack gap={1} w={"full"}>
             {EDIT_STEPS.map((item, idx) => {
               const isActive = step === idx;
@@ -163,25 +170,13 @@ const EmployeeEditModalInner = (
             })}
           </VStack>
         </NavModal.SidebarBody>
-
-        <NavModal.SidebarFooter p={4}>
-          <VStack gap={1} w={"full"}>
-            <P fontSize={"sm"} color={"fg.muted"} lineClamp={1}>
-              {employee.name}
-            </P>
-
-            <P fontSize={"sm"} color={"fg.subtle"} fontFamily={"mono"}>
-              {employee.nip}
-            </P>
-          </VStack>
-        </NavModal.SidebarFooter>
       </NavModal.Sidebar>
 
       <NavModal.Page pos={"relative"}>
         <NavModal.PageHeader flexShrink={0}>
           <HStack w={"modalControlsW"} />
 
-          <P textAlign={"center"} lineClamp={1}>
+          <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
             {activeStep.title}
           </P>
 
@@ -197,39 +192,46 @@ const EmployeeEditModalInner = (
           </HStack>
         </NavModal.PageHeader>
 
-        <HStack
+        <VStack
           display={{ base: "flex", lg: "none" }}
-          gap={2}
+          gap={3}
           px={4}
           pb={3}
-          overflowX={"auto"}
           w={"full"}
           flexShrink={0}
         >
-          {EDIT_STEPS.map((item, idx) => {
-            const isActive = step === idx;
+          <HrEmployeeIdentity
+            name={employee.name}
+            subtitle={`${employee.nip} • ${employee.role}`}
+            colorPalette={employee.colorPalette}
+          />
 
-            return (
-              <Box
-                key={item.title}
-                asChild={true}
-                px={3}
-                py={2}
-                flexShrink={0}
-                rounded={radii.component}
-                bg={isActive ? "bg.subtle" : "transparent"}
-                color={isActive ? "fg" : "fg.muted"}
-                cursor={"pointer"}
-              >
-                <button type={"button"} onClick={() => setStep(idx)}>
-                  <P fontSize={"sm"} whiteSpace={"nowrap"}>
-                    {item.title}
-                  </P>
-                </button>
-              </Box>
-            );
-          })}
-        </HStack>
+          <HStack gap={2} overflowX={"auto"} w={"full"}>
+            {EDIT_STEPS.map((item, idx) => {
+              const isActive = step === idx;
+
+              return (
+                <Box
+                  key={item.title}
+                  asChild={true}
+                  px={3}
+                  py={2}
+                  flexShrink={0}
+                  rounded={radii.component}
+                  bg={isActive ? "bg.subtle" : "transparent"}
+                  color={isActive ? "fg" : "fg.muted"}
+                  cursor={"pointer"}
+                >
+                  <button type={"button"} onClick={() => setStep(idx)}>
+                    <P fontSize={"sm"} whiteSpace={"nowrap"}>
+                      {item.title}
+                    </P>
+                  </button>
+                </Box>
+              );
+            })}
+          </HStack>
+        </VStack>
 
         <NavModal.PageBody
           px={{ base: 4, lg: 6 }}
