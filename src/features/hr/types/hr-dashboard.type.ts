@@ -133,3 +133,87 @@ export type HrOperationsDashboardData = {
   siteStatuses: HrSiteStatusItem[];
   patrolFeed: HrPatrolFeedItem[];
 };
+
+export type OverviewStatsSectionProps = {
+  summary: HrDashboardSummary;
+  attendanceRate: number;
+  pendingCount: number;
+  processedCount: number;
+  totalApprovalsToday: number;
+  approvalProgress: number;
+};
+
+export type OverviewAttendanceTrendCardProps = {
+  data: ChartDataRow[];
+};
+
+export type OverviewEmploymentCompositionCardProps = {
+  data: PieChartSegment[];
+  activeEmployees: number;
+};
+
+export type OverviewApprovalQueueCardProps = {
+  items: HrDashboardApprovalItem[];
+  onResolve: (id: string) => void;
+};
+
+export type OverviewRemindersCardProps = {
+  items: HrDashboardReminderItem[];
+};
+
+export type OverviewPayrollProgressCardProps = {
+  summary: HrDashboardSummary;
+};
+
+export type OverviewDepartmentDistributionCardProps = {
+  data: BarListData[];
+};
+
+export type ExecutiveStatsSectionProps = {
+  data: HrExecutiveDashboardData;
+};
+
+export type ExecutivePayrollHistoryCardProps = {
+  data: ChartDataRow[];
+};
+
+export type ExecutiveHeadcountTurnoverCardProps = {
+  data: ChartDataRow[];
+};
+
+export type ExecutiveCostBreakdownCardProps = {
+  data: PieChartSegment[];
+  periodLabel: string;
+};
+
+export type ExecutiveBranchPayrollCardProps = {
+  data: BarListData[];
+};
+
+export type ExecutiveBranchHealthCardProps = {
+  data: ChartDataRow[];
+};
+
+export type ExecutiveInsightsCardProps = {
+  items: HrExecutiveInsight[];
+};
+
+export type OperationsStatsSectionProps = {
+  data: HrOperationsDashboardData;
+};
+
+export type OperationsSiteAttendanceCardProps = {
+  data: ChartDataRow[];
+};
+
+export type OperationsPatrolComplianceCardProps = {
+  data: ChartDataRow[];
+};
+
+export type OperationsSiteSlaCardProps = {
+  items: HrSiteStatusItem[];
+};
+
+export type OperationsPatrolFeedCardProps = {
+  items: HrPatrolFeedItem[];
+};
