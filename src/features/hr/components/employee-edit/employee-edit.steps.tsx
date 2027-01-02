@@ -28,30 +28,21 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
         <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
           <Field
             label={"NIP"}
-            helperText={"Read-only — identitas induk karyawan"}
+            invalid={Boolean(errors.nip)}
+            errorText={errors.nip?.message}
             w={"full"}
           >
-            <Input
-              {...register("nip")}
-              readOnly={true}
-              bg={"bg.muted"}
-              color={"fg.muted"}
-              w={"full"}
-            />
+            <Input {...register("nip")} w={"full"} />
           </Field>
 
           <Field
             label={"Email Akun"}
-            helperText={"Read-only — terhubung ke login"}
+            optional={true}
+            invalid={Boolean(errors.email)}
+            errorText={errors.email?.message}
             w={"full"}
           >
-            <Input
-              {...register("email")}
-              readOnly={true}
-              bg={"bg.muted"}
-              color={"fg.muted"}
-              w={"full"}
-            />
+            <Input {...register("email")} type={"email"} w={"full"} />
           </Field>
 
           <Field
@@ -135,16 +126,21 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
 
           <Field
             label={"Tanggal Bergabung"}
-            helperText={"Read-only — histori awal kerja"}
+            optional={true}
+            invalid={Boolean(errors.joinDate)}
+            errorText={errors.joinDate?.message}
             w={"full"}
           >
-            <Input
-              {...register("joinDate")}
-              readOnly={true}
-              bg={"bg.muted"}
-              color={"fg.muted"}
-              placeholder={"-"}
-              w={"full"}
+            <Controller
+              name={"joinDate"}
+              control={control}
+              render={({ field }) => (
+                <DateInput
+                  modalKey={`${modalKey}.joinDate`}
+                  value={field.value || null}
+                  onValueChange={(val) => field.onChange(val ?? "")}
+                />
+              )}
             />
           </Field>
 

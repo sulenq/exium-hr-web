@@ -229,10 +229,6 @@ const EmployeeOnboardingModalInner = (
           pb={`${scrollPbPx}px`}
         >
           <VStack gap={6} w={"full"}>
-            <P fontSize={"sm"} color={"fg.muted"} mx={4}>
-              {activeStep.helper}
-            </P>
-
             {step === 0 && (
               <IdentityWorkStep
                 modalKey={modalKey}

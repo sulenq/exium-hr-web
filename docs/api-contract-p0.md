@@ -139,3 +139,54 @@ Semua resource berikut mendukung pola CRUD standar:
 | `GET`  | `/api/v1/ess/announcements`                    | Pengumuman karyawan                    |
 | `GET`  | `/api/v1/ess/profile`                          | Profil kepegawaian (read-only)         |
 | `*`    | `/api/inbox/*`                                 | Reuse `notification.inbox.api.ts`      |
+
+---
+
+## 8. Autentikasi (`/api/auth/login`)
+
+`POST /api/auth/login` menerima `identifier` fleksibel (**Email** atau **NIP**) agar karyawan tanpa email kerja tetap dapat masuk.
+
+- **Normalisasi FE & BE:** `trim()`; jika `identifier.includes("@")` gunakan lowercase dan query `WHERE email = $1` (unique index), selain itu gunakan uppercase dan query `WHERE nip = $1` (unique index).
+- **Request Body:**
+  ```json
+  {
+    "identifier": "string (email lowercase atau NIP uppercase)",
+    "password": "string (min 6)"
+  }
+  ```
+- **Response (`200` — salah satu bentuk `data`):**
+  ```json
+  {
+    "success": true,
+    "message": "string",
+    "data": {
+      "tokenType": "Bearer",
+      "accessToken": "string",
+      "expiresIn": 3600,
+      "user": {
+        "id": "string",
+        "email": "string",
+        "name": "string",
+        "role": "internal | mitra",
+        "createdAt": "string",
+        "updatedAt": "string"
+      }
+    },
+    "timestamp": "string"
+  }
+  ```
+  Atau untuk alur MFA internal:
+  ```json
+  {
+    "mfaRequired": true,
+    "mfaToken": "string",
+    "mfaTokenExpiresIn": 300
+  }
+  ```
+  ```json
+  {
+    "requiresTotpSetup": true,
+    "mfaToken": "string",
+    "mfaTokenExpiresIn": 300
+  }
+  ```

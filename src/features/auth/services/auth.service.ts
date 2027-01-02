@@ -53,11 +53,20 @@ import {
   isDummyDataEnabled,
 } from "@/shared/utils/env/env.utils";
 
+function normalizeLoginIdentifier(raw: string): string {
+  const trimmed = raw.trim();
+  return trimmed.includes("@") ? trimmed.toLowerCase() : trimmed.toUpperCase();
+}
+
 function createDummyLoginUser(
-  email: string,
+  identifier: string,
   role: "internal" | "mitra",
   id = role === "internal" ? "2" : "1",
 ): User {
+  const normalized = normalizeLoginIdentifier(identifier);
+  const email = normalized.includes("@")
+    ? normalized
+    : `${normalized.toLowerCase()}@exium.id`;
   const now = new Date().toISOString();
   const mockToken = `mock-token-${Date.now()}`;
   localStorage.setItem("auth_token", mockToken);
@@ -112,7 +121,7 @@ export const authService = {
     removeStorage("user");
 
     if (isDummyDataEnabled()) {
-      return createDummyLoginUser(payload.email, payload.role ?? "mitra");
+      return createDummyLoginUser(payload.identifier, payload.role ?? "mitra");
     }
 
     try {
@@ -132,7 +141,7 @@ export const authService = {
       if (!isDevModeEnabled()) {
         throw error;
       }
-      return createDummyLoginUser(payload.email, payload.role ?? "mitra");
+      return createDummyLoginUser(payload.identifier, payload.role ?? "mitra");
     }
   },
 
@@ -144,9 +153,11 @@ export const authService = {
     removeStorage("user");
 
     if (isDummyDataEnabled()) {
-      if (payload.email === "internal@demo.com") {
+      const identifier = normalizeLoginIdentifier(payload.identifier);
+
+      if (identifier === "internal@demo.com") {
         const dummyInternalUser = createDummyLoginUser(
-          payload.email,
+          identifier,
           "internal",
           "3",
         );
@@ -157,7 +168,7 @@ export const authService = {
         };
       }
 
-      if (payload.email === "admin@exium.design") {
+      if (identifier === "admin@exium.design") {
         return {
           requiresTotpSetup: true,
           mfaToken: `mock-mfa-token-${Date.now()}`,

@@ -30,9 +30,9 @@ import { isDevModeEnabled } from "@/shared/utils/env/env.utils";
 import {
   ArrowRightIcon,
   CodeIcon,
-  EnvelopeSimpleIcon,
   KeyIcon,
   LockIcon,
+  UserIcon,
 } from "@phosphor-icons/react";
 import { useForm } from "react-hook-form";
 
@@ -53,7 +53,7 @@ export const SigninForm = (props: StackProps) => {
   } = useForm<SigninFormValues>({
     resolver: zodResolver(createSigninSchema),
     defaultValues: {
-      email: isDevMode ? "demo@exium.id" : "",
+      identifier: isDevMode ? "demo@exium.id" : "",
       password: isDevMode ? "demo-password" : "",
     },
   });
@@ -63,7 +63,7 @@ export const SigninForm = (props: StackProps) => {
   // Handlers
   const handleLogin = (values: SigninFormValues) => {
     signinMutation.mutate({
-      email: values.email,
+      identifier: values.identifier,
       password: values.password,
       role: "internal",
     });
@@ -97,8 +97,8 @@ export const SigninForm = (props: StackProps) => {
 
         <P color={"fg.muted"} textAlign={"center"} fontSize={"sm"}>
           {isSsoEnabled
-            ? "Sign in with your organizational SSO or email credentials."
-            : "Sign in with your email and password."}
+            ? "Sign in with your organizational SSO, email, or NIP."
+            : "Sign in with your email or NIP and password."}
         </P>
       </VStack>
 
@@ -122,7 +122,7 @@ export const SigninForm = (props: StackProps) => {
           <HStack w={"full"} align={"center"} my={1}>
             <Separator flex={1} />
             <P fontSize={"xs"} color={"fg.subtle"} px={2}>
-              {"or sign in with email"}
+              {"or sign in with email or NIP"}
             </P>
 
             <Separator flex={1} />
@@ -130,22 +130,21 @@ export const SigninForm = (props: StackProps) => {
         </>
       )}
 
-      {/* Email / Password Form */}
+      {/* Email / NIP & Password Form */}
       <VStack w={"full"} gap={4}>
         <Fieldset w={"full"}>
           <VStack w={"full"} gap={3}>
             <Field
-              label={"Email"}
-              invalid={Boolean(errors.email)}
-              errorText={errors.email?.message}
+              label={"Email atau NIP"}
+              invalid={Boolean(errors.identifier)}
+              errorText={errors.identifier?.message}
               w={"full"}
             >
               <Input
-                startElement={
-                  <AppIcon icon={EnvelopeSimpleIcon} color={"fg.subtle"} />
-                }
-                placeholder={"name@company.com"}
-                {...register("email")}
+                autoComplete={"username"}
+                startElement={<AppIcon icon={UserIcon} color={"fg.subtle"} />}
+                placeholder={"name@company.com / EXM-2026-0401"}
+                {...register("identifier")}
               />
             </Field>
 

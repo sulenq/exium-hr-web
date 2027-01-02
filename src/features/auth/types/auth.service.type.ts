@@ -8,7 +8,7 @@ import type {
 } from "@/shared/types/common-response.type";
 
 export type SigninPayload = {
-  email: string;
+  identifier: string;
   password: string;
   role?: Role;
 };

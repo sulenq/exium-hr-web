@@ -98,11 +98,14 @@ const EmployeeEditModalInner = (
       await updateMutation.mutateAsync({
         id: employee.id,
         payload: {
+          nip: values.nip || undefined,
           name: values.name,
+          email: values.email || undefined,
           role: values.role,
           department: values.department,
           branch: values.branch,
           phone: values.phone || undefined,
+          joinDate: values.joinDate || undefined,
           contractEndDate: values.contractEndDate || undefined,
           lastEducationInstitution:
             values.lastEducationInstitution || undefined,
@@ -125,11 +128,13 @@ const EmployeeEditModalInner = (
           </P>
         </NavModal.SidebarHeader>
 
-        <NavModal.SidebarBody p={4} pt={2} gap={4}>
-          <HrEmployeeIdentity
-            name={employee.name}
-            subtitle={`${employee.nip} • ${employee.role}`}
-          />
+        <NavModal.SidebarBody gap={4}>
+          <Box px={2} w={"full"}>
+            <HrEmployeeIdentity
+              name={employee.name}
+              subtitle={`${employee.nip} • ${employee.role}`}
+            />
+          </Box>
 
           <VStack gap={1} w={"full"}>
             {EDIT_STEPS.map((item, idx) => {
@@ -140,7 +145,7 @@ const EmployeeEditModalInner = (
                   key={item.title}
                   asChild={true}
                   w={"full"}
-                  px={3}
+                  px={2}
                   py={2}
                   textAlign={"left"}
                   rounded={radii.component}
@@ -237,10 +242,6 @@ const EmployeeEditModalInner = (
           pb={`${scrollPbPx}px`}
         >
           <VStack gap={6} w={"full"}>
-            <P fontSize={"sm"} color={"fg.muted"} mx={4}>
-              {activeStep.helper}
-            </P>
-
             {step === 0 && (
               <EditIdentityWorkStep
                 modalKey={modalKey}

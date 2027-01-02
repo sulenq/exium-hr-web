@@ -32,26 +32,18 @@ export const EDIT_STEPS = [
   {
     title: "Identitas & Kerja",
     shortDesc: "NIP, status, penempatan",
-    helper:
-      "NIP, email akun, dan tanggal bergabung bersifat read-only. Perubahan identitas akun dilakukan melalui administrator.",
   },
   {
     title: "Payroll & BPJS",
     shortDesc: "Pajak, bank, BPJS",
-    helper:
-      "Perbarui data pajak (PPh 21 TER), rekening transfer gaji, dan nomor kepesertaan BPJS.",
   },
   {
     title: "Domisili & Darurat",
     shortDesc: "Alamat & kontak darurat",
-    helper:
-      "Perbarui alamat tempat tinggal terkini serta kontak darurat aktif karyawan.",
   },
   {
     title: "Pendidikan",
     shortDesc: "Latar belakang & catatan",
-    helper:
-      "Lengkapi atau koreksi riwayat pendidikan terakhir dan catatan kepegawaian.",
   },
 ] as const;
 

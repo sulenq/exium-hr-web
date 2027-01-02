@@ -6,10 +6,37 @@ import { z } from "zod";
 
 export const createSigninSchema = () =>
   z.object({
-    email: z
+    identifier: z
       .string()
+      .trim()
       .min(1, t["validation.required"]())
-      .pipe(z.email(t["validation.email_invalid"]())),
+      .superRefine((val, ctx) => {
+        if (val.includes("@")) {
+          const emailCheck = z.email().safeParse(val);
+          if (!emailCheck.success) {
+            ctx.addIssue({
+              code: "custom",
+              message: t["validation.email_invalid"](),
+            });
+          }
+          return;
+        }
+
+        if (/\s/.test(val)) {
+          ctx.addIssue({
+            code: "custom",
+            message: "NIP tidak boleh mengandung spasi.",
+          });
+          return;
+        }
+
+        if (val.length < 3) {
+          ctx.addIssue({
+            code: "custom",
+            message: "NIP minimal 3 karakter.",
+          });
+        }
+      }),
     password: z
       .string()
       .min(1, t["validation.required"]())

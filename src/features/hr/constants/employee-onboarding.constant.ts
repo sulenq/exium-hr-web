@@ -34,26 +34,18 @@ export const ONBOARDING_STEPS = [
   {
     title: "Identitas & Kerja",
     shortDesc: "Wajib • Hari pertama",
-    helper:
-      "Isi data minimum hari pertama agar karyawan langsung terdaftar di direktori, absensi, dan kontrak.",
   },
   {
     title: "Payroll & BPJS",
     shortDesc: "Opsional • Pajak & bank",
-    helper:
-      "Seluruh data payroll, pajak (PPh 21 TER), dan BPJS dapat dilengkapi sebelum tutup buku payroll.",
   },
   {
     title: "Domisili & Darurat",
     shortDesc: "Opsional • Alamat & kontak",
-    helper:
-      "Lengkapi alamat domisili serta kontak darurat yang dapat dihubungi dalam keadaan mendesak.",
   },
   {
     title: "Pendidikan",
     shortDesc: "Opsional • Latar belakang",
-    helper:
-      "Riwayat pendidikan terakhir serta catatan tambahan penempatan atau sertifikasi.",
   },
 ] as const;
 

@@ -43,10 +43,15 @@ export const postLoginApi = async (
   payload: SigninPayload,
   signal?: AbortSignal,
 ): Promise<AuthLoginResponse<User>> => {
+  const trimmed = payload.identifier.trim();
+  const identifier = trimmed.includes("@")
+    ? trimmed.toLowerCase()
+    : trimmed.toUpperCase();
+
   return apiClient.post<AuthLoginResponse<User>>(
     "/api/auth/login",
     {
-      email: payload.email,
+      identifier,
       password: payload.password,
     },
     { signal },
