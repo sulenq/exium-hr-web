@@ -21,17 +21,14 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { useContextPanelDisclosure } from "@/design-system/components/overlay/hooks/use-context-panel-disclosure";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
+import { EmployeeEditModal } from "@/features/hr/components/employee-edit.modal";
 import { EmployeeOnboardingModal } from "@/features/hr/components/employee-onboarding.modal";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
-import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { EMPLOYEE_FORM_FIELDS } from "@/features/hr/constants/hr-employee-form-fields.constant";
 import {
   useCreateEmployeeMutation,
   useEmployeesQuery,
-  useUpdateEmployeeMutation,
 } from "@/features/hr/hooks/use-employees.query";
 import type {
   EmployeeRecord,
@@ -107,21 +104,17 @@ export function HrEmployeesPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-  const [editing, setEditing] = useState<EmployeeRecord | null>(null);
 
   // Hooks
   const { open: openPanel } = useContextPanelDisclosure({
     panelKey: "employee",
   });
-  const editModal = usePopDisclosure({ modalKey: "hr-employee-edit" });
-  const { open: openEditModal } = editModal;
   const { data, isLoading, isFetching } = useEmployeesQuery({
     page,
     pageSize,
     search,
   });
   const createMutation = useCreateEmployeeMutation();
-  const updateMutation = useUpdateEmployeeMutation();
 
   // Derived Values
   const items = useMemo(() => data?.items ?? [], [data]);
@@ -145,14 +138,18 @@ export function HrEmployeesPage() {
           key: "edit",
           label: "Edit",
           icon: PencilSimpleIcon,
-          onClick: (row: EmployeeRecord) => {
-            setEditing(row);
-            openEditModal();
+          modal: {
+            triggerComponent: (row: EmployeeRecord) => (
+              <EmployeeEditModal
+                modalKey={`hr-employee-edit-${row.id}`}
+                employee={row}
+              />
+            ),
           },
         },
       ] as DataViewItemActionsGenerator<EmployeeRecord>[],
     }),
-    [items, openPanel, openEditModal],
+    [items, openPanel],
   );
 
   return (
@@ -434,51 +431,6 @@ export function HrEmployeesPage() {
           )}
         </VStack>
       </VStack>
-
-      <MasterFormModal
-        modalKey={"hr-employee-edit"}
-        title={"Edit Karyawan"}
-        fields={EMPLOYEE_FORM_FIELDS}
-        initialValues={
-          editing
-            ? {
-                nip: editing.nip,
-                name: editing.name,
-                role: editing.role,
-                department: editing.department,
-                branch: editing.branch,
-                email: editing.email,
-                phone: editing.phone,
-                lastEducationInstitution: editing.lastEducationInstitution,
-                lastEducationMajor: editing.lastEducationMajor,
-                status: editing.status,
-              }
-            : undefined
-        }
-        isSubmitting={updateMutation.isPending}
-        onSubmitValues={async (v) => {
-          if (!editing) return;
-          await updateMutation.mutateAsync({
-            id: editing.id,
-            payload: {
-              nip: String(v.nip),
-              name: String(v.name),
-              role: String(v.role),
-              department: String(v.department),
-              branch: String(v.branch),
-              email: String(v.email || ""),
-              phone: String(v.phone || ""),
-              lastEducationInstitution: String(
-                v.lastEducationInstitution || "",
-              ),
-              lastEducationMajor: String(v.lastEducationMajor || ""),
-              status: String(v.status) as EmployeeStatus,
-            },
-          });
-          toast.success(`Data ${String(v.name)} berhasil diperbarui.`);
-          setEditing(null);
-        }}
-      />
     </AppContentContainer>
   );
 }

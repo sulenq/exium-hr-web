@@ -1,7 +1,7 @@
 // src/features/hr/components/employee-submenus/attendance/attendance-item.tsx
 
 import { AttendanceStatus } from "@/features/hr/components/employee-submenus/attendance/attendance-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { AttendanceItemProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const AttendanceItem = (props: AttendanceItemProps) => {
@@ -9,7 +9,7 @@ export const AttendanceItem = (props: AttendanceItemProps) => {
   const { log } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={log.dateLabel}
       meta={
         log.status === "off"

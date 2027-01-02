@@ -4,11 +4,11 @@ import { Progress } from "@/design-system/components/feedback/progress/progress"
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewRow,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewRow,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { OvertimeOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const OvertimeOverview = (props: OvertimeOverviewProps) => {
@@ -23,11 +23,11 @@ export const OvertimeOverview = (props: OvertimeOverviewProps) => {
   const isNearCap = capPct > 80;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Jam Lembur Bulan Ini"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Jam Lembur Bulan Ini"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(data.monthlyHours)}
           unit={"jam"}
           helper={`Dari batas ${data.monthlyCapHours} jam per bulan`}
@@ -37,7 +37,10 @@ export const OvertimeOverview = (props: OvertimeOverviewProps) => {
       <Separator />
 
       <VStack gap={3} w={"full"}>
-        <SubmenuOverviewRow label={"Pemakaian"} value={`${capPct}%`}>
+        <EmployeeDetailSubmenuOverviewRow
+          label={"Pemakaian"}
+          value={`${capPct}%`}
+        >
           <Progress.Root
             value={capPct}
             colorPalette={isNearCap ? "orange" : "blue"}
@@ -46,13 +49,13 @@ export const OvertimeOverview = (props: OvertimeOverviewProps) => {
               <Progress.Range />
             </Progress.Track>
           </Progress.Root>
-        </SubmenuOverviewRow>
+        </EmployeeDetailSubmenuOverviewRow>
 
-        <SubmenuOverviewRow
+        <EmployeeDetailSubmenuOverviewRow
           label={"Sisa kuota"}
           value={`${Math.max(0, data.monthlyCapHours - data.monthlyHours)} jam`}
         />
       </VStack>
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

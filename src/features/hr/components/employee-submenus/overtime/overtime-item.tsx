@@ -2,7 +2,7 @@
 
 import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { OvertimeStatus } from "@/features/hr/components/employee-submenus/overtime/overtime-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { OvertimeItemProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const OvertimeItem = (props: OvertimeItemProps) => {
@@ -10,7 +10,7 @@ export const OvertimeItem = (props: OvertimeItemProps) => {
   const { employeeId, item, isSubmitting, onDecide } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={`${item.dateLabel} • ${item.hours} jam`}
       meta={`${item.splNumber} • ${item.timeRange} • ${item.estimatedPay}`}
       description={item.reason}

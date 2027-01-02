@@ -13,9 +13,9 @@ import {
 } from "@/features/hr/components/employee-submenus/licenses/licenses.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { LicensesSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -36,7 +36,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
   );
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -94,7 +94,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
         <LicensesOverview items={items} />
       </VStack>
 
-      <SubmenuSection title={"Daftar Sertifikasi & Lisensi"}>
+      <EmployeeDetailSubmenuSection title={"Daftar Sertifikasi & Lisensi"}>
         <VStack gap={2} w={"full"}>
           {items.slice(0, 5).map((item) => (
             <LicenseItem
@@ -108,7 +108,7 @@ export const LicensesSubmenuView = (props: LicensesSubmenuViewProps) => {
             />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

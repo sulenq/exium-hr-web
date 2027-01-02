@@ -14,9 +14,9 @@ import {
 } from "@/features/hr/components/employee-submenus/activity/activity.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type {
   ActivitySubmenuViewProps,
   EmployeeActivityItem,
@@ -40,7 +40,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
       : items.filter((item) => item.category === category);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -61,7 +61,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
         </SubmenuHistoryModal>
       }
     >
-      <SubmenuSection title={"Riwayat Audit & Aktivitas"}>
+      <EmployeeDetailSubmenuSection title={"Riwayat Audit & Aktivitas"}>
         <VStack gap={2} w={"full"}>
           <HStack gap={2} px={3} flexWrap={"wrap"} w={"full"}>
             {ACTIVITY_FILTERS.map((filter) => (
@@ -91,7 +91,7 @@ export const ActivitySubmenuView = (props: ActivitySubmenuViewProps) => {
             )}
           </VStack>
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

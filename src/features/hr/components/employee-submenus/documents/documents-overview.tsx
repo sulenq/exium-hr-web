@@ -4,11 +4,11 @@ import { SegmentedProgress } from "@/design-system/components/feedback/segmented
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewRow,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewRow,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { DocumentsOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const DocumentsOverview = (props: DocumentsOverviewProps) => {
@@ -22,11 +22,11 @@ export const DocumentsOverview = (props: DocumentsOverviewProps) => {
   ).length;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Dokumen Wajib"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Dokumen Wajib"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(data.mandatoryCompleted)}
           unit={`/ ${data.mandatoryTotal} lengkap`}
           helper={
@@ -39,7 +39,7 @@ export const DocumentsOverview = (props: DocumentsOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewRow label={"Kelengkapan"} value={`${pct}%`}>
+      <EmployeeDetailSubmenuOverviewRow label={"Kelengkapan"} value={`${pct}%`}>
         <SegmentedProgress.Root
           value={data.mandatoryCompleted}
           max={data.mandatoryTotal}
@@ -49,7 +49,7 @@ export const DocumentsOverview = (props: DocumentsOverviewProps) => {
 
           <SegmentedProgress.Track bg={"bg.emphasized"} />
         </SegmentedProgress.Root>
-      </SubmenuOverviewRow>
-    </SubmenuOverviewCard>
+      </EmployeeDetailSubmenuOverviewRow>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

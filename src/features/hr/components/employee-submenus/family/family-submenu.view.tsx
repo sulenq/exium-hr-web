@@ -12,9 +12,9 @@ import {
 } from "@/features/hr/components/employee-submenus/family/family.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { FamilySubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -33,7 +33,7 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
   const emergencyContacts = items.filter((member) => member.isEmergencyContact);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -80,16 +80,16 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
       }
     >
       {!isEmptyArray(emergencyContacts) && (
-        <SubmenuSection title={"Kontak Darurat Prioritas"}>
+        <EmployeeDetailSubmenuSection title={"Kontak Darurat Prioritas"}>
           <VStack gap={2} w={"full"}>
             {emergencyContacts.map((contact) => (
               <FamilyEmergencyItem key={`ec-${contact.id}`} contact={contact} />
             ))}
           </VStack>
-        </SubmenuSection>
+        </EmployeeDetailSubmenuSection>
       )}
 
-      <SubmenuSection title={"Anggota Keluarga & Tanggungan"}>
+      <EmployeeDetailSubmenuSection title={"Anggota Keluarga & Tanggungan"}>
         <VStack gap={2} w={"full"}>
           {items.slice(0, 5).map((member) => (
             <FamilyItem
@@ -103,7 +103,7 @@ export const FamilySubmenuView = (props: FamilySubmenuViewProps) => {
             />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

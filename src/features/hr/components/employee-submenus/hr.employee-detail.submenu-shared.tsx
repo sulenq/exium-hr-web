@@ -1,4 +1,4 @@
-// src/features/hr/components/employee-submenus/submenu-shared.tsx
+// src/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared.tsx
 
 import { Box } from "@/design-system/components/layout/box/box";
 import { Container } from "@/design-system/components/layout/container/container";
@@ -11,18 +11,20 @@ import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import type {
-  SubmenuListItemProps,
-  SubmenuMetricTileProps,
-  SubmenuOverviewCardProps,
-  SubmenuOverviewHeaderProps,
-  SubmenuOverviewHeroProps,
-  SubmenuOverviewMetricsProps,
-  SubmenuOverviewRowProps,
-  SubmenuPanelLayoutProps,
-  SubmenuSectionProps,
+  EmployeeDetailEmployeeDetailSubmenuListItemProps,
+  EmployeeDetailEmployeeDetailSubmenuMetricTileProps,
+  EmployeeDetailEmployeeDetailSubmenuOverviewCardProps,
+  EmployeeDetailEmployeeDetailSubmenuOverviewHeaderProps,
+  EmployeeDetailEmployeeDetailSubmenuOverviewHeroProps,
+  EmployeeDetailEmployeeDetailSubmenuOverviewMetricsProps,
+  EmployeeDetailEmployeeDetailSubmenuOverviewRowProps,
+  EmployeeDetailEmployeeDetailSubmenuPanelLayoutProps,
+  EmployeeDetailEmployeeDetailSubmenuSectionProps,
 } from "@/features/hr/types/employee-submenus.type";
 
-export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
+export const EmployeeDetailSubmenuPanelLayout = (
+  props: EmployeeDetailEmployeeDetailSubmenuPanelLayoutProps,
+) => {
   // Props
   const { employee, footer, children } = props;
 
@@ -46,7 +48,9 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   );
 };
 
-export const SubmenuSection = (props: SubmenuSectionProps) => {
+export const EmployeeDetailSubmenuSection = (
+  props: EmployeeDetailEmployeeDetailSubmenuSectionProps,
+) => {
   // Props
   const { title, action, children } = props;
 
@@ -77,7 +81,9 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
   );
 };
 
-export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
+export const EmployeeDetailSubmenuMetricTile = (
+  props: EmployeeDetailEmployeeDetailSubmenuMetricTileProps,
+) => {
   // Props
   const { label, value, colorPalette } = props;
 
@@ -108,7 +114,9 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
   );
 };
 
-export const SubmenuListItem = (props: SubmenuListItemProps) => {
+export const EmployeeDetailSubmenuListItem = (
+  props: EmployeeDetailEmployeeDetailSubmenuListItemProps,
+) => {
   // Props
   const { title, meta, description, right, actions } = props;
 
@@ -157,7 +165,9 @@ export const SubmenuListItem = (props: SubmenuListItemProps) => {
   );
 };
 
-export const SubmenuOverviewCard = (props: SubmenuOverviewCardProps) => {
+export const EmployeeDetailSubmenuOverviewCard = (
+  props: EmployeeDetailEmployeeDetailSubmenuOverviewCardProps,
+) => {
   // Props
   const { children } = props;
 
@@ -171,7 +181,9 @@ export const SubmenuOverviewCard = (props: SubmenuOverviewCardProps) => {
   );
 };
 
-export const SubmenuOverviewHeader = (props: SubmenuOverviewHeaderProps) => {
+export const EmployeeDetailSubmenuOverviewHeader = (
+  props: EmployeeDetailEmployeeDetailSubmenuOverviewHeaderProps,
+) => {
   // Props
   const { label, right } = props;
 
@@ -190,7 +202,9 @@ export const SubmenuOverviewHeader = (props: SubmenuOverviewHeaderProps) => {
   );
 };
 
-export const SubmenuOverviewHero = (props: SubmenuOverviewHeroProps) => {
+export const EmployeeDetailSubmenuOverviewHero = (
+  props: EmployeeDetailEmployeeDetailSubmenuOverviewHeroProps,
+) => {
   // Props
   const { value, unit, helper } = props;
 
@@ -229,7 +243,9 @@ export const SubmenuOverviewHero = (props: SubmenuOverviewHeroProps) => {
   );
 };
 
-export const SubmenuOverviewRow = (props: SubmenuOverviewRowProps) => {
+export const EmployeeDetailSubmenuOverviewRow = (
+  props: EmployeeDetailEmployeeDetailSubmenuOverviewRowProps,
+) => {
   // Props
   const { label, value, children } = props;
 
@@ -272,7 +288,9 @@ export const SubmenuOverviewRow = (props: SubmenuOverviewRowProps) => {
   );
 };
 
-export const SubmenuOverviewMetrics = (props: SubmenuOverviewMetricsProps) => {
+export const EmployeeDetailSubmenuOverviewMetrics = (
+  props: EmployeeDetailEmployeeDetailSubmenuOverviewMetricsProps,
+) => {
   // Props
   const { items } = props;
 

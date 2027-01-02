@@ -3,11 +3,11 @@
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { LicensesOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const LicensesOverview = (props: LicensesOverviewProps) => {
@@ -21,11 +21,11 @@ export const LicensesOverview = (props: LicensesOverviewProps) => {
   ).length;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Sertifikasi & Lisensi"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Sertifikasi & Lisensi"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(activeCount)}
           unit={`/ ${items.length} aktif`}
           helper={"Pantau masa berlaku STR, SIP, dan sertifikat profesi"}
@@ -34,7 +34,7 @@ export const LicensesOverview = (props: LicensesOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           {
             label: "Aktif",
@@ -48,6 +48,6 @@ export const LicensesOverview = (props: LicensesOverviewProps) => {
           },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

@@ -13,9 +13,9 @@ import {
 } from "@/features/hr/components/employee-submenus/leave/leave.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { LeaveSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -39,7 +39,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
     .slice(0, 4);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -87,7 +87,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
         <LeaveOverview data={data} />
       </Box>
 
-      <SubmenuSection title={"Riwayat Pengajuan Cuti"}>
+      <EmployeeDetailSubmenuSection title={"Riwayat Pengajuan Cuti"}>
         <VStack gap={2} w={"full"}>
           {recentRequests.map((request) => (
             <LeaveItem
@@ -104,7 +104,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
             />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

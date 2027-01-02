@@ -15,9 +15,9 @@ import { PayrollOverview } from "@/features/hr/components/employee-submenus/payr
 import { PAYROLL_HISTORY_COLUMNS } from "@/features/hr/components/employee-submenus/payroll/payroll.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { PayrollSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
@@ -33,7 +33,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
   const historyItems = data.history ?? [];
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -76,7 +76,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
         <PayrollOverview data={data} />
       </Box>
 
-      <SubmenuSection title={"Rincian Komponen Slip Gaji"}>
+      <EmployeeDetailSubmenuSection title={"Rincian Komponen Slip Gaji"}>
         {data.lines.map((line, idx) => (
           <Fragment key={line.label}>
             {idx > 0 && <Separator />}
@@ -93,7 +93,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
             </HStack>
           </Fragment>
         ))}
-      </SubmenuSection>
+      </EmployeeDetailSubmenuSection>
 
       <DetailSectionCard
         title={"Pajak, BPJS & Rekening"}
@@ -126,7 +126,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
         ]}
       />
 
-      <SubmenuSection
+      <EmployeeDetailSubmenuSection
         title={"Riwayat Slip Gaji"}
         action={
           !isEmptyArray(historyItems) && (
@@ -143,7 +143,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
             <PayrollHistoryItem key={item.id} item={item} />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

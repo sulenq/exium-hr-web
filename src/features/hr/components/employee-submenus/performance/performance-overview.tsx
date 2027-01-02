@@ -9,10 +9,10 @@ import {
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import { P } from "@/design-system/components/typography/p/p";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { PerformanceOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const PerformanceOverview = (props: PerformanceOverviewProps) => {
@@ -29,9 +29,9 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
   const hasWarning = data.activeWarningCount > 0;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={3} w={"full"}>
-        <SubmenuOverviewHeader label={"Ringkasan KPI Terbaru"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Ringkasan KPI Terbaru"} />
 
         <HStack gap={4} align={"center"} w={"full"}>
           <ProgressCircle.Root
@@ -71,7 +71,7 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           { label: "Total Catatan", value: String(data.items.length) },
           {
@@ -81,6 +81,6 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
           },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

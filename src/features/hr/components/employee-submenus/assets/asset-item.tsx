@@ -6,7 +6,7 @@ import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { HStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
 import { AssetStatus } from "@/features/hr/components/employee-submenus/assets/asset-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { AssetItemProps } from "@/features/hr/types/employee-submenu-items.type";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react";
 
@@ -15,7 +15,7 @@ export const AssetItem = (props: AssetItemProps) => {
   const { asset, isUpdating, onToggleStatus } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={asset.name}
       meta={`SN: ${asset.serialNumber} • ${asset.handedOverAt}`}
       description={

@@ -3,7 +3,7 @@
 import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { P } from "@/design-system/components/typography/p/p";
 import { ReimbursementStatus } from "@/features/hr/components/employee-submenus/reimbursements/reimbursement-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { ReimbursementItemProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const ReimbursementItem = (props: ReimbursementItemProps) => {
@@ -11,7 +11,7 @@ export const ReimbursementItem = (props: ReimbursementItemProps) => {
   const { employeeId, item, isSubmitting, onDecide } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={item.title}
       meta={`${item.category} • ${item.dateLabel}`}
       description={

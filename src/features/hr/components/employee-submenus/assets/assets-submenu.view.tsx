@@ -13,9 +13,9 @@ import {
 } from "@/features/hr/components/employee-submenus/assets/assets.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { AssetsSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -30,7 +30,7 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
   const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -79,7 +79,7 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
         <AssetsOverview items={items} />
       </Box>
 
-      <SubmenuSection title={"Inventaris & Aset Dipegang"}>
+      <EmployeeDetailSubmenuSection title={"Inventaris & Aset Dipegang"}>
         <VStack gap={2} w={"full"}>
           {items.slice(0, 5).map((asset) => (
             <AssetItem
@@ -93,7 +93,7 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
             />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

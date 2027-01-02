@@ -306,20 +306,20 @@ export type SubmenuViewProps = {
   employee: HrEmployeeSummary;
 };
 
-export type SubmenuSectionProps = {
+export type EmployeeDetailEmployeeDetailSubmenuSectionProps = {
   title?: string;
   icon?: Icon;
   action?: ReactNode;
   children: ReactNode;
 };
 
-export type SubmenuMetricTileProps = {
+export type EmployeeDetailEmployeeDetailSubmenuMetricTileProps = {
   label: string;
   value: string;
   colorPalette?: string;
 };
 
-export type SubmenuListItemProps = {
+export type EmployeeDetailEmployeeDetailSubmenuListItemProps = {
   title: ReactNode;
   meta?: ReactNode;
   description?: ReactNode;
@@ -348,7 +348,7 @@ export type SubmenuRowAction = {
   onClick: () => void;
 };
 
-export type SubmenuPanelLayoutProps = {
+export type EmployeeDetailEmployeeDetailSubmenuPanelLayoutProps = {
   employee: HrEmployeeSummary;
   menu: HrEmployeeSubmenuItem;
   footer?: ReactNode;
@@ -453,33 +453,33 @@ export type EmployeeOnboardingFooterProps = {
   onSubmit: () => void;
 };
 
-export type SubmenuOverviewCardProps = {
+export type EmployeeDetailEmployeeDetailSubmenuOverviewCardProps = {
   children: ReactNode;
 };
 
-export type SubmenuOverviewHeaderProps = {
+export type EmployeeDetailEmployeeDetailSubmenuOverviewHeaderProps = {
   label: ReactNode;
   right?: ReactNode;
 };
 
-export type SubmenuOverviewHeroProps = {
+export type EmployeeDetailEmployeeDetailSubmenuOverviewHeroProps = {
   value: ReactNode;
   unit?: string;
   helper?: ReactNode;
 };
 
-export type SubmenuOverviewRowProps = {
+export type EmployeeDetailEmployeeDetailSubmenuOverviewRowProps = {
   label: ReactNode;
   value: ReactNode;
   children?: ReactNode;
 };
 
-export type SubmenuOverviewMetricItem = {
+export type EmployeeDetailSubmenuOverviewMetricItem = {
   label: string;
   value: string;
   colorPalette?: string;
 };
 
-export type SubmenuOverviewMetricsProps = {
-  items: SubmenuOverviewMetricItem[];
+export type EmployeeDetailEmployeeDetailSubmenuOverviewMetricsProps = {
+  items: EmployeeDetailSubmenuOverviewMetricItem[];
 };

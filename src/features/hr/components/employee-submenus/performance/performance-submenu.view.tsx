@@ -14,9 +14,9 @@ import {
 } from "@/features/hr/components/employee-submenus/performance/performance.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type {
@@ -34,7 +34,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
   const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -94,7 +94,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
         <PerformanceOverview data={data} />
       </VStack>
 
-      <SubmenuSection title={"Riwayat Evaluasi & Disiplin"}>
+      <EmployeeDetailSubmenuSection title={"Riwayat Evaluasi & Disiplin"}>
         <VStack px={3} py={3} w={"full"}>
           <Timeline.Root>
             {data.items.slice(0, 4).map((item) => (
@@ -102,7 +102,7 @@ export const PerformanceSubmenuView = (props: PerformanceSubmenuViewProps) => {
             ))}
           </Timeline.Root>
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

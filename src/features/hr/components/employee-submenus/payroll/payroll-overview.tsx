@@ -5,10 +5,10 @@ import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import { P } from "@/design-system/components/typography/p/p";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { PayrollOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const PayrollOverview = (props: PayrollOverviewProps) => {
@@ -16,9 +16,9 @@ export const PayrollOverview = (props: PayrollOverviewProps) => {
   const { data } = props;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader
+        <EmployeeDetailSubmenuOverviewHeader
           label={"Take Home Pay"}
           right={
             <P fontSize={"sm"} color={"fg.subtle"}>
@@ -40,12 +40,12 @@ export const PayrollOverview = (props: PayrollOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           { label: "Bruto", value: data.grossAmount },
           { label: "Potongan", value: data.deductionAmount },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

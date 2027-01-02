@@ -10,9 +10,9 @@ import { AttendanceOverview } from "@/features/hr/components/employee-submenus/a
 import { ATTENDANCE_COLUMNS } from "@/features/hr/components/employee-submenus/attendance/attendance.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { AttendanceSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
 import { PlusIcon } from "@phosphor-icons/react";
 
@@ -21,7 +21,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
   const { employee, menu, data } = props;
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -60,13 +60,13 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
         <AttendanceOverview data={data} />
       </Box>
 
-      <SubmenuSection title={"Riwayat Kehadiran Terbaru"}>
+      <EmployeeDetailSubmenuSection title={"Riwayat Kehadiran Terbaru"}>
         <VStack gap={2} w={"full"}>
           {data.logs.slice(0, 5).map((log) => (
             <AttendanceItem key={log.id} log={log} />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

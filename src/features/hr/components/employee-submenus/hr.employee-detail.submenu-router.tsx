@@ -20,7 +20,7 @@ import { OvertimeSubmenuView } from "@/features/hr/components/employee-submenus/
 import { PayrollSubmenuView } from "@/features/hr/components/employee-submenus/payroll/payroll-submenu.view";
 import { PerformanceSubmenuView } from "@/features/hr/components/employee-submenus/performance/performance-submenu.view";
 import { ReimbursementsSubmenuView } from "@/features/hr/components/employee-submenus/reimbursements/reimbursements-submenu.view";
-import { SubmenuPanelLayout } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuPanelLayout } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { useEmployeeSubmenuBundleQuery } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { HrEmployeeDetailSubmenuRouterProps } from "@/features/hr/types/employee-submenus.type";
 
@@ -37,19 +37,19 @@ export const HrEmployeeDetailSubmenuRouter = (
 
   if (isLoading) {
     return (
-      <SubmenuPanelLayout employee={employee} menu={menu}>
+      <EmployeeDetailSubmenuPanelLayout employee={employee} menu={menu}>
         <VStack gap={3} p={4} w={"full"}>
           <Skeleton h={"96px"} w={"full"} />
 
           <Skeleton h={"220px"} w={"full"} />
         </VStack>
-      </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuPanelLayout>
     );
   }
 
   if (isError || !data) {
     return (
-      <SubmenuPanelLayout employee={employee} menu={menu}>
+      <EmployeeDetailSubmenuPanelLayout employee={employee} menu={menu}>
         <Center px={4} py={8} w={"full"}>
           <StateRetry
             title={`Gagal memuat ${menu.title}`}
@@ -59,7 +59,7 @@ export const HrEmployeeDetailSubmenuRouter = (
             }}
           />
         </Center>
-      </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuPanelLayout>
     );
   }
 
@@ -176,7 +176,7 @@ export const HrEmployeeDetailSubmenuRouter = (
   }
 
   return (
-    <SubmenuPanelLayout employee={employee} menu={menu}>
+    <EmployeeDetailSubmenuPanelLayout employee={employee} menu={menu}>
       <Center px={4} py={8} w={"full"}>
         <StateNoData
           icon={menu.icon}
@@ -184,6 +184,6 @@ export const HrEmployeeDetailSubmenuRouter = (
           description={menu.description}
         />
       </Center>
-    </SubmenuPanelLayout>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

@@ -8,7 +8,7 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
 import { LoanStatus } from "@/features/hr/components/employee-submenus/loans/loan-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { LoanItemProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const LoanItem = (props: LoanItemProps) => {
@@ -16,7 +16,7 @@ export const LoanItem = (props: LoanItemProps) => {
   const { loan, isSubmitting, onPayInstallment } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={loan.title}
       meta={`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
       right={<LoanStatus status={loan.status} />}

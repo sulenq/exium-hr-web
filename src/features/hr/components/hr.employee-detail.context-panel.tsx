@@ -16,6 +16,7 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { UserIdCard } from "@/features/auth/components/ui/user-id-card";
+import { EmployeeEditModal } from "@/features/hr/components/employee-edit.modal";
 import { HrEmployeeDetailSubmenuRouter } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-router";
 import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
 import { EMPLOYEE_SUBMENU_GROUPS } from "@/features/hr/constants/hr-employee-submenus.constant";
@@ -29,7 +30,7 @@ export const HrEmployeeDetailContextPanel = (
   props: HrEmployeeDetailContextPanelProps,
 ) => {
   // Props
-  const { employee, onSelectMenu, onEdit } = props;
+  const { employee, employeeRecord, onSelectMenu } = props;
 
   // Contexts
   const { push } = useContextPanel();
@@ -72,11 +73,16 @@ export const HrEmployeeDetailContextPanel = (
               {`${employee.nip} • ${employee.branch}`}
             </P>
 
-            {onEdit && (
-              <Button primary={true} variant={"ghost"} onClick={onEdit}>
-                <AppIcon icon={PencilSimpleIcon} />
-                {"Edit"}
-              </Button>
+            {employeeRecord && (
+              <EmployeeEditModal
+                modalKey={`hr-employee-detail-edit-${employee.id}`}
+                employee={employeeRecord}
+              >
+                <Button primary={true} variant={"ghost"}>
+                  <AppIcon icon={PencilSimpleIcon} />
+                  {"Edit"}
+                </Button>
+              </EmployeeEditModal>
             )}
           </VStack>
 
@@ -128,7 +134,7 @@ export const HrEmployeeDetailContextPanel = (
                           push(
                             <HrEmployeeDetailProfileContextPanel
                               employee={employee}
-                              onEdit={onEdit}
+                              employeeRecord={employeeRecord}
                             />,
                             { urlParams },
                           );

@@ -5,7 +5,7 @@ import { StatusLabel } from "@/design-system/components/feedback/status-label/st
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { HStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { FamilyItemProps } from "@/features/hr/types/employee-submenu-items.type";
 import { TrashIcon } from "@phosphor-icons/react";
 
@@ -20,7 +20,7 @@ export const FamilyItem = (props: FamilyItemProps) => {
       .join(" • ") || "Tidak ada catatan tambahan";
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={
         <HStack gap={2} align={"center"} flexWrap={"wrap"}>
           <P fontWeight={"medium"}>{member.name}</P>

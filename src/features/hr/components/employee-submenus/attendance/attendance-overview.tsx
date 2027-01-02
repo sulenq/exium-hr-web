@@ -4,12 +4,12 @@ import { SegmentedProgress } from "@/design-system/components/feedback/segmented
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewMetrics,
-  SubmenuOverviewRow,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewMetrics,
+  EmployeeDetailSubmenuOverviewRow,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { AttendanceOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const AttendanceOverview = (props: AttendanceOverviewProps) => {
@@ -23,11 +23,11 @@ export const AttendanceOverview = (props: AttendanceOverviewProps) => {
       : 0;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Kehadiran Bulan Ini"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Kehadiran Bulan Ini"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={`${rate}%`}
           unit={"hadir"}
           helper={`${data.presentDays} dari ${data.workDays} hari kerja`}
@@ -36,7 +36,7 @@ export const AttendanceOverview = (props: AttendanceOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewRow
+      <EmployeeDetailSubmenuOverviewRow
         label={"Hari hadir"}
         value={`${data.presentDays} / ${data.workDays}`}
       >
@@ -49,17 +49,17 @@ export const AttendanceOverview = (props: AttendanceOverviewProps) => {
 
           <SegmentedProgress.Track bg={"bg.emphasized"} />
         </SegmentedProgress.Root>
-      </SubmenuOverviewRow>
+      </EmployeeDetailSubmenuOverviewRow>
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           { label: "Hadir", value: String(data.presentDays) },
           { label: "Alpha", value: String(data.absentCount) },
           { label: "Terlambat", value: String(data.lateCount) },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

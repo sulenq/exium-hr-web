@@ -3,11 +3,11 @@
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { LoansOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const LoansOverview = (props: LoansOverviewProps) => {
@@ -19,11 +19,11 @@ export const LoansOverview = (props: LoansOverviewProps) => {
   const paidCount = items.filter((loan) => loan.status === "paid").length;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Kas Bon & Pinjaman"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Kas Bon & Pinjaman"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(activeCount)}
           unit={"pinjaman berjalan"}
           helper={`Total ${items.length} riwayat kas bon tercatat`}
@@ -32,7 +32,7 @@ export const LoansOverview = (props: LoansOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           {
             label: "Berjalan",
@@ -46,6 +46,6 @@ export const LoansOverview = (props: LoansOverviewProps) => {
           },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

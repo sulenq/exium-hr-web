@@ -11,9 +11,9 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { EducationItem } from "@/features/hr/components/employee-submenus/education/education-item";
 import { EDUCATION_FORM_FIELDS } from "@/features/hr/components/employee-submenus/education/education.constants";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { EducationSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -28,7 +28,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
   const mutations = useEmployeeSubmenuMutations(employee.id);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -56,15 +56,15 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
         </MasterFormModal>
       }
     >
-      <SubmenuSection title={"Riwayat Pendidikan Formal"}>
+      <EmployeeDetailSubmenuSection title={"Riwayat Pendidikan Formal"}>
         <VStack gap={2} w={"full"}>
           {data.items.map((education) => (
             <EducationItem key={education.id} education={education} />
           ))}
         </VStack>
-      </SubmenuSection>
+      </EmployeeDetailSubmenuSection>
 
-      <SubmenuSection title={"Keahlian & Kompetensi"}>
+      <EmployeeDetailSubmenuSection title={"Keahlian & Kompetensi"}>
         <HStack gap={2} px={3} py={3} flexWrap={"wrap"}>
           {data.skills.map((skill) => (
             <Badge key={skill} variant={"subtle"} colorPalette={"neutral"}>
@@ -72,9 +72,9 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
             </Badge>
           ))}
         </HStack>
-      </SubmenuSection>
+      </EmployeeDetailSubmenuSection>
 
-      <SubmenuSection title={"Bahasa"}>
+      <EmployeeDetailSubmenuSection title={"Bahasa"}>
         <HStack gap={2} px={3} py={3} flexWrap={"wrap"}>
           {data.languages.map((lang) => (
             <Badge key={lang} variant={"subtle"} colorPalette={"neutral"}>
@@ -82,7 +82,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
             </Badge>
           ))}
         </HStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

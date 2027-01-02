@@ -10,6 +10,7 @@ import { Center } from "@/design-system/components/layout/center/center";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Badge } from "@/design-system/components/typography/badge/badge";
+import { EmployeeEditModal } from "@/features/hr/components/employee-edit.modal";
 import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identity";
 import { useEmployeeSectionQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
@@ -40,7 +41,7 @@ export const HrEmployeeDetailProfileContextPanel = (
   props: HrEmployeeDetailProfileContextPanelProps,
 ) => {
   // Props
-  const { employee, onEdit } = props;
+  const { employee, employeeRecord } = props;
 
   // Hooks
   const { data, isLoading, isError, refetch } = useEmployeeSectionQuery(
@@ -153,12 +154,17 @@ export const HrEmployeeDetailProfileContextPanel = (
         </VStack>
       </ContextPanel.Body>
 
-      {onEdit && (
+      {employeeRecord && (
         <ContextPanel.Footer>
-          <Button primary={true} w={"full"} onClick={onEdit}>
-            <AppIcon icon={PencilSimpleIcon} />
-            {"Edit Biodata"}
-          </Button>
+          <EmployeeEditModal
+            modalKey={`hr-employee-profile-edit-${employee.id}`}
+            employee={employeeRecord}
+          >
+            <Button primary={true} w={"full"}>
+              <AppIcon icon={PencilSimpleIcon} />
+              {"Edit Biodata"}
+            </Button>
+          </EmployeeEditModal>
         </ContextPanel.Footer>
       )}
     </>

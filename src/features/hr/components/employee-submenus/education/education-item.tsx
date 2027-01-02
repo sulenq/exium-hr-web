@@ -1,7 +1,7 @@
 // src/features/hr/components/employee-submenus/education/education-item.tsx
 
 import { P } from "@/design-system/components/typography/p/p";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { EducationItemProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const EducationItem = (props: EducationItemProps) => {
@@ -18,7 +18,7 @@ export const EducationItem = (props: EducationItemProps) => {
     .join(" • ");
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={education.institution}
       meta={education.major}
       description={description}

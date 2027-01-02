@@ -13,9 +13,9 @@ import {
 } from "@/features/hr/components/employee-submenus/reimbursements/reimbursements.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { ReimbursementsSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -41,7 +41,7 @@ export const ReimbursementsSubmenuView = (
     .slice(0, 4);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -91,7 +91,7 @@ export const ReimbursementsSubmenuView = (
         <ReimbursementsOverview items={items} />
       </Box>
 
-      <SubmenuSection title={"Riwayat Klaim & SPPD"}>
+      <EmployeeDetailSubmenuSection title={"Riwayat Klaim & SPPD"}>
         <VStack gap={2} w={"full"}>
           {recentItems.map((item) => (
             <ReimbursementItem
@@ -108,7 +108,7 @@ export const ReimbursementsSubmenuView = (
             />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

@@ -2,7 +2,7 @@
 
 import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { LeaveStatus } from "@/features/hr/components/employee-submenus/leave/leave-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { LeaveItemProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const LeaveItem = (props: LeaveItemProps) => {
@@ -10,7 +10,7 @@ export const LeaveItem = (props: LeaveItemProps) => {
   const { employeeId, request, isSubmitting, onDecide } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={`${request.type} • ${request.days} hari`}
       meta={`${request.dateRange} • ${request.reason}`}
       right={<LeaveStatus status={request.status} />}

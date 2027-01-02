@@ -1,5 +1,6 @@
 // src/features/hr/types/hr-employee-detail.type.ts
 
+import type { EmployeeRecord } from "@/features/hr/types/employees.type";
 import type { DetailSectionField } from "@/features/shared/types/detail-section-card.type";
 import type { Icon } from "@phosphor-icons/react";
 
@@ -30,8 +31,8 @@ export type HrEmployeeSubmenuGroup = {
 
 export type HrEmployeeDetailContextPanelProps = {
   employee: HrEmployeeSummary;
+  employeeRecord?: EmployeeRecord;
   onSelectMenu?: (menuKey: string) => void;
-  onEdit?: () => void;
 };
 
 export type HrEmployeeDetailSubmenuContextPanelProps = {
@@ -60,5 +61,5 @@ export type HrEmployeeProfileData = {
 
 export type HrEmployeeDetailProfileContextPanelProps = {
   employee: HrEmployeeSummary;
-  onEdit?: () => void;
+  employeeRecord?: EmployeeRecord;
 };

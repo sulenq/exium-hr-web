@@ -6,7 +6,7 @@ import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { HStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
 import { LicenseStatus } from "@/features/hr/components/employee-submenus/licenses/license-status";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { LicenseItemProps } from "@/features/hr/types/employee-submenu-items.type";
 import { TrashIcon } from "@phosphor-icons/react";
 
@@ -15,7 +15,7 @@ export const LicenseItem = (props: LicenseItemProps) => {
   const { item, isDeleting, onDelete } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={item.name}
       meta={`${item.issuer} • Berlaku s/d ${item.expiryLabel}`}
       right={<LicenseStatus status={item.status} />}

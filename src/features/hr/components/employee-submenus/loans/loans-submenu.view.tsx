@@ -13,9 +13,9 @@ import {
 } from "@/features/hr/components/employee-submenus/loans/loans.constants";
 import { SubmenuHistoryModal } from "@/features/hr/components/employee-submenus/submenu-history.modal";
 import {
-  SubmenuPanelLayout,
-  SubmenuSection,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuPanelLayout,
+  EmployeeDetailSubmenuSection,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { LoansSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
@@ -39,7 +39,7 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
     .slice(0, 4);
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -86,7 +86,7 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
         <LoansOverview items={items} />
       </Box>
 
-      <SubmenuSection title={"Pinjaman & Potongan Aktif"}>
+      <EmployeeDetailSubmenuSection title={"Pinjaman & Potongan Aktif"}>
         <VStack gap={2} w={"full"}>
           {recentLoans.map((loan) => (
             <LoanItem
@@ -100,7 +100,7 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
             />
           ))}
         </VStack>
-      </SubmenuSection>
-    </SubmenuPanelLayout>
+      </EmployeeDetailSubmenuSection>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

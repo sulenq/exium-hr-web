@@ -3,11 +3,11 @@
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { ReimbursementsOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const ReimbursementsOverview = (props: ReimbursementsOverviewProps) => {
@@ -21,11 +21,11 @@ export const ReimbursementsOverview = (props: ReimbursementsOverviewProps) => {
   ).length;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Klaim & SPPD"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Klaim & SPPD"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(items.length)}
           unit={"pengajuan tercatat"}
           helper={"Seluruh klaim medis, operasional, dan perjalanan dinas"}
@@ -34,7 +34,7 @@ export const ReimbursementsOverview = (props: ReimbursementsOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           {
             label: "Menunggu",
@@ -48,6 +48,6 @@ export const ReimbursementsOverview = (props: ReimbursementsOverviewProps) => {
           },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

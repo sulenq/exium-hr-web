@@ -4,11 +4,11 @@ import { StatusLabel } from "@/design-system/components/feedback/status-label/st
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { EmploymentOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const EmploymentOverview = (props: EmploymentOverviewProps) => {
@@ -16,14 +16,14 @@ export const EmploymentOverview = (props: EmploymentOverviewProps) => {
   const { data } = props;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader
+        <EmployeeDetailSubmenuOverviewHeader
           label={"Status Kepegawaian"}
           right={<StatusLabel colorPalette={"green"}>{"Aktif"}</StatusLabel>}
         />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={data.statusCode}
           helper={data.statusLabel}
         />
@@ -31,7 +31,7 @@ export const EmploymentOverview = (props: EmploymentOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           { label: "Masa Kerja", value: data.tenureLabel },
           {
@@ -40,6 +40,6 @@ export const EmploymentOverview = (props: EmploymentOverviewProps) => {
           },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

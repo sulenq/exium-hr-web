@@ -4,11 +4,11 @@ import { SegmentedProgress } from "@/design-system/components/feedback/segmented
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewRow,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewRow,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { LeaveOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const LeaveOverview = (props: LeaveOverviewProps) => {
@@ -20,11 +20,13 @@ export const LeaveOverview = (props: LeaveOverviewProps) => {
   const remaining = available - data.usedDays;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={`Saldo Cuti ${data.year}`} />
+        <EmployeeDetailSubmenuOverviewHeader
+          label={`Saldo Cuti ${data.year}`}
+        />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(remaining)}
           unit={"hari tersisa"}
           helper={`Dari total ${available} hari tersedia`}
@@ -34,7 +36,10 @@ export const LeaveOverview = (props: LeaveOverviewProps) => {
       <Separator />
 
       <VStack gap={3} w={"full"}>
-        <SubmenuOverviewRow label={"Terpakai"} value={`${data.usedDays} hr`}>
+        <EmployeeDetailSubmenuOverviewRow
+          label={"Terpakai"}
+          value={`${data.usedDays} hr`}
+        >
           <SegmentedProgress.Root
             value={data.usedDays}
             max={available}
@@ -44,18 +49,18 @@ export const LeaveOverview = (props: LeaveOverviewProps) => {
 
             <SegmentedProgress.Track bg={"bg.emphasized"} />
           </SegmentedProgress.Root>
-        </SubmenuOverviewRow>
+        </EmployeeDetailSubmenuOverviewRow>
 
-        <SubmenuOverviewRow
+        <EmployeeDetailSubmenuOverviewRow
           label={"Kuota tahunan"}
           value={`${data.totalQuota} hr`}
         />
 
-        <SubmenuOverviewRow
+        <EmployeeDetailSubmenuOverviewRow
           label={"Carry over"}
           value={`${data.carriedOver} hr`}
         />
       </VStack>
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };

@@ -6,7 +6,7 @@ import { StatusLabel } from "@/design-system/components/feedback/status-label/st
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { HStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
-import { SubmenuListItem } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuListItem } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { FamilyEmergencyItemProps } from "@/features/hr/types/employee-submenu-items.type";
 import { PhoneCallIcon } from "@phosphor-icons/react";
 
@@ -15,7 +15,7 @@ export const FamilyEmergencyItem = (props: FamilyEmergencyItemProps) => {
   const { contact } = props;
 
   return (
-    <SubmenuListItem
+    <EmployeeDetailSubmenuListItem
       title={
         <HStack gap={2} align={"center"} flexWrap={"wrap"}>
           <P>{contact.name}</P>

@@ -5,21 +5,13 @@ import { StateRetry } from "@/design-system/components/feedback/state-retry/stat
 import { Center } from "@/design-system/components/layout/center/center";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { ContextPanel } from "@/design-system/components/overlay/context-panel/context-panel";
-import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-pop-disclosure";
-import { toast } from "@/design-system/components/toast";
 import {
   HrEmployeeDetailContextPanel,
   HrEmployeeDetailSubmenuContextPanel,
 } from "@/features/hr/components/hr.employee-detail.context-panel";
 import { HrEmployeeDetailProfileContextPanel } from "@/features/hr/components/hr.employee-detail.profile.context-panel";
-import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
-import { EMPLOYEE_FORM_FIELDS } from "@/features/hr/constants/hr-employee-form-fields.constant";
 import { EMPLOYEE_SUBMENUS } from "@/features/hr/constants/hr-employee-submenus.constant";
-import {
-  useEmployeeDetailQuery,
-  useUpdateEmployeeMutation,
-} from "@/features/hr/hooks/use-employees.query";
-import type { EmployeeStatus } from "@/features/hr/types/employees.type";
+import { useEmployeeDetailQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   HrEmployeeDetailPanelViewProps,
   HrEmployeeDetailSubmenuPanelViewProps,
@@ -77,15 +69,12 @@ export const HrEmployeeDetailPanelView = (
   const { employeeId, onSelectMenu } = props;
 
   // Hooks
-  const editModalKey = `hr-employee-panel-edit-${employeeId}`;
   const {
     data: employee,
     isLoading,
     isError,
     refetch,
   } = useEmployeeDetailQuery(employeeId);
-  const { open: openEditModal } = usePopDisclosure({ modalKey: editModalKey });
-  const updateMutation = useUpdateEmployeeMutation();
 
   if (isLoading) return <PanelLoading title={"Detail Karyawan"} />;
 
@@ -112,52 +101,11 @@ export const HrEmployeeDetailPanelView = (
   }
 
   return (
-    <>
-      <HrEmployeeDetailContextPanel
-        employee={toEmployeeSummary(employee)}
-        onSelectMenu={onSelectMenu}
-        onEdit={openEditModal}
-      />
-
-      <MasterFormModal
-        modalKey={editModalKey}
-        title={"Edit Karyawan"}
-        fields={EMPLOYEE_FORM_FIELDS}
-        initialValues={{
-          nip: employee.nip,
-          name: employee.name,
-          role: employee.role,
-          department: employee.department,
-          branch: employee.branch,
-          email: employee.email,
-          phone: employee.phone,
-          lastEducationInstitution: employee.lastEducationInstitution,
-          lastEducationMajor: employee.lastEducationMajor,
-          status: employee.status,
-        }}
-        isSubmitting={updateMutation.isPending}
-        onSubmitValues={async (v) => {
-          await updateMutation.mutateAsync({
-            id: employee.id,
-            payload: {
-              nip: String(v.nip),
-              name: String(v.name),
-              role: String(v.role),
-              department: String(v.department),
-              branch: String(v.branch),
-              email: String(v.email || ""),
-              phone: String(v.phone || ""),
-              lastEducationInstitution: String(
-                v.lastEducationInstitution || "",
-              ),
-              lastEducationMajor: String(v.lastEducationMajor || ""),
-              status: String(v.status) as EmployeeStatus,
-            },
-          });
-          toast.success(`Data ${String(v.name)} berhasil diperbarui.`);
-        }}
-      />
-    </>
+    <HrEmployeeDetailContextPanel
+      employee={toEmployeeSummary(employee)}
+      employeeRecord={employee}
+      onSelectMenu={onSelectMenu}
+    />
   );
 };
 
@@ -168,14 +116,12 @@ export const HrEmployeeDetailSubmenuPanelView = (
   const { employeeId, sectionKey } = props;
 
   // Hooks
-  const editModalKey = `hr-employee-panel-edit-${employeeId}`;
   const {
     data: employee,
     isLoading,
     isError,
     refetch,
   } = useEmployeeDetailQuery(employeeId);
-  const { open: openEditModal } = usePopDisclosure({ modalKey: editModalKey });
 
   // Derived Values
   const menu = EMPLOYEE_SUBMENUS.find((item) => item.key === sectionKey);
@@ -211,7 +157,7 @@ export const HrEmployeeDetailSubmenuPanelView = (
     return (
       <HrEmployeeDetailProfileContextPanel
         employee={summary}
-        onEdit={openEditModal}
+        employeeRecord={employee}
       />
     );
   }

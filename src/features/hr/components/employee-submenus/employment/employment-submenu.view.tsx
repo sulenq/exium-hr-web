@@ -5,7 +5,7 @@ import { Alert } from "@/design-system/components/feedback/alert/alert";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { EmploymentOverview } from "@/features/hr/components/employee-submenus/employment/employment-overview";
-import { SubmenuPanelLayout } from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmployeeDetailSubmenuPanelLayout } from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { EmploymentSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
@@ -19,7 +19,7 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
   const navigate = useNavigate();
 
   return (
-    <SubmenuPanelLayout
+    <EmployeeDetailSubmenuPanelLayout
       employee={employee}
       menu={menu}
       footer={
@@ -86,6 +86,6 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
           { label: "Status PTKP", value: data.ptkpCode },
         ]}
       />
-    </SubmenuPanelLayout>
+    </EmployeeDetailSubmenuPanelLayout>
   );
 };

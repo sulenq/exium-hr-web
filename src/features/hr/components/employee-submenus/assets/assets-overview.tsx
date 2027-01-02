@@ -3,11 +3,11 @@
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
 import {
-  SubmenuOverviewCard,
-  SubmenuOverviewHeader,
-  SubmenuOverviewHero,
-  SubmenuOverviewMetrics,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+  EmployeeDetailSubmenuOverviewCard,
+  EmployeeDetailSubmenuOverviewHeader,
+  EmployeeDetailSubmenuOverviewHero,
+  EmployeeDetailSubmenuOverviewMetrics,
+} from "@/features/hr/components/employee-submenus/hr.employee-detail.submenu-shared";
 import type { AssetsOverviewProps } from "@/features/hr/types/employee-submenu-items.type";
 
 export const AssetsOverview = (props: AssetsOverviewProps) => {
@@ -23,11 +23,11 @@ export const AssetsOverview = (props: AssetsOverviewProps) => {
   ).length;
 
   return (
-    <SubmenuOverviewCard>
+    <EmployeeDetailSubmenuOverviewCard>
       <VStack gap={2} w={"full"}>
-        <SubmenuOverviewHeader label={"Inventaris Karyawan"} />
+        <EmployeeDetailSubmenuOverviewHeader label={"Inventaris Karyawan"} />
 
-        <SubmenuOverviewHero
+        <EmployeeDetailSubmenuOverviewHero
           value={String(assignedCount)}
           unit={"unit dipegang"}
           helper={`Dari total ${items.length} riwayat serah terima aset`}
@@ -36,7 +36,7 @@ export const AssetsOverview = (props: AssetsOverviewProps) => {
 
       <Separator />
 
-      <SubmenuOverviewMetrics
+      <EmployeeDetailSubmenuOverviewMetrics
         items={[
           { label: "Dipegang", value: String(assignedCount) },
           {
@@ -46,6 +46,6 @@ export const AssetsOverview = (props: AssetsOverviewProps) => {
           },
         ]}
       />
-    </SubmenuOverviewCard>
+    </EmployeeDetailSubmenuOverviewCard>
   );
 };
