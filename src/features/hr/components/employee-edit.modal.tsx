@@ -36,6 +36,7 @@ import {
   EMPLOYEE_EDIT_SCHEMA,
   buildEmployeeEditDefaultValues,
 } from "@/features/hr/constants/employee-edit.constant";
+import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import { useUpdateEmployeeMutation } from "@/features/hr/hooks/use-employees.query";
 import type {
   EmployeeEditFormValues,
@@ -299,11 +300,12 @@ const EmployeeEditModalInner = (
         </NavModal.PageHeader>
 
         <NavModal.PageBody
+          align={"center"}
           px={{ base: 4, lg: 6 }}
           pt={1}
           pb={`${scrollPbPx}px`}
         >
-          <VStack gap={6} w={"full"}>
+          <VStack gap={6} w={"full"} maxW={EMPLOYEE_FORM_CONTENT_MAX_W}>
             {step === 0 && (
               <EditIdentityWorkStep
                 modalKey={modalKey}

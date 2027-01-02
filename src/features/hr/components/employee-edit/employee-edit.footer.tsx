@@ -14,6 +14,7 @@ import {
   EDIT_FOOTER_BOTTOM_PX,
   EDIT_FOOTER_SURFACE,
 } from "@/features/hr/constants/employee-edit.constant";
+import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import type { EmployeeEditFooterProps } from "@/features/hr/types/employee-edit.type";
 import { CheckIcon } from "@phosphor-icons/react";
 
@@ -36,6 +37,7 @@ export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
       right={0}
       bottom={`${EDIT_FOOTER_BOTTOM_PX}px`}
       zIndex={2}
+      align={"center"}
       w={"full"}
       px={{ base: 4, lg: 6 }}
       pointerEvents={"none"}
@@ -44,6 +46,7 @@ export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
         layerStyle={isSolid ? undefined : activeSurface}
         bg={isSolid ? "bg.body" : undefined}
         w={"full"}
+        maxW={EMPLOYEE_FORM_CONTENT_MAX_W}
         p={3}
         rounded={radii.container}
         gap={2}

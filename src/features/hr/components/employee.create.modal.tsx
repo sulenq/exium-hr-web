@@ -27,6 +27,7 @@ import {
   EMPLOYEE_CREATE_DEFAULT_VALUES,
   EMPLOYEE_CREATE_SCHEMA,
 } from "@/features/hr/constants/employee-create.constant";
+import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import type {
   EmployeeCreateFormValues,
   EmployeeCreateModalProps,
@@ -221,11 +222,12 @@ const EmployeeCreateModalInner = (
         </VStack>
 
         <NavModal.PageBody
+          align={"center"}
           px={{ base: 4, lg: 6 }}
           pt={1}
           pb={`${scrollPbPx}px`}
         >
-          <VStack gap={6} w={"full"}>
+          <VStack gap={6} w={"full"} maxW={EMPLOYEE_FORM_CONTENT_MAX_W}>
             {step === 0 && (
               <CreateIdentityWorkStep
                 modalKey={modalKey}

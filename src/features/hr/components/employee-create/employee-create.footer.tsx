@@ -14,6 +14,7 @@ import {
   CREATE_FOOTER_BOTTOM_PX,
   CREATE_FOOTER_SURFACE,
 } from "@/features/hr/constants/employee-create.constant";
+import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import type { EmployeeCreateFooterProps } from "@/features/hr/types/employee-create.type";
 import {
   CaretLeftIcon,
@@ -50,6 +51,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
       right={0}
       bottom={`${CREATE_FOOTER_BOTTOM_PX}px`}
       zIndex={2}
+      align={"center"}
       w={"full"}
       px={{ base: 4, lg: 6 }}
       pointerEvents={"none"}
@@ -58,6 +60,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
         layerStyle={isSolid ? undefined : activeSurface}
         bg={isSolid ? "bg.body" : undefined}
         w={"full"}
+        maxW={EMPLOYEE_FORM_CONTENT_MAX_W}
         p={3}
         rounded={radii.container}
         gap={2}
