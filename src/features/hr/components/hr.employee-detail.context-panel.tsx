@@ -1,17 +1,18 @@
 // src/features/hr/components/hr.employee-detail.context-panel.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { Center } from "@/design-system/components/layout/center/center";
 import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
+  Button,
+  IconButton,
+} from "@/design-system/components/button/button/button";
+import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
+import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import {
   ContextPanel,
   useContextPanel,
 } from "@/design-system/components/overlay/context-panel/context-panel";
 import { Tooltip } from "@/design-system/components/overlay/tooltip/tooltip";
+import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
@@ -24,7 +25,11 @@ import type {
   HrEmployeeDetailContextPanelProps,
   HrEmployeeDetailSubmenuContextPanelProps,
 } from "@/features/hr/types/hr-employee-detail.type";
-import { CaretRightIcon, PencilSimpleIcon } from "@phosphor-icons/react";
+import {
+  CaretRightIcon,
+  CopyIcon,
+  PencilSimpleIcon,
+} from "@phosphor-icons/react";
 
 export const HrEmployeeDetailContextPanel = (
   props: HrEmployeeDetailContextPanelProps,
@@ -49,9 +54,38 @@ export const HrEmployeeDetailContextPanel = (
     updatedAt: "",
   };
 
+  // Handlers
+  const handleCopyNip = async () => {
+    try {
+      await navigator.clipboard.writeText(employee.nip);
+      toast.success("NIP disalin.");
+    } catch {
+      toast.error("Gagal menyalin NIP.");
+    }
+  };
+
   return (
     <>
       <ContextPanel.Header>
+        <Tooltip content={`Salin NIP (${employee.nip})`}>
+          <IconButton
+            pos={"absolute"}
+            left={3.5}
+            top={"50%"}
+            transform={"translateY(-50%)"}
+            size={"2xs"}
+            variant={"subtle"}
+            bg={"an0"}
+            rounded={"full"}
+            aria-label={`Salin NIP ${employee.nip}`}
+            onClick={() => {
+              void handleCopyNip();
+            }}
+          >
+            <AppIcon icon={CopyIcon} />
+          </IconButton>
+        </Tooltip>
+
         <ContextPanel.Title>{"Detail Karyawan"}</ContextPanel.Title>
       </ContextPanel.Header>
 
@@ -115,17 +149,10 @@ export const HrEmployeeDetailContextPanel = (
                       </VStack>
                     }
                   >
-                    <HStack
-                      as={"button"}
-                      gap={3}
-                      px={2}
-                      py={2}
-                      align={"center"}
+                    <NavButton
+                      variant={"ghost"}
                       w={"full"}
-                      textAlign={"left"}
                       rounded={radii.component}
-                      cursor={"pointer"}
-                      transition={"background-color 120ms ease"}
                       _hover={{ bg: "bg.subtle" }}
                       onClick={() => {
                         if (onSelectMenu) {
@@ -155,15 +182,12 @@ export const HrEmployeeDetailContextPanel = (
                         );
                       }}
                     >
-                      <Center
-                        boxSize={"36px"}
-                        rounded={"full"}
-                        // bg={`${menu.colorPalette}.subtle`}
+                      <AppIcon
+                        icon={menu.icon}
+                        weight={"fill"}
                         color={`${menu.colorPalette}.fg`}
                         flexShrink={0}
-                      >
-                        <AppIcon icon={menu.icon} weight={"fill"} />
-                      </Center>
+                      />
 
                       <P
                         flex={1}
@@ -180,7 +204,7 @@ export const HrEmployeeDetailContextPanel = (
                         color={"fg.subtle"}
                         flexShrink={0}
                       />
-                    </HStack>
+                    </NavButton>
                   </Tooltip>
                 ))}
               </VStack>

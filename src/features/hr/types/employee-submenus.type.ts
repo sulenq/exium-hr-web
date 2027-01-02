@@ -255,53 +255,6 @@ export type EmployeeSubmenuBundle = {
   activity: EmployeeActivityItem[];
 };
 
-export type EmployeeOnboardingFormValues = {
-  // Step 1 — Required
-  nip: string;
-  name: string;
-  nik: string;
-  email: string;
-  phone: string;
-  employmentStatus: string;
-  role: string;
-  department: string;
-  branch: string;
-  joinDate: string;
-  contractEndDate: string;
-  supervisorName: string;
-  // Step 2 — Optional Payroll & BPJS
-  ptkpCode: string;
-  npwp: string;
-  payrollSchedule: string;
-  bankName: string;
-  bankAccountNumber: string;
-  bankAccountHolder: string;
-  bpjsKesehatan: string;
-  bpjsKetenagakerjaan: string;
-  // Step 3 — Optional Domicile & Emergency
-  domicileAddress: string;
-  city: string;
-  postalCode: string;
-  emergencyContactName: string;
-  emergencyContactRelation: string;
-  emergencyContactPhone: string;
-  // Step 4 — Optional Education & Notes
-  lastEducationLevel: string;
-  lastEducationInstitution: string;
-  lastEducationMajor: string;
-  graduationYear: string;
-  notes: string;
-};
-
-export type EmployeeOnboardingModalProps = {
-  modalKey: string;
-  children?: ReactNode;
-  isSubmitting?: boolean;
-  onSubmitOnboarding: (
-    values: EmployeeOnboardingFormValues,
-  ) => Promise<void> | void;
-};
-
 export type SubmenuViewProps = {
   employee: HrEmployeeSummary;
 };
@@ -423,34 +376,6 @@ export type ActivitySubmenuViewProps = SubmenuBaseViewProps & {
 export type HrEmployeeDetailSubmenuRouterProps = {
   employee: HrEmployeeSummary;
   menu: HrEmployeeSubmenuItem;
-};
-
-export type EmployeeOnboardingSectionProps = {
-  title: string;
-  children: ReactNode;
-};
-
-export type EmployeeOnboardingStepFormProps = {
-  modalKey: string;
-  control: import("react-hook-form").Control<EmployeeOnboardingFormValues>;
-  register: import("react-hook-form").UseFormRegister<EmployeeOnboardingFormValues>;
-  errors: import("react-hook-form").FieldErrors<EmployeeOnboardingFormValues>;
-  selectedStatus?: string;
-};
-
-export type EmployeeOnboardingFooterSurface =
-  "glass" | "rimlessGlass" | "solid";
-
-export type EmployeeOnboardingFooterProps = {
-  isSmallViewport: boolean;
-  isFirstStep: boolean;
-  isLastStep: boolean;
-  isSubmitting: boolean;
-  onCancel: () => void;
-  onBack: () => void;
-  onNext: () => void;
-  onQuickSave: () => void;
-  onSubmit: () => void;
 };
 
 export type EmployeeDetailEmployeeDetailSubmenuOverviewCardProps = {

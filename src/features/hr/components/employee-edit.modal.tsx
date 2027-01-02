@@ -46,7 +46,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CaretLeftIcon,
   CheckCircleIcon,
-  CopyIcon,
   ProhibitIcon,
 } from "@phosphor-icons/react";
 import { useMemo } from "react";
@@ -103,54 +102,37 @@ const EmployeeEditModalInner = (
     ? EDIT_MOBILE_FOOTER_SCROLL_PB_PX
     : EDIT_DESKTOP_FOOTER_SCROLL_PB_PX;
 
-  const quickActions = [
-    ...(currentStatus !== "active"
-      ? [
-          {
-            key: "activate",
-            label: "Aktifkan",
-            icon: CheckCircleIcon,
-            colorPalette: "green",
-            nextStatus: "active" as EmployeeStatus,
-            confirmTitle: `Aktifkan ${employee.name}?`,
-            confirmDesc:
-              "Status karyawan akan dikembalikan menjadi Aktif dan dapat mengakses sistem.",
-            confirmLabel: "Aktifkan",
-            successMessage: `${employee.name} berhasil diaktifkan kembali.`,
-          },
-        ]
-      : []),
-    ...(currentStatus !== "inactive"
-      ? [
-          {
-            key: "deactivate",
-            label: "Nonaktifkan",
-            icon: ProhibitIcon,
-            colorPalette: "red",
-            nextStatus: "inactive" as EmployeeStatus,
-            confirmTitle: `Nonaktifkan ${employee.name}?`,
-            confirmDesc:
-              "Karyawan akan berstatus Nonaktif dan tidak lagi muncul sebagai personel aktif.",
-            confirmLabel: "Nonaktifkan",
-            successMessage: `${employee.name} berhasil dinonaktifkan.`,
-          },
-        ]
-      : []),
-  ];
+  const isInactive = currentStatus === "inactive";
+  const statusAction = isInactive
+    ? {
+        key: "activate",
+        label: "Aktifkan",
+        icon: CheckCircleIcon,
+        colorPalette: "green",
+        nextStatus: "active" as EmployeeStatus,
+        confirmTitle: `Aktifkan ${employee.name}?`,
+        confirmDesc:
+          "Status karyawan akan dikembalikan menjadi Aktif dan dapat mengakses sistem.",
+        confirmLabel: "Aktifkan",
+        successMessage: `${employee.name} berhasil diaktifkan kembali.`,
+      }
+    : {
+        key: "deactivate",
+        label: "Nonaktifkan",
+        icon: ProhibitIcon,
+        colorPalette: "red",
+        nextStatus: "inactive" as EmployeeStatus,
+        confirmTitle: `Nonaktifkan ${employee.name}?`,
+        confirmDesc:
+          "Karyawan akan berstatus Nonaktif dan tidak lagi muncul sebagai personel aktif.",
+        confirmLabel: "Nonaktifkan",
+        successMessage: `${employee.name} berhasil dinonaktifkan.`,
+      };
 
   // Handlers
   const handleClose = () => {
     reset(defaultValues);
     close();
-  };
-
-  const handleCopyNip = async () => {
-    try {
-      await navigator.clipboard.writeText(employee.nip);
-      toast.success("NIP disalin.");
-    } catch {
-      toast.error("Gagal menyalin NIP.");
-    }
   };
 
   const handleQuickStatusChange = async (
@@ -245,56 +227,36 @@ const EmployeeEditModalInner = (
 
           <VStack gap={3} w={"full"}>
             <VStack gap={1} w={"full"}>
-              <NavButton
-                type={"button"}
-                variant={"ghost"}
-                w={"full"}
-                rounded={radii.component}
-                color={"fg"}
-                _hover={{ bg: "bg.muted" }}
-                onClick={() => {
-                  void handleCopyNip();
-                }}
+              <ConfirmationTrigger
+                key={statusAction.key}
+                modalKey={`${modalKey}.quick-${statusAction.key}`}
+                title={statusAction.confirmTitle}
+                description={statusAction.confirmDesc}
+                confirmLabel={statusAction.confirmLabel}
+                colorPalette={statusAction.colorPalette}
+                onConfirm={() =>
+                  handleQuickStatusChange(
+                    statusAction.nextStatus,
+                    statusAction.successMessage,
+                  )
+                }
               >
-                <AppIcon icon={CopyIcon} color={"fg"} />
-
-                <P color={"fg"} lineClamp={1} noTooltip={true}>
-                  {"Salin NIP"}
-                </P>
-              </NavButton>
-
-              {quickActions.map((action) => (
-                <ConfirmationTrigger
-                  key={action.key}
-                  modalKey={`${modalKey}.quick-${action.key}`}
-                  title={action.confirmTitle}
-                  description={action.confirmDesc}
-                  confirmLabel={action.confirmLabel}
-                  colorPalette={action.colorPalette}
-                  onConfirm={() =>
-                    handleQuickStatusChange(
-                      action.nextStatus,
-                      action.successMessage,
-                    )
-                  }
+                <NavButton
+                  type={"button"}
+                  variant={"ghost"}
+                  w={"full"}
+                  rounded={radii.component}
+                  color={"fg"}
+                  _hover={{ bg: "bg.muted" }}
+                  disabled={pending}
                 >
-                  <NavButton
-                    type={"button"}
-                    variant={"ghost"}
-                    w={"full"}
-                    rounded={radii.component}
-                    color={"fg"}
-                    _hover={{ bg: "bg.muted" }}
-                    disabled={pending}
-                  >
-                    <AppIcon icon={action.icon} color={"fg"} />
+                  <AppIcon icon={statusAction.icon} color={"fg"} />
 
-                    <P color={"fg"} lineClamp={1} noTooltip={true}>
-                      {action.label}
-                    </P>
-                  </NavButton>
-                </ConfirmationTrigger>
-              ))}
+                  <P color={"fg"} lineClamp={1} noTooltip={true}>
+                    {statusAction.label}
+                  </P>
+                </NavButton>
+              </ConfirmationTrigger>
             </VStack>
 
             <Separator />

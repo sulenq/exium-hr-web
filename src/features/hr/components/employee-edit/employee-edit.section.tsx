@@ -57,7 +57,7 @@ export const EmployeeEditRow = (props: EmployeeEditRowProps) => {
       py={3}
       w={"full"}
     >
-      <P fontWeight={"medium"} flexShrink={0} w={{ sm: "180px" }}>
+      <P fontWeight={"medium"} flexShrink={0} w={{ sm: "160px" }}>
         {label}
       </P>
 

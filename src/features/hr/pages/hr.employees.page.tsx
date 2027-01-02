@@ -24,7 +24,7 @@ import { useContextPanelDisclosure } from "@/design-system/components/overlay/ho
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { EmployeeEditModal } from "@/features/hr/components/employee-edit.modal";
-import { EmployeeOnboardingModal } from "@/features/hr/components/employee-onboarding.modal";
+import { EmployeeCreateModal } from "@/features/hr/components/employee.create.modal";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import {
   useCreateEmployeeMutation,
@@ -160,10 +160,10 @@ export function HrEmployeesPage() {
           "Kelola data induk, jabatan, divisi, dan status kepegawaian."
         }
         actions={
-          <EmployeeOnboardingModal
+          <EmployeeCreateModal
             modalKey={"hr-employee-create"}
             isSubmitting={createMutation.isPending}
-            onSubmitOnboarding={async (v) => {
+            onSubmitCreate={async (v) => {
               await createMutation.mutateAsync({
                 nip: v.nip,
                 name: v.name,
@@ -189,7 +189,7 @@ export function HrEmployeesPage() {
 
               {"Tambah Karyawan"}
             </Button>
-          </EmployeeOnboardingModal>
+          </EmployeeCreateModal>
         }
       />
 
@@ -340,10 +340,10 @@ export function HrEmployeesPage() {
                   "Tambahkan karyawan pertama untuk mulai mengelola direktori, jadwal, dan penggajian."
                 }
               >
-                <EmployeeOnboardingModal
+                <EmployeeCreateModal
                   modalKey={"hr-employee-create-empty"}
                   isSubmitting={createMutation.isPending}
-                  onSubmitOnboarding={async (v) => {
+                  onSubmitCreate={async (v) => {
                     await createMutation.mutateAsync({
                       nip: v.nip,
                       name: v.name,
@@ -368,7 +368,7 @@ export function HrEmployeesPage() {
                     <AppIcon icon={PlusIcon} />
                     {"Tambah Karyawan"}
                   </Button>
-                </EmployeeOnboardingModal>
+                </EmployeeCreateModal>
               </StateNoData>
 
               {isFetching && (
