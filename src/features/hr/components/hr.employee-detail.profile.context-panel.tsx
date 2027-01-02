@@ -98,7 +98,7 @@ export const HrEmployeeDetailProfileContextPanel = (
       </ContextPanel.Header>
 
       <ContextPanel.Body p={0}>
-        <VStack gap={6} w={"full"}>
+        <VStack w={"full"}>
           <Box px={4} pt={4} w={"full"}>
             <HrEmployeeIdentity
               name={employee.name}
@@ -112,7 +112,7 @@ export const HrEmployeeDetailProfileContextPanel = (
           </Box>
 
           {isLoading && (
-            <VStack gap={3} px={4} w={"full"}>
+            <VStack gap={3} p={4} w={"full"}>
               <Skeleton h={"140px"} w={"full"} />
 
               <Skeleton h={"140px"} w={"full"} />

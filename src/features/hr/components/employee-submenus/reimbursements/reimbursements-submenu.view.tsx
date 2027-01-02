@@ -87,7 +87,7 @@ export const ReimbursementsSubmenuView = (
         </VStack>
       }
     >
-      <Box px={4} w={"full"}>
+      <Box p={4} w={"full"}>
         <ReimbursementsOverview items={items} />
       </Box>
 

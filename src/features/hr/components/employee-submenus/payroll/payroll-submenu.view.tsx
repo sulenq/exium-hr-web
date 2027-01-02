@@ -71,7 +71,7 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
         </VStack>
       }
     >
-      <Box px={4} w={"full"}>
+      <Box p={4} w={"full"}>
         <PayrollOverview data={data} />
       </Box>
 

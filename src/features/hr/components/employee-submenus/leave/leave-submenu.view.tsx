@@ -83,7 +83,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
         </VStack>
       }
     >
-      <Box px={4} w={"full"}>
+      <Box p={4} w={"full"}>
         <LeaveOverview data={data} />
       </Box>
 

@@ -38,7 +38,7 @@ export const HrEmployeeDetailSubmenuRouter = (
   if (isLoading) {
     return (
       <SubmenuPanelLayout employee={employee} menu={menu}>
-        <VStack gap={3} px={4} w={"full"}>
+        <VStack gap={3} p={4} w={"full"}>
           <Skeleton h={"96px"} w={"full"} />
 
           <Skeleton h={"220px"} w={"full"} />

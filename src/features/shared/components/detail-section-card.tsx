@@ -106,7 +106,7 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
   const { title, icon, badge, fields, bg = "transparent" } = props;
 
   return (
-    <Container.Root withContext={true} px={4} gap={2}>
+    <Container.Root withContext={true} p={4} gap={2}>
       <HStack
         gap={2}
         px={3}

@@ -84,7 +84,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
         </VStack>
       }
     >
-      <Box px={4} w={"full"}>
+      <Box p={4} w={"full"}>
         <OvertimeOverview data={data} />
       </Box>
 

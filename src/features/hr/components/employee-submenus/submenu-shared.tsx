@@ -32,7 +32,7 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   return (
     <>
       <ContextPanel.Body p={0}>
-        <VStack gap={4} w={"full"}>
+        <VStack w={"full"}>
           <Box px={7} pt={4} w={"full"}>
             <HrEmployeeIdentity
               name={employee.name}
@@ -57,7 +57,7 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
   const { title, action, children } = props;
 
   return (
-    <Container.Root px={4} gap={2}>
+    <Container.Root p={4} gap={2}>
       <HStack
         gap={2}
         px={3}
@@ -118,7 +118,7 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
 
 /**
  * Compact outlined card item for Employee Detail ContextPanel submenus.
- * Rendered inside `SubmenuSection` (px={4}); inner px={3} matches the section title.
+ * Rendered inside `SubmenuSection` (p={4}); inner px={3} matches the section title.
  */
 export const SubmenuListItem = (props: SubmenuListItemProps) => {
   // Props

@@ -75,7 +75,7 @@ export const AssetsSubmenuView = (props: AssetsSubmenuViewProps) => {
         </VStack>
       }
     >
-      <Box px={4} w={"full"}>
+      <Box p={4} w={"full"}>
         <AssetsOverview items={items} />
       </Box>
 

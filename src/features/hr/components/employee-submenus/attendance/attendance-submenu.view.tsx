@@ -56,7 +56,7 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
         </VStack>
       }
     >
-      <Box px={4} w={"full"}>
+      <Box p={4} w={"full"}>
         <AttendanceOverview data={data} />
       </Box>
 
