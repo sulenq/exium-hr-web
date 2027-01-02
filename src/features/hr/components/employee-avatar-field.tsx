@@ -7,6 +7,7 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { Avatar } from "@/design-system/components/media/avatar/avatar";
 import type { EmployeeAvatarFieldProps } from "@/features/hr/types/employee-form.type";
+import { t } from "@/shared/libs/i18n";
 import { useRef } from "react";
 
 export const EmployeeAvatarField = (props: EmployeeAvatarFieldProps) => {
@@ -44,7 +45,9 @@ export const EmployeeAvatarField = (props: EmployeeAvatarFieldProps) => {
             w={"fit"}
             onClick={() => inputRef.current?.click()}
           >
-            {previewSrc ? "Ganti Foto" : "Pilih Foto"}
+            {previewSrc
+              ? t["hr.employee_form.avatar.change"]()
+              : t["hr.employee_form.avatar.choose"]()}
           </Button>
 
           {previewSrc && (
@@ -55,7 +58,7 @@ export const EmployeeAvatarField = (props: EmployeeAvatarFieldProps) => {
               w={"fit"}
               onClick={() => onChange("")}
             >
-              {"Hapus"}
+              {t["hr.employee_form.avatar.remove"]()}
             </Button>
           )}
         </HStack>

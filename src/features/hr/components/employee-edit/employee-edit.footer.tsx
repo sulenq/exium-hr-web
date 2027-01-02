@@ -16,6 +16,7 @@ import {
 } from "@/features/hr/constants/employee-edit.constant";
 import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import type { EmployeeEditFooterProps } from "@/features/hr/types/employee-edit.type";
+import { t } from "@/shared/libs/i18n";
 import { CheckIcon } from "@phosphor-icons/react";
 
 export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
@@ -62,7 +63,7 @@ export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
               onClick={onSubmit}
             >
               <AppIcon icon={CheckIcon} />
-              {"Simpan Perubahan"}
+              {t["hr.employee_form.actions.save_edit"]()}
             </Button>
 
             <Button
@@ -72,7 +73,7 @@ export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
               disabled={isSubmitting}
               onClick={onCancel}
             >
-              {"Batal"}
+              {t["hr.employee_form.actions.cancel"]()}
             </Button>
           </VStack>
         )}
@@ -85,7 +86,7 @@ export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
               disabled={isSubmitting}
               onClick={onCancel}
             >
-              {"Batal"}
+              {t["hr.employee_form.actions.cancel"]()}
             </Button>
 
             <Button
@@ -95,7 +96,7 @@ export const EmployeeEditFooter = (props: EmployeeEditFooterProps) => {
               onClick={onSubmit}
             >
               <AppIcon icon={CheckIcon} />
-              {"Simpan Perubahan"}
+              {t["hr.employee_form.actions.save_edit"]()}
             </Button>
           </HStack>
         )}

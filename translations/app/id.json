@@ -1,4 +1,168 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format"
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "hr": {
+    "employee_form": {
+      "avatar": {
+        "label": "Foto Profil",
+        "choose": "Pilih Foto",
+        "change": "Ganti Foto",
+        "remove": "Hapus"
+      },
+      "sections": {
+        "identity_contact": "Identitas Pribadi & Kontak",
+        "identity_account": "Identitas Pribadi & Akun",
+        "placement_status": "Penempatan & Status Kerja",
+        "tax_payroll_schedule": "Pajak & Jadwal Gaji",
+        "bank_account": "Rekening Bank",
+        "bpjs": "BPJS",
+        "domicile_address": "Alamat Domisili",
+        "emergency_contact": "Kontak Darurat",
+        "last_education": "Pendidikan Terakhir",
+        "additional_notes": "Catatan Tambahan"
+      },
+      "fields": {
+        "nip": "NIP",
+        "nik": "NIK KTP",
+        "name": "Nama Lengkap",
+        "phone": "Nomor Telepon",
+        "email": "Email",
+        "email_account": "Email Akun",
+        "employment_status": "Status Kerja",
+        "role": "Jabatan",
+        "department": "Divisi / Unit",
+        "branch": "Cabang / Client Site",
+        "supervisor_name": "Atasan Langsung",
+        "join_date": "Tanggal Bergabung",
+        "contract_end_date": "Tanggal Akhir Kontrak",
+        "ptkp_code": "Status PTKP",
+        "npwp": "NPWP",
+        "payroll_schedule": "Jadwal Penggajian",
+        "bank_name": "Nama Bank",
+        "bank_account_number": "Nomor Rekening",
+        "bank_account_holder": "Pemilik Rekening",
+        "bpjs_kesehatan": "BPJS Kesehatan",
+        "bpjs_ketenagakerjaan": "BPJS Ketenagakerjaan",
+        "city": "Kota / Kabupaten",
+        "postal_code": "Kode Pos",
+        "domicile_address": "Alamat Lengkap",
+        "emergency_contact_name": "Nama Kontak",
+        "emergency_contact_relation": "Hubungan",
+        "emergency_contact_phone": "Telepon Darurat",
+        "last_education_level": "Jenjang",
+        "graduation_year": "Tahun Lulus",
+        "last_education_institution": "Institusi / Universitas",
+        "last_education_major": "Jurusan",
+        "notes": "Catatan"
+      },
+      "placeholders": {
+        "nip": "EXM-2026-0401",
+        "nik": "3171041208930001",
+        "phone": "081234567890",
+        "email": "nama@perusahaan.co.id",
+        "bank_name": "BCA / Mandiri / BRI",
+        "graduation_year": "2020",
+        "institution": "Universitas Dian Nuswantoro",
+        "major": "Teknik Informatika"
+      },
+      "options": {
+        "status": {
+          "active_create": "PKWTT (Tetap)",
+          "active_edit": "Aktif (PKWTT / Tetap)",
+          "probation": "PKWT / Masa Percobaan",
+          "on_leave": "Cuti Panjang",
+          "inactive": "Nonaktif"
+        },
+        "ptkp": {
+          "tk0": "TK/0 — Tidak Kawin",
+          "tk1": "TK/1",
+          "k0": "K/0 — Kawin",
+          "k1": "K/1",
+          "k2": "K/2",
+          "k3": "K/3"
+        },
+        "payroll_schedule": {
+          "monthly": "Bulanan (Tgl 25)",
+          "biweekly": "Dua Mingguan",
+          "weekly": "Mingguan"
+        },
+        "education": {
+          "sma_smk": "SMA / SMK",
+          "d3": "Diploma (D3)",
+          "s1": "Sarjana (S1 / D4)",
+          "s2": "Magister (S2)"
+        },
+        "relation": {
+          "spouse": "Suami / Istri",
+          "parent": "Orang Tua",
+          "sibling": "Saudara Kandung",
+          "other": "Lainnya"
+        }
+      },
+      "validation": {
+        "nip_required": "NIP wajib diisi.",
+        "name_required": "Nama lengkap wajib diisi.",
+        "name_ktp_required": "Nama lengkap sesuai KTP wajib diisi.",
+        "nik_invalid": "NIK KTP wajib 16 digit angka.",
+        "email_invalid": "Format email tidak valid.",
+        "phone_required": "Nomor telepon wajib diisi.",
+        "status_required": "Status kerja wajib dipilih.",
+        "role_required": "Jabatan wajib diisi.",
+        "department_required": "Divisi / unit wajib diisi.",
+        "branch_required": "Cabang / client site wajib diisi.",
+        "join_date_required": "Tanggal bergabung wajib diisi.",
+        "contract_end_date_required": "Tanggal akhir kontrak wajib diisi untuk PKWT / Probation."
+      },
+      "steps": {
+        "identity": {
+          "title": "Identitas & Kerja",
+          "create_desc": "Wajib • Hari pertama"
+        },
+        "payroll": {
+          "title": "Payroll & BPJS",
+          "create_desc": "Opsional • Pajak & bank"
+        },
+        "domicile": {
+          "title": "Domisili & Darurat",
+          "create_desc": "Opsional • Alamat & kontak"
+        },
+        "education": {
+          "title": "Pendidikan",
+          "create_desc": "Opsional • Latar belakang"
+        }
+      },
+      "actions": {
+        "cancel": "Batal",
+        "back": "Kembali",
+        "back_to_menu": "Kembali ke menu",
+        "next": "Lanjut",
+        "quick_save": "Lengkapi Nanti",
+        "save_create": "Simpan Karyawan",
+        "save_edit": "Simpan Perubahan"
+      }
+    },
+    "employee_create": {
+      "title": "Tambah Karyawan",
+      "step_progress": "Langkah {current} dari {total}"
+    },
+    "employee_edit": {
+      "title": "Edit Karyawan",
+      "updated_toast": "Data {name} berhasil diperbarui.",
+      "quick_actions": {
+        "activate": {
+          "label": "Aktifkan",
+          "confirm_title": "Aktifkan {name}?",
+          "confirm_description": "Status karyawan akan dikembalikan menjadi Aktif dan dapat mengakses sistem.",
+          "confirm_label": "Aktifkan",
+          "success_toast": "{name} berhasil diaktifkan kembali."
+        },
+        "deactivate": {
+          "label": "Nonaktifkan",
+          "confirm_title": "Nonaktifkan {name}?",
+          "confirm_description": "Karyawan akan berstatus Nonaktif dan tidak lagi muncul sebagai personel aktif.",
+          "confirm_label": "Nonaktifkan",
+          "success_toast": "{name} berhasil dinonaktifkan."
+        }
+      }
+    }
+  }
 }
-

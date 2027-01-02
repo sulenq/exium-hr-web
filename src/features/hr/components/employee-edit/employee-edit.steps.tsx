@@ -12,13 +12,14 @@ import {
   EmployeeEditSection,
 } from "@/features/hr/components/employee-edit/employee-edit.section";
 import {
-  EDIT_EDUCATION_OPTIONS,
-  EDIT_EMPLOYMENT_OPTIONS,
-  EDIT_PAYROLL_SCHEDULE_OPTIONS,
-  EDIT_PTKP_OPTIONS,
-  EDIT_RELATION_OPTIONS,
+  getEditEducationOptions,
+  getEditEmploymentOptions,
+  getEditPayrollScheduleOptions,
+  getEditPtkpOptions,
+  getEditRelationOptions,
 } from "@/features/hr/constants/employee-edit.constant";
 import type { EmployeeEditStepFormProps } from "@/features/hr/types/employee-edit.type";
+import { t } from "@/shared/libs/i18n";
 import { Controller, useWatch } from "react-hook-form";
 
 export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
@@ -27,11 +28,14 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
 
   // Derived Values
   const watchedName = useWatch({ control, name: "name" });
+  const employmentOptions = getEditEmploymentOptions();
 
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeEditSection title={"Identitas Pribadi & Akun"}>
-        <EmployeeEditRow label={"Foto Profil"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.identity_account"]()}
+      >
+        <EmployeeEditRow label={t["hr.employee_form.avatar.label"]()}>
           <Controller
             name={"avatarUrl"}
             control={control}
@@ -47,20 +51,26 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"NIP"} errorText={errors.nip?.message}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.nip"]()}
+          errorText={errors.nip?.message}
+        >
           <Input {...register("nip")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Email Akun"} errorText={errors.email?.message}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.email_account"]()}
+          errorText={errors.email?.message}
+        >
           <Input {...register("email")} type={"email"} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeEditRow
-          label={"Nama Lengkap"}
+          label={t["hr.employee_form.fields.name"]()}
           errorText={errors.name?.message}
         >
           <Input {...register("name")} w={"full"} />
@@ -69,20 +79,22 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeEditRow
-          label={"Nomor Telepon"}
+          label={t["hr.employee_form.fields.phone"]()}
           errorText={errors.phone?.message}
         >
           <Input
             {...register("phone")}
-            placeholder={"081234567890"}
+            placeholder={t["hr.employee_form.placeholders.phone"]()}
             w={"full"}
           />
         </EmployeeEditRow>
       </EmployeeEditSection>
 
-      <EmployeeEditSection title={"Penempatan & Status Kerja"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.placement_status"]()}
+      >
         <EmployeeEditRow
-          label={"Status Kerja"}
+          label={t["hr.employee_form.fields.employment_status"]()}
           errorText={errors.employmentStatus?.message}
         >
           <Controller
@@ -91,7 +103,7 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.employmentStatus`}
-                options={EDIT_EMPLOYMENT_OPTIONS}
+                options={employmentOptions}
                 value={field.value}
                 clearable={false}
                 onValueChange={(val) => field.onChange(val ?? "active")}
@@ -102,14 +114,17 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Jabatan"} errorText={errors.role?.message}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.role"]()}
+          errorText={errors.role?.message}
+        >
           <Input {...register("role")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeEditRow
-          label={"Divisi / Unit"}
+          label={t["hr.employee_form.fields.department"]()}
           errorText={errors.department?.message}
         >
           <Input {...register("department")} w={"full"} />
@@ -118,7 +133,7 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeEditRow
-          label={"Cabang / Client Site"}
+          label={t["hr.employee_form.fields.branch"]()}
           errorText={errors.branch?.message}
         >
           <Input {...register("branch")} w={"full"} />
@@ -126,14 +141,14 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Atasan Langsung"}>
+        <EmployeeEditRow label={t["hr.employee_form.fields.supervisor_name"]()}>
           <Input {...register("supervisorName")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeEditRow
-          label={"Tanggal Bergabung"}
+          label={t["hr.employee_form.fields.join_date"]()}
           errorText={errors.joinDate?.message}
         >
           <Controller
@@ -152,7 +167,7 @@ export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeEditRow
-          label={"Tanggal Akhir Kontrak"}
+          label={t["hr.employee_form.fields.contract_end_date"]()}
           errorText={errors.contractEndDate?.message}
         >
           <Controller
@@ -176,17 +191,23 @@ export const EditPayrollBpjsStep = (props: EmployeeEditStepFormProps) => {
   // Props
   const { modalKey, control, register } = props;
 
+  // Derived Values
+  const ptkpOptions = getEditPtkpOptions();
+  const payrollScheduleOptions = getEditPayrollScheduleOptions();
+
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeEditSection title={"Pajak & Jadwal Gaji"}>
-        <EmployeeEditRow label={"Status PTKP"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.tax_payroll_schedule"]()}
+      >
+        <EmployeeEditRow label={t["hr.employee_form.fields.ptkp_code"]()}>
           <Controller
             name={"ptkpCode"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.ptkpCode`}
-                options={EDIT_PTKP_OPTIONS}
+                options={ptkpOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -196,20 +217,22 @@ export const EditPayrollBpjsStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"NPWP"}>
+        <EmployeeEditRow label={t["hr.employee_form.fields.npwp"]()}>
           <Input {...register("npwp")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Jadwal Penggajian"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.payroll_schedule"]()}
+        >
           <Controller
             name={"payrollSchedule"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.payrollSchedule`}
-                options={EDIT_PAYROLL_SCHEDULE_OPTIONS}
+                options={payrollScheduleOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -218,18 +241,22 @@ export const EditPayrollBpjsStep = (props: EmployeeEditStepFormProps) => {
         </EmployeeEditRow>
       </EmployeeEditSection>
 
-      <EmployeeEditSection title={"Rekening Bank"}>
-        <EmployeeEditRow label={"Nama Bank"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.bank_account"]()}
+      >
+        <EmployeeEditRow label={t["hr.employee_form.fields.bank_name"]()}>
           <Input
             {...register("bankName")}
-            placeholder={"BCA / Mandiri / BRI"}
+            placeholder={t["hr.employee_form.placeholders.bank_name"]()}
             w={"full"}
           />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Nomor Rekening"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.bank_account_number"]()}
+        >
           <Input
             {...register("bankAccountNumber")}
             inputMode={"numeric"}
@@ -239,19 +266,23 @@ export const EditPayrollBpjsStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Pemilik Rekening"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.bank_account_holder"]()}
+        >
           <Input {...register("bankAccountHolder")} w={"full"} />
         </EmployeeEditRow>
       </EmployeeEditSection>
 
-      <EmployeeEditSection title={"BPJS"}>
-        <EmployeeEditRow label={"BPJS Kesehatan"}>
+      <EmployeeEditSection title={t["hr.employee_form.sections.bpjs"]()}>
+        <EmployeeEditRow label={t["hr.employee_form.fields.bpjs_kesehatan"]()}>
           <Input {...register("bpjsKesehatan")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"BPJS Ketenagakerjaan"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.bpjs_ketenagakerjaan"]()}
+        >
           <Input {...register("bpjsKetenagakerjaan")} w={"full"} />
         </EmployeeEditRow>
       </EmployeeEditSection>
@@ -263,41 +294,55 @@ export const EditDomicileEmergencyStep = (props: EmployeeEditStepFormProps) => {
   // Props
   const { modalKey, control, register } = props;
 
+  // Derived Values
+  const relationOptions = getEditRelationOptions();
+
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeEditSection title={"Alamat Domisili"}>
-        <EmployeeEditRow label={"Kota / Kabupaten"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.domicile_address"]()}
+      >
+        <EmployeeEditRow label={t["hr.employee_form.fields.city"]()}>
           <Input {...register("city")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Kode Pos"}>
+        <EmployeeEditRow label={t["hr.employee_form.fields.postal_code"]()}>
           <Input {...register("postalCode")} inputMode={"numeric"} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Alamat Lengkap"} stacked={true}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.domicile_address"]()}
+          stacked={true}
+        >
           <Textarea {...register("domicileAddress")} w={"full"} />
         </EmployeeEditRow>
       </EmployeeEditSection>
 
-      <EmployeeEditSection title={"Kontak Darurat"}>
-        <EmployeeEditRow label={"Nama Kontak"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.emergency_contact"]()}
+      >
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.emergency_contact_name"]()}
+        >
           <Input {...register("emergencyContactName")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Hubungan"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.emergency_contact_relation"]()}
+        >
           <Controller
             name={"emergencyContactRelation"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.emergencyContactRelation`}
-                options={EDIT_RELATION_OPTIONS}
+                options={relationOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -307,7 +352,9 @@ export const EditDomicileEmergencyStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Telepon Darurat"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.emergency_contact_phone"]()}
+        >
           <Input {...register("emergencyContactPhone")} w={"full"} />
         </EmployeeEditRow>
       </EmployeeEditSection>
@@ -319,17 +366,24 @@ export const EditEducationNotesStep = (props: EmployeeEditStepFormProps) => {
   // Props
   const { modalKey, control, register } = props;
 
+  // Derived Values
+  const educationOptions = getEditEducationOptions();
+
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeEditSection title={"Pendidikan Terakhir"}>
-        <EmployeeEditRow label={"Jenjang"}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.last_education"]()}
+      >
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.last_education_level"]()}
+        >
           <Controller
             name={"lastEducationLevel"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.lastEducationLevel`}
-                options={EDIT_EDUCATION_OPTIONS}
+                options={educationOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -339,31 +393,40 @@ export const EditEducationNotesStep = (props: EmployeeEditStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Tahun Lulus"}>
+        <EmployeeEditRow label={t["hr.employee_form.fields.graduation_year"]()}>
           <Input
             {...register("graduationYear")}
             inputMode={"numeric"}
             maxLength={4}
-            placeholder={"2020"}
+            placeholder={t["hr.employee_form.placeholders.graduation_year"]()}
             w={"full"}
           />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Institusi / Universitas"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.last_education_institution"]()}
+        >
           <Input {...register("lastEducationInstitution")} w={"full"} />
         </EmployeeEditRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeEditRow label={"Jurusan"}>
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.last_education_major"]()}
+        >
           <Input {...register("lastEducationMajor")} w={"full"} />
         </EmployeeEditRow>
       </EmployeeEditSection>
 
-      <EmployeeEditSection title={"Catatan Tambahan"}>
-        <EmployeeEditRow label={"Catatan"} stacked={true}>
+      <EmployeeEditSection
+        title={t["hr.employee_form.sections.additional_notes"]()}
+      >
+        <EmployeeEditRow
+          label={t["hr.employee_form.fields.notes"]()}
+          stacked={true}
+        >
           <Textarea {...register("notes")} w={"full"} />
         </EmployeeEditRow>
       </EmployeeEditSection>

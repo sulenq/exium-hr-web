@@ -32,9 +32,9 @@ import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identit
 import {
   EDIT_DESKTOP_FOOTER_SCROLL_PB_PX,
   EDIT_MOBILE_FOOTER_SCROLL_PB_PX,
-  EDIT_STEPS,
-  EMPLOYEE_EDIT_SCHEMA,
   buildEmployeeEditDefaultValues,
+  createEmployeeEditSchema,
+  getEditSteps,
 } from "@/features/hr/constants/employee-edit.constant";
 import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import { useUpdateEmployeeMutation } from "@/features/hr/hooks/use-employees.query";
@@ -43,6 +43,7 @@ import type {
   EmployeeEditModalProps,
 } from "@/features/hr/types/employee-edit.type";
 import type { EmployeeStatus } from "@/features/hr/types/employees.type";
+import { t } from "@/shared/libs/i18n";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CaretLeftIcon,
@@ -67,6 +68,8 @@ const EmployeeEditModalInner = (
     useNavModalContext();
 
   // Derived Values
+  const steps = getEditSteps();
+  const schema = useMemo(() => createEmployeeEditSchema(), []);
   const defaultValues = useMemo(
     () => buildEmployeeEditDefaultValues(employee),
     [employee],
@@ -82,7 +85,7 @@ const EmployeeEditModalInner = (
     setValue,
     formState: { errors },
   } = useForm<EmployeeEditFormValues>({
-    resolver: zodResolver(EMPLOYEE_EDIT_SCHEMA),
+    resolver: zodResolver(schema),
     defaultValues,
     values: defaultValues,
     resetOptions: {
@@ -94,10 +97,10 @@ const EmployeeEditModalInner = (
   const parsedStep = activeKey !== null ? Number(activeKey) : 0;
   const step = Number.isNaN(parsedStep)
     ? 0
-    : Math.max(0, Math.min(EDIT_STEPS.length - 1, parsedStep));
+    : Math.max(0, Math.min(steps.length - 1, parsedStep));
   const selectedStatus = useWatch({ control, name: "employmentStatus" });
   const currentStatus = (selectedStatus || employee.status) as EmployeeStatus;
-  const activeStep = EDIT_STEPS[step];
+  const activeStep = steps[step];
   const pending = isSubmitting ?? updateMutation.isPending;
   const scrollPbPx = isSmallViewport
     ? EDIT_MOBILE_FOOTER_SCROLL_PB_PX
@@ -107,27 +110,37 @@ const EmployeeEditModalInner = (
   const statusAction = isInactive
     ? {
         key: "activate",
-        label: "Aktifkan",
+        label: t["hr.employee_edit.quick_actions.activate.label"](),
         icon: CheckCircleIcon,
         colorPalette: "green",
         nextStatus: "active" as EmployeeStatus,
-        confirmTitle: `Aktifkan ${employee.name}?`,
+        confirmTitle: t[
+          "hr.employee_edit.quick_actions.activate.confirm_title"
+        ]({ name: employee.name }),
         confirmDesc:
-          "Status karyawan akan dikembalikan menjadi Aktif dan dapat mengakses sistem.",
-        confirmLabel: "Aktifkan",
-        successMessage: `${employee.name} berhasil diaktifkan kembali.`,
+          t["hr.employee_edit.quick_actions.activate.confirm_description"](),
+        confirmLabel:
+          t["hr.employee_edit.quick_actions.activate.confirm_label"](),
+        successMessage: t[
+          "hr.employee_edit.quick_actions.activate.success_toast"
+        ]({ name: employee.name }),
       }
     : {
         key: "deactivate",
-        label: "Nonaktifkan",
+        label: t["hr.employee_edit.quick_actions.deactivate.label"](),
         icon: ProhibitIcon,
         colorPalette: "red",
         nextStatus: "inactive" as EmployeeStatus,
-        confirmTitle: `Nonaktifkan ${employee.name}?`,
+        confirmTitle: t[
+          "hr.employee_edit.quick_actions.deactivate.confirm_title"
+        ]({ name: employee.name }),
         confirmDesc:
-          "Karyawan akan berstatus Nonaktif dan tidak lagi muncul sebagai personel aktif.",
-        confirmLabel: "Nonaktifkan",
-        successMessage: `${employee.name} berhasil dinonaktifkan.`,
+          t["hr.employee_edit.quick_actions.deactivate.confirm_description"](),
+        confirmLabel:
+          t["hr.employee_edit.quick_actions.deactivate.confirm_label"](),
+        successMessage: t[
+          "hr.employee_edit.quick_actions.deactivate.success_toast"
+        ]({ name: employee.name }),
       };
 
   // Handlers
@@ -171,7 +184,7 @@ const EmployeeEditModalInner = (
           status: values.employmentStatus as EmployeeStatus,
         },
       });
-      toast.success(`Data ${values.name} berhasil diperbarui.`);
+      toast.success(t["hr.employee_edit.updated_toast"]({ name: values.name }));
     }
     close();
   });
@@ -183,7 +196,7 @@ const EmployeeEditModalInner = (
           <HStack w={isSmallViewport ? "modalControlsW" : undefined} />
 
           <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
-            {"Edit Karyawan"}
+            {t["hr.employee_edit.title"]()}
           </P>
 
           <HStack
@@ -198,7 +211,7 @@ const EmployeeEditModalInner = (
 
         <NavModal.SidebarBody gap={4}>
           <VStack flex={1} gap={1} w={"full"}>
-            {EDIT_STEPS.map((item, idx) => {
+            {steps.map((item, idx) => {
               const isActive = isSmallViewport
                 ? activeKey !== null && step === idx
                 : step === idx;
@@ -277,7 +290,10 @@ const EmployeeEditModalInner = (
         <NavModal.PageHeader flexShrink={0}>
           <HStack w={"modalControlsW"}>
             {isSmallViewport && (
-              <IconButton onClick={back} aria-label={"Kembali ke menu"}>
+              <IconButton
+                onClick={back}
+                aria-label={t["hr.employee_form.actions.back_to_menu"]()}
+              >
                 <AppIcon icon={CaretLeftIcon} />
               </IconButton>
             )}

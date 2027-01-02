@@ -1,4 +1,168 @@
 {
-  "$schema": "https://inlang.com/schema/inlang-message-format"
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "hr": {
+    "employee_form": {
+      "avatar": {
+        "label": "Profile Photo",
+        "choose": "Choose Photo",
+        "change": "Change Photo",
+        "remove": "Remove"
+      },
+      "sections": {
+        "identity_contact": "Personal Identity & Contact",
+        "identity_account": "Personal Identity & Account",
+        "placement_status": "Placement & Employment Status",
+        "tax_payroll_schedule": "Tax & Payroll Schedule",
+        "bank_account": "Bank Account",
+        "bpjs": "BPJS",
+        "domicile_address": "Residential Address",
+        "emergency_contact": "Emergency Contact",
+        "last_education": "Last Education",
+        "additional_notes": "Additional Notes"
+      },
+      "fields": {
+        "nip": "Employee ID (NIP)",
+        "nik": "National ID (NIK)",
+        "name": "Full Name",
+        "phone": "Phone Number",
+        "email": "Email",
+        "email_account": "Account Email",
+        "employment_status": "Employment Status",
+        "role": "Job Title",
+        "department": "Department / Unit",
+        "branch": "Branch / Client Site",
+        "supervisor_name": "Direct Supervisor",
+        "join_date": "Join Date",
+        "contract_end_date": "Contract End Date",
+        "ptkp_code": "Tax Status (PTKP)",
+        "npwp": "Tax ID (NPWP)",
+        "payroll_schedule": "Payroll Schedule",
+        "bank_name": "Bank Name",
+        "bank_account_number": "Account Number",
+        "bank_account_holder": "Account Holder",
+        "bpjs_kesehatan": "BPJS Kesehatan",
+        "bpjs_ketenagakerjaan": "BPJS Ketenagakerjaan",
+        "city": "City / Regency",
+        "postal_code": "Postal Code",
+        "domicile_address": "Full Address",
+        "emergency_contact_name": "Contact Name",
+        "emergency_contact_relation": "Relationship",
+        "emergency_contact_phone": "Emergency Phone",
+        "last_education_level": "Level",
+        "graduation_year": "Graduation Year",
+        "last_education_institution": "Institution / University",
+        "last_education_major": "Major",
+        "notes": "Notes"
+      },
+      "placeholders": {
+        "nip": "EXM-2026-0401",
+        "nik": "3171041208930001",
+        "phone": "081234567890",
+        "email": "name@company.com",
+        "bank_name": "BCA / Mandiri / BRI",
+        "graduation_year": "2020",
+        "institution": "Universitas Dian Nuswantoro",
+        "major": "Informatics Engineering"
+      },
+      "options": {
+        "status": {
+          "active_create": "Permanent (PKWTT)",
+          "active_edit": "Active (Permanent / PKWTT)",
+          "probation": "Contract / Probation (PKWT)",
+          "on_leave": "Long Leave",
+          "inactive": "Inactive"
+        },
+        "ptkp": {
+          "tk0": "TK/0 — Single",
+          "tk1": "TK/1",
+          "k0": "K/0 — Married",
+          "k1": "K/1",
+          "k2": "K/2",
+          "k3": "K/3"
+        },
+        "payroll_schedule": {
+          "monthly": "Monthly (25th)",
+          "biweekly": "Biweekly",
+          "weekly": "Weekly"
+        },
+        "education": {
+          "sma_smk": "High School (SMA / SMK)",
+          "d3": "Diploma (D3)",
+          "s1": "Bachelor (S1 / D4)",
+          "s2": "Master (S2)"
+        },
+        "relation": {
+          "spouse": "Spouse",
+          "parent": "Parent",
+          "sibling": "Sibling",
+          "other": "Other"
+        }
+      },
+      "validation": {
+        "nip_required": "Employee ID (NIP) is required.",
+        "name_required": "Full name is required.",
+        "name_ktp_required": "Full name per ID is required.",
+        "nik_invalid": "National ID (NIK) must be 16 digits.",
+        "email_invalid": "Invalid email format.",
+        "phone_required": "Phone number is required.",
+        "status_required": "Employment status is required.",
+        "role_required": "Job title is required.",
+        "department_required": "Department / unit is required.",
+        "branch_required": "Branch / client site is required.",
+        "join_date_required": "Join date is required.",
+        "contract_end_date_required": "Contract end date is required for PKWT / Probation."
+      },
+      "steps": {
+        "identity": {
+          "title": "Identity & Work",
+          "create_desc": "Required • Day one"
+        },
+        "payroll": {
+          "title": "Payroll & BPJS",
+          "create_desc": "Optional • Tax & bank"
+        },
+        "domicile": {
+          "title": "Address & Emergency",
+          "create_desc": "Optional • Address & contact"
+        },
+        "education": {
+          "title": "Education",
+          "create_desc": "Optional • Background"
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "back": "Back",
+        "back_to_menu": "Back to menu",
+        "next": "Next",
+        "quick_save": "Complete Later",
+        "save_create": "Save Employee",
+        "save_edit": "Save Changes"
+      }
+    },
+    "employee_create": {
+      "title": "Add Employee",
+      "step_progress": "Step {current} of {total}"
+    },
+    "employee_edit": {
+      "title": "Edit Employee",
+      "updated_toast": "{name}'s data has been updated.",
+      "quick_actions": {
+        "activate": {
+          "label": "Activate",
+          "confirm_title": "Activate {name}?",
+          "confirm_description": "Employee status will be restored to Active with system access.",
+          "confirm_label": "Activate",
+          "success_toast": "{name} has been reactivated."
+        },
+        "deactivate": {
+          "label": "Deactivate",
+          "confirm_title": "Deactivate {name}?",
+          "confirm_description": "Employee will be marked Inactive and removed from active personnel.",
+          "confirm_label": "Deactivate",
+          "success_toast": "{name} has been deactivated."
+        }
+      }
+    }
+  }
 }
-

@@ -4,6 +4,7 @@ import type {
   EmployeeCreateFooterSurface,
   EmployeeCreateFormValues,
 } from "@/features/hr/types/employee-create.type";
+import { t } from "@/shared/libs/i18n";
 import { z } from "zod";
 
 export const CREATE_FOOTER_SURFACE: EmployeeCreateFooterSurface = "glass";
@@ -27,24 +28,25 @@ export const CREATE_MOBILE_FOOTER_SCROLL_PB_PX =
   CREATE_FOOTER_ROW_GAP_PX +
   CREATE_FOOTER_CLEARANCE_PX;
 
-export const CREATE_STEPS = [
-  {
-    title: "Identitas & Kerja",
-    shortDesc: "Wajib • Hari pertama",
-  },
-  {
-    title: "Payroll & BPJS",
-    shortDesc: "Opsional • Pajak & bank",
-  },
-  {
-    title: "Domisili & Darurat",
-    shortDesc: "Opsional • Alamat & kontak",
-  },
-  {
-    title: "Pendidikan",
-    shortDesc: "Opsional • Latar belakang",
-  },
-] as const;
+export const getCreateSteps = () =>
+  [
+    {
+      title: t["hr.employee_form.steps.identity.title"](),
+      shortDesc: t["hr.employee_form.steps.identity.create_desc"](),
+    },
+    {
+      title: t["hr.employee_form.steps.payroll.title"](),
+      shortDesc: t["hr.employee_form.steps.payroll.create_desc"](),
+    },
+    {
+      title: t["hr.employee_form.steps.domicile.title"](),
+      shortDesc: t["hr.employee_form.steps.domicile.create_desc"](),
+    },
+    {
+      title: t["hr.employee_form.steps.education.title"](),
+      shortDesc: t["hr.employee_form.steps.education.create_desc"](),
+    },
+  ] as const;
 
 export const CREATE_STEP_1_FIELDS: (keyof EmployeeCreateFormValues)[] = [
   "nip",
@@ -60,90 +62,143 @@ export const CREATE_STEP_1_FIELDS: (keyof EmployeeCreateFormValues)[] = [
   "contractEndDate",
 ];
 
-export const CREATE_EMPLOYMENT_OPTIONS = [
-  { value: "active", label: "PKWTT (Tetap)" },
-  { value: "probation", label: "PKWT / Masa Percobaan" },
+export const getCreateEmploymentOptions = () => [
+  {
+    value: "active",
+    label: t["hr.employee_form.options.status.active_create"](),
+  },
+  {
+    value: "probation",
+    label: t["hr.employee_form.options.status.probation"](),
+  },
 ];
 
-export const CREATE_PTKP_OPTIONS = [
-  { value: "TK/0", label: "TK/0 — Tidak Kawin" },
-  { value: "TK/1", label: "TK/1" },
-  { value: "K/0", label: "K/0 — Kawin" },
-  { value: "K/1", label: "K/1" },
-  { value: "K/2", label: "K/2" },
-  { value: "K/3", label: "K/3" },
+export const getCreatePtkpOptions = () => [
+  { value: "TK/0", label: t["hr.employee_form.options.ptkp.tk0"]() },
+  { value: "TK/1", label: t["hr.employee_form.options.ptkp.tk1"]() },
+  { value: "K/0", label: t["hr.employee_form.options.ptkp.k0"]() },
+  { value: "K/1", label: t["hr.employee_form.options.ptkp.k1"]() },
+  { value: "K/2", label: t["hr.employee_form.options.ptkp.k2"]() },
+  { value: "K/3", label: t["hr.employee_form.options.ptkp.k3"]() },
 ];
 
-export const CREATE_PAYROLL_SCHEDULE_OPTIONS = [
-  { value: "monthly", label: "Bulanan (Tgl 25)" },
-  { value: "biweekly", label: "Dua Mingguan" },
-  { value: "weekly", label: "Mingguan" },
+export const getCreatePayrollScheduleOptions = () => [
+  {
+    value: "monthly",
+    label: t["hr.employee_form.options.payroll_schedule.monthly"](),
+  },
+  {
+    value: "biweekly",
+    label: t["hr.employee_form.options.payroll_schedule.biweekly"](),
+  },
+  {
+    value: "weekly",
+    label: t["hr.employee_form.options.payroll_schedule.weekly"](),
+  },
 ];
 
-export const CREATE_EDUCATION_OPTIONS = [
-  { value: "SMA/SMK", label: "SMA / SMK" },
-  { value: "D3", label: "Diploma (D3)" },
-  { value: "S1", label: "Sarjana (S1 / D4)" },
-  { value: "S2", label: "Magister (S2)" },
+export const getCreateEducationOptions = () => [
+  {
+    value: "SMA/SMK",
+    label: t["hr.employee_form.options.education.sma_smk"](),
+  },
+  { value: "D3", label: t["hr.employee_form.options.education.d3"]() },
+  { value: "S1", label: t["hr.employee_form.options.education.s1"]() },
+  { value: "S2", label: t["hr.employee_form.options.education.s2"]() },
 ];
 
-export const CREATE_RELATION_OPTIONS = [
-  { value: "Pasangan", label: "Suami / Istri" },
-  { value: "Orang Tua", label: "Orang Tua" },
-  { value: "Saudara Kandung", label: "Saudara Kandung" },
-  { value: "Lainnya", label: "Lainnya" },
+export const getCreateRelationOptions = () => [
+  {
+    value: "Pasangan",
+    label: t["hr.employee_form.options.relation.spouse"](),
+  },
+  {
+    value: "Orang Tua",
+    label: t["hr.employee_form.options.relation.parent"](),
+  },
+  {
+    value: "Saudara Kandung",
+    label: t["hr.employee_form.options.relation.sibling"](),
+  },
+  { value: "Lainnya", label: t["hr.employee_form.options.relation.other"]() },
 ];
 
-export const EMPLOYEE_CREATE_SCHEMA = z
-  .object({
-    avatarUrl: z.string().trim(),
-    nip: z.string().trim().min(1, "NIP wajib diisi."),
-    name: z.string().trim().min(1, "Nama lengkap sesuai KTP wajib diisi."),
-    nik: z
-      .string()
-      .trim()
-      .regex(/^\d{16}$/, "NIK KTP wajib 16 digit angka."),
-    email: z
-      .string()
-      .trim()
-      .email("Format email tidak valid.")
-      .or(z.literal("")),
-    phone: z.string().trim().min(8, "Nomor telepon wajib diisi."),
-    employmentStatus: z.string().trim().min(1, "Status kerja wajib dipilih."),
-    role: z.string().trim().min(1, "Jabatan wajib diisi."),
-    department: z.string().trim().min(1, "Divisi / unit wajib diisi."),
-    branch: z.string().trim().min(1, "Cabang / client site wajib diisi."),
-    joinDate: z.string().trim().min(1, "Tanggal bergabung wajib diisi."),
-    contractEndDate: z.string().trim(),
-    supervisorName: z.string().trim(),
-    ptkpCode: z.string().trim(),
-    npwp: z.string().trim(),
-    payrollSchedule: z.string().trim(),
-    bankName: z.string().trim(),
-    bankAccountNumber: z.string().trim(),
-    bankAccountHolder: z.string().trim(),
-    bpjsKesehatan: z.string().trim(),
-    bpjsKetenagakerjaan: z.string().trim(),
-    domicileAddress: z.string().trim(),
-    city: z.string().trim(),
-    postalCode: z.string().trim(),
-    emergencyContactName: z.string().trim(),
-    emergencyContactRelation: z.string().trim(),
-    emergencyContactPhone: z.string().trim(),
-    lastEducationLevel: z.string().trim(),
-    lastEducationInstitution: z.string().trim(),
-    lastEducationMajor: z.string().trim(),
-    graduationYear: z.string().trim(),
-    notes: z.string().trim(),
-  })
-  .refine(
-    (data) =>
-      data.employmentStatus !== "probation" || data.contractEndDate.length > 0,
-    {
-      message: "Tanggal akhir kontrak wajib diisi untuk PKWT / Probation.",
-      path: ["contractEndDate"],
-    },
-  );
+export const createEmployeeCreateSchema = () =>
+  z
+    .object({
+      avatarUrl: z.string().trim(),
+      nip: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.nip_required"]()),
+      name: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.name_ktp_required"]()),
+      nik: z
+        .string()
+        .trim()
+        .regex(/^\d{16}$/, t["hr.employee_form.validation.nik_invalid"]()),
+      email: z
+        .string()
+        .trim()
+        .email(t["hr.employee_form.validation.email_invalid"]())
+        .or(z.literal("")),
+      phone: z
+        .string()
+        .trim()
+        .min(8, t["hr.employee_form.validation.phone_required"]()),
+      employmentStatus: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.status_required"]()),
+      role: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.role_required"]()),
+      department: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.department_required"]()),
+      branch: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.branch_required"]()),
+      joinDate: z
+        .string()
+        .trim()
+        .min(1, t["hr.employee_form.validation.join_date_required"]()),
+      contractEndDate: z.string().trim(),
+      supervisorName: z.string().trim(),
+      ptkpCode: z.string().trim(),
+      npwp: z.string().trim(),
+      payrollSchedule: z.string().trim(),
+      bankName: z.string().trim(),
+      bankAccountNumber: z.string().trim(),
+      bankAccountHolder: z.string().trim(),
+      bpjsKesehatan: z.string().trim(),
+      bpjsKetenagakerjaan: z.string().trim(),
+      domicileAddress: z.string().trim(),
+      city: z.string().trim(),
+      postalCode: z.string().trim(),
+      emergencyContactName: z.string().trim(),
+      emergencyContactRelation: z.string().trim(),
+      emergencyContactPhone: z.string().trim(),
+      lastEducationLevel: z.string().trim(),
+      lastEducationInstitution: z.string().trim(),
+      lastEducationMajor: z.string().trim(),
+      graduationYear: z.string().trim(),
+      notes: z.string().trim(),
+    })
+    .refine(
+      (data) =>
+        data.employmentStatus !== "probation" ||
+        data.contractEndDate.length > 0,
+      {
+        message: t["hr.employee_form.validation.contract_end_date_required"](),
+        path: ["contractEndDate"],
+      },
+    );
 
 export const EMPLOYEE_CREATE_DEFAULT_VALUES: EmployeeCreateFormValues = {
   avatarUrl: "",

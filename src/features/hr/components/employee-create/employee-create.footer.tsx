@@ -16,6 +16,7 @@ import {
 } from "@/features/hr/constants/employee-create.constant";
 import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import type { EmployeeCreateFooterProps } from "@/features/hr/types/employee-create.type";
+import { t } from "@/shared/libs/i18n";
 import {
   CaretLeftIcon,
   CaretRightIcon,
@@ -75,7 +76,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                 w={"full"}
                 onClick={onNext}
               >
-                {"Lanjut"}
+                {t["hr.employee_form.actions.next"]()}
                 <AppIcon icon={CaretRightIcon} />
               </Button>
             )}
@@ -89,7 +90,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                 onClick={onSubmit}
               >
                 <AppIcon icon={CheckIcon} />
-                {"Simpan Karyawan"}
+                {t["hr.employee_form.actions.save_create"]()}
               </Button>
             )}
 
@@ -102,7 +103,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                   disabled={isSubmitting}
                   onClick={onCancel}
                 >
-                  {"Batal"}
+                  {t["hr.employee_form.actions.cancel"]()}
                 </Button>
               )}
 
@@ -115,7 +116,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                   onClick={onBack}
                 >
                   <AppIcon icon={CaretLeftIcon} />
-                  {"Kembali"}
+                  {t["hr.employee_form.actions.back"]()}
                 </Button>
               )}
 
@@ -127,7 +128,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                   loading={isSubmitting}
                   onClick={onQuickSave}
                 >
-                  {"Lengkapi Nanti"}
+                  {t["hr.employee_form.actions.quick_save"]()}
                 </Button>
               )}
             </HStack>
@@ -143,7 +144,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                 disabled={isSubmitting}
                 onClick={onCancel}
               >
-                {"Batal"}
+                {t["hr.employee_form.actions.cancel"]()}
               </Button>
             )}
 
@@ -155,7 +156,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                 onClick={onBack}
               >
                 <AppIcon icon={CaretLeftIcon} />
-                {"Kembali"}
+                {t["hr.employee_form.actions.back"]()}
               </Button>
             )}
 
@@ -167,13 +168,13 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                   loading={isSubmitting}
                   onClick={onQuickSave}
                 >
-                  {"Lengkapi Nanti"}
+                  {t["hr.employee_form.actions.quick_save"]()}
                 </Button>
               )}
 
               {!isLastStep && (
                 <Button type={"button"} primary={true} onClick={onNext}>
-                  {"Lanjut"}
+                  {t["hr.employee_form.actions.next"]()}
                   <AppIcon icon={CaretRightIcon} />
                 </Button>
               )}
@@ -186,7 +187,7 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
                   onClick={onSubmit}
                 >
                   <AppIcon icon={CheckIcon} />
-                  {"Simpan Karyawan"}
+                  {t["hr.employee_form.actions.save_create"]()}
                 </Button>
               )}
             </HStack>

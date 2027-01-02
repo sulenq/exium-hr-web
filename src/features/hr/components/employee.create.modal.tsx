@@ -23,17 +23,18 @@ import {
   CREATE_DESKTOP_FOOTER_SCROLL_PB_PX,
   CREATE_MOBILE_FOOTER_SCROLL_PB_PX,
   CREATE_STEP_1_FIELDS,
-  CREATE_STEPS,
   EMPLOYEE_CREATE_DEFAULT_VALUES,
-  EMPLOYEE_CREATE_SCHEMA,
+  createEmployeeCreateSchema,
+  getCreateSteps,
 } from "@/features/hr/constants/employee-create.constant";
 import { EMPLOYEE_FORM_CONTENT_MAX_W } from "@/features/hr/constants/employee-form.constant";
 import type {
   EmployeeCreateFormValues,
   EmployeeCreateModalProps,
 } from "@/features/hr/types/employee-create.type";
+import { t } from "@/shared/libs/i18n";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 const EmployeeCreateModalInner = (
@@ -45,6 +46,10 @@ const EmployeeCreateModalInner = (
   // Contexts
   const { close, isSmallViewport } = useNavModalContext();
 
+  // Derived Values
+  const steps = getCreateSteps();
+  const schema = useMemo(() => createEmployeeCreateSchema(), []);
+
   // Hooks
   const {
     control,
@@ -54,7 +59,7 @@ const EmployeeCreateModalInner = (
     reset,
     formState: { errors },
   } = useForm<EmployeeCreateFormValues>({
-    resolver: zodResolver(EMPLOYEE_CREATE_SCHEMA),
+    resolver: zodResolver(schema),
     defaultValues: EMPLOYEE_CREATE_DEFAULT_VALUES,
   });
 
@@ -63,10 +68,10 @@ const EmployeeCreateModalInner = (
 
   // Derived Values
   const selectedStatus = useWatch({ control, name: "employmentStatus" });
-  const activeStep = CREATE_STEPS[step];
+  const activeStep = steps[step];
   const isFirstStep = step === 0;
-  const isLastStep = step === CREATE_STEPS.length - 1;
-  const progressValue = ((step + 1) / CREATE_STEPS.length) * 100;
+  const isLastStep = step === steps.length - 1;
+  const progressValue = ((step + 1) / steps.length) * 100;
   const scrollPbPx = isSmallViewport
     ? CREATE_MOBILE_FOOTER_SCROLL_PB_PX
     : CREATE_DESKTOP_FOOTER_SCROLL_PB_PX;
@@ -88,7 +93,7 @@ const EmployeeCreateModalInner = (
       const valid = await trigger(CREATE_STEP_1_FIELDS);
       if (!valid) return;
     }
-    setStep(Math.max(0, Math.min(CREATE_STEPS.length - 1, nextStep)));
+    setStep(Math.max(0, Math.min(steps.length - 1, nextStep)));
   };
 
   const submitForm = handleSubmit(async (values) => {
@@ -111,7 +116,7 @@ const EmployeeCreateModalInner = (
       <NavModal.Sidebar display={{ base: "none", lg: "flex" }}>
         <NavModal.SidebarHeader justify={"center"}>
           <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
-            {"Tambah Karyawan"}
+            {t["hr.employee_create.title"]()}
           </P>
         </NavModal.SidebarHeader>
 
@@ -119,14 +124,14 @@ const EmployeeCreateModalInner = (
           <Steps.Root
             orientation={"vertical"}
             step={step}
-            count={CREATE_STEPS.length}
+            count={steps.length}
             onStepChange={(e) => {
               void handleGoToStep(e.step);
             }}
             w={"full"}
           >
             <Steps.List w={"full"}>
-              {CREATE_STEPS.map((item, idx) => (
+              {steps.map((item, idx) => (
                 <Steps.Item key={item.title} index={idx} w={"full"}>
                   <Steps.Trigger
                     w={"full"}
@@ -152,7 +157,7 @@ const EmployeeCreateModalInner = (
                     </VStack>
                   </Steps.Trigger>
 
-                  {idx < CREATE_STEPS.length - 1 && <Steps.Separator />}
+                  {idx < steps.length - 1 && <Steps.Separator />}
                 </Steps.Item>
               ))}
             </Steps.List>
@@ -163,7 +168,10 @@ const EmployeeCreateModalInner = (
           <VStack gap={2} w={"full"}>
             <HStack justify={"space-between"} align={"center"} w={"full"}>
               <P fontSize={"sm"} color={"fg.muted"}>
-                {`Langkah ${step + 1} dari ${CREATE_STEPS.length}`}
+                {t["hr.employee_create.step_progress"]({
+                  current: step + 1,
+                  total: steps.length,
+                })}
               </P>
 
               <P
@@ -175,7 +183,7 @@ const EmployeeCreateModalInner = (
               </P>
             </HStack>
 
-            <SegmentedProgress value={step + 1} max={CREATE_STEPS.length} />
+            <SegmentedProgress value={step + 1} max={steps.length} />
           </VStack>
         </NavModal.SidebarFooter>
       </NavModal.Sidebar>
@@ -210,7 +218,10 @@ const EmployeeCreateModalInner = (
         >
           <HStack justify={"space-between"} align={"center"} gap={2}>
             <P fontSize={"sm"} color={"fg.muted"}>
-              {`Langkah ${step + 1} dari ${CREATE_STEPS.length}`}
+              {t["hr.employee_create.step_progress"]({
+                current: step + 1,
+                total: steps.length,
+              })}
             </P>
 
             <P fontSize={"sm"} color={"fg.subtle"}>
@@ -218,7 +229,7 @@ const EmployeeCreateModalInner = (
             </P>
           </HStack>
 
-          <SegmentedProgress value={step + 1} max={CREATE_STEPS.length} />
+          <SegmentedProgress value={step + 1} max={steps.length} />
         </VStack>
 
         <NavModal.PageBody

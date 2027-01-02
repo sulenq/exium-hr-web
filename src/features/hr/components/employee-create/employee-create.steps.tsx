@@ -12,13 +12,14 @@ import {
   EmployeeCreateSection,
 } from "@/features/hr/components/employee-create/employee-create.section";
 import {
-  CREATE_EDUCATION_OPTIONS,
-  CREATE_EMPLOYMENT_OPTIONS,
-  CREATE_PAYROLL_SCHEDULE_OPTIONS,
-  CREATE_PTKP_OPTIONS,
-  CREATE_RELATION_OPTIONS,
+  getCreateEducationOptions,
+  getCreateEmploymentOptions,
+  getCreatePayrollScheduleOptions,
+  getCreatePtkpOptions,
+  getCreateRelationOptions,
 } from "@/features/hr/constants/employee-create.constant";
 import type { EmployeeCreateStepFormProps } from "@/features/hr/types/employee-create.type";
+import { t } from "@/shared/libs/i18n";
 import { Controller, useWatch } from "react-hook-form";
 
 export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
@@ -27,11 +28,14 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
 
   // Derived Values
   const watchedName = useWatch({ control, name: "name" });
+  const employmentOptions = getCreateEmploymentOptions();
 
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeCreateSection title={"Identitas Pribadi & Kontak"}>
-        <EmployeeCreateRow label={"Foto Profil"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.identity_contact"]()}
+      >
+        <EmployeeCreateRow label={t["hr.employee_form.avatar.label"]()}>
           <Controller
             name={"avatarUrl"}
             control={control}
@@ -47,22 +51,13 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"NIP"} errorText={errors.nip?.message}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.nip"]()}
+          errorText={errors.nip?.message}
+        >
           <Input
             {...register("nip")}
-            placeholder={"EXM-2026-0401"}
-            w={"full"}
-          />
-        </EmployeeCreateRow>
-
-        <Separator borderColor={"bg.canvas"} />
-
-        <EmployeeCreateRow label={"NIK KTP"} errorText={errors.nik?.message}>
-          <Input
-            {...register("nik")}
-            inputMode={"numeric"}
-            maxLength={16}
-            placeholder={"3171041208930001"}
+            placeholder={t["hr.employee_form.placeholders.nip"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
@@ -70,7 +65,22 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeCreateRow
-          label={"Nama Lengkap"}
+          label={t["hr.employee_form.fields.nik"]()}
+          errorText={errors.nik?.message}
+        >
+          <Input
+            {...register("nik")}
+            inputMode={"numeric"}
+            maxLength={16}
+            placeholder={t["hr.employee_form.placeholders.nik"]()}
+            w={"full"}
+          />
+        </EmployeeCreateRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.name"]()}
           errorText={errors.name?.message}
         >
           <Input {...register("name")} w={"full"} />
@@ -79,31 +89,36 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeCreateRow
-          label={"Nomor Telepon"}
+          label={t["hr.employee_form.fields.phone"]()}
           errorText={errors.phone?.message}
         >
           <Input
             {...register("phone")}
-            placeholder={"081234567890"}
+            placeholder={t["hr.employee_form.placeholders.phone"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Email"} errorText={errors.email?.message}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.email"]()}
+          errorText={errors.email?.message}
+        >
           <Input
             {...register("email")}
             type={"email"}
-            placeholder={"nama@perusahaan.co.id"}
+            placeholder={t["hr.employee_form.placeholders.email"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
 
-      <EmployeeCreateSection title={"Penempatan & Status Kerja"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.placement_status"]()}
+      >
         <EmployeeCreateRow
-          label={"Status Kerja"}
+          label={t["hr.employee_form.fields.employment_status"]()}
           errorText={errors.employmentStatus?.message}
         >
           <Controller
@@ -112,7 +127,7 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.employmentStatus`}
-                options={CREATE_EMPLOYMENT_OPTIONS}
+                options={employmentOptions}
                 value={field.value}
                 clearable={false}
                 onValueChange={(val) => field.onChange(val ?? "probation")}
@@ -123,14 +138,17 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Jabatan"} errorText={errors.role?.message}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.role"]()}
+          errorText={errors.role?.message}
+        >
           <Input {...register("role")} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeCreateRow
-          label={"Divisi / Unit"}
+          label={t["hr.employee_form.fields.department"]()}
           errorText={errors.department?.message}
         >
           <Input {...register("department")} w={"full"} />
@@ -139,7 +157,7 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeCreateRow
-          label={"Cabang / Client Site"}
+          label={t["hr.employee_form.fields.branch"]()}
           errorText={errors.branch?.message}
         >
           <Input {...register("branch")} w={"full"} />
@@ -147,14 +165,16 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Atasan Langsung"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.supervisor_name"]()}
+        >
           <Input {...register("supervisorName")} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeCreateRow
-          label={"Tanggal Bergabung"}
+          label={t["hr.employee_form.fields.join_date"]()}
           errorText={errors.joinDate?.message}
         >
           <Controller
@@ -173,7 +193,7 @@ export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
         <Separator borderColor={"bg.canvas"} />
 
         <EmployeeCreateRow
-          label={"Tanggal Akhir Kontrak"}
+          label={t["hr.employee_form.fields.contract_end_date"]()}
           errorText={errors.contractEndDate?.message}
         >
           <Controller
@@ -197,17 +217,23 @@ export const CreatePayrollBpjsStep = (props: EmployeeCreateStepFormProps) => {
   // Props
   const { modalKey, control, register } = props;
 
+  // Derived Values
+  const ptkpOptions = getCreatePtkpOptions();
+  const payrollScheduleOptions = getCreatePayrollScheduleOptions();
+
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeCreateSection title={"Pajak & Jadwal Gaji"}>
-        <EmployeeCreateRow label={"Status PTKP"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.tax_payroll_schedule"]()}
+      >
+        <EmployeeCreateRow label={t["hr.employee_form.fields.ptkp_code"]()}>
           <Controller
             name={"ptkpCode"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.ptkpCode`}
-                options={CREATE_PTKP_OPTIONS}
+                options={ptkpOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -217,20 +243,22 @@ export const CreatePayrollBpjsStep = (props: EmployeeCreateStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"NPWP"}>
+        <EmployeeCreateRow label={t["hr.employee_form.fields.npwp"]()}>
           <Input {...register("npwp")} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Jadwal Penggajian"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.payroll_schedule"]()}
+        >
           <Controller
             name={"payrollSchedule"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.payrollSchedule`}
-                options={CREATE_PAYROLL_SCHEDULE_OPTIONS}
+                options={payrollScheduleOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -239,18 +267,22 @@ export const CreatePayrollBpjsStep = (props: EmployeeCreateStepFormProps) => {
         </EmployeeCreateRow>
       </EmployeeCreateSection>
 
-      <EmployeeCreateSection title={"Rekening Bank"}>
-        <EmployeeCreateRow label={"Nama Bank"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.bank_account"]()}
+      >
+        <EmployeeCreateRow label={t["hr.employee_form.fields.bank_name"]()}>
           <Input
             {...register("bankName")}
-            placeholder={"BCA / Mandiri / BRI"}
+            placeholder={t["hr.employee_form.placeholders.bank_name"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Nomor Rekening"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.bank_account_number"]()}
+        >
           <Input
             {...register("bankAccountNumber")}
             inputMode={"numeric"}
@@ -260,19 +292,25 @@ export const CreatePayrollBpjsStep = (props: EmployeeCreateStepFormProps) => {
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Pemilik Rekening"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.bank_account_holder"]()}
+        >
           <Input {...register("bankAccountHolder")} w={"full"} />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
 
-      <EmployeeCreateSection title={"BPJS"}>
-        <EmployeeCreateRow label={"BPJS Kesehatan"}>
+      <EmployeeCreateSection title={t["hr.employee_form.sections.bpjs"]()}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.bpjs_kesehatan"]()}
+        >
           <Input {...register("bpjsKesehatan")} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"BPJS Ketenagakerjaan"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.bpjs_ketenagakerjaan"]()}
+        >
           <Input {...register("bpjsKetenagakerjaan")} w={"full"} />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
@@ -286,41 +324,55 @@ export const CreateDomicileEmergencyStep = (
   // Props
   const { modalKey, control, register } = props;
 
+  // Derived Values
+  const relationOptions = getCreateRelationOptions();
+
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeCreateSection title={"Alamat Domisili"}>
-        <EmployeeCreateRow label={"Kota / Kabupaten"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.domicile_address"]()}
+      >
+        <EmployeeCreateRow label={t["hr.employee_form.fields.city"]()}>
           <Input {...register("city")} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Kode Pos"}>
+        <EmployeeCreateRow label={t["hr.employee_form.fields.postal_code"]()}>
           <Input {...register("postalCode")} inputMode={"numeric"} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Alamat Lengkap"} stacked={true}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.domicile_address"]()}
+          stacked={true}
+        >
           <Textarea {...register("domicileAddress")} w={"full"} />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
 
-      <EmployeeCreateSection title={"Kontak Darurat"}>
-        <EmployeeCreateRow label={"Nama Kontak"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.emergency_contact"]()}
+      >
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.emergency_contact_name"]()}
+        >
           <Input {...register("emergencyContactName")} w={"full"} />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Hubungan"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.emergency_contact_relation"]()}
+        >
           <Controller
             name={"emergencyContactRelation"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.emergencyContactRelation`}
-                options={CREATE_RELATION_OPTIONS}
+                options={relationOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -330,7 +382,9 @@ export const CreateDomicileEmergencyStep = (
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Telepon Darurat"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.emergency_contact_phone"]()}
+        >
           <Input {...register("emergencyContactPhone")} w={"full"} />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
@@ -344,17 +398,24 @@ export const CreateEducationNotesStep = (
   // Props
   const { modalKey, control, register } = props;
 
+  // Derived Values
+  const educationOptions = getCreateEducationOptions();
+
   return (
     <VStack gap={6} w={"full"}>
-      <EmployeeCreateSection title={"Pendidikan Terakhir"}>
-        <EmployeeCreateRow label={"Jenjang"}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.last_education"]()}
+      >
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.last_education_level"]()}
+        >
           <Controller
             name={"lastEducationLevel"}
             control={control}
             render={({ field }) => (
               <FocusSelectInput
                 modalKey={`${modalKey}.lastEducationLevel`}
-                options={CREATE_EDUCATION_OPTIONS}
+                options={educationOptions}
                 value={field.value}
                 onValueChange={(val) => field.onChange(val ?? "")}
               />
@@ -364,39 +425,50 @@ export const CreateEducationNotesStep = (
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Tahun Lulus"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.graduation_year"]()}
+        >
           <Input
             {...register("graduationYear")}
             inputMode={"numeric"}
             maxLength={4}
-            placeholder={"2020"}
+            placeholder={t["hr.employee_form.placeholders.graduation_year"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Institusi / Universitas"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.last_education_institution"]()}
+        >
           <Input
             {...register("lastEducationInstitution")}
-            placeholder={"Universitas Dian Nuswantoro"}
+            placeholder={t["hr.employee_form.placeholders.institution"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
 
         <Separator borderColor={"bg.canvas"} />
 
-        <EmployeeCreateRow label={"Jurusan"}>
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.last_education_major"]()}
+        >
           <Input
             {...register("lastEducationMajor")}
-            placeholder={"Teknik Informatika"}
+            placeholder={t["hr.employee_form.placeholders.major"]()}
             w={"full"}
           />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
 
-      <EmployeeCreateSection title={"Catatan Tambahan"}>
-        <EmployeeCreateRow label={"Catatan"} stacked={true}>
+      <EmployeeCreateSection
+        title={t["hr.employee_form.sections.additional_notes"]()}
+      >
+        <EmployeeCreateRow
+          label={t["hr.employee_form.fields.notes"]()}
+          stacked={true}
+        >
           <Textarea {...register("notes")} w={"full"} />
         </EmployeeCreateRow>
       </EmployeeCreateSection>
