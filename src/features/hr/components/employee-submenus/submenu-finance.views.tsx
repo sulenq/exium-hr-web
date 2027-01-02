@@ -38,7 +38,7 @@ import type {
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
 import {
   DownloadSimpleIcon,
@@ -675,7 +675,7 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
                 )}
 
                 {doc.status === "pending_verification" && (
-                  <VerificationActionModal
+                  <VerificationTrigger
                     modalKey={`emp-doc-verify-${employee.id}-${doc.id}`}
                     title={"Verifikasi Dokumen"}
                     description={`${doc.slotName} • ${doc.fileName}`}
@@ -813,7 +813,7 @@ export const ReimbursementsSubmenuView = (
                   }
                   actions={
                     item.status === "pending" && (
-                      <VerificationActionModal
+                      <VerificationTrigger
                         modalKey={`emp-reimb-verify-${employee.id}-${item.id}`}
                         title={"Verifikasi Klaim / SPPD"}
                         approveLabel={"Setujui"}

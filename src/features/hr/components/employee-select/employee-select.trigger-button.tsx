@@ -1,4 +1,4 @@
-// src/features/hr/components/employee-select/employee-select.trigger.tsx
+// src/features/hr/components/employee-select/employee-select.trigger-button.tsx
 
 import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
 import { Loader } from "@/design-system/components/feedback/loader/loader";
@@ -21,10 +21,10 @@ import { isEmptyArray } from "@/shared/utils/data/array";
 import { CaretUpDownIcon, XCircleIcon } from "@phosphor-icons/react";
 import { forwardRef } from "react";
 
-export const EmployeeSelectTrigger = forwardRef<
+export const EmployeeSelectTriggerButton = forwardRef<
   HTMLDivElement,
   EmployeeSelectTriggerProps
->(function EmployeeSelectTrigger(props, ref) {
+>(function EmployeeSelectTriggerButton(props, ref) {
   // Props
   const {
     selected,

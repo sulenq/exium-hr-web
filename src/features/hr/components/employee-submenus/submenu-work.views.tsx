@@ -35,7 +35,7 @@ import type {
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { ArrowsLeftRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { useNavigate } from "@tanstack/react-router";
 
@@ -622,7 +622,7 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
                 }
                 actions={
                   req.status === "pending" && (
-                    <VerificationActionModal
+                    <VerificationTrigger
                       modalKey={`emp-leave-verify-${employee.id}-${req.id}`}
                       title={"Verifikasi Pengajuan Cuti"}
                       approveLabel={"Setujui"}
@@ -775,7 +775,7 @@ export const OvertimeSubmenuView = (props: OvertimeSubmenuViewProps) => {
                 }
                 actions={
                   item.status === "pending" && (
-                    <VerificationActionModal
+                    <VerificationTrigger
                       modalKey={`emp-ot-verify-${employee.id}-${item.id}`}
                       title={"Verifikasi SPL Lembur"}
                       approveLabel={"Setujui"}

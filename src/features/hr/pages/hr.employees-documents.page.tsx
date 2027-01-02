@@ -32,7 +32,7 @@ import type {
   EmployeeDocumentRecord,
 } from "@/features/hr/types/employee-documents.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
@@ -377,9 +377,8 @@ export function HrEmployeesDocumentsPage() {
         )}
       </VStack>
 
-      <VerificationActionModal
+      <VerificationTrigger.Modal
         modalKey={"hr-edoc-verify"}
-        hideTrigger={true}
         title={"Verifikasi Dokumen"}
         description={
           target ? `${target.documentName} • ${target.employeeName}` : undefined

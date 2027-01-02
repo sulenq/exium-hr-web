@@ -22,7 +22,7 @@ import { EmployeeSelectFilters } from "@/features/hr/components/employee-select/
 import { EmployeeSelectPreviewTrigger } from "@/features/hr/components/employee-select/employee-select.preview";
 import { EmployeeSelectQuickSelect } from "@/features/hr/components/employee-select/employee-select.quick-select";
 import { EmployeeSelectRow } from "@/features/hr/components/employee-select/employee-select.row";
-import { EmployeeSelectTrigger } from "@/features/hr/components/employee-select/employee-select.trigger";
+import { EmployeeSelectTriggerButton } from "@/features/hr/components/employee-select/employee-select.trigger-button";
 import { useEmployeesQuery } from "@/features/hr/hooks/use-employees.query";
 import type {
   EmployeeSelectFilters as EmployeeSelectFiltersState,
@@ -398,7 +398,7 @@ export const EmployeeSelect = (props: EmployeeSelectProps) => {
           handleClear: handleClearTrigger,
         })
       : (children ?? (
-          <EmployeeSelectTrigger
+          <EmployeeSelectTriggerButton
             selected={committedSelectedOptions}
             mode={resolvedMode}
             placeholder={placeholder}

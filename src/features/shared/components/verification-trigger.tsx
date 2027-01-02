@@ -1,4 +1,4 @@
-// src/features/shared/components/verification-action.modal.tsx
+// src/features/shared/components/verification-trigger.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
@@ -10,13 +10,15 @@ import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-p
 import { Modal } from "@/design-system/components/overlay/modal/modal";
 import { P } from "@/design-system/components/typography/p/p";
 import type {
-  VerificationActionFormValues,
-  VerificationActionModalProps,
   VerificationDecision,
-} from "@/features/shared/types/verification-action-modal.type";
+  VerificationFormValues,
+  VerificationTriggerButtonProps,
+  VerificationTriggerModalProps,
+  VerificationTriggerProps,
+} from "@/features/shared/types/verification-trigger.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SealCheckIcon } from "@phosphor-icons/react";
-import { useId } from "react";
+import { forwardRef, useId } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 
@@ -30,15 +32,26 @@ const verificationSchema = z
     path: ["note"],
   });
 
-export const VerificationActionModal = (
-  props: VerificationActionModalProps,
-) => {
+const VerificationTriggerButton = forwardRef<
+  HTMLButtonElement,
+  VerificationTriggerButtonProps
+>(function VerificationTriggerButton(props, ref) {
+  // Props
+  const { label = "Verifikasi", children, ...restProps } = props;
+
+  return (
+    <Button ref={ref} variant={"subtle"} colorPalette={"green"} {...restProps}>
+      <AppIcon icon={SealCheckIcon} />
+      {children ?? label}
+    </Button>
+  );
+});
+
+const VerificationTriggerModal = (props: VerificationTriggerModalProps) => {
   // Props
   const {
     modalKey,
-    children,
-    triggerLabel = "Verifikasi",
-    hideTrigger = false,
+    trigger,
     title,
     description,
     approveLabel = "Verifikasi",
@@ -57,7 +70,7 @@ export const VerificationActionModal = (
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<VerificationActionFormValues>({
+  } = useForm<VerificationFormValues>({
     resolver: zodResolver(verificationSchema),
     defaultValues: {
       decision: defaultDecision,
@@ -86,15 +99,6 @@ export const VerificationActionModal = (
     close();
   });
 
-  const triggerNode =
-    children ??
-    (!hideTrigger ? (
-      <Button variant={"subtle"} colorPalette={"green"}>
-        <AppIcon icon={SealCheckIcon} />
-        {triggerLabel}
-      </Button>
-    ) : null);
-
   return (
     <Modal.Root
       modalKey={modalKey}
@@ -103,9 +107,7 @@ export const VerificationActionModal = (
       close={handleClose}
       size={"sm"}
     >
-      {triggerNode && (
-        <Modal.Trigger asChild={true}>{triggerNode}</Modal.Trigger>
-      )}
+      {trigger && <Modal.Trigger asChild={true}>{trigger}</Modal.Trigger>}
 
       <Modal.Content>
         <Modal.Header>
@@ -171,28 +173,54 @@ export const VerificationActionModal = (
         </Modal.Body>
 
         <Modal.Footer>
-          <Modal.ActionContainer>
+          <VStack gap={2} w={"full"}>
             <Button
               type={"submit"}
               form={formId}
               primary={!isReject}
               colorPalette={isReject ? "red" : undefined}
               loading={isSubmitting}
+              w={"full"}
             >
               {isReject ? rejectLabel : approveLabel}
             </Button>
 
             <Button
               type={"button"}
-              variant={"outline"}
+              variant={"ghost"}
               onClick={handleClose}
               disabled={isSubmitting}
+              w={"full"}
             >
               {"Batal"}
             </Button>
-          </Modal.ActionContainer>
+          </VStack>
         </Modal.Footer>
       </Modal.Content>
     </Modal.Root>
   );
 };
+
+const VerificationTriggerBase = (props: VerificationTriggerProps) => {
+  // Props
+  const { children, triggerLabel, triggerProps, ...restProps } = props;
+
+  // Derived Values
+  const resolvedTrigger = children ?? (
+    <VerificationTriggerButton label={triggerLabel} {...triggerProps} />
+  );
+
+  return <VerificationTriggerModal trigger={resolvedTrigger} {...restProps} />;
+};
+
+/**
+ * Hybrid verification trigger + modal (matches `ConfirmationTrigger`, `Checkbox`, and `Switch`).
+ * - `<VerificationTrigger ... />` renders the default canonical button + modal.
+ * - `<VerificationTrigger ...>{custom}</VerificationTrigger>` wraps a custom trigger.
+ * - `<VerificationTrigger.Modal ... />` renders standalone modal controlled via `usePopDisclosure`.
+ * - `<VerificationTrigger.Button ... />` exposes the canonical trigger button primitive.
+ */
+export const VerificationTrigger = Object.assign(VerificationTriggerBase, {
+  Button: VerificationTriggerButton,
+  Modal: VerificationTriggerModal,
+});

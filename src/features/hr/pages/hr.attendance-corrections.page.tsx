@@ -25,7 +25,7 @@ import {
   useDecideAttendanceCorrectionMutation,
 } from "@/features/hr/hooks/use-attendance.query";
 import type { AttendanceCorrectionRecord } from "@/features/hr/types/attendance.type";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
@@ -278,9 +278,8 @@ export function HrAttendanceCorrectionsPage() {
           </>
         )}
       </VStack>
-      <VerificationActionModal
+      <VerificationTrigger.Modal
         modalKey={"hr-att-corr-decide"}
-        hideTrigger={true}
         title={"Verifikasi Koreksi Presensi"}
         approveLabel={"Setujui"}
         description={

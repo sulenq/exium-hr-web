@@ -12,7 +12,7 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { DUMMY_HR_BUSINESS_TRIPS_ITEMS } from "@/shared/constants/dummy-data/hr/business-trips.dummy";
 import { SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
@@ -123,9 +123,8 @@ export function HrBusinessTripsPage() {
         />
       </VStack>
 
-      <VerificationActionModal
+      <VerificationTrigger.Modal
         modalKey={"hr-business-trip-verify"}
-        hideTrigger={true}
         title={"Verifikasi Perjalanan Dinas"}
         approveLabel={"Setujui"}
         description={

@@ -27,7 +27,7 @@ import {
 } from "@/features/hr/hooks/use-employee-changes.query";
 import type { EmployeeTransferRecord } from "@/features/hr/types/employee-changes.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
@@ -335,9 +335,8 @@ export function HrEmployeesTransfersPage() {
         )}
       </VStack>
 
-      <VerificationActionModal
+      <VerificationTrigger.Modal
         modalKey={"hr-transfer-decide"}
-        hideTrigger={true}
         title={"Verifikasi Mutasi"}
         approveLabel={"Setujui"}
         description={

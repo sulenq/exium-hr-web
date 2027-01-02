@@ -27,7 +27,7 @@ import {
 } from "@/features/hr/hooks/use-overtime.query";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import type { OvertimeRecord } from "@/features/hr/types/overtime.type";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";
@@ -350,9 +350,8 @@ export function HrOvertimePage() {
           </>
         )}
       </VStack>
-      <VerificationActionModal
+      <VerificationTrigger.Modal
         modalKey={"hr-overtime-decide"}
-        hideTrigger={true}
         title={"Verifikasi Lembur"}
         approveLabel={"Setujui"}
         description={

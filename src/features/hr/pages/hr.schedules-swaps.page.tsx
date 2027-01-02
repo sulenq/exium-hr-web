@@ -28,7 +28,7 @@ import {
 } from "@/features/hr/hooks/use-schedules.query";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import type { ShiftSwapRecord } from "@/features/hr/types/schedules.type";
-import { VerificationActionModal } from "@/features/shared/components/verification-action.modal";
+import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { DUMMY_EMPLOYEE_ITEMS } from "@/shared/constants/dummy-data/hr/employees/index.dummy";
@@ -350,9 +350,8 @@ export function HrSchedulesSwapsPage() {
           </>
         )}
       </VStack>
-      <VerificationActionModal
+      <VerificationTrigger.Modal
         modalKey={"hr-swap-decide"}
-        hideTrigger={true}
         title={"Verifikasi Tukar Shift"}
         approveLabel={"Setujui"}
         description={
