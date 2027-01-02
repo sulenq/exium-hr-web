@@ -915,7 +915,7 @@ export const LAYOUT_DOCS: Record<string, ComponentDocSpec> = {
             textAlign={"center"}
             w={isVertical ? "full" : "auto"}
           >
-            <P fontSize={"xs"} fontWeight={"bold"} color={"blue.fg"}>
+            <P fontSize={"xs"} fontWeight={"semibold"} color={"blue.fg"}>
               Item 1
             </P>
           </Box>
@@ -927,7 +927,7 @@ export const LAYOUT_DOCS: Record<string, ComponentDocSpec> = {
             textAlign={"center"}
             w={isVertical ? "full" : "auto"}
           >
-            <P fontSize={"xs"} fontWeight={"bold"} color={"teal.fg"}>
+            <P fontSize={"xs"} fontWeight={"semibold"} color={"teal.fg"}>
               Item 2
             </P>
           </Box>
@@ -939,7 +939,7 @@ export const LAYOUT_DOCS: Record<string, ComponentDocSpec> = {
             textAlign={"center"}
             w={isVertical ? "full" : "auto"}
           >
-            <P fontSize={"xs"} fontWeight={"bold"} color={"purple.fg"}>
+            <P fontSize={"xs"} fontWeight={"semibold"} color={"purple.fg"}>
               Item 3
             </P>
           </Box>
@@ -992,7 +992,7 @@ export const LAYOUT_DOCS: Record<string, ComponentDocSpec> = {
             bg={"bg.muted"}
             textAlign={"center"}
           >
-            <P fontSize={"xs"} fontWeight={"bold"}>
+            <P fontSize={"xs"} fontWeight={"semibold"}>
               Item {item}
             </P>
           </Box>

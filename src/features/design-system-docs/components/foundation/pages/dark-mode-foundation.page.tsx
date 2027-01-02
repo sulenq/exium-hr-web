@@ -56,7 +56,7 @@ export const DarkModeFoundationPage = () => {
 
       {/* 1. Architecture Overview */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"1. Arsitektur Color Mode"}
         </Heading>
 
@@ -87,7 +87,7 @@ export const DarkModeFoundationPage = () => {
 
       {/* 2. Hooks Specs Table */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"2. Hooks Specs"}
         </Heading>
 
@@ -177,7 +177,7 @@ const chartLineColor = useColorModeValue("#1471EB", "#26D968");`}
 
       {/* 3. Triggers & Interactive Demo */}
       <VStack gap={4} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"3. Live Trigger Playground"}
         </Heading>
 

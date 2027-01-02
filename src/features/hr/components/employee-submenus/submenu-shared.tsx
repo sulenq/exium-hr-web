@@ -218,7 +218,7 @@ export const SubmenuOverviewHero = (props: SubmenuOverviewHeroProps) => {
         {typeof value === "string" ? (
           <P
             fontSize={"3xl"}
-            fontWeight={"bold"}
+            fontWeight={"semibold"}
             letterSpacing={"tight"}
             lineHeight={1.1}
             fontVariantNumeric={"tabular-nums"}

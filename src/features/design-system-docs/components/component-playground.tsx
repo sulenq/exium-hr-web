@@ -103,7 +103,7 @@ export const ComponentPlayground = memo(function ComponentPlayground({
       {/* Overview Header */}
       <VStack align={"start"} gap={2}>
         <HStack gap={2} align={"center"}>
-          <Heading fontSize={"2xl"} fontWeight={"bold"}>
+          <Heading fontSize={"2xl"} fontWeight={"semibold"}>
             {spec.title}
           </Heading>
         </HStack>
@@ -324,7 +324,7 @@ export const ComponentPlayground = memo(function ComponentPlayground({
                           "1px solid var(--chakra-colors-border-subtle)",
                       }}
                     >
-                      <td style={{ padding: "8px", fontWeight: "bold" }}>
+                      <td style={{ padding: "8px", fontWeight: "semibold" }}>
                         {p.name}
                       </td>
 
@@ -373,7 +373,7 @@ export const ComponentPlayground = memo(function ComponentPlayground({
           <VStack align={"stretch"} gap={5}>
             {/* 1. ARIA Role & Semantics */}
             <Box>
-              <P fontSize={"sm"} fontWeight={"bold"} mb={2}>
+              <P fontSize={"sm"} fontWeight={"semibold"} mb={2}>
                 {"ARIA Role & Semantics"}
               </P>
 
@@ -403,7 +403,7 @@ export const ComponentPlayground = memo(function ComponentPlayground({
 
             {/* 2. Keyboard Navigation Table */}
             <Box>
-              <P fontSize={"sm"} fontWeight={"bold"} mb={2}>
+              <P fontSize={"sm"} fontWeight={"semibold"} mb={2}>
                 {"Keyboard Navigation"}
               </P>
 
@@ -521,7 +521,7 @@ export const ComponentPlayground = memo(function ComponentPlayground({
 
             {/* 3. ARIA Attributes Table */}
             <Box>
-              <P fontSize={"sm"} fontWeight={"bold"} mb={2}>
+              <P fontSize={"sm"} fontWeight={"semibold"} mb={2}>
                 {"ARIA Attributes & State Management"}
               </P>
 
@@ -602,7 +602,7 @@ export const ComponentPlayground = memo(function ComponentPlayground({
               border={"1px solid"}
               borderColor={"border.subtle"}
             >
-              <P fontSize={"xs"} fontWeight={"bold"} mb={1}>
+              <P fontSize={"xs"} fontWeight={"semibold"} mb={1}>
                 {"ACCESSIBILITY BEST PRACTICE"}
               </P>
 

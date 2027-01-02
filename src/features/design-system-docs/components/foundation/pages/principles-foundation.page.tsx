@@ -66,7 +66,7 @@ export const PrinciplesFoundationPage = () => {
             <VStack gap={2} p={4}>
               <HStack gap={3} align={"center"} mb={2}>
                 <AppIcon icon={p.icon} color={"blue.fg"} size={"lg"} />
-                <Heading size={"sm"} fontWeight={"bold"}>
+                <Heading size={"sm"} fontWeight={"semibold"}>
                   {p.title}
                 </Heading>
               </HStack>

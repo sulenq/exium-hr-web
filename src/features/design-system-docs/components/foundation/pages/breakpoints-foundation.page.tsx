@@ -119,7 +119,7 @@ export const BreakpointsFoundationPage = () => {
       {/* Breakpoint Tokens */}
       <VStack gap={4} align={"stretch"}>
         <VStack gap={1} align={"start"}>
-          <Heading size={"md"} fontWeight={"bold"}>
+          <Heading size={"md"} fontWeight={"semibold"}>
             {"Breakpoint Tokens"}
           </Heading>
 
@@ -150,7 +150,7 @@ export const BreakpointsFoundationPage = () => {
                 </HStack>
 
                 <VStack gap={1} align={"start"}>
-                  <Heading size={"xs"} fontWeight={"bold"}>
+                  <Heading size={"xs"} fontWeight={"semibold"}>
                     {b.target}
                   </Heading>
 
@@ -167,7 +167,7 @@ export const BreakpointsFoundationPage = () => {
       {/* Device Layout Guidelines */}
       <VStack gap={4} align={"stretch"}>
         <VStack gap={1} align={"start"}>
-          <Heading size={"md"} fontWeight={"bold"}>
+          <Heading size={"md"} fontWeight={"semibold"}>
             {"Device Layout Guidelines"}
           </Heading>
 
@@ -256,7 +256,7 @@ export const BreakpointsFoundationPage = () => {
       {/* Responsive Patterns & Code Examples */}
       <VStack gap={4} align={"stretch"}>
         <VStack gap={1} align={"start"}>
-          <Heading size={"md"} fontWeight={"bold"}>
+          <Heading size={"md"} fontWeight={"semibold"}>
             {"Responsive Code Patterns"}
           </Heading>
 
@@ -276,7 +276,7 @@ export const BreakpointsFoundationPage = () => {
             bg={"bg.subtle"}
           >
             <VStack gap={3} align={"stretch"}>
-              <Heading size={"xs"} fontWeight={"bold"}>
+              <Heading size={"xs"} fontWeight={"semibold"}>
                 {"Chakra Responsive Object Props"}
               </Heading>
 
@@ -292,7 +292,7 @@ export const BreakpointsFoundationPage = () => {
             bg={"bg.subtle"}
           >
             <VStack gap={3} align={"stretch"}>
-              <Heading size={"xs"} fontWeight={"bold"}>
+              <Heading size={"xs"} fontWeight={"semibold"}>
                 {"Programmatic Viewport Hooks"}
               </Heading>
 

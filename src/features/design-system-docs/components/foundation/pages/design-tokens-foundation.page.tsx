@@ -168,7 +168,7 @@ export const DesignTokensFoundationPage = () => {
 
       {/* 1. Full Object Structure */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"1. Full Object Structure chakraConfig"}
         </Heading>
 
@@ -314,7 +314,7 @@ export const chakraConfig = defineConfig({
 
       {/* 2. Top-Level Theme Keys Breakdown */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"2. Rincian Semua Key di theme"}
         </Heading>
 
@@ -392,7 +392,7 @@ export const chakraConfig = defineConfig({
 
       {/* 3. Nested Keys di tokens (Raw Primitive) */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"3. Rincian Subkey di theme.tokens"}
         </Heading>
 
@@ -469,7 +469,7 @@ export const chakraConfig = defineConfig({
 
       {/* 4. Nested Keys di semanticTokens */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"4. Rincian Subkey di theme.semanticTokens"}
         </Heading>
 
@@ -549,7 +549,7 @@ export const chakraConfig = defineConfig({
 
       {/* 5. Recipes vs SlotRecipes */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"5. Perbedaan recipes & slotRecipes"}
         </Heading>
 
@@ -663,7 +663,7 @@ export const chakraConfig = defineConfig({
 
       {/* 6. How to Define & Edit Tokens */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"6. Cara Menambah & Mengedit Token"}
         </Heading>
 

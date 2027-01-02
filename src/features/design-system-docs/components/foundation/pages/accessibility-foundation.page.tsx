@@ -25,7 +25,7 @@ export const AccessibilityFoundationPage = () => {
           bg={"bg.body"}
         >
           <VStack gap={2} p={4}>
-            <Heading size={"sm"} fontWeight={"bold"}>
+            <Heading size={"sm"} fontWeight={"semibold"}>
               {"Contrast Ratio"}
             </Heading>
 
@@ -44,7 +44,7 @@ export const AccessibilityFoundationPage = () => {
           bg={"bg.body"}
         >
           <VStack gap={2} p={4}>
-            <Heading size={"sm"} fontWeight={"bold"}>
+            <Heading size={"sm"} fontWeight={"semibold"}>
               {"Keyboard Focus"}
             </Heading>
 
@@ -63,7 +63,7 @@ export const AccessibilityFoundationPage = () => {
           bg={"bg.body"}
         >
           <VStack gap={2} p={4}>
-            <Heading size={"sm"} fontWeight={"bold"}>
+            <Heading size={"sm"} fontWeight={"semibold"}>
               {"ARIA Labels"}
             </Heading>
 

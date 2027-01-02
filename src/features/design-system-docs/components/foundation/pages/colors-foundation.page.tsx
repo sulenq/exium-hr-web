@@ -127,7 +127,7 @@ export const ColorsFoundationPage = () => {
                       >
                         <P
                           fontSize={"2xs"}
-                          fontWeight={"bold"}
+                          fontWeight={"semibold"}
                           color={"white"}
                           userSelect={"none"}
                         >

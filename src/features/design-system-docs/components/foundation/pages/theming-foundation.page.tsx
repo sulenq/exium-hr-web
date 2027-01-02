@@ -74,7 +74,7 @@ export const ThemingFoundationPage = () => {
 
       {/* 1. Architecture & Usage */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"1. Arsitektur & Penggunaan Theme Store"}
         </Heading>
 
@@ -108,7 +108,7 @@ setTheme({ colorPalette: "orange" });`}
 
       {/* 2. ThemeStore Properties Specs Table */}
       <VStack gap={3} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"2. Theme Store Specs"}
         </Heading>
 
@@ -203,7 +203,7 @@ setTheme({ colorPalette: "orange" });`}
 
       {/* 3. Interactive Theme Live Presets */}
       <VStack gap={4} align={"stretch"} w={"full"}>
-        <Heading size={"sm"} fontWeight={"bold"}>
+        <Heading size={"sm"} fontWeight={"semibold"}>
           {"3. Live Preset Playground"}
         </Heading>
 

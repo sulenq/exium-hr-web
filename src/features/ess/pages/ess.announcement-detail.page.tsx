@@ -103,7 +103,7 @@ export function EssAnnouncementDetailPage(
           <Heading
             size={"2xl"}
             fontSize={{ base: "2xl", md: "3xl" }}
-            fontWeight={"bold"}
+            fontWeight={"semibold"}
             lineHeight={1.2}
           >
             {item.title}

@@ -55,7 +55,7 @@ const DialogPlaygroundDemo = (props: Record<string, unknown>) => {
 
       <Dialog.Content>
         <Dialog.Header>
-          <P fontSize={"lg"} fontWeight={"bold"} textAlign={"center"}>
+          <P fontSize={"lg"} fontWeight={"semibold"} textAlign={"center"}>
             Exium Dialog Title
           </P>
         </Dialog.Header>
@@ -136,7 +136,7 @@ const DrawerPlaygroundDemo = (props: Record<string, unknown>) => {
 
       <Drawer.Content>
         <Drawer.Header>
-          <P fontWeight={"bold"} fontSize={"lg"}>
+          <P fontWeight={"semibold"} fontSize={"lg"}>
             Drawer Exium
           </P>
         </Drawer.Header>
@@ -219,7 +219,7 @@ const ModalPlaygroundDemo = (props: {
           <Modal.Header>
             <Modal.Title
               textAlign={"center"}
-              fontWeight={"bold"}
+              fontWeight={"semibold"}
               fontSize={"lg"}
             >
               Exium Adaptive Modal (Parent)
@@ -266,7 +266,7 @@ const ModalPlaygroundDemo = (props: {
           <Modal.Header>
             <Modal.Title
               textAlign={"center"}
-              fontWeight={"bold"}
+              fontWeight={"semibold"}
               fontSize={"lg"}
             >
               Nested Child Modal
@@ -511,7 +511,7 @@ export const OVERLAY_DOCS: Record<string, ComponentDocSpec> = {
 
         <Popover.Content maxW={"260px"}>
           <Popover.Header>
-            <P fontWeight={"bold"}>Detail Info</P>
+            <P fontWeight={"semibold"}>Detail Info</P>
           </Popover.Header>
 
           <Popover.Body>

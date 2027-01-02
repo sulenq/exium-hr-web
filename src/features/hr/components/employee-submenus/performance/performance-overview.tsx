@@ -51,7 +51,7 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
             <AbsoluteCenter>
               <ProgressCircle.ValueText
                 fontSize={"lg"}
-                fontWeight={"bold"}
+                fontWeight={"semibold"}
                 fontVariantNumeric={"tabular-nums"}
               />
             </AbsoluteCenter>

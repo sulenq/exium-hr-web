@@ -196,7 +196,7 @@ export const EssAttendanceCard = (
             <Heading
               size={"3xl"}
               fontSize={"3xl"}
-              fontWeight={"bold"}
+              fontWeight={"semibold"}
               letterSpacing={"tight"}
               fontVariantNumeric={"tabular-nums"}
               lineHeight={1.05}

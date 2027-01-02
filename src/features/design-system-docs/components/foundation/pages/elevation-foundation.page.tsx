@@ -104,7 +104,7 @@ export const ElevationFoundationPage = () => {
       {/* Shadow Levels Visual Preview */}
       <VStack gap={4} align={"stretch"}>
         <VStack gap={1} align={"start"}>
-          <Heading size={"md"} fontWeight={"bold"}>
+          <Heading size={"md"} fontWeight={"semibold"}>
             {"Shadow Tokens"}
           </Heading>
 
@@ -148,7 +148,7 @@ export const ElevationFoundationPage = () => {
                 >
                   <VStack gap={1} align={"start"}>
                     <HStack justify={"space-between"} w={"full"}>
-                      <P fontSize={"xs"} fontWeight={"bold"} color={"#1a202c"}>
+                      <P fontSize={"xs"} fontWeight={"semibold"} color={"#1a202c"}>
                         {"Light Preview"}
                       </P>
 
@@ -184,7 +184,7 @@ export const ElevationFoundationPage = () => {
                 >
                   <VStack gap={1} align={"start"}>
                     <HStack justify={"space-between"} w={"full"}>
-                      <P fontSize={"xs"} fontWeight={"bold"} color={"#f7fafc"}>
+                      <P fontSize={"xs"} fontWeight={"semibold"} color={"#f7fafc"}>
                         {"Dark Preview"}
                       </P>
 
@@ -216,7 +216,7 @@ export const ElevationFoundationPage = () => {
       {/* Usage Guidelines */}
       <VStack gap={4} align={"stretch"}>
         <VStack gap={1} align={"start"}>
-          <Heading size={"md"} fontWeight={"bold"}>
+          <Heading size={"md"} fontWeight={"semibold"}>
             {"Elevation Usage Guidelines"}
           </Heading>
 

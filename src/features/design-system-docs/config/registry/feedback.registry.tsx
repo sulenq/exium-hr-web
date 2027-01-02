@@ -426,7 +426,7 @@ export const FEEDBACK_DOCS: Record<string, ComponentDocSpec> = {
                 alignItems={"center"}
                 justifyContent={"center"}
               >
-                <P color={"white"} fontWeight={"bold"} fontSize={"sm"}>
+                <P color={"white"} fontWeight={"semibold"} fontSize={"sm"}>
                   EX
                 </P>
               </Box>

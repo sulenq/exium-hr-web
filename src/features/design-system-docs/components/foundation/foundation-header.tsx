@@ -11,7 +11,7 @@ export const FoundationHeader = (props: FoundationHeaderProps) => {
 
   return (
     <VStack gap={2}>
-      <Heading fontSize={"2xl"} fontWeight={"bold"}>
+      <Heading fontSize={"2xl"} fontWeight={"semibold"}>
         {title}
       </Heading>
 

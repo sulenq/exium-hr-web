@@ -24,7 +24,7 @@ export const IconographyFoundationPage = () => {
         bg={"bg.body"}
       >
         <VStack gap={3} p={4}>
-          <Heading size={"sm"} fontWeight={"bold"}>
+          <Heading size={"sm"} fontWeight={"semibold"}>
             {"AppIcon Component Standard"}
           </Heading>
 

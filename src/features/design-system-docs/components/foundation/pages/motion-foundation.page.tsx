@@ -26,7 +26,7 @@ export const MotionFoundationPage = () => {
           bg={"bg.body"}
         >
           <VStack gap={2} p={4}>
-            <Heading size={"sm"} fontWeight={"bold"}>
+            <Heading size={"sm"} fontWeight={"semibold"}>
               {"Dialog & Overlay Scale"}
             </Heading>
 
@@ -51,7 +51,7 @@ export const MotionFoundationPage = () => {
           bg={"bg.body"}
         >
           <VStack gap={2} p={4}>
-            <Heading size={"sm"} fontWeight={"bold"}>
+            <Heading size={"sm"} fontWeight={"semibold"}>
               {"Alert Attention"}
             </Heading>
 

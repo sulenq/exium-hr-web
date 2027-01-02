@@ -222,7 +222,7 @@ export const HookDocs = (props: HookDocsProps) => {
         bg={"bg.body"}
       >
         <VStack gap={3} p={4}>
-          <Heading size={"sm"} fontWeight={"bold"}>
+          <Heading size={"sm"} fontWeight={"semibold"}>
             {"Usage Example"}
           </Heading>
 
@@ -237,7 +237,7 @@ export const HookDocs = (props: HookDocsProps) => {
         bg={"bg.body"}
       >
         <VStack gap={2} p={4}>
-          <Heading size={"sm"} fontWeight={"bold"}>
+          <Heading size={"sm"} fontWeight={"semibold"}>
             {"Return Value"}
           </Heading>
 
@@ -271,7 +271,7 @@ const UseLocaleInteractiveDemo = () => {
           gap={2}
         >
           <VStack gap={1} align={"start"}>
-            <Heading size={"sm"} fontWeight={"bold"}>
+            <Heading size={"sm"} fontWeight={"semibold"}>
               {"Interactive Locale Demo"}
             </Heading>
 

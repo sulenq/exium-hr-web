@@ -38,7 +38,7 @@ export const RadiusFoundationPage = () => {
                 mb={1}
               />
 
-              <Heading size={"xs"} fontWeight={"bold"}>
+              <Heading size={"xs"} fontWeight={"semibold"}>
                 {r.label}
               </Heading>
 

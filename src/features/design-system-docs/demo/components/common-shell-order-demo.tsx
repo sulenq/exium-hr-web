@@ -658,7 +658,7 @@ const OrderDiscountModal = (props: {
                       >
                         <P
                           fontSize={isPercent ? "2xl" : "xl"}
-                          fontWeight={"bold"}
+                          fontWeight={"semibold"}
                           lineHeight={"shorter"}
                         >
                           {valueLabel}
