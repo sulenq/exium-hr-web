@@ -41,6 +41,7 @@ export type HrDashboardSummary = {
   lateToday: number;
   absentToday: number;
   pendingApprovals: number;
+  approvalsProcessedToday: number;
   expiringContracts: number;
   patrolCompletedToday: number;
   patrolTotalToday: number;

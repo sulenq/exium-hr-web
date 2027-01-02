@@ -85,6 +85,16 @@ export function HrDashboardPage() {
   const pendingCount = summary
     ? Math.max(0, summary.pendingApprovals - resolvedIds.length)
     : 0;
+  const processedCount = summary
+    ? summary.approvalsProcessedToday + resolvedIds.length
+    : 0;
+  const totalApprovalsToday = summary
+    ? summary.approvalsProcessedToday + summary.pendingApprovals
+    : 0;
+  const approvalProgress =
+    totalApprovalsToday > 0
+      ? Math.round((processedCount / totalApprovalsToday) * 100)
+      : 100;
 
   return (
     <AppContentContainer>
@@ -199,21 +209,13 @@ export function HrDashboardPage() {
                   <StatCard.Value>{String(pendingCount)}</StatCard.Value>
 
                   <StatCard.Helper>
-                    {"SLA respon target <24 jam kerja"}
+                    {`${processedCount} / ${totalApprovalsToday} selesai • SLA <24 jam`}
                   </StatCard.Helper>
                 </StatCard.Body>
 
                 <StatCard.Footer>
                   <Progress.Root
-                    value={
-                      summary.pendingApprovals > 0
-                        ? Math.round(
-                            ((summary.pendingApprovals - pendingCount) /
-                              summary.pendingApprovals) *
-                              100,
-                          )
-                        : 100
-                    }
+                    value={approvalProgress}
                     colorPalette={themeColorPalette}
                     w={"full"}
                   >

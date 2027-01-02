@@ -12,6 +12,7 @@ export const DUMMY_HR_DASHBOARD_SUMMARY: HrDashboardSummary = {
   lateToday: 6,
   absentToday: 4,
   pendingApprovals: 9,
+  approvalsProcessedToday: 12,
   expiringContracts: 3,
   patrolCompletedToday: 28,
   patrolTotalToday: 34,
