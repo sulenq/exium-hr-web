@@ -5,30 +5,22 @@ import { StateNoData } from "@/design-system/components/feedback/state-no-data/s
 import { StateRetry } from "@/design-system/components/feedback/state-retry/state.retry";
 import { Center } from "@/design-system/components/layout/center/center";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import {
-  DocumentsSubmenuView,
-  LoansSubmenuView,
-  PayrollSubmenuView,
-  ReimbursementsSubmenuView,
-} from "@/features/hr/components/employee-submenus/submenu-finance.views";
-import {
-  CareerSubmenuView,
-  LicensesSubmenuView,
-  PerformanceSubmenuView,
-} from "@/features/hr/components/employee-submenus/submenu-growth.views";
-import {
-  ActivitySubmenuView,
-  AssetsSubmenuView,
-  EducationSubmenuView,
-  FamilySubmenuView,
-} from "@/features/hr/components/employee-submenus/submenu-personal.views";
+import { ActivitySubmenuView } from "@/features/hr/components/employee-submenus/activity/activity-submenu.view";
+import { AssetsSubmenuView } from "@/features/hr/components/employee-submenus/assets/assets-submenu.view";
+import { AttendanceSubmenuView } from "@/features/hr/components/employee-submenus/attendance/attendance-submenu.view";
+import { CareerSubmenuView } from "@/features/hr/components/employee-submenus/career/career-submenu.view";
+import { DocumentsSubmenuView } from "@/features/hr/components/employee-submenus/documents/documents-submenu.view";
+import { EducationSubmenuView } from "@/features/hr/components/employee-submenus/education/education-submenu.view";
+import { EmploymentSubmenuView } from "@/features/hr/components/employee-submenus/employment/employment-submenu.view";
+import { FamilySubmenuView } from "@/features/hr/components/employee-submenus/family/family-submenu.view";
+import { LeaveSubmenuView } from "@/features/hr/components/employee-submenus/leave/leave-submenu.view";
+import { LicensesSubmenuView } from "@/features/hr/components/employee-submenus/licenses/licenses-submenu.view";
+import { LoansSubmenuView } from "@/features/hr/components/employee-submenus/loans/loans-submenu.view";
+import { OvertimeSubmenuView } from "@/features/hr/components/employee-submenus/overtime/overtime-submenu.view";
+import { PayrollSubmenuView } from "@/features/hr/components/employee-submenus/payroll/payroll-submenu.view";
+import { PerformanceSubmenuView } from "@/features/hr/components/employee-submenus/performance/performance-submenu.view";
+import { ReimbursementsSubmenuView } from "@/features/hr/components/employee-submenus/reimbursements/reimbursements-submenu.view";
 import { SubmenuPanelLayout } from "@/features/hr/components/employee-submenus/submenu-shared";
-import {
-  AttendanceSubmenuView,
-  EmploymentSubmenuView,
-  LeaveSubmenuView,
-  OvertimeSubmenuView,
-} from "@/features/hr/components/employee-submenus/submenu-work.views";
 import { useEmployeeSubmenuBundleQuery } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { HrEmployeeDetailSubmenuRouterProps } from "@/features/hr/types/employee-submenus.type";
 
