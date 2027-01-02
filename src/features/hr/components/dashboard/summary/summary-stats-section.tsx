@@ -1,14 +1,14 @@
-// src/features/hr/components/dashboard/overview/overview-stats-section.tsx
+// src/features/hr/components/dashboard/summary/summary-stats-section.tsx
 
 import { Sparkline } from "@/design-system/components/chart/sparkline/sparkline";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { useThemeColorPalette } from "@/design-system/stores/theme-store";
-import type { OverviewStatsSectionProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryStatsSectionProps } from "@/features/hr/types/hr-dashboard.type";
 import { StatCard } from "@/features/shared/components/stat-card";
 
-export function OverviewStatsSection(props: OverviewStatsSectionProps) {
+export function SummaryStatsSection(props: SummaryStatsSectionProps) {
   // Props
   const {
     summary,

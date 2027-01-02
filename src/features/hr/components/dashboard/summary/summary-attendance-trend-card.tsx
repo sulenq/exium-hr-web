@@ -1,4 +1,4 @@
-// src/features/hr/components/dashboard/overview/overview-attendance-trend-card.tsx
+// src/features/hr/components/dashboard/summary/summary-attendance-trend-card.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { AreaChart } from "@/design-system/components/chart/area-chart/area-chart";
@@ -14,12 +14,12 @@ import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
-import type { OverviewAttendanceTrendCardProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryAttendanceTrendCardProps } from "@/features/hr/types/hr-dashboard.type";
 import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 
-export function OverviewAttendanceTrendCard(
-  props: OverviewAttendanceTrendCardProps,
+export function SummaryAttendanceTrendCard(
+  props: SummaryAttendanceTrendCardProps,
 ) {
   // Props
   const { data } = props;

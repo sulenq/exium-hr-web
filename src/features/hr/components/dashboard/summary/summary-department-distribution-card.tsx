@@ -1,4 +1,4 @@
-// src/features/hr/components/dashboard/overview/overview-department-distribution-card.tsx
+// src/features/hr/components/dashboard/summary/summary-department-distribution-card.tsx
 
 import { BarList } from "@/design-system/components/chart/bar-list/bar-list";
 import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
@@ -11,10 +11,10 @@ import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
-import type { OverviewDepartmentDistributionCardProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryDepartmentDistributionCardProps } from "@/features/hr/types/hr-dashboard.type";
 
-export function OverviewDepartmentDistributionCard(
-  props: OverviewDepartmentDistributionCardProps,
+export function SummaryDepartmentDistributionCard(
+  props: SummaryDepartmentDistributionCardProps,
 ) {
   // Props
   const { data } = props;

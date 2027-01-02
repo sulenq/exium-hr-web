@@ -7,7 +7,7 @@ export const HR_NAV_GROUPS: NavGroup<HrNavKey>[] = [
   {
     items: [
       { key: "hr_dashboard_executive" },
-      { key: "hr_dashboard_hr" },
+      { key: "hr_dashboard_summary" },
       { key: "hr_dashboard_operations" },
     ],
   },

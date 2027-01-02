@@ -1,22 +1,22 @@
-// src/features/hr/pages/hr.dashboard.page.tsx
+// src/features/hr/pages/hr.dashboard.summary.page.tsx
 
 import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
 import { AppContentContainer } from "@/design-system/components/layout/page-container/page-container";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
-import { OverviewApprovalQueueCard } from "@/features/hr/components/dashboard/overview/overview-approval-queue-card";
-import { OverviewAttendanceTrendCard } from "@/features/hr/components/dashboard/overview/overview-attendance-trend-card";
-import { OverviewDepartmentDistributionCard } from "@/features/hr/components/dashboard/overview/overview-department-distribution-card";
-import { OverviewEmploymentCompositionCard } from "@/features/hr/components/dashboard/overview/overview-employment-composition-card";
-import { OverviewPayrollProgressCard } from "@/features/hr/components/dashboard/overview/overview-payroll-progress-card";
-import { OverviewRemindersCard } from "@/features/hr/components/dashboard/overview/overview-reminders-card";
-import { OverviewStatsSection } from "@/features/hr/components/dashboard/overview/overview-stats-section";
+import { SummaryApprovalQueueCard } from "@/features/hr/components/dashboard/summary/summary-approval-queue-card";
+import { SummaryAttendanceTrendCard } from "@/features/hr/components/dashboard/summary/summary-attendance-trend-card";
+import { SummaryDepartmentDistributionCard } from "@/features/hr/components/dashboard/summary/summary-department-distribution-card";
+import { SummaryEmploymentCompositionCard } from "@/features/hr/components/dashboard/summary/summary-employment-composition-card";
+import { SummaryPayrollProgressCard } from "@/features/hr/components/dashboard/summary/summary-payroll-progress-card";
+import { SummaryRemindersCard } from "@/features/hr/components/dashboard/summary/summary-reminders-card";
+import { SummaryStatsSection } from "@/features/hr/components/dashboard/summary/summary-stats-section";
 import { useHrDashboardSummaryQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { useState } from "react";
 
-export function HrDashboardPage() {
+export function HrDashboardSummaryPage() {
   // Stores
   const radii = useThemeRadii();
 
@@ -58,7 +58,7 @@ export function HrDashboardPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"Operasional HR"}
+        title={"Ringkasan HR"}
         description={
           "Pusat pantauan kehadiran harian, antrean persetujuan, kontrak, dan payroll aktif."
         }
@@ -89,7 +89,7 @@ export function HrDashboardPage() {
 
         {!isLoading && summary && (
           <>
-            <OverviewStatsSection
+            <SummaryStatsSection
               summary={summary}
               attendanceRate={attendanceRate}
               pendingCount={pendingCount}
@@ -99,27 +99,27 @@ export function HrDashboardPage() {
             />
 
             <SimpleGrid columns={{ base: 1, xl: 3 }} gap={2} w={"full"}>
-              <OverviewAttendanceTrendCard data={summary.attendanceTrend} />
+              <SummaryAttendanceTrendCard data={summary.attendanceTrend} />
 
-              <OverviewEmploymentCompositionCard
+              <SummaryEmploymentCompositionCard
                 data={summary.employmentComposition}
                 activeEmployees={summary.activeEmployees}
               />
             </SimpleGrid>
 
             <SimpleGrid columns={{ base: 1, xl: 2 }} gap={2} w={"full"}>
-              <OverviewApprovalQueueCard
+              <SummaryApprovalQueueCard
                 items={visibleApprovals}
                 onResolve={handleResolveApproval}
               />
 
-              <OverviewRemindersCard items={summary.reminders} />
+              <SummaryRemindersCard items={summary.reminders} />
             </SimpleGrid>
 
             <SimpleGrid columns={{ base: 1, xl: 2 }} gap={2} w={"full"}>
-              <OverviewPayrollProgressCard summary={summary} />
+              <SummaryPayrollProgressCard summary={summary} />
 
-              <OverviewDepartmentDistributionCard
+              <SummaryDepartmentDistributionCard
                 data={summary.departmentDistribution}
               />
             </SimpleGrid>

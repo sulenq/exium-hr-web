@@ -1,4 +1,4 @@
-// src/features/hr/components/dashboard/overview/overview-reminders-card.tsx
+// src/features/hr/components/dashboard/summary/summary-reminders-card.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
@@ -11,9 +11,9 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
-import type { OverviewRemindersCardProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryRemindersCardProps } from "@/features/hr/types/hr-dashboard.type";
 
-export function OverviewRemindersCard(props: OverviewRemindersCardProps) {
+export function SummaryRemindersCard(props: SummaryRemindersCardProps) {
   // Props
   const { items } = props;
 

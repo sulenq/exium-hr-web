@@ -1,4 +1,4 @@
-// src/features/hr/components/dashboard/overview/overview-payroll-progress-card.tsx
+// src/features/hr/components/dashboard/summary/summary-payroll-progress-card.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
@@ -17,7 +17,7 @@ import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
-import type { OverviewPayrollProgressCardProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryPayrollProgressCardProps } from "@/features/hr/types/hr-dashboard.type";
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -25,8 +25,8 @@ import {
   ClockIcon,
 } from "@phosphor-icons/react";
 
-export function OverviewPayrollProgressCard(
-  props: OverviewPayrollProgressCardProps,
+export function SummaryPayrollProgressCard(
+  props: SummaryPayrollProgressCardProps,
 ) {
   // Props
   const { summary } = props;

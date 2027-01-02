@@ -23,7 +23,7 @@ export function HrDashboardOperationsPage() {
   return (
     <AppContentContainer>
       <PageTitle
-        title={"Site & Patroli"}
+        title={"Operasional Site & Patroli"}
         description={
           "Monitoring coverage shift per client site, kepatuhan patroli, dan kesiapan reliever."
         }

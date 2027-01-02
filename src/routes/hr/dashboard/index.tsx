@@ -1,6 +1,6 @@
 // src/routes/hr/dashboard/index.tsx
 
-import { HrDashboardPage } from "@/features/hr/pages/hr.dashboard.page";
+import { HrDashboardSummaryPage } from "@/features/hr/pages/hr.dashboard.summary.page";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/hr/dashboard/")({
@@ -8,5 +8,5 @@ export const Route = createFileRoute("/hr/dashboard/")({
 });
 
 function RouteComponent() {
-  return <HrDashboardPage />;
+  return <HrDashboardSummaryPage />;
 }

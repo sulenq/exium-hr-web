@@ -1,4 +1,4 @@
-// src/features/hr/components/dashboard/overview/overview-approval-queue-card.tsx
+// src/features/hr/components/dashboard/summary/summary-approval-queue-card.tsx
 
 import { Button } from "@/design-system/components/button/button/button";
 import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
@@ -14,12 +14,10 @@ import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
-import type { OverviewApprovalQueueCardProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryApprovalQueueCardProps } from "@/features/hr/types/hr-dashboard.type";
 import { isEmptyArray } from "@/shared/utils/data/array";
 
-export function OverviewApprovalQueueCard(
-  props: OverviewApprovalQueueCardProps,
-) {
+export function SummaryApprovalQueueCard(props: SummaryApprovalQueueCardProps) {
   // Props
   const { items, onResolve } = props;
 

@@ -1,4 +1,4 @@
-// src/features/hr/components/dashboard/overview/overview-employment-composition-card.tsx
+// src/features/hr/components/dashboard/summary/summary-employment-composition-card.tsx
 
 import { DonutChart } from "@/design-system/components/chart/donut-chart/donut-chart";
 import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
@@ -11,11 +11,11 @@ import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
-import type { OverviewEmploymentCompositionCardProps } from "@/features/hr/types/hr-dashboard.type";
+import type { SummaryEmploymentCompositionCardProps } from "@/features/hr/types/hr-dashboard.type";
 import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 
-export function OverviewEmploymentCompositionCard(
-  props: OverviewEmploymentCompositionCardProps,
+export function SummaryEmploymentCompositionCard(
+  props: SummaryEmploymentCompositionCardProps,
 ) {
   // Props
   const { data, activeEmployees } = props;

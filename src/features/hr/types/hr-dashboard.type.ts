@@ -134,7 +134,7 @@ export type HrOperationsDashboardData = {
   patrolFeed: HrPatrolFeedItem[];
 };
 
-export type OverviewStatsSectionProps = {
+export type SummaryStatsSectionProps = {
   summary: HrDashboardSummary;
   attendanceRate: number;
   pendingCount: number;
@@ -143,29 +143,29 @@ export type OverviewStatsSectionProps = {
   approvalProgress: number;
 };
 
-export type OverviewAttendanceTrendCardProps = {
+export type SummaryAttendanceTrendCardProps = {
   data: ChartDataRow[];
 };
 
-export type OverviewEmploymentCompositionCardProps = {
+export type SummaryEmploymentCompositionCardProps = {
   data: PieChartSegment[];
   activeEmployees: number;
 };
 
-export type OverviewApprovalQueueCardProps = {
+export type SummaryApprovalQueueCardProps = {
   items: HrDashboardApprovalItem[];
   onResolve: (id: string) => void;
 };
 
-export type OverviewRemindersCardProps = {
+export type SummaryRemindersCardProps = {
   items: HrDashboardReminderItem[];
 };
 
-export type OverviewPayrollProgressCardProps = {
+export type SummaryPayrollProgressCardProps = {
   summary: HrDashboardSummary;
 };
 
-export type OverviewDepartmentDistributionCardProps = {
+export type SummaryDepartmentDistributionCardProps = {
   data: BarListData[];
 };
 
