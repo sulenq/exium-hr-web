@@ -60,7 +60,7 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
           <VStack flex={1} minW={0} gap={1}>
             <P
               fontSize={"xl"}
-              fontWeight={"bold"}
+              fontWeight={"semibold"}
               letterSpacing={"tight"}
               lineHeight={1.2}
             >
