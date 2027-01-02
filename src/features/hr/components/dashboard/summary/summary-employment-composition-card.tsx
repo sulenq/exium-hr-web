@@ -1,17 +1,14 @@
 // src/features/hr/components/dashboard/summary/summary-employment-composition-card.tsx
 
 import { DonutChart } from "@/design-system/components/chart/donut-chart/donut-chart";
-import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Heading } from "@/design-system/components/typography/heading/heading";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
+import { DashboardCardHeader } from "@/features/hr/components/dashboard/dashboard-card-header";
 import type { SummaryEmploymentCompositionCardProps } from "@/features/hr/types/hr-dashboard.type";
+import { t } from "@/shared/libs/i18n";
 import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 
 export function SummaryEmploymentCompositionCard(
@@ -36,19 +33,17 @@ export function SummaryEmploymentCompositionCard(
   }));
 
   return (
-    <VStack gap={4} p={4} rounded={radii.container} bg={"bg.body"} w={"full"}>
-      <HStack align={"center"} gap={2} minW={0}>
-        <Heading size={"sm"}>{"Komposisi Status Karyawan"}</Heading>
+    <VStack rounded={radii.container} bg={"bg.body"} w={"full"}>
+      <DashboardCardHeader
+        title={t["hr.dashboard.summary.employment_composition.title"]()}
+        infoTip={t["hr.dashboard.summary.employment_composition.info"]({
+          count: activeEmployees,
+        })}
+      />
 
-        <InfoTip
-          contentProps={{ maxW: "320px", px: 3, py: 2 }}
-          appIconProps={{ size: "sm", color: "fg.muted" }}
-        >
-          {`Total ${activeEmployees} personel aktif`}
-        </InfoTip>
-      </HStack>
-
-      <DonutChart data={compositionData} height={"260px"} showLegend={true} />
+      <VStack p={4} pt={0} w={"full"}>
+        <DonutChart data={compositionData} height={"260px"} showLegend={true} />
+      </VStack>
     </VStack>
   );
 }

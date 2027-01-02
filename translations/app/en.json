@@ -199,6 +199,97 @@
       },
       "created_toast": "{name} has been registered. Optional fields can be completed anytime.",
       "filter_query_fallback": "filters"
+    },
+    "dashboard": {
+      "summary": {
+        "attendance_trend": {
+          "title": "Attendance Trend (Last 7 Days)",
+          "info": "Comparison of on-time attendance, late arrivals, and leave.",
+          "action": "Attendance Logs"
+        },
+        "employment_composition": {
+          "title": "Employment Status Composition",
+          "info": "Total {count} active personnel"
+        },
+        "approval_queue": {
+          "title": "Latest Approval Queue",
+          "info": "Act on pending requests directly without leaving the page.",
+          "action": "All Requests",
+          "empty_title": "All caught up",
+          "empty_description": "There are no requests awaiting verification right now.",
+          "verify_title": "Verify {category}",
+          "approve_label": "Approve",
+          "approved_toast": "{name}'s {category} approved.",
+          "rejected_toast": "{name}'s {category} rejected."
+        },
+        "reminders": {
+          "title": "Contract & Document Reminders",
+          "info": "Priority HR follow-ups within the next 30 days.",
+          "action": "Documents"
+        },
+        "payroll_progress": {
+          "title": "Active Payroll • {period}",
+          "info": "Payroll component verification progress before finalization.",
+          "verified_summary": "{verified} / {total} employees verified",
+          "pending_components": "{count} overtime & deduction items pending review",
+          "estimate_net": "Estimated Net",
+          "payday_date": "Payday Date",
+          "not_final": "Not Final",
+          "people_count": "{count} people",
+          "action": "Open Payroll"
+        },
+        "department_distribution": {
+          "title": "Employees by Department",
+          "info": "Active headcount across each unit."
+        }
+      },
+      "executive": {
+        "payroll_history": {
+          "title": "Payroll Cost Last 6 Months (M IDR)",
+          "info": "Breakdown of base salary, allowances/overtime, and BPJS/tax."
+        },
+        "headcount_turnover": {
+          "title": "Headcount Growth vs Turnover",
+          "info": "New hires dynamics compared to employee exits."
+        },
+        "cost_breakdown": {
+          "title": "Labor Cost Breakdown",
+          "info": "Expense distribution for {period} (M IDR)"
+        },
+        "branch_payroll": {
+          "title": "Payroll Cost by Branch (M IDR)",
+          "info": "Highest compensation costs ranked by location."
+        },
+        "branch_health": {
+          "title": "Attendance vs Overtime by Branch",
+          "info": "Spot units with high overtime relative to attendance."
+        },
+        "insights": {
+          "title": "Executive Insights & Alerts",
+          "info": "Key findings requiring management attention."
+        }
+      },
+      "operations": {
+        "site_attendance": {
+          "title": "Attendance Status by Client Site",
+          "info": "Monitor open posts and late arrivals in real time."
+        },
+        "patrol_compliance": {
+          "title": "7-Day Patrol Compliance Trend",
+          "info": "Completed checkpoints compared to scheduled targets."
+        },
+        "site_sla": {
+          "title": "Client Site SLA Status",
+          "info": "Staffing fulfillment ratio per operational site.",
+          "action": "Assign Reliever"
+        },
+        "patrol_feed": {
+          "title": "Patrol Activity & Incidents",
+          "info": "Latest checkpoint reports from field teams.",
+          "action": "Patrol Details",
+          "officer_label": "Officer: {name}"
+        }
+      }
     }
   }
 }

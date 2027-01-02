@@ -1,17 +1,14 @@
 // src/features/hr/components/dashboard/executive/executive-payroll-history-card.tsx
 
 import { BarChart } from "@/design-system/components/chart/bar-chart/bar-chart";
-import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
-import {
-  HStack,
-  VStack,
-} from "@/design-system/components/layout/flex-box/flex-box";
-import { Heading } from "@/design-system/components/typography/heading/heading";
+import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
+import { DashboardCardHeader } from "@/features/hr/components/dashboard/dashboard-card-header";
 import type { ExecutivePayrollHistoryCardProps } from "@/features/hr/types/hr-dashboard.type";
+import { t } from "@/shared/libs/i18n";
 import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 
 export function ExecutivePayrollHistoryCard(
@@ -47,27 +44,21 @@ export function ExecutivePayrollHistoryCard(
   ];
 
   return (
-    <VStack gap={4} p={4} rounded={radii.container} bg={"bg.body"} w={"full"}>
-      <HStack align={"center"} gap={2} minW={0}>
-        <Heading size={"sm"}>
-          {"Biaya Payroll 6 Bulan Terakhir (Jt Rp)"}
-        </Heading>
-
-        <InfoTip
-          contentProps={{ maxW: "320px", px: 3, py: 2 }}
-          appIconProps={{ size: "sm", color: "fg.muted" }}
-        >
-          {"Komposisi gaji pokok, tunjangan/lembur, dan BPJS/pajak."}
-        </InfoTip>
-      </HStack>
-
-      <BarChart
-        data={data}
-        series={payrollSeries}
-        xAxisKey={"month"}
-        height={"260px"}
-        showLegend={true}
+    <VStack rounded={radii.container} bg={"bg.body"} w={"full"}>
+      <DashboardCardHeader
+        title={t["hr.dashboard.executive.payroll_history.title"]()}
+        infoTip={t["hr.dashboard.executive.payroll_history.info"]()}
       />
+
+      <VStack p={4} pt={0} w={"full"}>
+        <BarChart
+          data={data}
+          series={payrollSeries}
+          xAxisKey={"month"}
+          height={"260px"}
+          showLegend={true}
+        />
+      </VStack>
     </VStack>
   );
 }

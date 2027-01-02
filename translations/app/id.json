@@ -199,6 +199,97 @@
       },
       "created_toast": "Karyawan {name} berhasil didaftarkan. Data opsional dapat dilengkapi kapan saja.",
       "filter_query_fallback": "filter"
+    },
+    "dashboard": {
+      "summary": {
+        "attendance_trend": {
+          "title": "Tren Kehadiran 7 Hari Terakhir",
+          "info": "Perbandingan hadir tepat waktu, terlambat, dan izin/cuti.",
+          "action": "Log Presensi"
+        },
+        "employment_composition": {
+          "title": "Komposisi Status Karyawan",
+          "info": "Total {count} personel aktif"
+        },
+        "approval_queue": {
+          "title": "Antrean Persetujuan Terbaru",
+          "info": "Tindak lanjuti langsung tanpa berpindah halaman.",
+          "action": "Semua Antrean",
+          "empty_title": "Semua antrean sudah selesai",
+          "empty_description": "Tidak ada pengajuan menunggu verifikasi saat ini.",
+          "verify_title": "Verifikasi {category}",
+          "approve_label": "Setujui",
+          "approved_toast": "{category} {name} disetujui.",
+          "rejected_toast": "{category} {name} ditolak."
+        },
+        "reminders": {
+          "title": "Pengingat Kontrak & Dokumen",
+          "info": "Prioritas tindak lanjut HR dalam 30 hari ke depan.",
+          "action": "Dokumen"
+        },
+        "payroll_progress": {
+          "title": "Payroll Aktif • {period}",
+          "info": "Progres verifikasi komponen gaji sebelum finalisasi.",
+          "verified_summary": "{verified} / {total} karyawan terverifikasi",
+          "pending_components": "{count} komponen lembur & potongan menunggu cek",
+          "estimate_net": "Estimasi Net",
+          "payday_date": "Tanggal Payday",
+          "not_final": "Belum Final",
+          "people_count": "{count} orang",
+          "action": "Buka Payroll"
+        },
+        "department_distribution": {
+          "title": "Distribusi Karyawan per Divisi",
+          "info": "Jumlah personel aktif pada masing-masing unit."
+        }
+      },
+      "executive": {
+        "payroll_history": {
+          "title": "Biaya Payroll 6 Bulan Terakhir (Jt Rp)",
+          "info": "Komposisi gaji pokok, tunjangan/lembur, dan BPJS/pajak."
+        },
+        "headcount_turnover": {
+          "title": "Pertumbuhan Headcount vs Turnover",
+          "info": "Dinamika rekrutmen baru terhadap karyawan keluar."
+        },
+        "cost_breakdown": {
+          "title": "Komposisi Biaya Tenaga Kerja",
+          "info": "Distribusi beban periode {period} (Jt Rp)"
+        },
+        "branch_payroll": {
+          "title": "Biaya Payroll per Cabang (Jt Rp)",
+          "info": "Peringkat beban kompensasi tertinggi antar lokasi."
+        },
+        "branch_health": {
+          "title": "Kehadiran vs Lembur per Cabang",
+          "info": "Mendeteksi unit dengan jam lembur tinggi vs kehadiran."
+        },
+        "insights": {
+          "title": "Insight & Alert Eksekutif",
+          "info": "Temuan penting yang perlu perhatian manajemen."
+        }
+      },
+      "operations": {
+        "site_attendance": {
+          "title": "Status Kehadiran per Client Site",
+          "info": "Pantau pos kosong dan keterlambatan secara langsung."
+        },
+        "patrol_compliance": {
+          "title": "Tren Kepatuhan Patroli 7 Hari",
+          "info": "Checkpoint selesai dibanding target terjadwal."
+        },
+        "site_sla": {
+          "title": "Status SLA Client Site",
+          "info": "Rasio pemenuhan personel per lokasi operasional.",
+          "action": "Atur Reliever"
+        },
+        "patrol_feed": {
+          "title": "Aktivitas Patroli & Insiden",
+          "info": "Laporan checkpoint terbaru dari tim lapangan.",
+          "action": "Detail Patroli",
+          "officer_label": "Petugas: {name}"
+        }
+      }
     }
   }
 }

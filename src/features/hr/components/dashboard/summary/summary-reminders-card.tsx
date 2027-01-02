@@ -1,17 +1,15 @@
 // src/features/hr/components/dashboard/summary/summary-reminders-card.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
-import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { NavLink } from "@/design-system/components/navigation/link/link";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
+import { DashboardCardHeader } from "@/features/hr/components/dashboard/dashboard-card-header";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import type { SummaryRemindersCardProps } from "@/features/hr/types/hr-dashboard.type";
+import { t } from "@/shared/libs/i18n";
 
 export function SummaryRemindersCard(props: SummaryRemindersCardProps) {
   // Props
@@ -21,25 +19,15 @@ export function SummaryRemindersCard(props: SummaryRemindersCardProps) {
   const radii = useThemeRadii();
 
   return (
-    <VStack gap={4} p={4} rounded={radii.container} bg={"bg.body"} w={"full"}>
-      <HStack justify={"space-between"} align={"center"} gap={2}>
-        <HStack align={"center"} gap={2} minW={0}>
-          <Heading size={"sm"}>{"Pengingat Kontrak & Dokumen"}</Heading>
+    <VStack rounded={radii.container} bg={"bg.body"} w={"full"}>
+      <DashboardCardHeader
+        title={t["hr.dashboard.summary.reminders.title"]()}
+        infoTip={t["hr.dashboard.summary.reminders.info"]()}
+        actionLabel={t["hr.dashboard.summary.reminders.action"]()}
+        actionTo={"/hr/employees/documents"}
+      />
 
-          <InfoTip
-            contentProps={{ maxW: "320px", px: 3, py: 2 }}
-            appIconProps={{ size: "sm", color: "fg.muted" }}
-          >
-            {"Prioritas tindak lanjut HR dalam 30 hari ke depan."}
-          </InfoTip>
-        </HStack>
-
-        <NavLink to={"/hr/employees/documents"} asChild={true}>
-          <Button variant={"outline"}>{"Dokumen"}</Button>
-        </NavLink>
-      </HStack>
-
-      <VStack gap={2} w={"full"}>
+      <VStack gap={2} p={4} pt={0} w={"full"}>
         {items.map((rem) => (
           <HStack
             key={rem.id}

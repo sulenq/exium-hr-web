@@ -1,23 +1,19 @@
 // src/features/hr/components/dashboard/operations/operations-site-sla-card.tsx
 
-import { Button } from "@/design-system/components/button/button/button";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
-import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { NavLink } from "@/design-system/components/navigation/link/link";
 import { Badge } from "@/design-system/components/typography/badge/badge";
-import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
 import {
   useThemeColorPalette,
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
+import { DashboardCardHeader } from "@/features/hr/components/dashboard/dashboard-card-header";
 import type { OperationsSiteSlaCardProps } from "@/features/hr/types/hr-dashboard.type";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import { t } from "@/shared/libs/i18n";
 
 export function OperationsSiteSlaCard(props: OperationsSiteSlaCardProps) {
   // Props
@@ -28,29 +24,15 @@ export function OperationsSiteSlaCard(props: OperationsSiteSlaCardProps) {
   const themeColorPalette = useThemeColorPalette();
 
   return (
-    <VStack gap={4} p={4} rounded={radii.container} bg={"bg.body"} w={"full"}>
-      <HStack justify={"space-between"} align={"center"} gap={2}>
-        <HStack align={"center"} gap={2} minW={0}>
-          <Heading size={"sm"}>{"Status SLA Client Site"}</Heading>
+    <VStack rounded={radii.container} bg={"bg.body"} w={"full"}>
+      <DashboardCardHeader
+        title={t["hr.dashboard.operations.site_sla.title"]()}
+        infoTip={t["hr.dashboard.operations.site_sla.info"]()}
+        actionLabel={t["hr.dashboard.operations.site_sla.action"]()}
+        actionTo={"/hr/schedules/relievers"}
+      />
 
-          <InfoTip
-            contentProps={{ maxW: "320px", px: 3, py: 2 }}
-            appIconProps={{ size: "sm", color: "fg.muted" }}
-          >
-            {"Rasio pemenuhan personel per lokasi operasional."}
-          </InfoTip>
-        </HStack>
-
-        <NavLink to={"/hr/schedules/relievers"} asChild={true}>
-          <Button variant={"outline"}>
-            {"Atur Reliever"}
-
-            <AppIcon icon={ArrowRightIcon} />
-          </Button>
-        </NavLink>
-      </HStack>
-
-      <VStack gap={2} w={"full"}>
+      <VStack gap={2} p={4} pt={0} w={"full"}>
         {items.map((site) => {
           const pct =
             site.totalSlots > 0

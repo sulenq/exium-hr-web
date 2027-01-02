@@ -5,6 +5,7 @@ import type {
   PieChartSegment,
 } from "@/design-system/components/chart/chart.type";
 import type { BarListData } from "@chakra-ui/charts";
+import type { ReactNode } from "react";
 
 export type HrDashboardApprovalItem = {
   id: string;
@@ -132,6 +133,14 @@ export type HrOperationsDashboardData = {
   patrolComplianceTrend: ChartDataRow[];
   siteStatuses: HrSiteStatusItem[];
   patrolFeed: HrPatrolFeedItem[];
+};
+
+export type DashboardCardHeaderProps = {
+  title: string;
+  infoTip?: string;
+  actionLabel?: string;
+  actionTo?: string;
+  right?: ReactNode;
 };
 
 export type SummaryStatsSectionProps = {
