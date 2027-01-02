@@ -20,6 +20,36 @@ export const DUMMY_HR_DASHBOARD_SUMMARY: HrDashboardSummary = {
   payrollProgressPercent: 68,
   payrollVerifiedCount: 87,
   payrollTotalCount: 128,
+  payrollEstimateNetLabel: "Rp 1,24 M",
+  payrollPaydayLabel: "25 Jan 2027",
+  payrollCutoffLabel: "Cutoff absensi 20 Jan 2027",
+  payrollPendingCount: 41,
+  payrollSteps: [
+    {
+      id: "attendance",
+      label: "Rekap presensi & shift",
+      progressLabel: "128 / 128",
+      status: "done",
+    },
+    {
+      id: "overtime",
+      label: "Verifikasi lembur (SPL)",
+      progressLabel: "29 / 41",
+      status: "in_progress",
+    },
+    {
+      id: "deductions",
+      label: "Potongan, kasbon & BPJS",
+      progressLabel: "128 / 128",
+      status: "done",
+    },
+    {
+      id: "finalize",
+      label: "Finalisasi & rilis slip",
+      progressLabel: "0 / 128",
+      status: "pending",
+    },
+  ],
   headcountTrend: [
     { value: 116 },
     { value: 119 },

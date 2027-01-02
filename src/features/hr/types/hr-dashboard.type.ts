@@ -28,6 +28,13 @@ export type HrDashboardReminderItem = {
   colorPalette: string;
 };
 
+export type HrDashboardPayrollStep = {
+  id: string;
+  label: string;
+  progressLabel: string;
+  status: "done" | "in_progress" | "pending";
+};
+
 export type HrDashboardSummary = {
   activeEmployees: number;
   presentToday: number;
@@ -42,6 +49,11 @@ export type HrDashboardSummary = {
   payrollProgressPercent: number;
   payrollVerifiedCount: number;
   payrollTotalCount: number;
+  payrollEstimateNetLabel: string;
+  payrollPaydayLabel: string;
+  payrollCutoffLabel: string;
+  payrollPendingCount: number;
+  payrollSteps: HrDashboardPayrollStep[];
   headcountTrend: ChartDataRow[];
   attendanceTrend: ChartDataRow[];
   employmentComposition: PieChartSegment[];
