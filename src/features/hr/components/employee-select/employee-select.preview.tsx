@@ -24,9 +24,6 @@ import { isEmptyArray } from "@/shared/utils/data/array";
 import { EyeIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 
-/**
- * Self-contained read-only preview modal trigger for reviewing selected employees.
- */
 export const EmployeeSelectPreviewTrigger = (
   props: EmployeeSelectPreviewTriggerProps,
 ) => {

@@ -40,8 +40,12 @@ const VerificationTriggerButton = forwardRef<
   const { label = "Verifikasi", children, ...restProps } = props;
 
   return (
-    <Button ref={ref} variant={"subtle"} colorPalette={"green"} {...restProps}>
-      <AppIcon icon={SealCheckIcon} />
+    <Button ref={ref} variant={"outline"} {...restProps}>
+      <AppIcon
+        icon={SealCheckIcon}
+        // color={"green.fg"}
+        weight={"fill"}
+      />
       {children ?? label}
     </Button>
   );
@@ -213,13 +217,6 @@ const VerificationTriggerBase = (props: VerificationTriggerProps) => {
   return <VerificationTriggerModal trigger={resolvedTrigger} {...restProps} />;
 };
 
-/**
- * Hybrid verification trigger + modal (matches `ConfirmationTrigger`, `Checkbox`, and `Switch`).
- * - `<VerificationTrigger ... />` renders the default canonical button + modal.
- * - `<VerificationTrigger ...>{custom}</VerificationTrigger>` wraps a custom trigger.
- * - `<VerificationTrigger.Modal ... />` renders standalone modal controlled via `usePopDisclosure`.
- * - `<VerificationTrigger.Button ... />` exposes the canonical trigger button primitive.
- */
 export const VerificationTrigger = Object.assign(VerificationTriggerBase, {
   Button: VerificationTriggerButton,
   Modal: VerificationTriggerModal,

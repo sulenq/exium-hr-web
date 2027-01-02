@@ -66,11 +66,6 @@ function normalizeInitialFilters(
   };
 }
 
-/**
- * Advanced reusable employee picker with always-visible multi-facet filtering,
- * quick-select by unit kerja / jabatan / cabang / status, select-all filtered action,
- * selected review tab, and click-origin Modal animation.
- */
 export const EmployeeSelect = (props: EmployeeSelectProps) => {
   // Props
   const {
