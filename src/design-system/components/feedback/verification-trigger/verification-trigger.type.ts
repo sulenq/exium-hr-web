@@ -1,4 +1,4 @@
-// src/features/shared/types/verification-trigger.type.ts
+// src/design-system/components/feedback/verification-trigger/verification-trigger.type.ts
 
 import type { ButtonProps } from "@/design-system/components/button/button/button.type";
 import type { ReactNode } from "react";

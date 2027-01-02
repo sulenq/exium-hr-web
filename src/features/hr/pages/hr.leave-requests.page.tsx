@@ -27,7 +27,7 @@ import {
 } from "@/features/hr/hooks/use-leave.query";
 import type { LeaveRequestRecord } from "@/features/hr/types/leave.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
-import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
+import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { ApprovalStatusPopover } from "@/features/shared/components/approval-status.popover";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
 import { PageTitle } from "@/features/shared/components/page-title";

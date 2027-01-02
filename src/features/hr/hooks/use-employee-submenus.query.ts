@@ -2,7 +2,7 @@
 
 import { toast } from "@/design-system/components/toast";
 import { employeeSubmenusService } from "@/features/hr/services/employee-submenus.service";
-import type { VerificationDecision } from "@/features/shared/types/verification-trigger.type";
+import type { VerificationDecision } from "@/design-system/components/feedback/verification-trigger/verification-trigger.type";
 import { queryKeys } from "@/shared/libs/tanstack-query/query.keys";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

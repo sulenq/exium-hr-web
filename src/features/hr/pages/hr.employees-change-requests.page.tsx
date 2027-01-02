@@ -12,7 +12,7 @@ import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
 import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { PageTitle } from "@/features/shared/components/page-title";
-import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
+import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { DUMMY_CHANGE_REQUESTS } from "@/shared/constants/dummy-data/hr/employees/change-requests.dummy";
 import { SealCheckIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";

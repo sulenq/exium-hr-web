@@ -28,7 +28,7 @@ import { HR_OVERVIEW_ITEMS } from "@/features/hr/constants/hr-overview.constant"
 import { useHrDashboardSummaryQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
-import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
+import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { isEmptyArray } from "@/shared/utils/data/array";
 import { pickChartSeriesColors } from "@/shared/utils/style/chart-palette.utils";
 import { ArrowRightIcon } from "@phosphor-icons/react";

@@ -38,7 +38,7 @@ import type {
 } from "@/features/hr/types/employee-submenus.type";
 import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
-import { VerificationTrigger } from "@/features/shared/components/verification-trigger";
+import { VerificationTrigger } from "@/design-system/components/feedback/verification-trigger/verification-trigger";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
 import {
   DownloadSimpleIcon,
