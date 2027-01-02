@@ -25,7 +25,6 @@ import {
   useThemeRadii,
 } from "@/design-system/stores/theme-store";
 import { HrEmployeeUserCell } from "@/features/hr/components/hr.employee-user-cell";
-import { HR_OVERVIEW_ITEMS } from "@/features/hr/constants/hr-overview.constant";
 import { useHrDashboardSummaryQuery } from "@/features/hr/hooks/use-hr-dashboard.query";
 import { PageTitle } from "@/features/shared/components/page-title";
 import { StatCard } from "@/features/shared/components/stat-card";
@@ -573,27 +572,6 @@ export function HrDashboardPage() {
                   colorPalette={themeColorPalette}
                 />
               </VStack>
-            </SimpleGrid>
-
-            {/* Row 5 — Module Shortcuts */}
-            <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>
-              {HR_OVERVIEW_ITEMS.map((item) => (
-                <VStack
-                  key={item.title}
-                  gap={2}
-                  p={4}
-                  rounded={radii.container}
-                  bg={"bg.body"}
-                >
-                  <AppIcon icon={item.icon} color={"fg.muted"} />
-
-                  <P>{item.title}</P>
-
-                  <P fontSize={"sm"} color={"fg.subtle"}>
-                    {item.description}
-                  </P>
-                </VStack>
-              ))}
             </SimpleGrid>
           </>
         )}
