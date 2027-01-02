@@ -57,4 +57,3 @@ export const masterLeaveTypesApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

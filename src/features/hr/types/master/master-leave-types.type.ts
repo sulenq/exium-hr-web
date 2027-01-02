@@ -38,4 +38,3 @@ export type CreateMasterLeaveTypePayload = {
 
 export type UpdateMasterLeaveTypePayload =
   Partial<CreateMasterLeaveTypePayload>;
-

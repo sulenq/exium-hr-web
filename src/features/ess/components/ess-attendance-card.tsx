@@ -84,9 +84,7 @@ function getProgressPercent(status: AttendanceTodayStatus): number {
   return 0;
 }
 
-export const EssAttendanceCard = (
-  props: EssAttendanceCardProps,
-) => {
+export const EssAttendanceCard = (props: EssAttendanceCardProps) => {
   // Props
   const { initialState = DUMMY_ATTENDANCE_TODAY } = props;
 
@@ -151,7 +149,7 @@ export const EssAttendanceCard = (
         w={"full"}
       >
         <VStack gap={1} minW={0}>
-          <P fontSize={"sm"} fontWeight={"semibold"}>
+          <P fontSize={"sm"}>
             {`${attendance.dateLabel} • ${attendance.shiftName} (${attendance.shiftStart} – ${attendance.shiftEnd})`}
           </P>
 
@@ -196,7 +194,6 @@ export const EssAttendanceCard = (
             <Heading
               size={"3xl"}
               fontSize={"3xl"}
-              fontWeight={"semibold"}
               letterSpacing={"tight"}
               fontVariantNumeric={"tabular-nums"}
               lineHeight={1.05}
@@ -216,11 +213,7 @@ export const EssAttendanceCard = (
                   {"Masuk"}
                 </P>
 
-                <P
-                  fontSize={"sm"}
-                  fontWeight={"semibold"}
-                  fontVariantNumeric={"tabular-nums"}
-                >
+                <P fontSize={"sm"} fontVariantNumeric={"tabular-nums"}>
                   {attendance.clockInTime ?? "--:--"}
                 </P>
               </VStack>
@@ -250,11 +243,7 @@ export const EssAttendanceCard = (
                   {"Pulang"}
                 </P>
 
-                <P
-                  fontSize={"sm"}
-                  fontWeight={"semibold"}
-                  fontVariantNumeric={"tabular-nums"}
-                >
+                <P fontSize={"sm"} fontVariantNumeric={"tabular-nums"}>
                   {attendance.clockOutTime ?? "--:--"}
                 </P>
               </VStack>

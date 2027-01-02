@@ -9,4 +9,3 @@ export const reportsService = {
     signal?: AbortSignal,
   ) => reportsApi.listAttendance(params, signal),
 };
-

@@ -27,4 +27,3 @@ export const masterPtkpService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterPtkpApi.remove(id, signal),
 };
-

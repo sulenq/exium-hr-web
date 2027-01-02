@@ -26,4 +26,3 @@ export type CreateHrAnnouncementPayload = {
 export type HrAnnouncementQueryParams = PaginatedParams & {
   status?: "draft" | "published";
 };
-

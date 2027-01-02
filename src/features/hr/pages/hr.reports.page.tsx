@@ -31,7 +31,7 @@ export function HrReportsPage() {
           >
             <AppIcon icon={r.icon} color={"fg.muted"} />
 
-            <P fontWeight={"semibold"}>{r.title}</P>
+            <P>{r.title}</P>
 
             <P fontSize={"sm"} color={"fg.subtle"}>
               {r.description}

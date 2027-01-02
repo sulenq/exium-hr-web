@@ -47,4 +47,3 @@ export const masterNonShiftHoursApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

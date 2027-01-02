@@ -125,7 +125,7 @@ export function EssAttendancePage() {
               gap={3}
             >
               <VStack gap={1}>
-                <P fontWeight={"semibold"}>{"Hari Ini • Shift Pagi"}</P>
+                <P>{"Hari Ini • Shift Pagi"}</P>
 
                 <P fontSize={"sm"} color={"fg.subtle"}>
                   {"08:00 – 16:00 • Kantor Pusat"}

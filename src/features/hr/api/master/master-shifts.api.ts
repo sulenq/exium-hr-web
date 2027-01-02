@@ -58,4 +58,3 @@ export const masterShiftsApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

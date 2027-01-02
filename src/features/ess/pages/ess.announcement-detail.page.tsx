@@ -103,7 +103,6 @@ export function EssAnnouncementDetailPage(
           <Heading
             size={"2xl"}
             fontSize={{ base: "2xl", md: "3xl" }}
-            fontWeight={"semibold"}
             lineHeight={1.2}
           >
             {item.title}
@@ -138,12 +137,7 @@ export function EssAnnouncementDetailPage(
           {item.content.map((block, index) => {
             if (block.type === "heading") {
               return (
-                <Heading
-                  key={`block-${index}`}
-                  size={"md"}
-                  fontWeight={"semibold"}
-                  pt={2}
-                >
+                <Heading key={`block-${index}`} size={"md"} pt={2}>
                   {block.text}
                 </Heading>
               );

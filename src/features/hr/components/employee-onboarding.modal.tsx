@@ -110,7 +110,7 @@ const EmployeeOnboardingModalInner = (
       {/* Reusable Settings-style Left Sidebar Rail */}
       <NavModal.Sidebar display={{ base: "none", lg: "flex" }}>
         <NavModal.SidebarHeader justify={"center"}>
-          <P fontWeight={"semibold"} textAlign={"center"} lineClamp={1}>
+          <P textAlign={"center"} lineClamp={1}>
             {"Tambah Karyawan"}
           </P>
         </NavModal.SidebarHeader>
@@ -185,7 +185,7 @@ const EmployeeOnboardingModalInner = (
         <NavModal.PageHeader flexShrink={0}>
           <HStack w={"modalControlsW"} />
 
-          <P fontWeight={"semibold"} textAlign={"center"} lineClamp={1}>
+          <P textAlign={"center"} lineClamp={1}>
             {activeStep.title}
           </P>
 

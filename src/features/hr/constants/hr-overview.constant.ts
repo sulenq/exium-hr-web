@@ -30,4 +30,3 @@ export const HR_OVERVIEW_ITEMS = [
       "Organisasi, role & approval, kebijakan waktu, dan tabel lookup.",
   },
 ] as const;
-

@@ -66,4 +66,3 @@ export const EssAppShell = (props: EssAppShellProps) => {
     </CommonAppShell2>
   );
 };
-

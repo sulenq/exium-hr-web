@@ -27,12 +27,18 @@ export function EssNotificationsPage() {
         }
       />
 
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <HStack px={5} py={4} justify={"space-between"} align={"center"}>
           <HStack gap={2} align={"center"}>
             <AppIcon icon={BellIcon} color={"fg.muted"} />
 
-            <P fontWeight={"semibold"}>{"Daftar Notifikasi"}</P>
+            <P>{"Daftar Notifikasi"}</P>
           </HStack>
 
           <P fontSize={"xs"} color={"fg.subtle"}>

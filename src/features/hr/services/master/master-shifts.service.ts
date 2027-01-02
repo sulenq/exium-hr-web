@@ -29,4 +29,3 @@ export const masterShiftsService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterShiftsApi.remove(id, signal),
 };
-

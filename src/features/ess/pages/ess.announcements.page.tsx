@@ -77,7 +77,13 @@ export function EssAnnouncementsPage() {
         title={"Pengumuman"}
         description={"Informasi dan broadcast resmi dari perusahaan."}
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_ESS_ANNOUNCEMENTS_ITEMS}
           columns={COLUMNS}

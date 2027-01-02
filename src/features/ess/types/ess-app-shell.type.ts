@@ -8,4 +8,3 @@ export type EssAppShellProps = StackProps & {
   /** Show shortcut button to switch back into HR Admin (`/hr`). */
   canAccessHr?: boolean;
 };
-

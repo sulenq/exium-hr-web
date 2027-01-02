@@ -137,12 +137,7 @@ export function EssHomePage() {
                   <Icon size={48} />
 
                   <VStack align={"center"}>
-                    <P
-                      fontSize={"sm"}
-                      fontWeight={"semibold"}
-                      textAlign={"center"}
-                      lineClamp={1}
-                    >
+                    <P fontSize={"sm"} textAlign={"center"} lineClamp={1}>
                       {item.title}
                     </P>
                     <P

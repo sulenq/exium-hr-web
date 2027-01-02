@@ -82,10 +82,9 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
             {idx > 0 && <Separator />}
 
             <HStack justify={"space-between"} px={3} py={3} gap={3}>
-              <P color={"fg.muted"}>{line.label}</P>
+              <P color={"fg.subtle"}>{line.label}</P>
 
               <P
-                fontWeight={"medium"}
                 fontVariantNumeric={"tabular-nums"}
                 color={line.kind === "deduction" ? "red.fg" : undefined}
               >

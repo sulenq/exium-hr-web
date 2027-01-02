@@ -50,4 +50,3 @@ export type CreateMasterLookupTablePayload = {
 
 export type UpdateMasterLookupTablePayload =
   Partial<CreateMasterLookupTablePayload>;
-

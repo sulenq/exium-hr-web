@@ -519,10 +519,7 @@ export function HrDashboardPage() {
                       {`${summary.payrollVerifiedCount} / ${summary.payrollTotalCount} karyawan terverifikasi`}
                     </P>
 
-                    <P
-                      fontWeight={"semibold"}
-                      fontVariantNumeric={"tabular-nums"}
-                    >
+                    <P fontVariantNumeric={"tabular-nums"}>
                       {`${summary.payrollProgressPercent}%`}
                     </P>
                   </HStack>
@@ -592,7 +589,7 @@ export function HrDashboardPage() {
                 >
                   <AppIcon icon={item.icon} color={"fg.muted"} />
 
-                  <P fontWeight={"semibold"}>{item.title}</P>
+                  <P>{item.title}</P>
 
                   <P fontSize={"sm"} color={"fg.subtle"}>
                     {item.description}

@@ -3,4 +3,3 @@
 import { employeeSubmenusApi } from "@/features/hr/api/employee-submenus.api";
 
 export const employeeSubmenusService = employeeSubmenusApi;
-

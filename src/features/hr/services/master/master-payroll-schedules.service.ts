@@ -29,4 +29,3 @@ export const masterPayrollSchedulesService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterPayrollSchedulesApi.remove(id, signal),
 };
-

@@ -45,7 +45,7 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
             w={"full"}
           >
             <P
-              color={"fg.muted"}
+              color={"fg.subtle"}
               flexShrink={isStacked ? undefined : 0}
               maxW={isStacked ? undefined : "45%"}
             >
@@ -73,7 +73,6 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
 
               {!field.masked && (
                 <P
-                  fontWeight={"medium"}
                   fontVariantNumeric={"tabular-nums"}
                   fontFamily={field.mono ? "mono" : undefined}
                   textAlign={isStacked ? "left" : "right"}
@@ -124,12 +123,7 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
             />
           )}
 
-          <P
-            fontSize={"sm"}
-            fontWeight={"semibold"}
-            color={"fg.muted"}
-            lineClamp={1}
-          >
+          <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
             {title}
           </P>
         </HStack>

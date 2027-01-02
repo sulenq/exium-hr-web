@@ -7,4 +7,3 @@ export type ApprovalStatusPopoverProps = {
   fallbackLabel?: string;
   fallbackColorPalette?: string;
 };
-

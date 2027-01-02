@@ -34,4 +34,3 @@ export const masterOvertimePoliciesService = {
     signal?: AbortSignal,
   ): Promise<void> => masterOvertimePoliciesApi.bulkAssign(id, payload, signal),
 };
-

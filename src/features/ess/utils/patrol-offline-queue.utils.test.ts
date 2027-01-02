@@ -42,4 +42,3 @@ describe("patrol-offline-queue.utils", () => {
     ]);
   });
 });
-

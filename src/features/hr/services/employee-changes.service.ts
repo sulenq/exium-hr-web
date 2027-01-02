@@ -43,4 +43,3 @@ export const employeeChangesService = {
   ): Promise<EmployeeTransferRecord> =>
     employeeChangesApi.decideTransfer(id, "reject", note, signal),
 };
-

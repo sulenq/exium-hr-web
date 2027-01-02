@@ -35,11 +35,7 @@ export const PAYROLL_HISTORY_COLUMNS: DataViewTableColumn<EmployeePayrollHistory
       accessor: "netAmount",
       align: "end",
       width: "160px",
-      cell: (row) => (
-        <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-          {row.netAmount}
-        </P>
-      ),
+      cell: (row) => <P fontVariantNumeric={"tabular-nums"}>{row.netAmount}</P>,
     },
     {
       key: "paidAtLabel",

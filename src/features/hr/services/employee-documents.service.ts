@@ -42,4 +42,3 @@ export const employeeDocumentsService = {
   ): Promise<EmployeeDocumentRecord> =>
     employeeDocumentsApi.reject(id, note, signal),
 };
-

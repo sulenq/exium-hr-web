@@ -28,4 +28,3 @@ export const masterLeaveTypesService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterLeaveTypesApi.remove(id, signal),
 };
-

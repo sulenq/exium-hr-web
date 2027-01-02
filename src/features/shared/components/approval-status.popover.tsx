@@ -139,4 +139,3 @@ export const ApprovalStatusPopover = (props: ApprovalStatusPopoverProps) => {
     </Popover.Root>
   );
 };
-

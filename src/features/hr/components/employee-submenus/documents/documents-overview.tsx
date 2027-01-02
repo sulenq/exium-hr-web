@@ -43,6 +43,7 @@ export const DocumentsOverview = (props: DocumentsOverviewProps) => {
         <SegmentedProgress.Root
           value={data.mandatoryCompleted}
           max={data.mandatoryTotal}
+          size={"xs"}
         >
           <SegmentedProgress.Range />
 

@@ -62,4 +62,3 @@ export const auditLogsApi = {
     return unwrapApiData(response);
   },
 };
-

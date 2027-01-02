@@ -30,4 +30,3 @@ export type CreateMasterHolidayPayload = {
 };
 
 export type UpdateMasterHolidayPayload = Partial<CreateMasterHolidayPayload>;
-

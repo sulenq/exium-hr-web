@@ -58,9 +58,7 @@ export const FlaggedRouteGuard = (props: FlaggedRouteGuardProps) => {
           </Badge>
 
           <VStack align={"center"} gap={1}>
-            <P fontWeight={"semibold"}>
-              {blockedItem.title ?? "Fitur belum tersedia"}
-            </P>
+            <P>{blockedItem.title ?? "Fitur belum tersedia"}</P>
 
             <P fontSize={"sm"} color={"fg.muted"}>
               {`Halaman ini berstatus ${flagLabel} dan dinonaktifkan saat mode pengembangan (VITE_ENABLE_DEV_MODE) tidak aktif.`}
@@ -81,4 +79,3 @@ export const FlaggedRouteGuard = (props: FlaggedRouteGuardProps) => {
     </AppContentContainer>
   );
 };
-

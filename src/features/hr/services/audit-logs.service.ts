@@ -7,4 +7,3 @@ export const auditLogsService = {
   list: (params?: AuditLogQueryParams, signal?: AbortSignal) =>
     auditLogsApi.list(params, signal),
 };
-

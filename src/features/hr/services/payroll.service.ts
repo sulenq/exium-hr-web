@@ -50,4 +50,3 @@ export const payrollService = {
   publishPayslips: (runId: string, signal?: AbortSignal) =>
     payrollApi.publishPayslips(runId, signal),
 };
-

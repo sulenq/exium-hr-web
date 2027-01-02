@@ -63,4 +63,3 @@ export function buildRosterDateColumns(
   }
   return result;
 }
-

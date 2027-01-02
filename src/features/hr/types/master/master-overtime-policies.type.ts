@@ -38,4 +38,3 @@ export type CreateMasterOvertimePolicyPayload = {
 
 export type UpdateMasterOvertimePolicyPayload =
   Partial<CreateMasterOvertimePolicyPayload>;
-

@@ -27,4 +27,3 @@ export const masterHolidaysService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterHolidaysApi.remove(id, signal),
 };
-

@@ -40,7 +40,11 @@ export const AttendanceOverview = (props: AttendanceOverviewProps) => {
         label={"Hari hadir"}
         value={`${data.presentDays} / ${data.workDays}`}
       >
-        <SegmentedProgress.Root value={data.presentDays} max={data.workDays}>
+        <SegmentedProgress.Root
+          value={data.presentDays}
+          max={data.workDays}
+          size={"xs"}
+        >
           <SegmentedProgress.Range />
 
           <SegmentedProgress.Track bg={"bg.emphasized"} />

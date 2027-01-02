@@ -110,4 +110,3 @@ export const hrAnnouncementsApi = {
     return unwrapApiData(response);
   },
 };
-

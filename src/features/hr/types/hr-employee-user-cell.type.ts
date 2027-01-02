@@ -6,4 +6,3 @@ export type HrEmployeeUserCellProps = {
   subtitle?: string;
   colorPalette?: string;
 };
-

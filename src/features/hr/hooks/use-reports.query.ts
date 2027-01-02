@@ -15,4 +15,3 @@ export function useAttendanceReportsQuery(
     queryFn: ({ signal }) => reportsService.listAttendance(params, signal),
   });
 }
-

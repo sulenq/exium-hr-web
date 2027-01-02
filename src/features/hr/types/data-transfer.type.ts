@@ -32,4 +32,3 @@ export type DataTransferQueryParams = PaginatedParams & {
   direction?: "Impor" | "Ekspor";
   entity?: string;
 };
-

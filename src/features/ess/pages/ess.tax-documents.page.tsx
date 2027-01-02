@@ -61,7 +61,13 @@ export function EssTaxDocumentsPage() {
         title={"BPJS & Pajak"}
         description={"Akses bukti potong 1721-A1 dan kartu BPJS Anda."}
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_ESS_TAX_DOCUMENTS_ITEMS}
           columns={COLUMNS}

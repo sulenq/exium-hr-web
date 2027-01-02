@@ -18,7 +18,7 @@ export const FamilyEmergencyItem = (props: FamilyEmergencyItemProps) => {
     <SubmenuListItem
       title={
         <HStack gap={2} align={"center"} flexWrap={"wrap"}>
-          <P fontWeight={"semibold"}>{contact.name}</P>
+          <P>{contact.name}</P>
 
           <StatusLabel colorPalette={"red"}>{contact.relation}</StatusLabel>
         </HStack>

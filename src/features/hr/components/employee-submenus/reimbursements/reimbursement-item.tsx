@@ -15,9 +15,7 @@ export const ReimbursementItem = (props: ReimbursementItemProps) => {
       title={item.title}
       meta={`${item.category} • ${item.dateLabel}`}
       description={
-        <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-          {item.amountLabel}
-        </P>
+        <P fontVariantNumeric={"tabular-nums"}>{item.amountLabel}</P>
       }
       right={<ReimbursementStatus status={item.status} />}
       actions={

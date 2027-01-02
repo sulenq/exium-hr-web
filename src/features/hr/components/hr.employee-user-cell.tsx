@@ -84,4 +84,3 @@ export const HrEmployeeUserCell = (props: HrEmployeeUserCellProps) => {
     </HStack>
   );
 };
-

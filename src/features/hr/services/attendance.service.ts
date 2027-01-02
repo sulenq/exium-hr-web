@@ -32,4 +32,3 @@ export const attendanceService = {
   listPatrol: (params?: PatrolQueryParams, signal?: AbortSignal) =>
     attendanceApi.listPatrol(params, signal),
 };
-

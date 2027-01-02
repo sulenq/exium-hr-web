@@ -47,11 +47,7 @@ const COLUMNS: DataViewTableColumn<
     sortable: true,
     align: "end",
     width: "150px",
-    cell: (row) => (
-      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-        {row.amountLabel}
-      </P>
-    ),
+    cell: (row) => <P fontVariantNumeric={"tabular-nums"}>{row.amountLabel}</P>,
   },
   {
     key: "status",
@@ -83,7 +79,13 @@ export function EssReimbursementsPage() {
           </Button>
         }
       />
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={DUMMY_ESS_REIMBURSEMENTS_ITEMS}
           columns={COLUMNS}

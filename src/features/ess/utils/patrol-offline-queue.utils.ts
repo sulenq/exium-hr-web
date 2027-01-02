@@ -49,4 +49,3 @@ export function clearPatrolOfflineQueue(): void {
     window.localStorage.removeItem(STORAGE_KEY);
   }
 }
-

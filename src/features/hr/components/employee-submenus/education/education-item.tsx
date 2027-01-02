@@ -23,12 +23,7 @@ export const EducationItem = (props: EducationItemProps) => {
       meta={education.major}
       description={description}
       right={
-        <P
-          fontSize={"sm"}
-          fontWeight={"semibold"}
-          color={"fg.muted"}
-          whiteSpace={"nowrap"}
-        >
+        <P fontSize={"sm"} color={"fg.muted"} whiteSpace={"nowrap"}>
           {education.level}
         </P>
       }

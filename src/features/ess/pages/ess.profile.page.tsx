@@ -70,7 +70,7 @@ export function EssProfilePage() {
         <HStack gap={2} align={"center"}>
           <AppIcon icon={UserIcon} color={"fg.muted"} />
 
-          <P fontWeight={"semibold"}>{"Data Kepegawaian"}</P>
+          <P>{"Data Kepegawaian"}</P>
         </HStack>
 
         <SimpleGrid minChildWidth={"220px"} gap={2} w={"full"}>

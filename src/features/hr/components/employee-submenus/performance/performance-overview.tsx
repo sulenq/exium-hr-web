@@ -41,7 +41,7 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
             flexShrink={0}
           >
             <ProgressCircle.Circle
-              css={{ "--size": "76px", "--thickness": "7px" }}
+              css={{ "--size": "88px", "--thickness": "3px" }}
             >
               <ProgressCircle.Track stroke={"bg.muted"} />
 
@@ -50,20 +50,15 @@ export const PerformanceOverview = (props: PerformanceOverviewProps) => {
 
             <AbsoluteCenter>
               <ProgressCircle.ValueText
-                fontSize={"lg"}
-                fontWeight={"semibold"}
+                fontSize={"2xl"}
+                fontWeight={"normal"}
                 fontVariantNumeric={"tabular-nums"}
               />
             </AbsoluteCenter>
           </ProgressCircle.Root>
 
           <VStack flex={1} minW={0} gap={1}>
-            <P
-              fontSize={"xl"}
-              fontWeight={"semibold"}
-              letterSpacing={"tight"}
-              lineHeight={1.2}
-            >
+            <P fontSize={"xl"} letterSpacing={"tight"} lineHeight={1.2}>
               {`Predikat ${data.latestGrade}`}
             </P>
 

@@ -37,4 +37,3 @@ export const EMPLOYEE_FORM_FIELDS: MasterFormFieldDef[] = [
     ],
   },
 ];
-

@@ -30,7 +30,7 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
     <>
       <ContextPanel.Body p={0}>
         <VStack w={"full"}>
-          <Box px={6} pt={4} w={"full"}>
+          <Box px={4} pt={4} w={"full"}>
             <HrEmployeeIdentity
               name={employee.name}
               subtitle={`${employee.nip} • ${employee.department}`}
@@ -61,12 +61,7 @@ export const SubmenuSection = (props: SubmenuSectionProps) => {
           w={"full"}
         >
           {title && (
-            <P
-              fontSize={"sm"}
-              fontWeight={"semibold"}
-              color={"fg.muted"}
-              lineClamp={1}
-            >
+            <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
               {title}
             </P>
           )}
@@ -103,7 +98,6 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
       </P>
 
       <P
-        fontWeight={"semibold"}
         fontVariantNumeric={"tabular-nums"}
         color={colorPalette ? `${colorPalette}.fg` : undefined}
         lineClamp={1}
@@ -134,13 +128,7 @@ export const SubmenuListItem = (props: SubmenuListItemProps) => {
     >
       <HStack justify={"space-between"} gap={3} w={"full"}>
         <VStack flex={1} minW={0} gap={1}>
-          {typeof title === "string" ? (
-            <P fontWeight={"medium"} lineClamp={2}>
-              {title}
-            </P>
-          ) : (
-            title
-          )}
+          {typeof title === "string" ? <P lineClamp={2}>{title}</P> : title}
 
           {meta &&
             (typeof meta === "string" ? (
@@ -190,7 +178,7 @@ export const SubmenuOverviewHeader = (props: SubmenuOverviewHeaderProps) => {
   return (
     <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
       {typeof label === "string" ? (
-        <P fontSize={"sm"} color={"fg.muted"} lineClamp={1}>
+        <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
           {label}
         </P>
       ) : (
@@ -212,7 +200,6 @@ export const SubmenuOverviewHero = (props: SubmenuOverviewHeroProps) => {
         {typeof value === "string" ? (
           <P
             fontSize={"3xl"}
-            fontWeight={"semibold"}
             letterSpacing={"tight"}
             lineHeight={1.1}
             fontVariantNumeric={"tabular-nums"}
@@ -251,7 +238,7 @@ export const SubmenuOverviewRow = (props: SubmenuOverviewRowProps) => {
       {typeof label === "string" ? (
         <P
           fontSize={"sm"}
-          color={"fg.muted"}
+          color={"fg.subtle"}
           flexShrink={0}
           minW={children ? "84px" : undefined}
         >
@@ -270,7 +257,6 @@ export const SubmenuOverviewRow = (props: SubmenuOverviewRowProps) => {
       {typeof value === "string" ? (
         <P
           fontSize={"sm"}
-          fontWeight={"semibold"}
           fontVariantNumeric={"tabular-nums"}
           whiteSpace={"nowrap"}
           ml={children ? undefined : "auto"}
@@ -299,7 +285,6 @@ export const SubmenuOverviewMetrics = (props: SubmenuOverviewMetricsProps) => {
           </P>
 
           <P
-            fontWeight={"semibold"}
             fontVariantNumeric={"tabular-nums"}
             color={item.colorPalette ? `${item.colorPalette}.fg` : undefined}
             lineClamp={1}

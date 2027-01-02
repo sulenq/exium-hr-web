@@ -14,4 +14,3 @@ export const hrAnnouncementsService = {
   publish: (id: string, signal?: AbortSignal) =>
     hrAnnouncementsApi.publish(id, signal),
 };
-

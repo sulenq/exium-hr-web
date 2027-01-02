@@ -122,4 +122,3 @@ export function usePayrollHistoryQuery(params?: PayrollQueryParams) {
     queryFn: ({ signal }) => payrollService.listHistory(params, signal),
   });
 }
-

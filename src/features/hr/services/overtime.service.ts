@@ -16,4 +16,3 @@ export const overtimeService = {
   reject: (id: string, note: string, signal?: AbortSignal) =>
     overtimeApi.decide(id, "reject", note, signal),
 };
-

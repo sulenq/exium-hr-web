@@ -47,11 +47,7 @@ const COLUMNS: DataViewTableColumn<
     sortable: true,
     align: "end",
     width: "140px",
-    cell: (row) => (
-      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-        {row.amountLabel}
-      </P>
-    ),
+    cell: (row) => <P fontVariantNumeric={"tabular-nums"}>{row.amountLabel}</P>,
   },
   {
     key: "tenor",

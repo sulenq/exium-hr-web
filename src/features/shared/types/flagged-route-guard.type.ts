@@ -8,4 +8,3 @@ export type FlaggedRouteGuardProps = {
   homePath: string;
   children: ReactNode;
 };
-

@@ -428,7 +428,7 @@ export function HrDashboardExecutivePage() {
                         align={"center"}
                         gap={2}
                       >
-                        <P fontWeight={"semibold"}>{ins.title}</P>
+                        <P>{ins.title}</P>
 
                         <Badge
                           variant={"subtle"}

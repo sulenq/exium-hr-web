@@ -3,4 +3,3 @@
 export type EssAnnouncementDetailPageProps = {
   announcementId: string;
 };
-

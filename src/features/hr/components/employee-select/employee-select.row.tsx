@@ -58,7 +58,7 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
         <VStack align={"start"} flex={1} minW={0} gap={0.5}>
           <HStack gap={2} align={"center"} minW={0}>
             <P
-              fontWeight={isSelected ? "semibold" : "normal"}
+              fontWeight={isSelected ? "medium" : "normal"}
               lineClamp={1}
               textAlign={"start"}
               minW={0}

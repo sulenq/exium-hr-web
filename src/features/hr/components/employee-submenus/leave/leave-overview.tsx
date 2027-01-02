@@ -35,7 +35,11 @@ export const LeaveOverview = (props: LeaveOverviewProps) => {
 
       <VStack gap={3} w={"full"}>
         <SubmenuOverviewRow label={"Terpakai"} value={`${data.usedDays} hr`}>
-          <SegmentedProgress.Root value={data.usedDays} max={available}>
+          <SegmentedProgress.Root
+            value={data.usedDays}
+            max={available}
+            size={"xs"}
+          >
             <SegmentedProgress.Range />
 
             <SegmentedProgress.Track bg={"bg.emphasized"} />

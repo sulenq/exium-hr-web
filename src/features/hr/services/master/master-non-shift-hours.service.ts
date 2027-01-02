@@ -29,4 +29,3 @@ export const masterNonShiftHoursService = {
   remove: (id: string, signal?: AbortSignal): Promise<void> =>
     masterNonShiftHoursApi.remove(id, signal),
 };
-

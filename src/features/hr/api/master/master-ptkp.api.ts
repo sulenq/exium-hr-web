@@ -53,4 +53,3 @@ export const masterPtkpApi = createMasterCrudApi<
   }),
   mapUpdateDummy: (existing, payload) => ({ ...existing, ...payload }),
 });
-

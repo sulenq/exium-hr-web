@@ -28,4 +28,3 @@ export type CreateMasterNonShiftHourPayload = {
 
 export type UpdateMasterNonShiftHourPayload =
   Partial<CreateMasterNonShiftHourPayload>;
-

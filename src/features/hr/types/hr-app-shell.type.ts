@@ -8,4 +8,3 @@ export type HrAppShellProps = StackProps & {
   /** Show shortcut button to switch into the ESS portal (`/ess`). */
   showSwitchToEss?: boolean;
 };
-

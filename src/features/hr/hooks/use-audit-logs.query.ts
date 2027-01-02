@@ -11,4 +11,3 @@ export function useAuditLogsQuery(params?: AuditLogQueryParams) {
     queryFn: ({ signal }) => auditLogsService.list(params, signal),
   });
 }
-

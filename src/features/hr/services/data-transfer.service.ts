@@ -14,4 +14,3 @@ export const dataTransferService = {
     signal?: AbortSignal,
   ) => dataTransferApi.createExport(payload, signal),
 };
-

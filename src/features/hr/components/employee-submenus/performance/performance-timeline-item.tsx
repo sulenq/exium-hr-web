@@ -38,7 +38,7 @@ export const PerformanceTimelineItem = (
         >
           <Timeline.Title>{item.period}</Timeline.Title>
 
-          <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
+          <P fontVariantNumeric={"tabular-nums"}>
             {`${item.score} (${item.grade})`}
           </P>
         </HStack>

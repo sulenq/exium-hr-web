@@ -35,4 +35,3 @@ export type CreateOvertimePayload = {
   hours: number;
   reason?: string | null;
 };
-

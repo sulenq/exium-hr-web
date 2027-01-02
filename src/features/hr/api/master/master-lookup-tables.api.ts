@@ -73,4 +73,3 @@ export const masterLookupTablesApi = createMasterCrudApi<
     };
   },
 });
-

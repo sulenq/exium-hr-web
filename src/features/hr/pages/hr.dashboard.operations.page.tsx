@@ -350,9 +350,7 @@ export function HrDashboardOperationsPage() {
                           gap={2}
                         >
                           <VStack flex={1} minW={0} gap={1}>
-                            <P fontWeight={"semibold"} lineClamp={1}>
-                              {site.name}
-                            </P>
+                            <P lineClamp={1}>{site.name}</P>
 
                             <P fontSize={"sm"} color={"fg.subtle"}>
                               {`${site.branch} • ${site.filledSlots} / ${site.totalSlots} personel`}

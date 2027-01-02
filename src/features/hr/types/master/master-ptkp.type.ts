@@ -31,4 +31,3 @@ export type CreateMasterPtkpPayload = {
 };
 
 export type UpdateMasterPtkpPayload = Partial<CreateMasterPtkpPayload>;
-

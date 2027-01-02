@@ -35,4 +35,3 @@ export type CreateMasterShiftPayload = {
 };
 
 export type UpdateMasterShiftPayload = Partial<CreateMasterShiftPayload>;
-

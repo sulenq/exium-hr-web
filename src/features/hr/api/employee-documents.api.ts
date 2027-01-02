@@ -200,4 +200,3 @@ export const employeeDocumentsApi = {
     return unwrapApiData(response);
   },
 };
-

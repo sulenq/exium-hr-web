@@ -122,4 +122,3 @@ export function useEssProfileQuery() {
     queryFn: ({ signal }) => essService.getProfile(signal),
   });
 }
-

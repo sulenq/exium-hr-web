@@ -44,9 +44,7 @@ const PAYSLIP_COLUMNS: DataViewTableColumn<EssPayslipItem>[] = [
     align: "end",
     width: "160px",
     cell: (row) => (
-      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-        {row.netSalaryLabel}
-      </P>
+      <P fontVariantNumeric={"tabular-nums"}>{row.netSalaryLabel}</P>
     ),
   },
   {
@@ -101,7 +99,13 @@ export function EssPayslipsPage() {
         description={"Tinjau dan unduh riwayat slip gaji bulanan Anda."}
       />
 
-      <VStack flex={1} minH={0} rounded={radii.container} bg={"bg.body"} overflow={"hidden"}>
+      <VStack
+        flex={1}
+        minH={0}
+        rounded={radii.container}
+        bg={"bg.body"}
+        overflow={"hidden"}
+      >
         <DataViewTable.Root
           data={dataList.data}
           columns={dataList.columns}

@@ -43,7 +43,7 @@ const COLUMNS: DataViewTableColumn<
     sortable: true,
     align: "end",
     width: "140px",
-    cell: (row) => <P fontWeight={"semibold"}>{`${row.overtimeHours} jam`}</P>,
+    cell: (row) => <P>{`${row.overtimeHours} jam`}</P>,
   },
 ];
 

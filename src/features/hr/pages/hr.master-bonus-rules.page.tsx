@@ -49,11 +49,7 @@ const COLUMNS: DataViewTableColumn<
     sortable: true,
     align: "end",
     width: "160px",
-    cell: (row) => (
-      <P fontWeight={"semibold"} fontVariantNumeric={"tabular-nums"}>
-        {row.rewardLabel}
-      </P>
-    ),
+    cell: (row) => <P fontVariantNumeric={"tabular-nums"}>{row.rewardLabel}</P>,
   },
   {
     key: "scope",

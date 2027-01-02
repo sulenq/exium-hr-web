@@ -23,4 +23,3 @@ export const HR_REPORTS = [
     description: "Ringkasan payroll, BPJS, PPh 21, dan ekspor CSV/PDF.",
   },
 ] as const;
-

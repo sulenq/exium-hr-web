@@ -92,7 +92,7 @@ const StatCardLabel = (props: StatCardLabelProps) => {
   const { children, ...restProps } = props;
 
   return (
-    <P fontWeight={"medium"} color={"fg.muted"} lineClamp={1} {...restProps}>
+    <P color={"fg.subtle"} lineClamp={1} {...restProps}>
       {children}
     </P>
   );
@@ -168,9 +168,9 @@ const StatCardValue = (props: StatCardValueProps) => {
 
   return (
     <Heading
-      size={"2xl"}
-      fontSize={"2xl"}
-      fontWeight={"medium"}
+      size={"3xl"}
+      fontSize={"3xl"}
+      fontWeight={"normal"}
       letterSpacing={"tight"}
       fontVariantNumeric={"tabular-nums"}
       lineHeight={1.05}
