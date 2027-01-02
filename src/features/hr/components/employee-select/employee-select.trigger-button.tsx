@@ -56,14 +56,7 @@ export const EmployeeSelectTriggerButton = forwardRef<
   const isOptional = fieldContext?.optional;
   const isLabelFloating = hasValue;
   const summaryLabel = formatSelectedEmployeesSummary(selected, mode);
-  const triggerHeight =
-    isFloatingField && floatingLabel
-      ? "48px"
-      : size === "sm"
-        ? 8
-        : size === "lg"
-          ? 12
-          : 10;
+  const triggerHeight = size === "sm" ? 8 : size === "lg" ? 12 : 10;
   const isDisabled = disabled || isLoading;
   const showClear = clearable && hasValue && !disabled && !isLoading;
 
@@ -79,8 +72,6 @@ export const EmployeeSelectTriggerButton = forwardRef<
       minW={0}
       maxW={"full"}
       h={triggerHeight}
-      pt={isFloatingField && floatingLabel ? "20px" : undefined}
-      pb={isFloatingField && floatingLabel ? "6px" : undefined}
       pl={padConfig.space}
       pr={`${padConfig.endPaddingPx}px`}
       rounded={radii.component}
@@ -121,6 +112,7 @@ export const EmployeeSelectTriggerButton = forwardRef<
           optional={isOptional}
           left={padConfig.px}
           right={`${padConfig.endPaddingPx}px`}
+          labelProps={fieldContext?.labelProps}
         />
       )}
 

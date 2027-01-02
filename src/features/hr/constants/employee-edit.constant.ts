@@ -29,22 +29,10 @@ export const EDIT_MOBILE_FOOTER_SCROLL_PB_PX =
   EDIT_FOOTER_CLEARANCE_PX;
 
 export const EDIT_STEPS = [
-  {
-    title: "Identitas & Kerja",
-    shortDesc: "NIP, status, penempatan",
-  },
-  {
-    title: "Payroll & BPJS",
-    shortDesc: "Pajak, bank, BPJS",
-  },
-  {
-    title: "Domisili & Darurat",
-    shortDesc: "Alamat & kontak darurat",
-  },
-  {
-    title: "Pendidikan",
-    shortDesc: "Latar belakang & catatan",
-  },
+  { title: "Identitas & Kerja" },
+  { title: "Payroll & BPJS" },
+  { title: "Domisili & Darurat" },
+  { title: "Pendidikan" },
 ] as const;
 
 export const EDIT_EMPLOYMENT_OPTIONS = [
