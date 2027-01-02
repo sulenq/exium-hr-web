@@ -123,7 +123,12 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
             />
           )}
 
-          <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+          <P
+            fontSize={"sm"}
+            fontWeight={"medium"}
+            color={"fg.subtle"}
+            lineClamp={1}
+          >
             {title}
           </P>
         </HStack>

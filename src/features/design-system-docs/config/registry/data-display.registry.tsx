@@ -1076,8 +1076,6 @@ export const DATA_DISPLAY_DOCS: Record<string, ComponentDocSpec> = {
             <ContextPanel.Content
               aria-label={"Schedule detail"}
               bg={"bg.body"}
-              borderLeft={"1px solid"}
-              borderColor={"border.subtle"}
             />
           </HStack>
         </ContextPanel.Root>

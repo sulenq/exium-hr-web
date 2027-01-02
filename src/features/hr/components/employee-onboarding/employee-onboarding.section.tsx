@@ -15,7 +15,7 @@ export const EmployeeOnboardingSection = (
 
   return (
     <Container.Root gap={2}>
-      <P fontSize={"sm"} color={"fg.muted"} mx={4}>
+      <P fontSize={"sm"} fontWeight={"medium"} color={"fg.muted"} mx={4}>
         {title}
       </P>
 

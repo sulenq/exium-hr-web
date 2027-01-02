@@ -88,7 +88,13 @@ export const HrEmployeeDetailContextPanel = (
 
           {EMPLOYEE_SUBMENU_GROUPS.map((group) => (
             <VStack key={group.key} w={"full"}>
-              <P px={4} fontSize={"sm"} color={"fg.muted"} lineClamp={1}>
+              <P
+                px={4}
+                fontSize={"sm"}
+                fontWeight={"medium"}
+                color={"fg.muted"}
+                lineClamp={1}
+              >
                 {group.title}
               </P>
 

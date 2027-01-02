@@ -65,7 +65,12 @@ export const EmployeeDetailSubmenuSection = (
           w={"full"}
         >
           {title && (
-            <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+            <P
+              fontSize={"sm"}
+              fontWeight={"medium"}
+              color={"fg.subtle"}
+              lineClamp={1}
+            >
               {title}
             </P>
           )}
@@ -190,7 +195,12 @@ export const EmployeeDetailSubmenuOverviewHeader = (
   return (
     <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
       {typeof label === "string" ? (
-        <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+        <P
+          fontSize={"sm"}
+          fontWeight={"medium"}
+          color={"fg.subtle"}
+          lineClamp={1}
+        >
           {label}
         </P>
       ) : (
