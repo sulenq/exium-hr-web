@@ -46,7 +46,9 @@ let localEmployees: EmployeeRecord[] = DUMMY_EMPLOYEE_ITEMS.map((item) => {
       ? "on_leave"
       : item.status === "Masa Percobaan"
         ? "probation"
-        : "active";
+        : item.status === "Nonaktif"
+          ? "inactive"
+          : "active";
   return {
     ...createClientAuditStamp("System Seed"),
     id: item.id,
