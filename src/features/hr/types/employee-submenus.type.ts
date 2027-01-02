@@ -307,7 +307,7 @@ export type SubmenuViewProps = {
 };
 
 export type SubmenuSectionProps = {
-  title: string;
+  title?: string;
   icon?: Icon;
   action?: ReactNode;
   children: ReactNode;

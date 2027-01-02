@@ -10,37 +10,34 @@ import type { EmployeeCareerItem } from "@/features/hr/types/employee-submenus.t
 import {
   ArrowsLeftRightIcon,
   BriefcaseIcon,
-  MedalIcon,
+  SignatureIcon,
   TrendUpIcon,
 } from "@phosphor-icons/react";
 
 function getCareerIcon(kind: EmployeeCareerItem["kind"]) {
   if (kind === "promotion") return TrendUpIcon;
   if (kind === "transfer") return ArrowsLeftRightIcon;
-  if (kind === "permanent") return MedalIcon;
+  if (kind === "permanent") return SignatureIcon;
   return BriefcaseIcon;
 }
 
-function getCareerColor(kind: EmployeeCareerItem["kind"]) {
-  if (kind === "promotion") return "green";
-  if (kind === "transfer") return "teal";
-  if (kind === "permanent") return "blue";
-  return "neutral";
-}
+// function getCareerColor(kind: EmployeeCareerItem["kind"]) {
+//   if (kind === "promotion") return "green";
+//   if (kind === "transfer") return "teal";
+//   if (kind === "permanent") return "blue";
+//   return "neutral";
+// }
 
 export const CareerTimelineItem = (props: CareerTimelineItemProps) => {
   // Props
   const { item } = props;
-
-  // Derived Values
-  const color = getCareerColor(item.kind);
 
   return (
     <Timeline.Item>
       <Timeline.Connector>
         <Timeline.Separator />
 
-        <Timeline.Indicator bg={`${color}.subtle`} color={`${color}.fg`}>
+        <Timeline.Indicator>
           <AppIcon icon={getCareerIcon(item.kind)} />
         </Timeline.Indicator>
       </Timeline.Connector>
@@ -53,7 +50,7 @@ export const CareerTimelineItem = (props: CareerTimelineItemProps) => {
         </Timeline.Description>
 
         <HStack gap={2} align={"center"} mt={1}>
-          <P fontSize={"sm"} fontFamily={"mono"} color={"fg.muted"}>
+          <P fontFamily={"mono"} color={"fg.muted"}>
             {item.skNumber}
           </P>
 

@@ -22,9 +22,6 @@ import type {
   SubmenuSectionProps,
 } from "@/features/hr/types/employee-submenus.type";
 
-/**
- * Shared ContextPanel body + sticky footer frame for Employee Detail submenus.
- */
 export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   // Props
   const { employee, footer, children } = props;
@@ -49,33 +46,34 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   );
 };
 
-/**
- * Clean flat section wrapper with muted semibold title.
- */
 export const SubmenuSection = (props: SubmenuSectionProps) => {
   // Props
   const { title, action, children } = props;
 
   return (
     <Container.Root p={4} gap={2}>
-      <HStack
-        gap={2}
-        px={3}
-        align={"center"}
-        justify={"space-between"}
-        w={"full"}
-      >
-        <P
-          fontSize={"sm"}
-          fontWeight={"semibold"}
-          color={"fg.muted"}
-          lineClamp={1}
+      {(title || action) && (
+        <HStack
+          gap={2}
+          px={3}
+          align={"center"}
+          justify={"space-between"}
+          w={"full"}
         >
-          {title}
-        </P>
+          {title && (
+            <P
+              fontSize={"sm"}
+              fontWeight={"semibold"}
+              color={"fg.muted"}
+              lineClamp={1}
+            >
+              {title}
+            </P>
+          )}
 
-        {action}
-      </HStack>
+          {action}
+        </HStack>
+      )}
 
       <Container.Body p={0} bg={"transparent"} rounded={"none"}>
         {children}
@@ -116,10 +114,6 @@ export const SubmenuMetricTile = (props: SubmenuMetricTileProps) => {
   );
 };
 
-/**
- * Compact outlined card item for Employee Detail ContextPanel submenus.
- * Rendered inside `SubmenuSection` (p={4}); inner px={3} matches the section title.
- */
 export const SubmenuListItem = (props: SubmenuListItemProps) => {
   // Props
   const { title, meta, description, right, actions } = props;

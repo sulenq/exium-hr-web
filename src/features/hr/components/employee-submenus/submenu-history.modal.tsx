@@ -21,10 +21,6 @@ import { useMemo, useState } from "react";
 
 const DEFAULT_PAGE_SIZE = DEFAULT_PAGE_SIZE_OPTIONS[0];
 
-/**
- * Full-cover Modal hosting a full DataViewTable for deep employee submenu history.
- * Triggered directly via Modal.Trigger for accurate click-origin transitions.
- */
 export const SubmenuHistoryModal = <T,>(props: SubmenuHistoryModalProps<T>) => {
   // Props
   const {

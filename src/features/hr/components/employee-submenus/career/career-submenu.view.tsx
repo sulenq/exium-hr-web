@@ -77,7 +77,7 @@ export const CareerSubmenuView = (props: CareerSubmenuViewProps) => {
         </VStack>
       }
     >
-      <SubmenuSection title={"Jejak Karir & SK"}>
+      <SubmenuSection>
         <VStack px={3} py={3} w={"full"}>
           <Timeline.Root>
             {items.slice(0, 5).map((item) => (
