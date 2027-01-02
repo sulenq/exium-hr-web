@@ -30,7 +30,7 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
     <>
       <ContextPanel.Body p={0}>
         <VStack w={"full"}>
-          <Box px={7} pt={4} w={"full"}>
+          <Box px={6} pt={4} w={"full"}>
             <HrEmployeeIdentity
               name={employee.name}
               subtitle={`${employee.nip} • ${employee.department}`}
