@@ -50,6 +50,13 @@ export type EmployeeEditSectionProps = {
   children: ReactNode;
 };
 
+export type EmployeeEditRowProps = {
+  label: string;
+  errorText?: string;
+  stacked?: boolean;
+  children: ReactNode;
+};
+
 export type EmployeeEditStepFormProps = {
   modalKey: string;
   control: Control<EmployeeEditFormValues>;

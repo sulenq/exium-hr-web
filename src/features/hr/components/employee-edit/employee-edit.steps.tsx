@@ -1,13 +1,15 @@
 // src/features/hr/components/employee-edit/employee-edit.steps.tsx
 
 import { DateInput } from "@/design-system/components/input/date-input/date-input";
-import { Field } from "@/design-system/components/input/field/field";
 import { FocusSelectInput } from "@/design-system/components/input/focus-select/focus-select";
 import { Input } from "@/design-system/components/input/input/input";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { EmployeeEditSection } from "@/features/hr/components/employee-edit/employee-edit.section";
+import { Separator } from "@/design-system/components/layout/separator/separator";
+import {
+  EmployeeEditRow,
+  EmployeeEditSection,
+} from "@/features/hr/components/employee-edit/employee-edit.section";
 import {
   EDIT_EDUCATION_OPTIONS,
   EDIT_EMPLOYMENT_OPTIONS,
@@ -20,150 +22,131 @@ import { Controller } from "react-hook-form";
 
 export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
   // Props
-  const { modalKey, control, register, errors, selectedStatus } = props;
+  const { modalKey, control, register, errors } = props;
 
   return (
     <VStack gap={6} w={"full"}>
       <EmployeeEditSection title={"Identitas Pribadi & Akun"}>
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-          <Field
-            label={"NIP"}
-            invalid={Boolean(errors.nip)}
-            errorText={errors.nip?.message}
-            w={"full"}
-          >
-            <Input {...register("nip")} w={"full"} />
-          </Field>
+        <EmployeeEditRow label={"NIP"} errorText={errors.nip?.message}>
+          <Input {...register("nip")} w={"full"} />
+        </EmployeeEditRow>
 
-          <Field
-            label={"Email Akun"}
-            optional={true}
-            invalid={Boolean(errors.email)}
-            errorText={errors.email?.message}
-            w={"full"}
-          >
-            <Input {...register("email")} type={"email"} w={"full"} />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field
-            label={"Nama Lengkap (Sesuai KTP)"}
-            invalid={Boolean(errors.name)}
-            errorText={errors.name?.message}
-            w={"full"}
-          >
-            <Input {...register("name")} w={"full"} />
-          </Field>
+        <EmployeeEditRow label={"Email Akun"} errorText={errors.email?.message}>
+          <Input {...register("email")} type={"email"} w={"full"} />
+        </EmployeeEditRow>
 
-          <Field
-            label={"Nomor Telepon / WhatsApp"}
-            optional={true}
-            invalid={Boolean(errors.phone)}
-            errorText={errors.phone?.message}
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow
+          label={"Nama Lengkap"}
+          errorText={errors.name?.message}
+        >
+          <Input {...register("name")} w={"full"} />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow
+          label={"Nomor Telepon"}
+          errorText={errors.phone?.message}
+        >
+          <Input
+            {...register("phone")}
+            placeholder={"081234567890"}
             w={"full"}
-          >
-            <Input
-              {...register("phone")}
-              placeholder={"081234567890"}
-              w={"full"}
-            />
-          </Field>
-        </SimpleGrid>
+          />
+        </EmployeeEditRow>
       </EmployeeEditSection>
 
       <EmployeeEditSection title={"Penempatan & Status Kerja"}>
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-          <Field
-            label={"Status Kerja"}
-            invalid={Boolean(errors.employmentStatus)}
-            errorText={errors.employmentStatus?.message}
-            w={"full"}
-          >
-            <Controller
-              name={"employmentStatus"}
-              control={control}
-              render={({ field }) => (
-                <FocusSelectInput
-                  modalKey={`${modalKey}.employmentStatus`}
-                  options={EDIT_EMPLOYMENT_OPTIONS}
-                  value={field.value}
-                  clearable={false}
-                  onValueChange={(val) => field.onChange(val ?? "active")}
-                />
-              )}
-            />
-          </Field>
+        <EmployeeEditRow
+          label={"Status Kerja"}
+          errorText={errors.employmentStatus?.message}
+        >
+          <Controller
+            name={"employmentStatus"}
+            control={control}
+            render={({ field }) => (
+              <FocusSelectInput
+                modalKey={`${modalKey}.employmentStatus`}
+                options={EDIT_EMPLOYMENT_OPTIONS}
+                value={field.value}
+                clearable={false}
+                onValueChange={(val) => field.onChange(val ?? "active")}
+              />
+            )}
+          />
+        </EmployeeEditRow>
 
-          <Field
-            label={"Jabatan"}
-            invalid={Boolean(errors.role)}
-            errorText={errors.role?.message}
-            w={"full"}
-          >
-            <Input {...register("role")} w={"full"} />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field
-            label={"Divisi / Unit"}
-            invalid={Boolean(errors.department)}
-            errorText={errors.department?.message}
-            w={"full"}
-          >
-            <Input {...register("department")} w={"full"} />
-          </Field>
+        <EmployeeEditRow label={"Jabatan"} errorText={errors.role?.message}>
+          <Input {...register("role")} w={"full"} />
+        </EmployeeEditRow>
 
-          <Field
-            label={"Cabang / Client Site"}
-            invalid={Boolean(errors.branch)}
-            errorText={errors.branch?.message}
-            w={"full"}
-          >
-            <Input {...register("branch")} w={"full"} />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field label={"Atasan Langsung"} optional={true} w={"full"}>
-            <Input {...register("supervisorName")} w={"full"} />
-          </Field>
+        <EmployeeEditRow
+          label={"Divisi / Unit"}
+          errorText={errors.department?.message}
+        >
+          <Input {...register("department")} w={"full"} />
+        </EmployeeEditRow>
 
-          <Field
-            label={"Tanggal Bergabung"}
-            optional={true}
-            invalid={Boolean(errors.joinDate)}
-            errorText={errors.joinDate?.message}
-            w={"full"}
-          >
-            <Controller
-              name={"joinDate"}
-              control={control}
-              render={({ field }) => (
-                <DateInput
-                  modalKey={`${modalKey}.joinDate`}
-                  value={field.value || null}
-                  onValueChange={(val) => field.onChange(val ?? "")}
-                />
-              )}
-            />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field
-            label={"Tanggal Akhir Kontrak"}
-            optional={selectedStatus !== "probation"}
-            invalid={Boolean(errors.contractEndDate)}
-            errorText={errors.contractEndDate?.message}
-            w={"full"}
-          >
-            <Controller
-              name={"contractEndDate"}
-              control={control}
-              render={({ field }) => (
-                <DateInput
-                  modalKey={`${modalKey}.contractEndDate`}
-                  value={field.value || null}
-                  onValueChange={(val) => field.onChange(val ?? "")}
-                />
-              )}
-            />
-          </Field>
-        </SimpleGrid>
+        <EmployeeEditRow
+          label={"Cabang / Client Site"}
+          errorText={errors.branch?.message}
+        >
+          <Input {...register("branch")} w={"full"} />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Atasan Langsung"}>
+          <Input {...register("supervisorName")} w={"full"} />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow
+          label={"Tanggal Bergabung"}
+          errorText={errors.joinDate?.message}
+        >
+          <Controller
+            name={"joinDate"}
+            control={control}
+            render={({ field }) => (
+              <DateInput
+                modalKey={`${modalKey}.joinDate`}
+                value={field.value || null}
+                onValueChange={(val) => field.onChange(val ?? "")}
+              />
+            )}
+          />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow
+          label={"Tanggal Akhir Kontrak"}
+          errorText={errors.contractEndDate?.message}
+        >
+          <Controller
+            name={"contractEndDate"}
+            control={control}
+            render={({ field }) => (
+              <DateInput
+                modalKey={`${modalKey}.contractEndDate`}
+                value={field.value || null}
+                onValueChange={(val) => field.onChange(val ?? "")}
+              />
+            )}
+          />
+        </EmployeeEditRow>
       </EmployeeEditSection>
     </VStack>
   );
@@ -176,77 +159,81 @@ export const EditPayrollBpjsStep = (props: EmployeeEditStepFormProps) => {
   return (
     <VStack gap={6} w={"full"}>
       <EmployeeEditSection title={"Pajak & Jadwal Gaji"}>
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-          <Field label={"Status PTKP"} optional={true} w={"full"}>
-            <Controller
-              name={"ptkpCode"}
-              control={control}
-              render={({ field }) => (
-                <FocusSelectInput
-                  modalKey={`${modalKey}.ptkpCode`}
-                  options={EDIT_PTKP_OPTIONS}
-                  value={field.value}
-                  onValueChange={(val) => field.onChange(val ?? "")}
-                />
-              )}
-            />
-          </Field>
+        <EmployeeEditRow label={"Status PTKP"}>
+          <Controller
+            name={"ptkpCode"}
+            control={control}
+            render={({ field }) => (
+              <FocusSelectInput
+                modalKey={`${modalKey}.ptkpCode`}
+                options={EDIT_PTKP_OPTIONS}
+                value={field.value}
+                onValueChange={(val) => field.onChange(val ?? "")}
+              />
+            )}
+          />
+        </EmployeeEditRow>
 
-          <Field label={"NPWP (atau padanan NIK)"} optional={true} w={"full"}>
-            <Input {...register("npwp")} w={"full"} />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field label={"Jadwal Penggajian"} optional={true} w={"full"}>
-            <Controller
-              name={"payrollSchedule"}
-              control={control}
-              render={({ field }) => (
-                <FocusSelectInput
-                  modalKey={`${modalKey}.payrollSchedule`}
-                  options={EDIT_PAYROLL_SCHEDULE_OPTIONS}
-                  value={field.value}
-                  onValueChange={(val) => field.onChange(val ?? "")}
-                />
-              )}
-            />
-          </Field>
-        </SimpleGrid>
+        <EmployeeEditRow label={"NPWP"}>
+          <Input {...register("npwp")} w={"full"} />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Jadwal Penggajian"}>
+          <Controller
+            name={"payrollSchedule"}
+            control={control}
+            render={({ field }) => (
+              <FocusSelectInput
+                modalKey={`${modalKey}.payrollSchedule`}
+                options={EDIT_PAYROLL_SCHEDULE_OPTIONS}
+                value={field.value}
+                onValueChange={(val) => field.onChange(val ?? "")}
+              />
+            )}
+          />
+        </EmployeeEditRow>
       </EmployeeEditSection>
 
       <EmployeeEditSection title={"Rekening Bank"}>
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-          <Field label={"Nama Bank"} optional={true} w={"full"}>
-            <Input
-              {...register("bankName")}
-              placeholder={"BCA / Mandiri / BRI"}
-              w={"full"}
-            />
-          </Field>
+        <EmployeeEditRow label={"Nama Bank"}>
+          <Input
+            {...register("bankName")}
+            placeholder={"BCA / Mandiri / BRI"}
+            w={"full"}
+          />
+        </EmployeeEditRow>
 
-          <Field label={"Nomor Rekening"} optional={true} w={"full"}>
-            <Input
-              {...register("bankAccountNumber")}
-              inputMode={"numeric"}
-              w={"full"}
-            />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field label={"Nama Pemilik Rekening"} optional={true} w={"full"}>
-            <Input {...register("bankAccountHolder")} w={"full"} />
-          </Field>
-        </SimpleGrid>
+        <EmployeeEditRow label={"Nomor Rekening"}>
+          <Input
+            {...register("bankAccountNumber")}
+            inputMode={"numeric"}
+            w={"full"}
+          />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Pemilik Rekening"}>
+          <Input {...register("bankAccountHolder")} w={"full"} />
+        </EmployeeEditRow>
       </EmployeeEditSection>
 
       <EmployeeEditSection title={"BPJS"}>
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-          <Field label={"No. BPJS Kesehatan"} optional={true} w={"full"}>
-            <Input {...register("bpjsKesehatan")} w={"full"} />
-          </Field>
+        <EmployeeEditRow label={"BPJS Kesehatan"}>
+          <Input {...register("bpjsKesehatan")} w={"full"} />
+        </EmployeeEditRow>
 
-          <Field label={"No. BPJS Ketenagakerjaan"} optional={true} w={"full"}>
-            <Input {...register("bpjsKetenagakerjaan")} w={"full"} />
-          </Field>
-        </SimpleGrid>
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"BPJS Ketenagakerjaan"}>
+          <Input {...register("bpjsKetenagakerjaan")} w={"full"} />
+        </EmployeeEditRow>
       </EmployeeEditSection>
     </VStack>
   );
@@ -259,54 +246,50 @@ export const EditDomicileEmergencyStep = (props: EmployeeEditStepFormProps) => {
   return (
     <VStack gap={6} w={"full"}>
       <EmployeeEditSection title={"Alamat Domisili"}>
-        <VStack gap={4} w={"full"}>
-          <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-            <Field label={"Kota / Kabupaten"} optional={true} w={"full"}>
-              <Input {...register("city")} w={"full"} />
-            </Field>
+        <EmployeeEditRow label={"Kota / Kabupaten"}>
+          <Input {...register("city")} w={"full"} />
+        </EmployeeEditRow>
 
-            <Field label={"Kode Pos"} optional={true} w={"full"}>
-              <Input
-                {...register("postalCode")}
-                inputMode={"numeric"}
-                w={"full"}
-              />
-            </Field>
-          </SimpleGrid>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field label={"Alamat Lengkap"} optional={true} w={"full"}>
-            <Textarea {...register("domicileAddress")} w={"full"} />
-          </Field>
-        </VStack>
+        <EmployeeEditRow label={"Kode Pos"}>
+          <Input {...register("postalCode")} inputMode={"numeric"} w={"full"} />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Alamat Lengkap"} stacked={true}>
+          <Textarea {...register("domicileAddress")} w={"full"} />
+        </EmployeeEditRow>
       </EmployeeEditSection>
 
       <EmployeeEditSection title={"Kontak Darurat"}>
-        <VStack gap={4} w={"full"}>
-          <Field label={"Nama Kontak Darurat"} optional={true} w={"full"}>
-            <Input {...register("emergencyContactName")} w={"full"} />
-          </Field>
+        <EmployeeEditRow label={"Nama Kontak"}>
+          <Input {...register("emergencyContactName")} w={"full"} />
+        </EmployeeEditRow>
 
-          <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-            <Field label={"Hubungan"} optional={true} w={"full"}>
-              <Controller
-                name={"emergencyContactRelation"}
-                control={control}
-                render={({ field }) => (
-                  <FocusSelectInput
-                    modalKey={`${modalKey}.emergencyContactRelation`}
-                    options={EDIT_RELATION_OPTIONS}
-                    value={field.value}
-                    onValueChange={(val) => field.onChange(val ?? "")}
-                  />
-                )}
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Hubungan"}>
+          <Controller
+            name={"emergencyContactRelation"}
+            control={control}
+            render={({ field }) => (
+              <FocusSelectInput
+                modalKey={`${modalKey}.emergencyContactRelation`}
+                options={EDIT_RELATION_OPTIONS}
+                value={field.value}
+                onValueChange={(val) => field.onChange(val ?? "")}
               />
-            </Field>
+            )}
+          />
+        </EmployeeEditRow>
 
-            <Field label={"Telepon Darurat"} optional={true} w={"full"}>
-              <Input {...register("emergencyContactPhone")} w={"full"} />
-            </Field>
-          </SimpleGrid>
-        </VStack>
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Telepon Darurat"}>
+          <Input {...register("emergencyContactPhone")} w={"full"} />
+        </EmployeeEditRow>
       </EmployeeEditSection>
     </VStack>
   );
@@ -319,50 +302,50 @@ export const EditEducationNotesStep = (props: EmployeeEditStepFormProps) => {
   return (
     <VStack gap={6} w={"full"}>
       <EmployeeEditSection title={"Pendidikan Terakhir"}>
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} w={"full"}>
-          <Field label={"Jenjang Pendidikan"} optional={true} w={"full"}>
-            <Controller
-              name={"lastEducationLevel"}
-              control={control}
-              render={({ field }) => (
-                <FocusSelectInput
-                  modalKey={`${modalKey}.lastEducationLevel`}
-                  options={EDIT_EDUCATION_OPTIONS}
-                  value={field.value}
-                  onValueChange={(val) => field.onChange(val ?? "")}
-                />
-              )}
-            />
-          </Field>
+        <EmployeeEditRow label={"Jenjang"}>
+          <Controller
+            name={"lastEducationLevel"}
+            control={control}
+            render={({ field }) => (
+              <FocusSelectInput
+                modalKey={`${modalKey}.lastEducationLevel`}
+                options={EDIT_EDUCATION_OPTIONS}
+                value={field.value}
+                onValueChange={(val) => field.onChange(val ?? "")}
+              />
+            )}
+          />
+        </EmployeeEditRow>
 
-          <Field label={"Tahun Lulus"} optional={true} w={"full"}>
-            <Input
-              {...register("graduationYear")}
-              inputMode={"numeric"}
-              maxLength={4}
-              placeholder={"2020"}
-              w={"full"}
-            />
-          </Field>
+        <Separator borderColor={"bg.canvas"} />
 
-          <Field label={"Institusi / Universitas"} optional={true} w={"full"}>
-            <Input {...register("lastEducationInstitution")} w={"full"} />
-          </Field>
+        <EmployeeEditRow label={"Tahun Lulus"}>
+          <Input
+            {...register("graduationYear")}
+            inputMode={"numeric"}
+            maxLength={4}
+            placeholder={"2020"}
+            w={"full"}
+          />
+        </EmployeeEditRow>
 
-          <Field label={"Jurusan / Program Studi"} optional={true} w={"full"}>
-            <Input {...register("lastEducationMajor")} w={"full"} />
-          </Field>
-        </SimpleGrid>
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Institusi / Universitas"}>
+          <Input {...register("lastEducationInstitution")} w={"full"} />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
+        <EmployeeEditRow label={"Jurusan"}>
+          <Input {...register("lastEducationMajor")} w={"full"} />
+        </EmployeeEditRow>
       </EmployeeEditSection>
 
       <EmployeeEditSection title={"Catatan Tambahan"}>
-        <Field
-          label={"Catatan Penempatan / Sertifikasi"}
-          optional={true}
-          w={"full"}
-        >
+        <EmployeeEditRow label={"Catatan"} stacked={true}>
           <Textarea {...register("notes")} w={"full"} />
-        </Field>
+        </EmployeeEditRow>
       </EmployeeEditSection>
     </VStack>
   );
