@@ -6,6 +6,7 @@ import { Input } from "@/design-system/components/input/input/input";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
+import { EmployeeAvatarField } from "@/features/hr/components/employee-avatar-field";
 import {
   EmployeeCreateRow,
   EmployeeCreateSection,
@@ -18,15 +19,34 @@ import {
   CREATE_RELATION_OPTIONS,
 } from "@/features/hr/constants/employee-create.constant";
 import type { EmployeeCreateStepFormProps } from "@/features/hr/types/employee-create.type";
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 
 export const CreateIdentityWorkStep = (props: EmployeeCreateStepFormProps) => {
   // Props
   const { modalKey, control, register, errors } = props;
 
+  // Derived Values
+  const watchedName = useWatch({ control, name: "name" });
+
   return (
     <VStack gap={6} w={"full"}>
       <EmployeeCreateSection title={"Identitas Pribadi & Kontak"}>
+        <EmployeeCreateRow label={"Foto Profil"}>
+          <Controller
+            name={"avatarUrl"}
+            control={control}
+            render={({ field }) => (
+              <EmployeeAvatarField
+                name={watchedName}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </EmployeeCreateRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
         <EmployeeCreateRow label={"NIP"} errorText={errors.nip?.message}>
           <Input
             {...register("nip")}

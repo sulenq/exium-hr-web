@@ -72,6 +72,7 @@ export const EDIT_RELATION_OPTIONS = [
 ];
 
 export const EMPLOYEE_EDIT_SCHEMA = z.object({
+  avatarUrl: z.string().trim(),
   nip: z.string().trim(),
   name: z.string().trim().min(1, "Nama lengkap wajib diisi."),
   email: z.string().trim(),
@@ -108,6 +109,7 @@ export function buildEmployeeEditDefaultValues(
   employee: EmployeeRecord,
 ): EmployeeEditFormValues {
   return {
+    avatarUrl: employee.avatarUrl ?? "",
     nip: employee.nip,
     name: employee.name,
     email: employee.email ?? "",

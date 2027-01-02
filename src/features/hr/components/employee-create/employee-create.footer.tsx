@@ -15,12 +15,25 @@ import {
   CREATE_FOOTER_SURFACE,
 } from "@/features/hr/constants/employee-create.constant";
 import type { EmployeeCreateFooterProps } from "@/features/hr/types/employee-create.type";
-import { CheckIcon } from "@phosphor-icons/react";
+import {
+  CaretLeftIcon,
+  CaretRightIcon,
+  CheckIcon,
+} from "@phosphor-icons/react";
 
 export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
   // Props
-  const { isSmallViewport, isSubmitting, onCancel, onQuickSave, onSubmit } =
-    props;
+  const {
+    isSmallViewport,
+    isFirstStep,
+    isLastStep,
+    isSubmitting,
+    onCancel,
+    onBack,
+    onNext,
+    onQuickSave,
+    onSubmit,
+  } = props;
 
   // Stores
   const radii = useThemeRadii();
@@ -51,72 +64,128 @@ export const EmployeeCreateFooter = (props: EmployeeCreateFooterProps) => {
         pointerEvents={"auto"}
       >
         {isSmallViewport && (
-          <VStack gap={2} w={"full"}>
-            <Button
-              type={"button"}
-              primary={true}
-              w={"full"}
-              loading={isSubmitting}
-              onClick={onSubmit}
-            >
-              <AppIcon icon={CheckIcon} />
-              {"Simpan Karyawan"}
-            </Button>
-
-            <HStack gap={2} w={"full"}>
-              <Button
-                type={"button"}
-                variant={"outline"}
-                flex={1}
-                disabled={isSubmitting}
-                onClick={onCancel}
-              >
-                {"Batal"}
-              </Button>
-
-              <Button
-                type={"button"}
-                variant={"ghost"}
-                flex={1}
-                loading={isSubmitting}
-                onClick={onQuickSave}
-              >
-                {"Lengkapi Nanti"}
-              </Button>
-            </HStack>
-          </VStack>
-        )}
-
-        {!isSmallViewport && (
-          <HStack justify={"space-between"} align={"center"} w={"full"} gap={3}>
-            <Button
-              type={"button"}
-              variant={"ghost"}
-              disabled={isSubmitting}
-              onClick={onCancel}
-            >
-              {"Batal"}
-            </Button>
-
-            <HStack gap={2} flexShrink={0}>
-              <Button
-                type={"button"}
-                variant={"outline"}
-                loading={isSubmitting}
-                onClick={onQuickSave}
-              >
-                {"Lengkapi Nanti"}
-              </Button>
-
+          <>
+            {!isLastStep && (
               <Button
                 type={"button"}
                 primary={true}
+                w={"full"}
+                onClick={onNext}
+              >
+                {"Lanjut"}
+                <AppIcon icon={CaretRightIcon} />
+              </Button>
+            )}
+
+            {isLastStep && (
+              <Button
+                type={"button"}
+                primary={true}
+                w={"full"}
                 loading={isSubmitting}
                 onClick={onSubmit}
               >
                 <AppIcon icon={CheckIcon} />
                 {"Simpan Karyawan"}
               </Button>
+            )}
+
+            <HStack gap={2} w={"full"}>
+              {isFirstStep && (
+                <Button
+                  type={"button"}
+                  variant={"outline"}
+                  flex={1}
+                  disabled={isSubmitting}
+                  onClick={onCancel}
+                >
+                  {"Batal"}
+                </Button>
+              )}
+
+              {!isFirstStep && (
+                <Button
+                  type={"button"}
+                  variant={"outline"}
+                  flex={1}
+                  disabled={isSubmitting}
+                  onClick={onBack}
+                >
+                  <AppIcon icon={CaretLeftIcon} />
+                  {"Kembali"}
+                </Button>
+              )}
+
+              {!isLastStep && (
+                <Button
+                  type={"button"}
+                  variant={"ghost"}
+                  flex={1}
+                  loading={isSubmitting}
+                  onClick={onQuickSave}
+                >
+                  {"Lengkapi Nanti"}
+                </Button>
+              )}
+            </HStack>
+          </>
+        )}
+
+        {!isSmallViewport && (
+          <HStack justify={"space-between"} align={"center"} w={"full"} gap={3}>
+            {isFirstStep && (
+              <Button
+                type={"button"}
+                variant={"ghost"}
+                disabled={isSubmitting}
+                onClick={onCancel}
+              >
+                {"Batal"}
+              </Button>
+            )}
+
+            {!isFirstStep && (
+              <Button
+                type={"button"}
+                variant={"ghost"}
+                disabled={isSubmitting}
+                onClick={onBack}
+              >
+                <AppIcon icon={CaretLeftIcon} />
+                {"Kembali"}
+              </Button>
+            )}
+
+            <HStack gap={2} flexShrink={0}>
+              {!isLastStep && (
+                <Button
+                  type={"button"}
+                  variant={"outline"}
+                  loading={isSubmitting}
+                  onClick={onQuickSave}
+                >
+                  {"Lengkapi Nanti"}
+                </Button>
+              )}
+
+              {!isLastStep && (
+                <Button type={"button"} primary={true} onClick={onNext}>
+                  {"Lanjut"}
+                  <AppIcon icon={CaretRightIcon} />
+                </Button>
+              )}
+
+              {isLastStep && (
+                <Button
+                  type={"button"}
+                  primary={true}
+                  loading={isSubmitting}
+                  onClick={onSubmit}
+                >
+                  <AppIcon icon={CheckIcon} />
+                  {"Simpan Karyawan"}
+                </Button>
+              )}
             </HStack>
           </HStack>
         )}

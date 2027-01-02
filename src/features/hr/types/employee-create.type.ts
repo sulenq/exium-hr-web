@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 
 export type EmployeeCreateFormValues = {
+  avatarUrl: string;
   nip: string;
   name: string;
   nik: string;
@@ -68,8 +69,12 @@ export type EmployeeCreateFooterSurface = "glass" | "rimlessGlass" | "solid";
 
 export type EmployeeCreateFooterProps = {
   isSmallViewport: boolean;
+  isFirstStep: boolean;
+  isLastStep: boolean;
   isSubmitting: boolean;
   onCancel: () => void;
+  onBack: () => void;
+  onNext: () => void;
   onQuickSave: () => void;
   onSubmit: () => void;
 };

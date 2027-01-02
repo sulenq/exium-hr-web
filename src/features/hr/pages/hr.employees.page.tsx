@@ -167,6 +167,7 @@ export function HrEmployeesPage() {
               await createMutation.mutateAsync({
                 nip: v.nip,
                 name: v.name,
+                avatarUrl: v.avatarUrl || undefined,
                 role: v.role,
                 department: v.department,
                 branch: v.branch,
@@ -347,6 +348,7 @@ export function HrEmployeesPage() {
                     await createMutation.mutateAsync({
                       nip: v.nip,
                       name: v.name,
+                      avatarUrl: v.avatarUrl || undefined,
                       role: v.role,
                       department: v.department,
                       branch: v.branch,

@@ -154,6 +154,7 @@ const EmployeeEditModalInner = (
       await updateMutation.mutateAsync({
         id: employee.id,
         payload: {
+          avatarUrl: values.avatarUrl || undefined,
           nip: values.nip || undefined,
           name: values.name,
           email: values.email || undefined,

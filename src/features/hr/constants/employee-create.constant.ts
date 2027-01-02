@@ -28,10 +28,22 @@ export const CREATE_MOBILE_FOOTER_SCROLL_PB_PX =
   CREATE_FOOTER_CLEARANCE_PX;
 
 export const CREATE_STEPS = [
-  { title: "Identitas & Kerja" },
-  { title: "Payroll & BPJS" },
-  { title: "Domisili & Darurat" },
-  { title: "Pendidikan" },
+  {
+    title: "Identitas & Kerja",
+    shortDesc: "Wajib • Hari pertama",
+  },
+  {
+    title: "Payroll & BPJS",
+    shortDesc: "Opsional • Pajak & bank",
+  },
+  {
+    title: "Domisili & Darurat",
+    shortDesc: "Opsional • Alamat & kontak",
+  },
+  {
+    title: "Pendidikan",
+    shortDesc: "Opsional • Latar belakang",
+  },
 ] as const;
 
 export const CREATE_STEP_1_FIELDS: (keyof EmployeeCreateFormValues)[] = [
@@ -84,6 +96,7 @@ export const CREATE_RELATION_OPTIONS = [
 
 export const EMPLOYEE_CREATE_SCHEMA = z
   .object({
+    avatarUrl: z.string().trim(),
     nip: z.string().trim().min(1, "NIP wajib diisi."),
     name: z.string().trim().min(1, "Nama lengkap sesuai KTP wajib diisi."),
     nik: z
@@ -133,6 +146,7 @@ export const EMPLOYEE_CREATE_SCHEMA = z
   );
 
 export const EMPLOYEE_CREATE_DEFAULT_VALUES: EmployeeCreateFormValues = {
+  avatarUrl: "",
   nip: "",
   name: "",
   nik: "",

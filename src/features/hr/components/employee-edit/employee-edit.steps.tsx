@@ -6,6 +6,7 @@ import { Input } from "@/design-system/components/input/input/input";
 import { Textarea } from "@/design-system/components/input/textarea/textarea";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
 import { Separator } from "@/design-system/components/layout/separator/separator";
+import { EmployeeAvatarField } from "@/features/hr/components/employee-avatar-field";
 import {
   EmployeeEditRow,
   EmployeeEditSection,
@@ -18,15 +19,34 @@ import {
   EDIT_RELATION_OPTIONS,
 } from "@/features/hr/constants/employee-edit.constant";
 import type { EmployeeEditStepFormProps } from "@/features/hr/types/employee-edit.type";
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 
 export const EditIdentityWorkStep = (props: EmployeeEditStepFormProps) => {
   // Props
   const { modalKey, control, register, errors } = props;
 
+  // Derived Values
+  const watchedName = useWatch({ control, name: "name" });
+
   return (
     <VStack gap={6} w={"full"}>
       <EmployeeEditSection title={"Identitas Pribadi & Akun"}>
+        <EmployeeEditRow label={"Foto Profil"}>
+          <Controller
+            name={"avatarUrl"}
+            control={control}
+            render={({ field }) => (
+              <EmployeeAvatarField
+                name={watchedName}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </EmployeeEditRow>
+
+        <Separator borderColor={"bg.canvas"} />
+
         <EmployeeEditRow label={"NIP"} errorText={errors.nip?.message}>
           <Input {...register("nip")} w={"full"} />
         </EmployeeEditRow>

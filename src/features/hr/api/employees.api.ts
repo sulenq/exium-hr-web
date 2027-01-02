@@ -227,6 +227,7 @@ export const employeesApi = {
         id: generateTempId("emp"),
         nip: payload.nip,
         name: payload.name,
+        avatarUrl: payload.avatarUrl ?? null,
         role: payload.role,
         department: payload.department,
         branch: payload.branch,

@@ -13,6 +13,7 @@ export type EmployeeRecord = AuditFields & {
   id: string;
   nip: string;
   name: string;
+  avatarUrl?: string | null;
   role: string;
   department: string;
   branch: string;
@@ -50,6 +51,7 @@ export type EmployeeQueryParams = PaginatedParams & {
 export type CreateEmployeePayload = {
   nip: string;
   name: string;
+  avatarUrl?: string | null;
   role: string;
   department: string;
   branch: string;

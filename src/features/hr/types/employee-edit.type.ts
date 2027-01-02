@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 
 export type EmployeeEditFormValues = {
+  avatarUrl: string;
   nip: string;
   name: string;
   email: string;

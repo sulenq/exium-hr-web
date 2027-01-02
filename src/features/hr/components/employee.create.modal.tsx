@@ -1,22 +1,17 @@
 // src/features/hr/components/employee.create.modal.tsx
 
-import { IconButton } from "@/design-system/components/button/button/button";
-import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { Steps } from "@/design-system/components/disclosure/steps/steps";
+import { SegmentedProgress } from "@/design-system/components/feedback/segmented-progress/segmented-progress";
 import {
   HStack,
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
-import { NavButton } from "@/design-system/components/navigation/nav/nav.button";
 import { Modal } from "@/design-system/components/overlay/modal/modal";
 import {
   NavModal,
   useNavModalContext,
 } from "@/design-system/components/overlay/nav-modal/nav-modal";
 import { P } from "@/design-system/components/typography/p/p";
-import {
-  useThemeRadii,
-  useThemeStore,
-} from "@/design-system/stores/theme-store";
 import { EmployeeCreateFooter } from "@/features/hr/components/employee-create/employee-create.footer";
 import {
   CreateDomicileEmergencyStep,
@@ -37,7 +32,7 @@ import type {
   EmployeeCreateModalProps,
 } from "@/features/hr/types/employee-create.type";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CaretLeftIcon } from "@phosphor-icons/react";
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 const EmployeeCreateModalInner = (
@@ -46,13 +41,8 @@ const EmployeeCreateModalInner = (
   // Props
   const { modalKey, isSubmitting = false, onSubmitCreate } = props;
 
-  // Stores
-  const radii = useThemeRadii();
-  const colorPalette = useThemeStore((s) => s.theme.colorPalette);
-
   // Contexts
-  const { activeKey, setActiveKey, back, close, isSmallViewport } =
-    useNavModalContext();
+  const { close, isSmallViewport } = useNavModalContext();
 
   // Hooks
   const {
@@ -67,33 +57,49 @@ const EmployeeCreateModalInner = (
     defaultValues: EMPLOYEE_CREATE_DEFAULT_VALUES,
   });
 
+  // States
+  const [step, setStep] = useState(0);
+
   // Derived Values
-  const parsedStep = activeKey !== null ? Number(activeKey) : 0;
-  const step = Number.isNaN(parsedStep)
-    ? 0
-    : Math.max(0, Math.min(CREATE_STEPS.length - 1, parsedStep));
   const selectedStatus = useWatch({ control, name: "employmentStatus" });
   const activeStep = CREATE_STEPS[step];
+  const isFirstStep = step === 0;
+  const isLastStep = step === CREATE_STEPS.length - 1;
+  const progressValue = ((step + 1) / CREATE_STEPS.length) * 100;
   const scrollPbPx = isSmallViewport
     ? CREATE_MOBILE_FOOTER_SCROLL_PB_PX
     : CREATE_DESKTOP_FOOTER_SCROLL_PB_PX;
 
   // Handlers
-  const handleClose = () => {
+  const handleReset = () => {
     reset(EMPLOYEE_CREATE_DEFAULT_VALUES);
+    setStep(0);
+  };
+
+  const handleClose = () => {
+    handleReset();
     close();
+  };
+
+  const handleGoToStep = async (nextStep: number) => {
+    if (nextStep === step) return;
+    if (nextStep > 0 && step === 0) {
+      const valid = await trigger(CREATE_STEP_1_FIELDS);
+      if (!valid) return;
+    }
+    setStep(Math.max(0, Math.min(CREATE_STEPS.length - 1, nextStep)));
   };
 
   const submitForm = handleSubmit(async (values) => {
     await onSubmitCreate(values);
-    reset(EMPLOYEE_CREATE_DEFAULT_VALUES);
+    handleReset();
     close();
   });
 
   const handleQuickSave = async () => {
     const valid = await trigger(CREATE_STEP_1_FIELDS);
     if (!valid) {
-      setActiveKey("0");
+      setStep(0);
       return;
     }
     await submitForm();
@@ -101,66 +107,81 @@ const EmployeeCreateModalInner = (
 
   return (
     <NavModal.Content h={isSmallViewport ? "full" : "min(680px, 85vh)"}>
-      <NavModal.Sidebar>
-        <NavModal.SidebarHeader justify={"space-between"}>
-          <HStack w={isSmallViewport ? "modalControlsW" : undefined} />
-
+      <NavModal.Sidebar display={{ base: "none", lg: "flex" }}>
+        <NavModal.SidebarHeader justify={"center"}>
           <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
             {"Tambah Karyawan"}
           </P>
-
-          <HStack
-            justify={"end"}
-            w={isSmallViewport ? "modalControlsW" : undefined}
-          >
-            {isSmallViewport && (
-              <Modal.CloseButton closeTriggerProps={{ pos: "static" }} />
-            )}
-          </HStack>
         </NavModal.SidebarHeader>
 
-        <NavModal.SidebarBody>
-          <VStack flex={1} gap={1} w={"full"}>
-            {CREATE_STEPS.map((item, idx) => {
-              const isActive = isSmallViewport
-                ? activeKey !== null && step === idx
-                : step === idx;
-
-              return (
-                <NavButton
-                  key={item.title}
-                  type={"button"}
-                  variant={isActive ? "subtle" : "ghost"}
-                  w={"full"}
-                  rounded={radii.component}
-                  color={isActive ? `${colorPalette}.fg` : undefined}
-                  _hover={{ bg: "bg.muted" }}
-                  onClick={() => setActiveKey(String(idx))}
-                >
-                  <P
-                    fontWeight={isActive ? "medium" : "normal"}
-                    color={isActive ? `${colorPalette}.fg` : undefined}
-                    lineClamp={1}
-                    noTooltip={true}
+        <NavModal.SidebarBody p={4} pt={2}>
+          <Steps.Root
+            orientation={"vertical"}
+            step={step}
+            count={CREATE_STEPS.length}
+            onStepChange={(e) => {
+              void handleGoToStep(e.step);
+            }}
+            w={"full"}
+          >
+            <Steps.List w={"full"}>
+              {CREATE_STEPS.map((item, idx) => (
+                <Steps.Item key={item.title} index={idx} w={"full"}>
+                  <Steps.Trigger
+                    w={"full"}
+                    cursor={"pointer"}
+                    textAlign={"left"}
+                    alignItems={"flex-start"}
+                    gap={3}
                   >
-                    {item.title}
-                  </P>
-                </NavButton>
-              );
-            })}
-          </VStack>
+                    <Steps.Indicator flexShrink={0} />
+
+                    <VStack flex={1} minW={0} gap={1}>
+                      <Steps.Title fontWeight={"medium"} lineClamp={1}>
+                        {item.title}
+                      </Steps.Title>
+
+                      <Steps.Description
+                        fontSize={"sm"}
+                        color={"fg.subtle"}
+                        lineClamp={1}
+                      >
+                        {item.shortDesc}
+                      </Steps.Description>
+                    </VStack>
+                  </Steps.Trigger>
+
+                  {idx < CREATE_STEPS.length - 1 && <Steps.Separator />}
+                </Steps.Item>
+              ))}
+            </Steps.List>
+          </Steps.Root>
         </NavModal.SidebarBody>
+
+        <NavModal.SidebarFooter p={4}>
+          <VStack gap={2} w={"full"}>
+            <HStack justify={"space-between"} align={"center"} w={"full"}>
+              <P fontSize={"sm"} color={"fg.muted"}>
+                {`Langkah ${step + 1} dari ${CREATE_STEPS.length}`}
+              </P>
+
+              <P
+                fontSize={"sm"}
+                color={"fg.subtle"}
+                fontVariantNumeric={"tabular-nums"}
+              >
+                {`${Math.round(progressValue)}%`}
+              </P>
+            </HStack>
+
+            <SegmentedProgress value={step + 1} max={CREATE_STEPS.length} />
+          </VStack>
+        </NavModal.SidebarFooter>
       </NavModal.Sidebar>
 
       <NavModal.Page pos={"relative"}>
         <NavModal.PageHeader flexShrink={0}>
-          <HStack w={"modalControlsW"}>
-            {isSmallViewport && (
-              <IconButton onClick={back} aria-label={"Kembali ke menu"}>
-                <AppIcon icon={CaretLeftIcon} />
-              </IconButton>
-            )}
-          </HStack>
+          <HStack w={"modalControlsW"} />
 
           <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
             {activeStep.title}
@@ -177,6 +198,27 @@ const EmployeeCreateModalInner = (
             <Modal.CloseButton closeTriggerProps={{ pos: "static" }} />
           </HStack>
         </NavModal.PageHeader>
+
+        <VStack
+          display={{ base: "flex", lg: "none" }}
+          gap={2}
+          px={{ base: 4, lg: 6 }}
+          pb={3}
+          w={"full"}
+          flexShrink={0}
+        >
+          <HStack justify={"space-between"} align={"center"} gap={2}>
+            <P fontSize={"sm"} color={"fg.muted"}>
+              {`Langkah ${step + 1} dari ${CREATE_STEPS.length}`}
+            </P>
+
+            <P fontSize={"sm"} color={"fg.subtle"}>
+              {activeStep.shortDesc}
+            </P>
+          </HStack>
+
+          <SegmentedProgress value={step + 1} max={CREATE_STEPS.length} />
+        </VStack>
 
         <NavModal.PageBody
           px={{ base: 4, lg: 6 }}
@@ -225,8 +267,16 @@ const EmployeeCreateModalInner = (
 
         <EmployeeCreateFooter
           isSmallViewport={isSmallViewport}
+          isFirstStep={isFirstStep}
+          isLastStep={isLastStep}
           isSubmitting={isSubmitting}
           onCancel={handleClose}
+          onBack={() => {
+            void handleGoToStep(step - 1);
+          }}
+          onNext={() => {
+            void handleGoToStep(step + 1);
+          }}
           onQuickSave={() => {
             void handleQuickSave();
           }}
@@ -244,7 +294,11 @@ export const EmployeeCreateModal = (props: EmployeeCreateModalProps) => {
   const { modalKey, children, isSubmitting = false, onSubmitCreate } = props;
 
   return (
-    <NavModal.Root modalKey={modalKey} splitMode={"drilldown"} size={"4xl"}>
+    <NavModal.Root
+      modalKey={modalKey}
+      splitMode={"content-only-mobile"}
+      size={"4xl"}
+    >
       {children && (
         <NavModal.Trigger asChild={true}>{children}</NavModal.Trigger>
       )}
