@@ -7,6 +7,11 @@ import {
   VStack,
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { P } from "@/design-system/components/typography/p/p";
+import {
+  EMPLOYEE_FORM_LABEL_COLOR,
+  EMPLOYEE_FORM_LABEL_FONT_WEIGHT,
+  EMPLOYEE_FORM_LABEL_WIDTH,
+} from "@/features/hr/constants/employee-form.constant";
 import type {
   EmployeeCreateRowProps,
   EmployeeCreateSectionProps,
@@ -34,7 +39,12 @@ export const EmployeeCreateRow = (props: EmployeeCreateRowProps) => {
   if (stacked) {
     return (
       <VStack gap={2} px={4} py={3} w={"full"}>
-        <P fontWeight={"medium"}>{label}</P>
+        <P
+          fontWeight={EMPLOYEE_FORM_LABEL_FONT_WEIGHT}
+          color={EMPLOYEE_FORM_LABEL_COLOR}
+        >
+          {label}
+        </P>
 
         <Field
           variant={"default"}
@@ -57,7 +67,12 @@ export const EmployeeCreateRow = (props: EmployeeCreateRowProps) => {
       py={3}
       w={"full"}
     >
-      <P fontWeight={"medium"} flexShrink={0} w={{ sm: "160px" }}>
+      <P
+        fontWeight={EMPLOYEE_FORM_LABEL_FONT_WEIGHT}
+        color={EMPLOYEE_FORM_LABEL_COLOR}
+        flexShrink={0}
+        w={{ sm: EMPLOYEE_FORM_LABEL_WIDTH }}
+      >
         {label}
       </P>
 
