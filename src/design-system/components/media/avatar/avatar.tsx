@@ -6,16 +6,26 @@ import type {
   AvatarProps,
   AvatarRootProps,
 } from "@/design-system/components/media/avatar/avatar.type";
+import { useThemeStore } from "@/design-system/stores/theme-store";
 import { Avatar as ChakraAvatar } from "@chakra-ui/react";
 import { forwardRef } from "react";
 
 // Closed Component
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>((props, ref) => {
+  // Props
   const { name, src, srcSet, loading, icon, fallback, children, ...restProps } =
     props;
 
+  // Stores
+  const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+
   return (
-    <ChakraAvatar.Root ref={ref} bg={"an1"} {...restProps}>
+    <ChakraAvatar.Root
+      ref={ref}
+      colorPalette={colorPalette}
+      bg={"an1"}
+      {...restProps}
+    >
       <ChakraAvatar.Fallback name={name}>
         {icon || fallback}
       </ChakraAvatar.Fallback>
@@ -31,7 +41,10 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>((props, ref) => {
 
 // Compound Parts
 const AvatarRoot = forwardRef<HTMLDivElement, AvatarRootProps>((props, ref) => {
-  return <ChakraAvatar.Root ref={ref} {...props} />;
+  // Stores
+  const colorPalette = useThemeStore((s) => s.theme.colorPalette);
+
+  return <ChakraAvatar.Root ref={ref} colorPalette={colorPalette} {...props} />;
 });
 
 const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(

@@ -48,12 +48,7 @@ export const EmployeeSelectRow = (props: EmployeeSelectRowProps) => {
       }}
     >
       <HStack gap={3} align={"center"} flex={1} minW={0}>
-        <Avatar
-          name={employee.name}
-          size={"sm"}
-          colorPalette={themeColorPalette}
-          flexShrink={0}
-        />
+        <Avatar name={employee.name} size={"sm"} flexShrink={0} />
 
         <VStack align={"start"} flex={1} minW={0} gap={0.5}>
           <HStack gap={2} align={"center"} minW={0}>

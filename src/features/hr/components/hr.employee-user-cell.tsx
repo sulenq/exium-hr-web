@@ -32,14 +32,7 @@ export const HrEmployeeUserCell = (props: HrEmployeeUserCellProps) => {
   const colorPalette = paletteProp ?? themeColorPalette;
   const canOpenDetail = Boolean(employeeId);
 
-  const avatarNode = (
-    <Avatar
-      name={name}
-      size={"sm"}
-      colorPalette={colorPalette}
-      flexShrink={0}
-    />
-  );
+  const avatarNode = <Avatar name={name} size={"sm"} flexShrink={0} />;
 
   return (
     <HStack gap={3} align={"center"} minW={0}>

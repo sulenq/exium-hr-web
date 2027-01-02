@@ -129,7 +129,6 @@ const EmployeeEditModalInner = (
           <HrEmployeeIdentity
             name={employee.name}
             subtitle={`${employee.nip} • ${employee.role}`}
-            colorPalette={employee.colorPalette}
           />
 
           <VStack gap={1} w={"full"}>
@@ -203,7 +202,6 @@ const EmployeeEditModalInner = (
           <HrEmployeeIdentity
             name={employee.name}
             subtitle={`${employee.nip} • ${employee.role}`}
-            colorPalette={employee.colorPalette}
           />
 
           <HStack gap={2} overflowX={"auto"} w={"full"}>

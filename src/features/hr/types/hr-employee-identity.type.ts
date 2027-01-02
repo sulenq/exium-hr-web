@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 export type HrEmployeeIdentityProps = {
   name: string;
   subtitle?: string;
-  colorPalette?: string;
   size?: AvatarProps["size"];
   badge?: ReactNode;
   endContent?: ReactNode;

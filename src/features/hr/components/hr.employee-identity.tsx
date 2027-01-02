@@ -6,34 +6,15 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { Avatar } from "@/design-system/components/media/avatar/avatar";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeStore } from "@/design-system/stores/theme-store";
 import type { HrEmployeeIdentityProps } from "@/features/hr/types/hr-employee-identity.type";
 
 export const HrEmployeeIdentity = (props: HrEmployeeIdentityProps) => {
   // Props
-  const {
-    name,
-    subtitle,
-    colorPalette: paletteProp,
-    size = "sm",
-    badge,
-    endContent,
-  } = props;
-
-  // Stores
-  const themeColorPalette = useThemeStore((s) => s.theme.colorPalette);
-
-  // Derived Values
-  const colorPalette = paletteProp ?? themeColorPalette;
+  const { name, subtitle, size = "sm", badge, endContent } = props;
 
   return (
     <HStack gap={3} align={"center"} w={"full"} minW={0}>
-      <Avatar
-        name={name}
-        size={size}
-        colorPalette={colorPalette}
-        flexShrink={0}
-      />
+      <Avatar name={name} size={size} flexShrink={0} />
 
       <VStack flex={1} minW={0}>
         <HStack gap={2} align={"center"} flexWrap={"wrap"}>

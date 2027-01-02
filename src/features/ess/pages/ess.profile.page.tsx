@@ -11,10 +11,7 @@ import { Avatar } from "@/design-system/components/media/avatar/avatar";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { Heading } from "@/design-system/components/typography/heading/heading";
 import { P } from "@/design-system/components/typography/p/p";
-import {
-  useThemeRadii,
-  useThemeStore,
-} from "@/design-system/stores/theme-store";
+import { useThemeRadii } from "@/design-system/stores/theme-store";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { UserIcon } from "@phosphor-icons/react";
 import { PageTitle } from "@/features/shared/components/page-title";
@@ -24,7 +21,6 @@ import { useEssProfileQuery } from "@/features/ess/hooks/use-ess.query";
 export function EssProfilePage() {
   // Stores
   const radii = useThemeRadii();
-  const colorPalette = useThemeStore((s) => s.theme.colorPalette);
 
   // Hooks
   const { user } = useAuthSession();
@@ -43,12 +39,7 @@ export function EssProfilePage() {
 
       <VStack gap={5} p={5} rounded={radii.container} bg={"bg.body"}>
         <HStack gap={4} align={"center"} flexWrap={"wrap"}>
-          <Avatar
-            name={displayName}
-            size={"xl"}
-            colorPalette={colorPalette}
-            flexShrink={0}
-          />
+          <Avatar name={displayName} size={"xl"} flexShrink={0} />
 
           <VStack gap={1}>
             <HStack gap={2} align={"center"} flexWrap={"wrap"}>

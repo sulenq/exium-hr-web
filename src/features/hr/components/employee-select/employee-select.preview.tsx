@@ -18,7 +18,6 @@ import { usePopDisclosure } from "@/design-system/components/overlay/hooks/use-p
 import { Modal } from "@/design-system/components/overlay/modal/modal";
 import { Badge } from "@/design-system/components/typography/badge/badge";
 import { P } from "@/design-system/components/typography/p/p";
-import { useThemeStore } from "@/design-system/stores/theme-store";
 import type { EmployeeSelectPreviewTriggerProps } from "@/features/hr/types/employee-select.type";
 import { isEmptyArray } from "@/shared/utils/data/array";
 import { EyeIcon } from "@phosphor-icons/react";
@@ -32,9 +31,6 @@ export const EmployeeSelectPreviewTrigger = (
 
   // Contexts
   const fieldContext = useFieldContextValue();
-
-  // Stores
-  const themeColorPalette = useThemeStore((s) => s.theme.colorPalette);
 
   // Hooks
   const {
@@ -148,12 +144,7 @@ export const EmployeeSelectPreviewTrigger = (
                         w={"full"}
                         minW={0}
                       >
-                        <Avatar
-                          name={emp.name}
-                          size={"sm"}
-                          colorPalette={themeColorPalette}
-                          flexShrink={0}
-                        />
+                        <Avatar name={emp.name} size={"sm"} flexShrink={0} />
 
                         <VStack align={"start"} flex={1} minW={0} gap={0.5}>
                           <HStack gap={2} align={"center"} minW={0}>
