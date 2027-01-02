@@ -183,7 +183,11 @@ const EmployeeCreateModalInner = (
               </P>
             </HStack>
 
-            <SegmentedProgress value={step + 1} max={steps.length} />
+            <SegmentedProgress
+              value={step + 1}
+              max={steps.length}
+              size={"xs"}
+            />
           </VStack>
         </NavModal.SidebarFooter>
       </NavModal.Sidebar>
@@ -229,7 +233,7 @@ const EmployeeCreateModalInner = (
             </P>
           </HStack>
 
-          <SegmentedProgress value={step + 1} max={steps.length} />
+          <SegmentedProgress value={step + 1} max={steps.length} size={"xs"} />
         </VStack>
 
         <NavModal.PageBody
