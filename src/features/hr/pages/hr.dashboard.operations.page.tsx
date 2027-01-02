@@ -8,6 +8,7 @@ import { Timeline } from "@/design-system/components/data-display/timeline/timel
 import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
 import {
   HStack,
   VStack,
@@ -246,15 +247,18 @@ export function HrDashboardOperationsPage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Status Kehadiran per Client Site"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Pantau pos kosong dan keterlambatan secara langsung."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <BarChart
                   data={data.siteAttendanceBars}
@@ -272,15 +276,18 @@ export function HrDashboardOperationsPage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Tren Kepatuhan Patroli 7 Hari"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Checkpoint selesai dibanding target terjadwal."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <AreaChart
                   data={data.patrolComplianceTrend}
@@ -302,13 +309,16 @@ export function HrDashboardOperationsPage() {
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <VStack gap={1}>
+                  <HStack align={"center"} gap={2} minW={0}>
                     <Heading size={"sm"}>{"Status SLA Client Site"}</Heading>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                    <InfoTip
+                      contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                      appIconProps={{ size: "sm", color: "fg.muted" }}
+                    >
                       {"Rasio pemenuhan personel per lokasi operasional."}
-                    </P>
-                  </VStack>
+                    </InfoTip>
+                  </HStack>
 
                   <NavLink to={"/hr/schedules/relievers"} asChild={true}>
                     <Button variant={"outline"}>
@@ -381,15 +391,18 @@ export function HrDashboardOperationsPage() {
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <VStack gap={1}>
+                  <HStack align={"center"} gap={2} minW={0}>
                     <Heading size={"sm"}>
                       {"Aktivitas Patroli & Insiden"}
                     </Heading>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                    <InfoTip
+                      contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                      appIconProps={{ size: "sm", color: "fg.muted" }}
+                    >
                       {"Laporan checkpoint terbaru dari tim lapangan."}
-                    </P>
-                  </VStack>
+                    </InfoTip>
+                  </HStack>
 
                   <NavLink to={"/hr/attendance/patrol"} asChild={true}>
                     <Button variant={"outline"}>{"Detail Patroli"}</Button>

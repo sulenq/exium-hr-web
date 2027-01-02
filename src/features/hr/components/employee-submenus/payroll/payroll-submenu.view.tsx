@@ -21,6 +21,7 @@ import {
 import type { PayrollSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { exportRowsToCsv } from "@/shared/utils/file/download.utils";
+import { isEmptyArray } from "@/shared/utils/data/array";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Fragment } from "react";
 
@@ -95,14 +96,6 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
         ))}
       </SubmenuSection>
 
-      <SubmenuSection title={"Riwayat Slip Gaji"}>
-        <VStack gap={2} w={"full"}>
-          {historyItems.slice(0, 3).map((item) => (
-            <PayrollHistoryItem key={item.id} item={item} />
-          ))}
-        </VStack>
-      </SubmenuSection>
-
       <DetailSectionCard
         title={"Pajak, BPJS & Rekening"}
         fields={[
@@ -133,6 +126,25 @@ export const PayrollSubmenuView = (props: PayrollSubmenuViewProps) => {
           },
         ]}
       />
+
+      <SubmenuSection
+        title={"Riwayat Slip Gaji"}
+        action={
+          !isEmptyArray(historyItems) && (
+            <P fontSize={"sm"} color={"fg.subtle"} whiteSpace={"nowrap"}>
+              {historyItems.length > 3
+                ? `3 dari ${historyItems.length}`
+                : `${historyItems.length} slip`}
+            </P>
+          )
+        }
+      >
+        <VStack gap={2} w={"full"}>
+          {historyItems.slice(0, 3).map((item) => (
+            <PayrollHistoryItem key={item.id} item={item} />
+          ))}
+        </VStack>
+      </SubmenuSection>
     </SubmenuPanelLayout>
   );
 };

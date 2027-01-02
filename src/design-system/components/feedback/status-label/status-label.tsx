@@ -34,7 +34,14 @@ export const StatusLabel = (props: StatusLabelProps) => {
       {...restProps}
     >
       {showDot && (
-        <Circle boxSize={"6px"} bg={`${colorPalette}.solid`} flexShrink={0} />
+        <Circle
+          flexShrink={0}
+          aspectRatio={1}
+          w={"6px"}
+          h={"6px"}
+          mb={"1px"}
+          bg={`${colorPalette}.solid`}
+        />
       )}
 
       {showIcon && (
@@ -51,7 +58,6 @@ export const StatusLabel = (props: StatusLabelProps) => {
         fontWeight={"medium"}
         color={isSubtle ? `${colorPalette}.fg` : "fg"}
         whiteSpace={"nowrap"}
-        lineHeight={1.2}
       >
         {children}
       </P>

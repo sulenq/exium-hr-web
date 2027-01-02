@@ -7,6 +7,7 @@ import { LineChart } from "@/design-system/components/chart/line-chart/line-char
 import { Sparkline } from "@/design-system/components/chart/sparkline/sparkline";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
+import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
 import {
   HStack,
   VStack,
@@ -255,15 +256,18 @@ export function HrDashboardExecutivePage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Biaya Payroll 6 Bulan Terakhir (Jt Rp)"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Komposisi gaji pokok, tunjangan/lembur, dan BPJS/pajak."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <BarChart
                   data={data.payrollSixMonths}
@@ -281,15 +285,18 @@ export function HrDashboardExecutivePage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Pertumbuhan Headcount vs Turnover"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Dinamika rekrutmen baru terhadap karyawan keluar."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <LineChart
                   data={data.headcountVsTurnover}
@@ -310,15 +317,18 @@ export function HrDashboardExecutivePage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Komposisi Biaya Tenaga Kerja"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {`Distribusi beban periode ${data.periodLabel} (Jt Rp)`}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <DonutChart
                   data={costBreakdownData}
@@ -334,15 +344,18 @@ export function HrDashboardExecutivePage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Biaya Payroll per Cabang (Jt Rp)"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Peringkat beban kompensasi tertinggi antar lokasi."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <BarList
                   data={data.branchPayrollCost}
@@ -360,15 +373,18 @@ export function HrDashboardExecutivePage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Kehadiran vs Lembur per Cabang"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Mendeteksi unit dengan jam lembur tinggi vs kehadiran."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <BarChart
                   data={data.branchAttendanceVsOvertime}
@@ -386,13 +402,16 @@ export function HrDashboardExecutivePage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>{"Insight & Alert Eksekutif"}</Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Temuan penting yang perlu perhatian manajemen."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <VStack gap={2} w={"full"}>
                   {data.insights.map((ins) => (

@@ -132,7 +132,7 @@ export const SubmenuListItem = (props: SubmenuListItemProps) => {
       borderColor={"border.subtle"}
       rounded={radii.component}
     >
-      <HStack justify={"space-between"} align={"start"} gap={3} w={"full"}>
+      <HStack justify={"space-between"} gap={3} w={"full"}>
         <VStack flex={1} minW={0} gap={1}>
           {typeof title === "string" ? (
             <P fontWeight={"medium"} lineClamp={2}>

@@ -8,6 +8,7 @@ import { Sparkline } from "@/design-system/components/chart/sparkline/sparkline"
 import { Progress } from "@/design-system/components/feedback/progress/progress";
 import { Skeleton } from "@/design-system/components/feedback/skeleton/skeleton";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
+import { InfoTip } from "@/design-system/components/input/toggle-tip/toggle-tip";
 import {
   HStack,
   VStack,
@@ -265,17 +266,20 @@ export function HrDashboardPage() {
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <VStack gap={1}>
+                  <HStack align={"center"} gap={2} minW={0}>
                     <Heading size={"sm"}>
                       {"Tren Kehadiran 7 Hari Terakhir"}
                     </Heading>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                    <InfoTip
+                      contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                      appIconProps={{ size: "sm", color: "fg.muted" }}
+                    >
                       {
                         "Perbandingan hadir tepat waktu, terlambat, dan izin/cuti."
                       }
-                    </P>
-                  </VStack>
+                    </InfoTip>
+                  </HStack>
 
                   <NavLink to={"/hr/attendance/logs"} asChild={true}>
                     <Button variant={"outline"}>
@@ -302,13 +306,16 @@ export function HrDashboardPage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>{"Komposisi Status Karyawan"}</Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {`Total ${summary.activeEmployees} personel aktif`}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <DonutChart
                   data={compositionData}
@@ -328,15 +335,18 @@ export function HrDashboardPage() {
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <VStack gap={1}>
+                  <HStack align={"center"} gap={2} minW={0}>
                     <Heading size={"sm"}>
                       {"Antrean Persetujuan Terbaru"}
                     </Heading>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                    <InfoTip
+                      contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                      appIconProps={{ size: "sm", color: "fg.muted" }}
+                    >
                       {"Tindak lanjuti langsung tanpa berpindah halaman."}
-                    </P>
-                  </VStack>
+                    </InfoTip>
+                  </HStack>
 
                   <NavLink to={"/hr/leave/requests"} asChild={true}>
                     <Button variant={"outline"}>{"Semua Antrean"}</Button>
@@ -418,15 +428,18 @@ export function HrDashboardPage() {
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <VStack gap={1}>
+                  <HStack align={"center"} gap={2} minW={0}>
                     <Heading size={"sm"}>
                       {"Pengingat Kontrak & Dokumen"}
                     </Heading>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                    <InfoTip
+                      contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                      appIconProps={{ size: "sm", color: "fg.muted" }}
+                    >
                       {"Prioritas tindak lanjut HR dalam 30 hari ke depan."}
-                    </P>
-                  </VStack>
+                    </InfoTip>
+                  </HStack>
 
                   <NavLink to={"/hr/employees/documents"} asChild={true}>
                     <Button variant={"outline"}>{"Dokumen"}</Button>
@@ -476,15 +489,18 @@ export function HrDashboardPage() {
                 w={"full"}
               >
                 <HStack justify={"space-between"} align={"center"} gap={2}>
-                  <VStack gap={1}>
+                  <HStack align={"center"} gap={2} minW={0}>
                     <Heading size={"sm"}>
                       {`Payroll Aktif • ${summary.activePayrollPeriod}`}
                     </Heading>
 
-                    <P fontSize={"sm"} color={"fg.subtle"}>
+                    <InfoTip
+                      contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                      appIconProps={{ size: "sm", color: "fg.muted" }}
+                    >
                       {"Progres verifikasi komponen gaji sebelum finalisasi."}
-                    </P>
-                  </VStack>
+                    </InfoTip>
+                  </HStack>
 
                   <Badge variant={"subtle"} colorPalette={themeColorPalette}>
                     {summary.activePayrollStatus}
@@ -544,15 +560,18 @@ export function HrDashboardPage() {
                 bg={"bg.body"}
                 w={"full"}
               >
-                <VStack gap={1}>
+                <HStack align={"center"} gap={2} minW={0}>
                   <Heading size={"sm"}>
                     {"Distribusi Karyawan per Divisi"}
                   </Heading>
 
-                  <P fontSize={"sm"} color={"fg.subtle"}>
+                  <InfoTip
+                    contentProps={{ maxW: "320px", px: 3, py: 2 }}
+                    appIconProps={{ size: "sm", color: "fg.muted" }}
+                  >
                     {"Jumlah personel aktif pada masing-masing unit."}
-                  </P>
-                </VStack>
+                  </InfoTip>
+                </HStack>
 
                 <BarList
                   data={summary.departmentDistribution}
