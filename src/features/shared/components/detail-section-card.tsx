@@ -38,14 +38,14 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
           <HStack
             flexDir={isStacked ? "column" : "row"}
             justify={isStacked ? undefined : "space-between"}
-            align={isStacked ? "stretch" : "start"}
-            gap={isStacked ? 1 : 4}
-            px={4}
+            align={isStacked ? "stretch" : "center"}
+            gap={isStacked ? 1 : 3}
+            px={3}
             py={3}
             w={"full"}
           >
             <P
-              color={"fg.subtle"}
+              color={"fg.muted"}
               flexShrink={isStacked ? undefined : 0}
               maxW={isStacked ? undefined : "45%"}
             >
@@ -58,7 +58,7 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
               w={isStacked ? "full" : undefined}
               justify={isStacked ? "space-between" : "flex-end"}
               align={"center"}
-              gap={1}
+              gap={2}
             >
               {field.masked && (
                 <MaskedText
@@ -73,6 +73,8 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
 
               {!field.masked && (
                 <P
+                  fontWeight={"medium"}
+                  fontVariantNumeric={"tabular-nums"}
                   fontFamily={field.mono ? "mono" : undefined}
                   textAlign={isStacked ? "left" : "right"}
                   wordBreak={"break-word"}
@@ -84,6 +86,9 @@ const DetailSectionFields = (props: DetailSectionFieldsProps) => {
               {!field.masked && field.copyable && (
                 <ClipboardButton
                   value={field.value}
+                  h={"auto"}
+                  minW={"auto"}
+                  p={0}
                   flexShrink={0}
                   aria-label={`Salin ${field.label}`}
                 />
@@ -101,10 +106,10 @@ export const DetailSectionCard = (props: DetailSectionCardProps) => {
   const { title, icon, badge, fields, bg = "transparent" } = props;
 
   return (
-    <Container.Root withContext={true} gap={2}>
+    <Container.Root withContext={true} px={4} gap={2}>
       <HStack
         gap={2}
-        px={4}
+        px={3}
         align={"center"}
         justify={"space-between"}
         w={"full"}

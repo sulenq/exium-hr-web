@@ -8,41 +8,16 @@ import {
 } from "@/design-system/components/layout/flex-box/flex-box";
 import { toast } from "@/design-system/components/toast";
 import { Badge } from "@/design-system/components/typography/badge/badge";
+import { EducationItem } from "@/features/hr/components/employee-submenus/education/education-item";
+import { EDUCATION_FORM_FIELDS } from "@/features/hr/components/employee-submenus/education/education.constants";
 import {
-  SubmenuListItem,
   SubmenuPanelLayout,
   SubmenuSection,
 } from "@/features/hr/components/employee-submenus/submenu-shared";
 import { MasterFormModal } from "@/features/hr/components/master/master-form.modal";
 import { useEmployeeSubmenuMutations } from "@/features/hr/hooks/use-employee-submenus.query";
 import type { EducationSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
-import type { MasterFormFieldDef } from "@/features/hr/types/master/master-ui.type";
 import { PlusIcon } from "@phosphor-icons/react";
-
-const EDUCATION_FORM_FIELDS: MasterFormFieldDef[] = [
-  {
-    name: "level",
-    label: "Jenjang",
-    type: "select",
-    defaultValue: "S1",
-    options: [
-      { value: "SMA/SMK", label: "SMA / SMK" },
-      { value: "D3", label: "D3" },
-      { value: "S1", label: "S1 / D4" },
-      { value: "S2", label: "S2" },
-    ],
-  },
-  { name: "institution", label: "Institusi / Universitas", type: "text" },
-  { name: "major", label: "Jurusan / Program Studi", type: "text" },
-  {
-    name: "periodLabel",
-    label: "Periode",
-    type: "text",
-    placeholder: "2018 – 2022",
-  },
-  { name: "gpa", label: "IPK / Nilai", type: "text", optional: true },
-  { name: "city", label: "Kota", type: "text", optional: true },
-];
 
 export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
   // Props
@@ -83,24 +58,8 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
     >
       <SubmenuSection title={"Riwayat Pendidikan Formal"}>
         <VStack gap={2} w={"full"}>
-          {data.items.map((edu) => (
-            <SubmenuListItem
-              key={edu.id}
-              title={edu.institution}
-              meta={edu.major}
-              description={[
-                edu.periodLabel,
-                edu.gpa ? `IPK ${edu.gpa}` : undefined,
-                edu.city,
-              ]
-                .filter(Boolean)
-                .join(" • ")}
-              right={
-                <Badge variant={"subtle"} colorPalette={"cyan"}>
-                  {edu.level}
-                </Badge>
-              }
-            />
+          {data.items.map((education) => (
+            <EducationItem key={education.id} education={education} />
           ))}
         </VStack>
       </SubmenuSection>
@@ -108,7 +67,7 @@ export const EducationSubmenuView = (props: EducationSubmenuViewProps) => {
       <SubmenuSection title={"Keahlian & Kompetensi"}>
         <HStack gap={2} px={3} py={3} flexWrap={"wrap"}>
           {data.skills.map((skill) => (
-            <Badge key={skill} variant={"subtle"} colorPalette={"blue"}>
+            <Badge key={skill} variant={"subtle"} colorPalette={"neutral"}>
               {skill}
             </Badge>
           ))}

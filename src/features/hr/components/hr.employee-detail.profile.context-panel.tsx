@@ -98,7 +98,7 @@ export const HrEmployeeDetailProfileContextPanel = (
       </ContextPanel.Header>
 
       <ContextPanel.Body p={0}>
-        <VStack gap={6} w={"full"} pb={4}>
+        <VStack gap={6} w={"full"}>
           <Box px={4} pt={4} w={"full"}>
             <HrEmployeeIdentity
               name={employee.name}

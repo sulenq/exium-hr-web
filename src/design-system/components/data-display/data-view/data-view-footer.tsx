@@ -48,7 +48,7 @@ export const DataViewFooter = (props: DataViewFooterProps) => {
       justify={"center"}
       gap={2}
       w={"full"}
-      p={3}
+      p={4}
       zIndex={4}
       bg={"bg.body"}
       borderTop={"1px solid"}

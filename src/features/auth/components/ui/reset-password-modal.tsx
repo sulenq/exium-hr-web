@@ -477,9 +477,9 @@ const EmailResetPasswordFlow = ({
             >
               <AppIcon icon={InfoIcon} />
 
-              <Alert.Description>
+              <Alert.Title>
                 {t["auth.reset_password.otp_sent_info"]({ email })}
-              </Alert.Description>
+              </Alert.Title>
             </Alert.Root>
 
             <Fieldset>
@@ -570,11 +570,11 @@ const EmailResetPasswordFlow = ({
             >
               <AppIcon icon={InfoIcon} />
 
-              <Alert.Description>
+              <Alert.Title>
                 {isUserLoggedIn
                   ? t["auth.reset_password.email_locked_info"]()
                   : t["auth.reset_password.email_enter_info"]()}
-              </Alert.Description>
+              </Alert.Title>
             </Alert.Root>
 
             <Fieldset>
@@ -651,9 +651,9 @@ const EmailResetPasswordFlow = ({
           >
             <AppIcon icon={CheckCircleIcon} />
 
-            <Alert.Description>
+            <Alert.Title>
               {t["auth.reset_password.otp_verified_info"]()}
-            </Alert.Description>
+            </Alert.Title>
           </Alert.Root>
 
           <Fieldset>
@@ -823,9 +823,7 @@ const TotpResetPasswordFlow = ({
             >
               <AppIcon icon={DeviceMobileIcon} />
 
-              <Alert.Description>
-                {t["auth.reset_password.totp_info"]()}
-              </Alert.Description>
+              <Alert.Title>{t["auth.reset_password.totp_info"]()}</Alert.Title>
             </Alert.Root>
 
             <Fieldset>
@@ -928,9 +926,9 @@ const TotpResetPasswordFlow = ({
           >
             <AppIcon icon={CheckCircleIcon} />
 
-            <Alert.Description>
+            <Alert.Title>
               {t["auth.reset_password.totp_verified_info"]()}
-            </Alert.Description>
+            </Alert.Title>
           </Alert.Root>
 
           <Fieldset>

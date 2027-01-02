@@ -31,7 +31,7 @@ export const HrEmployeeIdentity = (props: HrEmployeeIdentityProps) => {
   const colorPalette = paletteProp ?? themeColorPalette;
 
   return (
-    <HStack gap={3} align={"center"} w={"full"} minW={0}>
+    <HStack gap={3} align={"center"} w={"full"} minW={0} px={3}>
       <Avatar
         name={name}
         size={size}

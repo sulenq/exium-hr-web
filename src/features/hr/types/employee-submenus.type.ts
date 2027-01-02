@@ -452,3 +452,34 @@ export type EmployeeOnboardingFooterProps = {
   onQuickSave: () => void;
   onSubmit: () => void;
 };
+
+export type SubmenuOverviewCardProps = {
+  children: ReactNode;
+};
+
+export type SubmenuOverviewHeaderProps = {
+  label: ReactNode;
+  right?: ReactNode;
+};
+
+export type SubmenuOverviewHeroProps = {
+  value: ReactNode;
+  unit?: string;
+  helper?: ReactNode;
+};
+
+export type SubmenuOverviewRowProps = {
+  label: ReactNode;
+  value: ReactNode;
+  children?: ReactNode;
+};
+
+export type SubmenuOverviewMetricItem = {
+  label: string;
+  value: string;
+  colorPalette?: string;
+};
+
+export type SubmenuOverviewMetricsProps = {
+  items: SubmenuOverviewMetricItem[];
+};

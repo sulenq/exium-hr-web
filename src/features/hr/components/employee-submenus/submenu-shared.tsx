@@ -13,6 +13,11 @@ import { HrEmployeeIdentity } from "@/features/hr/components/hr.employee-identit
 import type {
   SubmenuListItemProps,
   SubmenuMetricTileProps,
+  SubmenuOverviewCardProps,
+  SubmenuOverviewHeaderProps,
+  SubmenuOverviewHeroProps,
+  SubmenuOverviewMetricsProps,
+  SubmenuOverviewRowProps,
   SubmenuPanelLayoutProps,
   SubmenuSectionProps,
 } from "@/features/hr/types/employee-submenus.type";
@@ -27,7 +32,7 @@ export const SubmenuPanelLayout = (props: SubmenuPanelLayoutProps) => {
   return (
     <>
       <ContextPanel.Body p={0}>
-        <VStack gap={6} w={"full"} pb={4}>
+        <VStack gap={6} w={"full"}>
           <Box px={4} pt={4} w={"full"}>
             <HrEmployeeIdentity
               name={employee.name}
@@ -167,5 +172,148 @@ export const SubmenuListItem = (props: SubmenuListItemProps) => {
 
       {actions}
     </VStack>
+  );
+};
+
+export const SubmenuOverviewCard = (props: SubmenuOverviewCardProps) => {
+  // Props
+  const { children } = props;
+
+  // Stores
+  const radii = useThemeRadii();
+
+  return (
+    <VStack gap={4} p={4} w={"full"} bg={"bg.subtle"} rounded={radii.container}>
+      {children}
+    </VStack>
+  );
+};
+
+export const SubmenuOverviewHeader = (props: SubmenuOverviewHeaderProps) => {
+  // Props
+  const { label, right } = props;
+
+  return (
+    <HStack justify={"space-between"} align={"center"} gap={2} w={"full"}>
+      {typeof label === "string" ? (
+        <P fontSize={"sm"} color={"fg.muted"} lineClamp={1}>
+          {label}
+        </P>
+      ) : (
+        label
+      )}
+
+      {right && <Box flexShrink={0}>{right}</Box>}
+    </HStack>
+  );
+};
+
+export const SubmenuOverviewHero = (props: SubmenuOverviewHeroProps) => {
+  // Props
+  const { value, unit, helper } = props;
+
+  return (
+    <VStack gap={1} w={"full"}>
+      <HStack align={"baseline"} gap={2} flexWrap={"wrap"}>
+        {typeof value === "string" ? (
+          <P
+            fontSize={"3xl"}
+            fontWeight={"bold"}
+            letterSpacing={"tight"}
+            lineHeight={1.1}
+            fontVariantNumeric={"tabular-nums"}
+          >
+            {value}
+          </P>
+        ) : (
+          value
+        )}
+
+        {unit && (
+          <P fontSize={"sm"} color={"fg.muted"}>
+            {unit}
+          </P>
+        )}
+      </HStack>
+
+      {helper &&
+        (typeof helper === "string" ? (
+          <P fontSize={"sm"} color={"fg.subtle"}>
+            {helper}
+          </P>
+        ) : (
+          helper
+        ))}
+    </VStack>
+  );
+};
+
+export const SubmenuOverviewRow = (props: SubmenuOverviewRowProps) => {
+  // Props
+  const { label, value, children } = props;
+
+  return (
+    <HStack align={"center"} gap={3} w={"full"}>
+      {typeof label === "string" ? (
+        <P
+          fontSize={"sm"}
+          color={"fg.muted"}
+          flexShrink={0}
+          minW={children ? "84px" : undefined}
+        >
+          {label}
+        </P>
+      ) : (
+        label
+      )}
+
+      {children && (
+        <Box flex={1} minW={0}>
+          {children}
+        </Box>
+      )}
+
+      {typeof value === "string" ? (
+        <P
+          fontSize={"sm"}
+          fontWeight={"semibold"}
+          fontVariantNumeric={"tabular-nums"}
+          whiteSpace={"nowrap"}
+          ml={children ? undefined : "auto"}
+        >
+          {value}
+        </P>
+      ) : (
+        <Box ml={children ? undefined : "auto"} flexShrink={0}>
+          {value}
+        </Box>
+      )}
+    </HStack>
+  );
+};
+
+export const SubmenuOverviewMetrics = (props: SubmenuOverviewMetricsProps) => {
+  // Props
+  const { items } = props;
+
+  return (
+    <HStack align={"center"} gap={3} w={"full"}>
+      {items.map((item) => (
+        <VStack key={item.label} flex={1} minW={0} gap={1}>
+          <P fontSize={"sm"} color={"fg.subtle"} lineClamp={1}>
+            {item.label}
+          </P>
+
+          <P
+            fontWeight={"semibold"}
+            fontVariantNumeric={"tabular-nums"}
+            color={item.colorPalette ? `${item.colorPalette}.fg` : undefined}
+            lineClamp={1}
+          >
+            {item.value}
+          </P>
+        </VStack>
+      ))}
+    </HStack>
   );
 };

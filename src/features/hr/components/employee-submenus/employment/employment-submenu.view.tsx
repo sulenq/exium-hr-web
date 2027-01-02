@@ -4,12 +4,8 @@ import { Button } from "@/design-system/components/button/button/button";
 import { Alert } from "@/design-system/components/feedback/alert/alert";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import { VStack } from "@/design-system/components/layout/flex-box/flex-box";
-import { SimpleGrid } from "@/design-system/components/layout/grid/grid";
-import { Badge } from "@/design-system/components/typography/badge/badge";
-import {
-  SubmenuMetricTile,
-  SubmenuPanelLayout,
-} from "@/features/hr/components/employee-submenus/submenu-shared";
+import { EmploymentOverview } from "@/features/hr/components/employee-submenus/employment/employment-overview";
+import { SubmenuPanelLayout } from "@/features/hr/components/employee-submenus/submenu-shared";
 import type { EmploymentSubmenuViewProps } from "@/features/hr/types/employee-submenus.type";
 import { DetailSectionCard } from "@/features/shared/components/detail-section-card";
 import { ArrowsLeftRightIcon } from "@phosphor-icons/react";
@@ -39,37 +35,22 @@ export const EmploymentSubmenuView = (props: EmploymentSubmenuViewProps) => {
         </Button>
       }
     >
-      <VStack gap={2} px={4} w={"full"}>
+      <VStack gap={3} px={4} w={"full"}>
         {data.contractAlert && (
-          <Alert.Root status={"warning"}>
+          <Alert.Root status={"warning"} alignItems={"center"}>
             <Alert.Indicator />
 
             <Alert.Content>
-              <Alert.Title>{"Kontrak Segera Berakhir"}</Alert.Title>
-
-              <Alert.Description>{data.contractAlert}</Alert.Description>
+              <Alert.Title>{data.contractAlert}</Alert.Title>
             </Alert.Content>
           </Alert.Root>
         )}
 
-        <SimpleGrid columns={2} gap={2} w={"full"}>
-          <SubmenuMetricTile
-            label={"Status Kerja"}
-            value={data.statusCode}
-            colorPalette={"green"}
-          />
-
-          <SubmenuMetricTile label={"Masa Kerja"} value={data.tenureLabel} />
-        </SimpleGrid>
+        <EmploymentOverview data={data} />
       </VStack>
 
       <DetailSectionCard
         title={"Penempatan Aktif"}
-        badge={
-          <Badge variant={"subtle"} colorPalette={"green"}>
-            {"Aktif"}
-          </Badge>
-        }
         fields={[
           { label: "Tanggal Bergabung", value: data.joinDate },
           {
