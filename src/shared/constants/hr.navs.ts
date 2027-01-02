@@ -76,23 +76,17 @@ const P2_FLAG = { label: "P2", colorPalette: "neutral" } as const;
 
 export const HR_NAVS = {
   // Dashboard
-  hr_dashboard: {
-    icon: ChartPieIcon,
-    title: "Dashboard",
-    pathname: "/hr/dashboard",
-    permission: "hr.dashboard.view",
+  hr_dashboard_executive: {
+    icon: ChartLineIcon,
+    title: "Owner & Eksekutif",
+    pathname: "/hr/dashboard/executive",
+    permission: "hr.dashboard.executive.view",
   },
   hr_dashboard_hr: {
     icon: ChartPieIcon,
     title: "Operasional HR",
     pathname: "/hr/dashboard",
     permission: "hr.dashboard.view",
-  },
-  hr_dashboard_executive: {
-    icon: ChartLineIcon,
-    title: "Owner & Eksekutif",
-    pathname: "/hr/dashboard/executive",
-    permission: "hr.dashboard.executive.view",
   },
   hr_dashboard_operations: {
     icon: BuildingsIcon,
