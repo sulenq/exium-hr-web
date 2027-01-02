@@ -5,7 +5,7 @@ import type { DataViewTableColumn } from "@/design-system/components/data-displa
 import { FileItem } from "@/design-system/components/data-display/file-item/file-item";
 import { MaskedText } from "@/design-system/components/data-display/masked-text/masked-text";
 import { Alert } from "@/design-system/components/feedback/alert/alert";
-import { Progress } from "@/design-system/components/feedback/progress/progress";
+import { SegmentedProgress } from "@/design-system/components/feedback/segmented-progress/segmented-progress";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
@@ -606,14 +606,11 @@ export const DocumentsSubmenuView = (props: DocumentsSubmenuViewProps) => {
               </Badge>
             </HStack>
 
-            <Progress.Root
-              value={pct}
+            <SegmentedProgress
+              value={data.mandatoryCompleted}
+              max={data.mandatoryTotal}
               colorPalette={pct === 100 ? "green" : "orange"}
-            >
-              <Progress.Track>
-                <Progress.Range />
-              </Progress.Track>
-            </Progress.Root>
+            />
           </VStack>
         </VStack>
       </SubmenuSection>
@@ -898,65 +895,51 @@ export const LoansSubmenuView = (props: LoansSubmenuViewProps) => {
               return aActive - bActive;
             })
             .slice(0, 4)
-            .map((loan) => {
-              const pct = Math.round(
-                (loan.paidInstallments / loan.totalInstallments) * 100,
-              );
-              return (
-                <SubmenuListItem
-                  key={loan.id}
-                  title={loan.title}
-                  meta={`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
-                  right={
-                    <Badge
-                      variant={"subtle"}
+            .map((loan) => (
+              <SubmenuListItem
+                key={loan.id}
+                title={loan.title}
+                meta={`Pokok ${loan.principalLabel} • Cicilan ${loan.monthlyLabel}/bln`}
+                right={
+                  <Badge
+                    variant={"subtle"}
+                    colorPalette={loan.status === "paid" ? "green" : "orange"}
+                  >
+                    {loan.status === "paid" ? "Lunas" : "Berjalan"}
+                  </Badge>
+                }
+                actions={
+                  <VStack gap={2} w={"full"}>
+                    <SegmentedProgress
+                      value={loan.paidInstallments}
+                      max={loan.totalInstallments}
                       colorPalette={loan.status === "paid" ? "green" : "orange"}
-                    >
-                      {loan.status === "paid" ? "Lunas" : "Berjalan"}
-                    </Badge>
-                  }
-                  actions={
-                    <VStack gap={2} w={"full"}>
-                      <Progress.Root
-                        value={pct}
-                        colorPalette={
-                          loan.status === "paid" ? "green" : "orange"
-                        }
-                      >
-                        <Progress.Track>
-                          <Progress.Range />
-                        </Progress.Track>
-                      </Progress.Root>
+                    />
 
-                      <HStack
-                        justify={"space-between"}
-                        align={"center"}
-                        gap={2}
-                      >
-                        <P fontSize={"sm"} color={"fg.subtle"}>
-                          {`${loan.paidInstallments} / ${loan.totalInstallments} bulan • Sisa ${loan.remainingLabel}`}
-                        </P>
+                    <HStack justify={"space-between"} align={"center"} gap={2}>
+                      <P fontSize={"sm"} color={"fg.subtle"}>
+                        {`${loan.paidInstallments} / ${loan.totalInstallments} bulan • Sisa ${loan.remainingLabel}`}
+                      </P>
 
-                        {loan.status === "active" && (
-                          <Button
-                            variant={"outline"}
-                            loading={mutations.payLoanInstallment.isPending}
-                            onClick={async () => {
-                              await mutations.payLoanInstallment.mutateAsync(
-                                loan.id,
-                              );
-                              toast.success("1 cicilan berhasil dicatat.");
-                            }}
-                          >
-                            {"Catat Cicilan"}
-                          </Button>
-                        )}
-                      </HStack>
-                    </VStack>
-                  }
-                />
-              );
-            })}
+                      {loan.status === "active" && (
+                        <Button
+                          variant={"outline"}
+                          loading={mutations.payLoanInstallment.isPending}
+                          onClick={async () => {
+                            await mutations.payLoanInstallment.mutateAsync(
+                              loan.id,
+                            );
+                            toast.success("1 cicilan berhasil dicatat.");
+                          }}
+                        >
+                          {"Catat Cicilan"}
+                        </Button>
+                      )}
+                    </HStack>
+                  </VStack>
+                }
+              />
+            ))}
         </VStack>
       </SubmenuSection>
     </SubmenuPanelLayout>

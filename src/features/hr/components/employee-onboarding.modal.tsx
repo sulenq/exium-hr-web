@@ -1,7 +1,7 @@
 // src/features/hr/components/employee-onboarding.modal.tsx
 
 import { Steps } from "@/design-system/components/disclosure/steps/steps";
-import { Progress } from "@/design-system/components/feedback/progress/progress";
+import { SegmentedProgress } from "@/design-system/components/feedback/segmented-progress/segmented-progress";
 import {
   HStack,
   VStack,
@@ -175,11 +175,7 @@ const EmployeeOnboardingModalInner = (
               </P>
             </HStack>
 
-            <Progress.Root value={progressValue}>
-              <Progress.Track>
-                <Progress.Range />
-              </Progress.Track>
-            </Progress.Root>
+            <SegmentedProgress value={step + 1} max={ONBOARDING_STEPS.length} />
           </VStack>
         </NavModal.SidebarFooter>
       </NavModal.Sidebar>
@@ -224,11 +220,7 @@ const EmployeeOnboardingModalInner = (
             </P>
           </HStack>
 
-          <Progress.Root value={progressValue}>
-            <Progress.Track>
-              <Progress.Range />
-            </Progress.Track>
-          </Progress.Root>
+          <SegmentedProgress value={step + 1} max={ONBOARDING_STEPS.length} />
         </VStack>
 
         <NavModal.PageBody

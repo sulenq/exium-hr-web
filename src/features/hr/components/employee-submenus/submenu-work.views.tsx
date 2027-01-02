@@ -4,6 +4,7 @@ import { Button } from "@/design-system/components/button/button/button";
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import { Alert } from "@/design-system/components/feedback/alert/alert";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
+import { SegmentedProgress } from "@/design-system/components/feedback/segmented-progress/segmented-progress";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
   HStack,
@@ -421,14 +422,11 @@ export const AttendanceSubmenuView = (props: AttendanceSubmenuViewProps) => {
               </Badge>
             </HStack>
 
-            <Progress.Root
-              value={rate}
+            <SegmentedProgress
+              value={data.presentDays}
+              max={data.workDays}
               colorPalette={rate >= 95 ? "green" : "orange"}
-            >
-              <Progress.Track>
-                <Progress.Range />
-              </Progress.Track>
-            </Progress.Root>
+            />
           </VStack>
 
           <SimpleGrid columns={3} gap={2} w={"full"}>
@@ -502,10 +500,6 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
   // Derived Values
   const available = data.totalQuota + data.carriedOver;
   const remaining = available - data.usedDays;
-  const usedPct =
-    available > 0
-      ? Math.min(100, Math.round((data.usedDays / available) * 100))
-      : 0;
 
   return (
     <SubmenuPanelLayout
@@ -573,14 +567,11 @@ export const LeaveSubmenuView = (props: LeaveSubmenuViewProps) => {
             </Badge>
           </HStack>
 
-          <Progress.Root
-            value={usedPct}
+          <SegmentedProgress
+            value={data.usedDays}
+            max={available}
             colorPalette={remaining <= 2 ? "orange" : "green"}
-          >
-            <Progress.Track>
-              <Progress.Range />
-            </Progress.Track>
-          </Progress.Root>
+          />
 
           <P fontSize={"sm"} color={"fg.subtle"}>
             {`Kuota tahunan ${data.totalQuota} hari • Carry over ${data.carriedOver} hari`}

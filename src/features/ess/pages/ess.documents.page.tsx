@@ -6,6 +6,7 @@ import { DataViewTable } from "@/design-system/components/data-display/data-view
 import type { DataViewTableColumn } from "@/design-system/components/data-display/data-view/data-view-table.type";
 import type { DataViewItemActionsGenerator } from "@/design-system/components/data-display/data-view/data-view.type";
 import { Progress } from "@/design-system/components/feedback/progress/progress";
+import { SegmentedProgress } from "@/design-system/components/feedback/segmented-progress/segmented-progress";
 import { Tabs } from "@/design-system/components/disclosure/tabs/tabs";
 import { AppIcon } from "@/design-system/components/icon/app-icon/app-icon";
 import {
@@ -254,11 +255,7 @@ export function EssDocumentsPage() {
             </StatCard.Body>
 
             <StatCard.Footer>
-              <Progress.Root value={67} colorPalette={"orange"} w={"full"}>
-                <Progress.Track>
-                  <Progress.Range />
-                </Progress.Track>
-              </Progress.Root>
+              <SegmentedProgress value={6} max={9} colorPalette={"orange"} />
             </StatCard.Footer>
           </StatCard.Root>
 
