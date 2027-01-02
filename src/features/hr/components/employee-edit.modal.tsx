@@ -177,7 +177,7 @@ const EmployeeEditModalInner = (
   });
 
   return (
-    <NavModal.Content h={isSmallViewport ? "full" : "min(680px, 85vh)"}>
+    <NavModal.Content>
       <NavModal.Sidebar>
         <NavModal.SidebarHeader justify={"space-between"}>
           <HStack w={isSmallViewport ? "modalControlsW" : undefined} />
@@ -363,7 +363,7 @@ export const EmployeeEditModal = (props: EmployeeEditModalProps) => {
   const { modalKey, employee, children, isSubmitting, onSubmitEdit } = props;
 
   return (
-    <NavModal.Root modalKey={modalKey} splitMode={"drilldown"} size={"4xl"}>
+    <NavModal.Root modalKey={modalKey} splitMode={"drilldown"}>
       {children && (
         <NavModal.Trigger asChild={true}>{children}</NavModal.Trigger>
       )}

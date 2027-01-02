@@ -107,7 +107,7 @@ const EmployeeCreateModalInner = (
   };
 
   return (
-    <NavModal.Content h={isSmallViewport ? "full" : "min(680px, 85vh)"}>
+    <NavModal.Content>
       <NavModal.Sidebar display={{ base: "none", lg: "flex" }}>
         <NavModal.SidebarHeader justify={"center"}>
           <P fontWeight={"medium"} textAlign={"center"} lineClamp={1}>
@@ -296,11 +296,7 @@ export const EmployeeCreateModal = (props: EmployeeCreateModalProps) => {
   const { modalKey, children, isSubmitting = false, onSubmitCreate } = props;
 
   return (
-    <NavModal.Root
-      modalKey={modalKey}
-      splitMode={"content-only-mobile"}
-      size={"4xl"}
-    >
+    <NavModal.Root modalKey={modalKey} splitMode={"content-only-mobile"}>
       {children && (
         <NavModal.Trigger asChild={true}>{children}</NavModal.Trigger>
       )}
